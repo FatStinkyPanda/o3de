@@ -24,13 +24,13 @@ namespace EMotionFX
 {
     namespace Integration
     {
-        class EMFX_API RenderActorInstance
+        class RenderActorInstance
         {
         public:
             AZ_RTTI(EMotionFX::Integration::RenderActorInstance, "{7F5FA3A7-BE62-4384-9C99-72305404C0BF}")
             AZ_CLASS_ALLOCATOR_DECL
 
-            RenderActorInstance(const AZ::Data::Asset<ActorAsset>& actorAsset,
+            EMFX_API RenderActorInstance(const AZ::Data::Asset<ActorAsset>& actorAsset,
                 ActorInstance* actorInstance,
                 AZ::EntityId entityId);
             virtual ~RenderActorInstance() = default;
@@ -38,22 +38,22 @@ namespace EMotionFX
             virtual void OnTick(float timeDelta) = 0;
             virtual void DebugDraw(const EMotionFX::ActorRenderFlags& renderFlags) = 0;
 
-            SkinningMethod GetSkinningMethod() const;
-            virtual void SetSkinningMethod(SkinningMethod skinningMethod);
+            EMFX_API SkinningMethod GetSkinningMethod() const;
+            EMFX_API virtual void SetSkinningMethod(SkinningMethod skinningMethod);
 
             virtual void SetRayTracingEnabled(bool enabled) = 0;
 
             virtual void UpdateBounds() = 0;
-            const AZ::Aabb& GetWorldAABB() const;
-            const AZ::Aabb& GetLocalAABB() const;
+            EMFX_API const AZ::Aabb& GetWorldAABB() const;
+            EMFX_API const AZ::Aabb& GetLocalAABB() const;
 
-            bool IsVisible() const;
-            virtual void SetIsVisible(bool isVisible);
-            virtual bool IsInCameraFrustum() const;
+            EMFX_API bool IsVisible() const;
+            EMFX_API virtual void SetIsVisible(bool isVisible);
+            EMFX_API virtual bool IsInCameraFrustum() const;
 
             virtual void SetExcludeFromReflectionCubeMaps(bool excludeFromReflectionCubeMaps) = 0;
 
-            Actor* GetActor() const;
+            EMFX_API Actor* GetActor() const;
 
         protected:
             AZ::Data::Asset<ActorAsset> m_actorAsset;

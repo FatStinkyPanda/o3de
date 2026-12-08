@@ -19,24 +19,24 @@ namespace MCore
     /**
      * The reference counter class.
      */
-    class MCORE_API RefCounted
+    class RefCounted
     {
     public:
         /**
          * The constructor.
          * Sets the initial reference count to 1.
          */
-        RefCounted();
+        MCORE_API RefCounted();
 
         /**
          * The destructor.
          */
-        virtual ~RefCounted();
+        MCORE_API virtual ~RefCounted();
 
         /**
          * Increase the reference count by one.
          */
-        void IncreaseReferenceCount();
+        MCORE_API void IncreaseReferenceCount();
 
         /**
          * Decrease the reference count.
@@ -48,16 +48,16 @@ namespace MCore
          * Destroy the object, like you would delete it.
          * This internally decreases the reference count. It will only really delete once the reference count reaches zero.
          */
-        void Destroy();
+        MCORE_API void Destroy();
 
         /**
          * Get the current reference count on this object.
          * @return The reference count, which indicates how many objects reference this one.
          */
-        uint32 GetReferenceCount() const;
+        MCORE_API uint32 GetReferenceCount() const;
 
     protected:
-        virtual void Delete();
+        MCORE_API virtual void Delete();
 
     private:
         AtomicUInt32    m_referenceCount;

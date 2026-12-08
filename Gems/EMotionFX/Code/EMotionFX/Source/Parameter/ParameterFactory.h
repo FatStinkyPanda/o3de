@@ -23,14 +23,14 @@ namespace EMotionFX
 {
     class Parameter;
 
-    class EMFX_API ParameterFactory
+    class ParameterFactory
     {
     public:
-        static void ReflectParameterTypes(AZ::ReflectContext* context);
+        EMFX_API static void ReflectParameterTypes(AZ::ReflectContext* context);
 
-        static AZStd::vector<AZ::TypeId> GetValueParameterTypes();
+        EMFX_API static AZStd::vector<AZ::TypeId> GetValueParameterTypes();
         static AZStd::vector<AZ::TypeId> GetParameterTypes();
 
-        static Parameter* Create(const AZ::TypeId& type);
+        EMFX_API static Parameter* Create(const AZ::TypeId& type);
     };
 }

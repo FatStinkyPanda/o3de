@@ -18,7 +18,7 @@ namespace EMotionFX
     class Vector4Parameter;
     AZ_TYPE_INFO_SPECIALIZE(Vector4Parameter, "{63D0D19F-DC97-4F56-9FE8-A5A4225E0850}");
 
-    class EMFX_API Vector4Parameter
+    class Vector4Parameter
         : public RangedValueParameter<AZ::Vector4, Vector4Parameter>
     {
         using BaseType = RangedValueParameter<AZ::Vector4, Vector4Parameter>;
@@ -47,7 +47,7 @@ namespace EMotionFX
         bool SetMinValueFromAttribute(MCore::Attribute* attribute) override;
         bool SetMaxValueFromAttribute(MCore::Attribute* attribute) override;
 
-        static AZ::Vector4 GetUnboundedMinValue();
-        static AZ::Vector4 GetUnboundedMaxValue();
+        EMFX_API static AZ::Vector4 GetUnboundedMinValue();
+        EMFX_API static AZ::Vector4 GetUnboundedMaxValue();
     };
 }

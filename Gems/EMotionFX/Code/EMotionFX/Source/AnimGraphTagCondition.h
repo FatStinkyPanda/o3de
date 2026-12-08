@@ -19,13 +19,13 @@ namespace EMotionFX
     // forward declarations
     class AnimGraphInstance;
 
-    class EMFX_API AnimGraphTagCondition
+    class AnimGraphTagCondition
         : public AnimGraphTransitionCondition
         , public ObjectAffectedByParameterChanges
     {
     public:
         AZ_RTTI(AnimGraphTagCondition, "{2A786756-80F5-4A55-B00F-5AA876CC4D3A}", AnimGraphTransitionCondition, ObjectAffectedByParameterChanges)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum EFunction : AZ::u8
         {
@@ -35,8 +35,8 @@ namespace EMotionFX
             FUNCTION_NONE       = 3
         };
 
-        AnimGraphTagCondition();
-        AnimGraphTagCondition(AnimGraph* animGraph);
+        EMFX_API AnimGraphTagCondition();
+        EMFX_API AnimGraphTagCondition(AnimGraph* animGraph);
         ~AnimGraphTagCondition() override;
 
         void Reinit() override;
@@ -51,9 +51,9 @@ namespace EMotionFX
         const char* GetTestFunctionString() const;
         void CreateTagString(AZStd::string& outTagString) const;
 
-        void SetFunction(EFunction function);
-        void SetTags(const AZStd::vector<AZStd::string>& tags);
-        const AZStd::vector<size_t>& GetTagParameterIndices() const;
+        EMFX_API void SetFunction(EFunction function);
+        EMFX_API void SetTags(const AZStd::vector<AZStd::string>& tags);
+        EMFX_API const AZStd::vector<size_t>& GetTagParameterIndices() const;
 
         // ParameterDrivenPorts
         AZStd::vector<AZStd::string> GetParameters() const override;

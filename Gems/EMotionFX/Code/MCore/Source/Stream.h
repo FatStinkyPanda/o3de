@@ -18,7 +18,7 @@ namespace MCore
      * A stream is a source from which can be read and to which can be written.
      * This could be a file, a TCP/IP stream, or anything else you can imagine.
      */
-    class MCORE_API Stream
+    class Stream
     {
         MCORE_MEMORYOBJECTCATEGORY(Stream, MCORE_DEFAULT_ALIGNMENT, MCORE_MEMCATEGORY_STREAM)
 

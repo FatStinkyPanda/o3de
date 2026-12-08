@@ -15,7 +15,7 @@
 
 namespace EMotionFX
 {
-    class EMFX_API BlendTreeRotationDecomposeNode
+    class BlendTreeRotationDecomposeNode
         : public AnimGraphNode
     {
     public:

@@ -17,7 +17,7 @@
 namespace EMotionFX
 {
 
-    class EMFX_API BlendTreeBlend2NodeBase
+    class BlendTreeBlend2NodeBase
         : public AnimGraphNode
     {
     public:        
@@ -42,7 +42,7 @@ namespace EMotionFX
             PORTID_OUTPUT_POSE  = 0
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
@@ -76,10 +76,10 @@ namespace EMotionFX
         const AZStd::vector<WeightedMaskEntry>& GetWeightedNodeMask() const { return m_weightedNodeMask; }
         void FindBlendNodes(AnimGraphInstance* animGraphInstance, AnimGraphNode** outBlendNodeA, AnimGraphNode** outBlendNodeB, float* outWeight, bool isAdditive, bool optimizeByWeight);
 
-        void SetSyncMode(ESyncMode syncMode);
-        ESyncMode GetSyncMode() const;
+        EMFX_API void SetSyncMode(ESyncMode syncMode);
+        EMFX_API ESyncMode GetSyncMode() const;
 
-        void SetEventMode(EEventMode eventMode);
+        EMFX_API void SetEventMode(EEventMode eventMode);
         EEventMode GetEventMode() const;
 
         void SetExtractionMode(EExtractionMode extractionMode);

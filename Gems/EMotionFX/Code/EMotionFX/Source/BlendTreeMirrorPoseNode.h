@@ -20,12 +20,12 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API BlendTreeMirrorPoseNode
+    class BlendTreeMirrorPoseNode
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(BlendTreeMirrorPoseNode, "{B4C5FA07-F789-45E9-967D-E0F2B259522A}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         //
         enum
@@ -42,7 +42,7 @@ namespace EMotionFX
             PORTID_OUTPUT_POSE  = 0
         };
 
-        BlendTreeMirrorPoseNode();
+        EMFX_API BlendTreeMirrorPoseNode();
         ~BlendTreeMirrorPoseNode();
 
         bool InitAfterLoading(AnimGraph* animGraph) override;
@@ -60,7 +60,7 @@ namespace EMotionFX
 
         void HierarchicalSyncInputNode(AnimGraphInstance* animGraphInstance, AnimGraphNode* inputNode, AnimGraphNodeData* uniqueDataOfThisNode) override;
 
-        bool GetIsMirroringEnabled(AnimGraphInstance* animGraphInstance) const;
+        EMFX_API bool GetIsMirroringEnabled(AnimGraphInstance* animGraphInstance) const;
 
         static void Reflect(AZ::ReflectContext* context);
 

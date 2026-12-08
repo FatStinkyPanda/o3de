@@ -24,7 +24,7 @@ namespace MCore
      * This template represents a 3D bounding sphere, which has a center point and a radius.
      * This type of bounding volume can be used to speedup collision detection or (ray) intersection tests or visibility tests.
      */
-    class MCORE_API BoundingSphere
+    class BoundingSphere
     {
     public:
         /**

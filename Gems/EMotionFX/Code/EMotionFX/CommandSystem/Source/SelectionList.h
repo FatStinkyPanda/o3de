@@ -23,7 +23,7 @@ namespace CommandSystem
      * A selection list stores links to objects which are selected at a
      * specific time stamp in a scene.
      */
-    class COMMANDSYSTEM_API SelectionList
+    class SelectionList
         : private EMotionFX::ActorNotificationBus::Handler
         , private EMotionFX::ActorInstanceNotificationBus::Handler
     {
@@ -34,12 +34,12 @@ namespace CommandSystem
          * The default constructor.
          * Creates an empty selection list.
          */
-        SelectionList();
+        COMMANDSYSTEM_API SelectionList();
 
         /**
          * The destructor.
          */
-        ~SelectionList();
+        COMMANDSYSTEM_API ~SelectionList();
 
         /**
          * Get the number of selected nodes.
@@ -91,18 +91,18 @@ namespace CommandSystem
         /**
          * Clear the selection list. This will unselect all objects.
          */
-        void Clear();
+        COMMANDSYSTEM_API void Clear();
 
         /**
          * Add a node to the selection list. Select node without replacing the old selection.
          * @param node The node which will be added to the selection.
          */
-        void AddNode(EMotionFX::Node* node);
+        COMMANDSYSTEM_API void AddNode(EMotionFX::Node* node);
 
         /**
          * Add actor
          */
-        void AddActor(EMotionFX::Actor* actor);
+        COMMANDSYSTEM_API void AddActor(EMotionFX::Actor* actor);
 
         /**
          * Add an actor instance to the selection list. Select actor instance without replacing the old selection.
@@ -218,13 +218,13 @@ namespace CommandSystem
          * Get the single selected actor.
          * @return A pointer to the only selected actor. nullptr is there if no actor selected at all or if there are multiple, so more than one, actor instances selected.
          */
-        EMotionFX::Actor* GetSingleActor() const;
+        COMMANDSYSTEM_API EMotionFX::Actor* GetSingleActor() const;
 
         /**
          * Get the single selected actor instance.
          * @return A pointer to the only selected actor instance. nullptr is there if no actor instance selected at all or if there are multiple, so more than one, actor instances selected.
          */
-        EMotionFX::ActorInstance* GetSingleActorInstance() const;
+        COMMANDSYSTEM_API EMotionFX::ActorInstance* GetSingleActorInstance() const;
 
         /**
          * Get the given motion from the selection list.
@@ -250,7 +250,7 @@ namespace CommandSystem
          * Get the single selected motion.
          * @return A pointer to the only selected motion. nullptr is there if no motion selected at all or if there are multiple, so more than one, motions selected.
          */
-        EMotionFX::Motion* GetSingleMotion() const;
+        COMMANDSYSTEM_API EMotionFX::Motion* GetSingleMotion() const;
 
         /**
          * Get the given motion instance from the selection list.
@@ -392,10 +392,10 @@ namespace CommandSystem
         MCORE_INLINE void ClearAnimGraphSelection()                                 { m_selectedAnimGraphs.clear(); }
 
         void Log();
-        void MakeValid();
+        COMMANDSYSTEM_API void MakeValid();
 
         //! Collect all motion instances of selected motions played on any of the selected actor instances.
-        const AZStd::vector<EMotionFX::MotionInstance*>& GetSelectedMotionInstances();
+        COMMANDSYSTEM_API const AZStd::vector<EMotionFX::MotionInstance*>& GetSelectedMotionInstances();
 
     private:
         // ActorNotificationBus overrides

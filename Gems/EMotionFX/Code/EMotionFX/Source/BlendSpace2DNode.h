@@ -8,8 +8,6 @@
 
 #pragma once
 
-#include <EMotionFX/Source/EMotionFXConfig.h>
-
 #include <EMotionFX/Source/BlendSpaceNode.h>
 #include <EMotionFX/Source/BlendSpaceParamEvaluator.h>
 #include <AzCore/std/containers/vector.h>
@@ -20,12 +18,12 @@ namespace EMotionFX
     class AnimGraphInstance;
     class BlendSpaceParamEvaluator;
 
-    class EMFX_API BlendSpace2DNode
+    class BlendSpace2DNode
         : public BlendSpaceNode
     {
     public:
         AZ_RTTI(BlendSpace2DNode, "{5C0DADA2-FE74-468F-A755-55AEBE579C45}", BlendSpaceNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum
         {
@@ -43,10 +41,10 @@ namespace EMotionFX
             PORTID_OUTPUT_POSE = 0
         };
 
-        struct EMFX_API Triangle
+        struct Triangle
         {
-            Triangle(uint16_t indexA, uint16_t indexB, uint16_t indexC);
-            bool operator==(const Triangle& other) const;
+            EMFX_API Triangle(uint16_t indexA, uint16_t indexB, uint16_t indexC);
+            EMFX_API bool operator==(const Triangle& other) const;
 
             uint16_t m_vertIndices[3];
         };
@@ -84,7 +82,7 @@ namespace EMotionFX
             float   m_u; // parameter for the closest point along the edge
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
@@ -122,14 +120,14 @@ namespace EMotionFX
             bool                            m_hasDegenerateTriangles; // to notify the UI
         };
 
-        BlendSpace2DNode();
+        EMFX_API BlendSpace2DNode();
         ~BlendSpace2DNode();
 
         void Reinit() override;
         bool InitAfterLoading(AnimGraph* animGraph) override;
 
-        bool GetValidCalculationMethodsAndEvaluators() const;
-        const char* GetAxisLabel(int axisIndex) const;
+        EMFX_API bool GetValidCalculationMethodsAndEvaluators() const;
+        EMFX_API const char* GetAxisLabel(int axisIndex) const;
 
         // AnimGraphNode overrides
         bool    GetSupportsVisualization() const override { return true; }
@@ -150,19 +148,19 @@ namespace EMotionFX
         void UpdateMotionPositions(UniqueData& uniqueData);
 
         //! Called to set the current position from GUI.
-        void SetCurrentPosition(const AZ::Vector2& point);
+        EMFX_API void SetCurrentPosition(const AZ::Vector2& point);
 
         void SetSyncLeaderMotionId(const AZStd::string& syncLeaderMotionId);
-        const AZStd::string& GetSyncLeaderMotionId() const;
+        EMFX_API const AZStd::string& GetSyncLeaderMotionId() const;
 
-        void SetEvaluatorTypeX(const AZ::TypeId& evaluatorType);
+        EMFX_API void SetEvaluatorTypeX(const AZ::TypeId& evaluatorType);
         const AZ::TypeId& GetEvaluatorTypeX() const;
         BlendSpaceParamEvaluator* GetEvaluatorX() const;
 
         void SetCalculationMethodX(ECalculationMethod calculationMethod);
         ECalculationMethod GetCalculationMethodX() const;
 
-        void SetEvaluatorTypeY(const AZ::TypeId& evaluatorType);
+        EMFX_API void SetEvaluatorTypeY(const AZ::TypeId& evaluatorType);
         const AZ::TypeId& GetEvaluatorTypeY() const;
         BlendSpaceParamEvaluator* GetEvaluatorY() const;
 
@@ -172,7 +170,7 @@ namespace EMotionFX
         void SetSyncMode(ESyncMode syncMode);
         ESyncMode GetSyncMode() const;
 
-        void SetEventFilterMode(EBlendSpaceEventMode eventFilterMode);
+        EMFX_API void SetEventFilterMode(EBlendSpaceEventMode eventFilterMode);
         EBlendSpaceEventMode GetEventFilterMode() const;
 
         // BlendSpaceNode overrides

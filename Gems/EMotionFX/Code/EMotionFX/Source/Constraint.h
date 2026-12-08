@@ -19,7 +19,7 @@ namespace EMotionFX
      * The constraint base class.
      * This applies a given constraint to a given input transform which is then modified.
      */     
-    class EMFX_API Constraint
+    class Constraint
     {
         public:
             AZ_RTTI(Constraint, "{DC5998AD-EE56-4642-AAE7-EA285F0B9B0A}")

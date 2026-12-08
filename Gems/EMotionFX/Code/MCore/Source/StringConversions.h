@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include <MCore/Source/Config.h>
+#include <EMotionFX/Source/EMotionFXConfig.h>
 
 #include <AzCore/std/functional.h>
 #include <AzCore/Math/MathStringConversions.h>
@@ -17,10 +17,10 @@
 
 namespace MCore
 {
-    MCORE_API AZStd::string GenerateUniqueString(const char* prefix, const AZStd::function<bool(const AZStd::string& value)>& validationFunction);
-    MCORE_API AZStd::string ConstructStringSeparatedBySemicolons(const AZStd::vector<AZStd::string>& stringVec);
+    EMFX_API AZStd::string GenerateUniqueString(const char* prefix, const AZStd::function<bool(const AZStd::string& value)>& validationFunction);
+    EMFX_API AZStd::string ConstructStringSeparatedBySemicolons(const AZStd::vector<AZStd::string>& stringVec);
 
-    class MCORE_API CharacterConstants
+    class CharacterConstants
     {
     public:
         static const char space = ' ';
@@ -35,6 +35,6 @@ namespace MCore
         static const char doubleQuote = '\"';
         static const char dash = '-';
 
-        static const char* wordSeparators;
+        EMFX_API static const char* wordSeparators;
     };
 }

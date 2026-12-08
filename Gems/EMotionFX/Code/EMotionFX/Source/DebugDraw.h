@@ -22,13 +22,13 @@ namespace EMotionFX
 {
     class ActorInstance;
 
-    class EMFX_API DebugDraw
+    class DebugDraw
     {
     public:
         AZ_RTTI(DebugDraw, "{44B1A0DB-422E-40D2-B0BC-54B9D7536E1A}");
         AZ_CLASS_ALLOCATOR_DECL
 
-        struct EMFX_API Line
+        struct Line
         {
             AZ::Vector3 m_start;
             AZ::Vector3 m_end;
@@ -49,7 +49,7 @@ namespace EMotionFX
             }
         };
 
-        class EMFX_API ActorInstanceData
+        class ActorInstanceData
         {
         public:
             AZ_CLASS_ALLOCATOR_DECL
@@ -63,8 +63,8 @@ namespace EMotionFX
             AZ_INLINE const AZStd::vector<Line>& GetLines() const { return m_lines; }
 
             void Clear();
-            void Lock();
-            void Unlock();
+            EMFX_API void Lock();
+            EMFX_API void Unlock();
 
             AZ_INLINE void DrawLine(const Line& line) { m_lines.emplace_back(line); }
             AZ_INLINE void DrawLine(const AZ::Vector3& start, const AZ::Vector3& end, const AZ::Color& color) { m_lines.emplace_back(Line(start, end, color, color)); }
@@ -91,11 +91,11 @@ namespace EMotionFX
         virtual ~DebugDraw();
 
         void Clear();
-        void Lock();
-        void Unlock();
+        EMFX_API void Lock();
+        EMFX_API void Unlock();
 
-        ActorInstanceData* GetActorInstanceData(ActorInstance* actorInstance);
-        const ActorInstanceDataSet& GetActorInstanceData() const;
+        EMFX_API ActorInstanceData* GetActorInstanceData(ActorInstance* actorInstance);
+        EMFX_API const ActorInstanceDataSet& GetActorInstanceData() const;
 
     private:
         friend class ActorInstance;

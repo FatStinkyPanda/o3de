@@ -20,7 +20,7 @@ namespace MCore
      * Given a set of points, this class computes the Delaunay triangulation for
      * those points.
      */
-    class MCORE_API DelaunayTriangulator
+    class DelaunayTriangulator
     {
         MCORE_MEMORYOBJECTCATEGORY(DelaunayTriangulator, MCORE_DEFAULT_ALIGNMENT, MCORE_MEMCATEGORY_TRIANGULATOR);
 

@@ -24,7 +24,7 @@ namespace EMotionFX
      * An attachment can be a simple weapon attached to a hand node, but also a mesh or set of meshes and bones that deform with the main skeleton.
      * This last example is useful for clothing items or character customization.
      */
-    class EMFX_API Attachment
+    class Attachment
         : public MCore::RefCounted
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -70,14 +70,14 @@ namespace EMotionFX
          * This would for example return the actor instance that represents the gun when you attached a gun to a cowboy.
          * @result The actor instance representing the object you attach to something.
          */
-        ActorInstance* GetAttachmentActorInstance() const;
+        EMFX_API ActorInstance* GetAttachmentActorInstance() const;
 
         /**
          * Get the actor instance where we attach this attachment to.
          * This would for example return the cowboy, if we attach a gun to a cowboy.
          * @result The actor instance we are attaching something to.
          */
-        ActorInstance* GetAttachToActorInstance() const;
+        EMFX_API ActorInstance* GetAttachToActorInstance() const;
 
     protected:
         ActorInstance*  m_attachment;        /**< The actor instance that represents the attachment. */

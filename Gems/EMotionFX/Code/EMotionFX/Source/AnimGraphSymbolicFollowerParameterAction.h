@@ -21,7 +21,7 @@ namespace EMotionFX
      * AnimGraphSymbolicFollowerParameterAction is a specific type of trigger action that send a parameter (change) event to the follower graph.
      * Compare to AnimGraphFollowerParameterAction, this action use a parameter from the main graph to sync its value to the follower graph's parameter.
      */
-    class EMFX_API AnimGraphSymbolicFollowerParameterAction
+    class AnimGraphSymbolicFollowerParameterAction
         : public AnimGraphTriggerAction
         , private AZ::Data::AssetBus::MultiHandler
     {

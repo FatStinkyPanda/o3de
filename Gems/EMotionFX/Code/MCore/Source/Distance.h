@@ -20,7 +20,7 @@ namespace MCore
      * A unit type being for example centimeters, inches, meters, etc.
      * You can use the ConvertTo() and ConvertedTo() methods or the CalcNumCentimeters() and similar methods or the CalcDistanceInUnitType() function to get a conversion.
      */
-    class MCORE_API Distance
+    class Distance
     {
     public:
         // a unit type
@@ -60,9 +60,9 @@ namespace MCore
         static double GetConversionFactorToMeters(EUnitType unitType);
         static double GetConversionFactorFromMeters(EUnitType unitType);
         static double GetConversionFactor(EUnitType sourceType, EUnitType targetType);
-        static double ConvertValue(float value, EUnitType sourceType, EUnitType targetType);
+        MCORE_API static double ConvertValue(float value, EUnitType sourceType, EUnitType targetType);
 
-        static const char* UnitTypeToString(EUnitType unitType);
+        MCORE_API static const char* UnitTypeToString(EUnitType unitType);
         static bool StringToUnitType(const AZStd::string& str, EUnitType* outUnitType);
 
         MCORE_INLINE double GetDistance() const                                         { return m_distance; }

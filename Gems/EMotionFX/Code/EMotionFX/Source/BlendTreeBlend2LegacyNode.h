@@ -19,7 +19,7 @@ namespace EMotionFX
     class AnimGraphInstance;
 
 
-    class EMFX_API BlendTreeBlend2LegacyNode
+    class BlendTreeBlend2LegacyNode
         : public BlendTreeBlend2NodeBase
     {
     public:

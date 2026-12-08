@@ -44,7 +44,7 @@ namespace EMotionFX
             AZStd::string m_jointName;
         };
 
-        class EMFX_API AnimAudioComponent
+        class AnimAudioComponent
             : public AZ::Component
             , protected AZ::TickBus::Handler
             , protected AZ::TransformNotificationBus::Handler
@@ -55,41 +55,41 @@ namespace EMotionFX
         public:
             AZ_COMPONENT(AnimAudioComponent, "{E39F772F-FE4C-405E-9008-A5B8F27CB57D}");
 
-            void Init() override;
-            void Activate() override;
-            void Deactivate() override;
+            EMFX_API void Init() override;
+            EMFX_API void Activate() override;
+            EMFX_API void Deactivate() override;
 
             // AZ::TickBus implementation
-            void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
+            EMFX_API void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
 
             // AZ::TransformNotificationBus interface implementation
-            void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+            EMFX_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
 
             // ActorNotificationBus interface implementation
-            void OnMotionEvent(EMotionFX::Integration::MotionEvent motionEvent) override;
+            EMFX_API void OnMotionEvent(EMotionFX::Integration::MotionEvent motionEvent) override;
 
             // AnimAudioComponentRequestBus interface implementation
-            void AddTriggerEvent(const AZStd::string& eventName, const AZStd::string& triggerName, const AZStd::string& jointName) override;
-            void ClearTriggerEvents() override;
-            void RemoveTriggerEvent(const AZStd::string& eventName) override;
-            bool ExecuteSourceTrigger(
+            EMFX_API void AddTriggerEvent(const AZStd::string& eventName, const AZStd::string& triggerName, const AZStd::string& jointName) override;
+            EMFX_API void ClearTriggerEvents() override;
+            EMFX_API void RemoveTriggerEvent(const AZStd::string& eventName) override;
+            EMFX_API bool ExecuteSourceTrigger(
                 const Audio::TAudioControlID triggerID,
                 const Audio::TAudioControlID& sourceId,
                 const AZStd::string& jointName) override;
-            bool ExecuteTrigger(
+            EMFX_API bool ExecuteTrigger(
                 const Audio::TAudioControlID triggerID,
                 const AZStd::string& jointName) override;
-            void KillTrigger(const Audio::TAudioControlID triggerID, const AZStd::string* jointName) override;
-            void KillAllTriggers(const AZStd::string* jointName) override;
-            void SetRtpcValue(const Audio::TAudioControlID rtpcID, float value, const AZStd::string* jointName) override;
-            void SetSwitchState(const Audio::TAudioControlID switchID, const Audio::TAudioSwitchStateID stateID, const AZStd::string* jointName) override;
-            void SetEnvironmentAmount(const Audio::TAudioEnvironmentID environmentID, float amount, const AZStd::string* jointName) override;
+            EMFX_API void KillTrigger(const Audio::TAudioControlID triggerID, const AZStd::string* jointName) override;
+            EMFX_API void KillAllTriggers(const AZStd::string* jointName) override;
+            EMFX_API void SetRtpcValue(const Audio::TAudioControlID rtpcID, float value, const AZStd::string* jointName) override;
+            EMFX_API void SetSwitchState(const Audio::TAudioControlID switchID, const Audio::TAudioSwitchStateID stateID, const AZStd::string* jointName) override;
+            EMFX_API void SetEnvironmentAmount(const Audio::TAudioEnvironmentID environmentID, float amount, const AZStd::string* jointName) override;
 
             // Audio::AudioTriggerNotificationBus interface implementation
-            void ReportTriggerStarted(Audio::TAudioControlID triggerId) override;
-            void ReportTriggerFinished(Audio::TAudioControlID triggerId) override;
+            EMFX_API void ReportTriggerStarted(Audio::TAudioControlID triggerId) override;
+            EMFX_API void ReportTriggerFinished(Audio::TAudioControlID triggerId) override;
 
-            static void Reflect(AZ::ReflectContext* context);
+            EMFX_API static void Reflect(AZ::ReflectContext* context);
 
             static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
             {

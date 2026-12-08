@@ -18,12 +18,12 @@
 
 namespace EMotionFX
 {
-    class EMFX_API BlendTreeGetTransformNode
+    class BlendTreeGetTransformNode
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(BlendTreeGetTransformNode, "{97E4FC12-7468-4F06-AF93-2FE2472E2B59}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         // input ports
         enum
@@ -51,7 +51,7 @@ namespace EMotionFX
             PORTID_OUTPUT_SCALE            = 2
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
@@ -67,7 +67,7 @@ namespace EMotionFX
             size_t m_nodeIndex = InvalidIndex;
         };
 
-        BlendTreeGetTransformNode();
+        EMFX_API BlendTreeGetTransformNode();
         ~BlendTreeGetTransformNode();
 
         bool InitAfterLoading(AnimGraph* animGraph) override;

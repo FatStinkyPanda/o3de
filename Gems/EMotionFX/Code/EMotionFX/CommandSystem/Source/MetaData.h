@@ -28,7 +28,7 @@ namespace MCore
 namespace CommandSystem
 {
 
-    class COMMANDSYSTEM_API MetaData
+    class MetaData
     {
     public:
         /**
@@ -36,21 +36,21 @@ namespace CommandSystem
          * @param motion The motion to apply the meta data on.
          * @result True in case the meta data got applied correctly, false if something failed.
          */
-        static bool ApplyMetaDataOnMotion(EMotionFX::Motion* motion, const AZStd::vector<MCore::Command*>& metaDataCommands);
+        COMMANDSYSTEM_API static bool ApplyMetaDataOnMotion(EMotionFX::Motion* motion, const AZStd::vector<MCore::Command*>& metaDataCommands);
 
         /**
          * Constructs a list of commands representing the changes the user did on the source asset and returns it as a string.
          * @param actor The actor to read the changes from.
          * @result A string containing a list of commands.
          */
-        static AZStd::string GenerateActorMetaData(EMotionFX::Actor* actor);
+        COMMANDSYSTEM_API static AZStd::string GenerateActorMetaData(EMotionFX::Actor* actor);
 
         /**
          * Use the given meta data string, prepare it for the given actor and apply the meta data.
          * @param actor The actor to apply the meta data on.
          * @result True in case the meta data got applied correctly, false if something failed.
          */
-        static bool ApplyMetaDataOnActor(EMotionFX::Actor* actor, const AZStd::string& metaDataString);
+        COMMANDSYSTEM_API static bool ApplyMetaDataOnActor(EMotionFX::Actor* actor, const AZStd::string& metaDataString);
 
     private:
         /**

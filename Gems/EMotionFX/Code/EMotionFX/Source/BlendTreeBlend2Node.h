@@ -17,14 +17,14 @@ namespace EMotionFX
     class AnimGraphPose;
     class AnimGraphInstance;
 
-    class EMFX_API BlendTreeBlend2Node
+    class BlendTreeBlend2Node
         : public BlendTreeBlend2NodeBase
     {
     public:      
         AZ_RTTI(BlendTreeBlend2Node, "{218AFAE7-C5A3-4E75-A69B-E4B0D67D5C7A}", BlendTreeBlend2NodeBase)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-        BlendTreeBlend2Node();
+        EMFX_API BlendTreeBlend2Node();
         ~BlendTreeBlend2Node();
 
         const char* GetPaletteName() const override;

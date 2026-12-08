@@ -17,7 +17,7 @@ namespace EMotionFX
     /**
      *
      */
-    class EMFX_API BlendTreeFloatSwitchNode
+    class BlendTreeFloatSwitchNode
         : public AnimGraphNode
     {
     public:

@@ -45,7 +45,7 @@ namespace EMotionFX
      *
      * The same applies to other types like motions, but using the LoadMotion, LoadAnimGraph and LoadMotionSet methods.
      */
-    class EMFX_API Importer : 
+    class Importer : 
         public MCore::RefCounted
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -72,7 +72,7 @@ namespace EMotionFX
          * The actor load settings.
          * You can pass such struct to the LoadActor method.
          */
-        struct EMFX_API ActorSettings
+        struct ActorSettings
         {
             bool m_loadLimits = true;                               /**< Set to false if you wish to disable loading of joint limits. */
             bool m_loadSkeletalLoDs = true;                         /**< Set to false if you wish to disable loading of skeletal LOD levels. */
@@ -100,7 +100,7 @@ namespace EMotionFX
          * The motion import options.
          * This can be used in combination with the LoadMotion method.
          */
-        struct EMFX_API MotionSettings
+        struct MotionSettings
         {
             bool m_forceLoading = false;       /**< Set to true in case you want to load the motion even if a motion with the given filename is already inside the motion manager. */
             bool m_loadMotionEvents = true;    /**< Set to false if you wish to disable loading of motion events. */
@@ -112,7 +112,7 @@ namespace EMotionFX
          * The motion set import options.
          * This can be used in combination with the LoadMotionSet method.
          */
-        struct EMFX_API MotionSetSettings
+        struct MotionSetSettings
         {
             bool m_isOwnedByRuntime = false;
         };
@@ -121,13 +121,13 @@ namespace EMotionFX
          * The node map import options.
          * This can be used in combination with the LoadNodeMap method.
          */
-        struct EMFX_API NodeMapSettings
+        struct NodeMapSettings
         {
             bool m_autoLoadSourceActor = true;   /**< Should we automatically try to load the source actor? (default=true) */
             bool m_loadNodes = true;             /**< Add nodes to the map? (default=true) */
         };
 
-        struct EMFX_API ImportParameters
+        struct ImportParameters
         {
             Actor*                              m_actor = nullptr;
             Motion*                             m_motion = nullptr;
@@ -177,7 +177,7 @@ namespace EMotionFX
          * @param filename The file name to set inside the Actor object. This is not going to load the actor from the file specified to this parameter, but just updates the value returned by actor->GetFileName().
          * @result Returns a pointer to the loaded actor, or nullptr when something went wrong and the actor could not be loaded.
          */
-        AZStd::unique_ptr<Actor> LoadActor(MCore::File* f, ActorSettings* settings = nullptr, const char* filename = "");
+        EMFX_API AZStd::unique_ptr<Actor> LoadActor(MCore::File* f, ActorSettings* settings = nullptr, const char* filename = "");
 
         /**
          * Loads an actor from a file on disk.
@@ -185,7 +185,7 @@ namespace EMotionFX
          * @param settings The settings to use for loading. When set to nullptr, all defaults will be used and everything will be loaded.
          * @result Returns a pointer to the loaded actor, or nullptr when something went wrong and the actor could not be loaded.
          */
-        AZStd::unique_ptr<Actor> LoadActor(AZStd::string filename, ActorSettings* settings = nullptr);
+        EMFX_API AZStd::unique_ptr<Actor> LoadActor(AZStd::string filename, ActorSettings* settings = nullptr);
 
         /**
          * Loads an actor from memory.
@@ -195,7 +195,7 @@ namespace EMotionFX
          * @param filename The file name to set inside the Actor object. This is not going to load the actor from the file specified to this parameter, but just updates the value returned by actor->GetFileName().
          * @result Returns a pointer to the loaded actor, or nullptr when something went wrong and the actor could not be loaded.
          */
-        AZStd::unique_ptr<Actor> LoadActor(uint8* memoryStart, size_t lengthInBytes, ActorSettings* settings = nullptr, const char* filename = "");
+        EMFX_API AZStd::unique_ptr<Actor> LoadActor(uint8* memoryStart, size_t lengthInBytes, ActorSettings* settings = nullptr, const char* filename = "");
 
         bool ExtractActorFileInfo(FileInfo* outInfo, const char* filename) const;
 
@@ -209,7 +209,7 @@ namespace EMotionFX
          * @param settings The settings to use during loading, or nullptr when you want to use default settings, which would load everything.
          * @result Returns a pointer to the loaded motion, or nullptr when something went wrong and the motion could not be loaded.
          */
-        Motion* LoadMotion(MCore::File* f, MotionSettings* settings = nullptr);
+        EMFX_API Motion* LoadMotion(MCore::File* f, MotionSettings* settings = nullptr);
 
         /**
          * Loads a motion from a file on disk.
@@ -217,7 +217,7 @@ namespace EMotionFX
          * @param settings The settings to use during loading, or nullptr when you want to use default settings, which would load everything.
          * @result Returns a pointer to the loaded motion, or nullptr when something went wrong and the motion could not be loaded.
          */
-        Motion* LoadMotion(AZStd::string filename, MotionSettings* settings = nullptr);
+        EMFX_API Motion* LoadMotion(AZStd::string filename, MotionSettings* settings = nullptr);
 
         /**
          * Loads a motion from memory.
@@ -226,7 +226,7 @@ namespace EMotionFX
          * @param settings The settings to use during loading, or nullptr when you want to use default settings, which would load everything.
          * @result Returns a pointer to the loaded motion, or nullptr when something went wrong and the motion could not be loaded.
          */
-        Motion* LoadMotion(uint8* memoryStart, size_t lengthInBytes, MotionSettings* settings = nullptr);
+        EMFX_API Motion* LoadMotion(uint8* memoryStart, size_t lengthInBytes, MotionSettings* settings = nullptr);
 
         bool ExtractMotionFileInfo(FileInfo* outInfo, const char* filename) const;
 
@@ -238,7 +238,7 @@ namespace EMotionFX
          * @param loadFilter The filter descriptor for loading anim graph from file
          * @result The anim graph object, or nullptr in case loading failed.
          */
-        AnimGraph* LoadAnimGraph(AZStd::string, const AZ::ObjectStream::FilterDescriptor& loadFilter = AZ::ObjectStream::FilterDescriptor(nullptr, AZ::ObjectStream::FILTERFLAG_IGNORE_UNKNOWN_CLASSES));
+        EMFX_API AnimGraph* LoadAnimGraph(AZStd::string, const AZ::ObjectStream::FilterDescriptor& loadFilter = AZ::ObjectStream::FilterDescriptor(nullptr, AZ::ObjectStream::FILTERFLAG_IGNORE_UNKNOWN_CLASSES));
 
         /**
          * Load a anim graph file from a memory location.
@@ -246,7 +246,7 @@ namespace EMotionFX
          * @param lengthInBytes The length of the file, in bytes.
          * @result The anim graph object, or nullptr in case loading failed.
          */
-        AnimGraph* LoadAnimGraph(uint8* memoryStart, size_t lengthInBytes);
+        EMFX_API AnimGraph* LoadAnimGraph(uint8* memoryStart, size_t lengthInBytes);
 
         //-------------------------------------------------------------------------------------------------
 
@@ -257,7 +257,7 @@ namespace EMotionFX
          * @param loadFilter The filter descriptor for loading motion set from file
          * @result The motion set object, or nullptr in case loading failed.
          */
-        MotionSet* LoadMotionSet(AZStd::string filename, MotionSetSettings* settings = nullptr, const AZ::ObjectStream::FilterDescriptor& loadFilter = AZ::ObjectStream::FilterDescriptor(nullptr, AZ::ObjectStream::FILTERFLAG_IGNORE_UNKNOWN_CLASSES));
+        EMFX_API MotionSet* LoadMotionSet(AZStd::string filename, MotionSetSettings* settings = nullptr, const AZ::ObjectStream::FilterDescriptor& loadFilter = AZ::ObjectStream::FilterDescriptor(nullptr, AZ::ObjectStream::FILTERFLAG_IGNORE_UNKNOWN_CLASSES));
 
         /**
          * Loads a motion set from memory.
@@ -266,7 +266,7 @@ namespace EMotionFX
          * @param settings The motion set importer settings, or nullptr to use default settings.
          * @result The motion set object, or nullptr in case loading failed.
          */
-        MotionSet* LoadMotionSet(uint8* memoryStart, size_t lengthInBytes, MotionSetSettings* settings = nullptr);
+        EMFX_API MotionSet* LoadMotionSet(uint8* memoryStart, size_t lengthInBytes, MotionSetSettings* settings = nullptr);
 
         //-------------------------------------------------------------------------------------------------
 
@@ -277,7 +277,7 @@ namespace EMotionFX
          * @param settings The node map importer settings, or nullptr to use default settings.
          * @result The node map object, or nullptr in case loading failed.
          */
-        NodeMap* LoadNodeMap(MCore::File* f, NodeMapSettings* settings = nullptr);
+        EMFX_API NodeMap* LoadNodeMap(MCore::File* f, NodeMapSettings* settings = nullptr);
 
         /**
          * Loads a node map from a file on disk.
@@ -285,7 +285,7 @@ namespace EMotionFX
          * @param settings The node map importer settings, or nullptr to use default settings.
          * @result The node map object, or nullptr in case loading failed.
          */
-        NodeMap* LoadNodeMap(AZStd::string filename, NodeMapSettings* settings = nullptr);
+        EMFX_API NodeMap* LoadNodeMap(AZStd::string filename, NodeMapSettings* settings = nullptr);
 
         /**
          * Loads a node map from memory.
@@ -294,7 +294,7 @@ namespace EMotionFX
          * @param settings The node map importer settings, or nullptr to use default settings.
          * @result The motion set object, or nullptr in case loading failed.
          */
-        NodeMap* LoadNodeMap(uint8* memoryStart, size_t lengthInBytes, NodeMapSettings* settings = nullptr);
+        EMFX_API NodeMap* LoadNodeMap(uint8* memoryStart, size_t lengthInBytes, NodeMapSettings* settings = nullptr);
 
         //-------------------------------------------------------------------------------------------------
 
@@ -318,7 +318,7 @@ namespace EMotionFX
          * Enable or disable logging.
          * @param enabled Set to true if you want to enable logging, or false when you want to disable it.
          */
-        void SetLoggingEnabled(bool enabled);
+        EMFX_API void SetLoggingEnabled(bool enabled);
 
         /**
          * Check if logging is enabled or not.
@@ -330,7 +330,7 @@ namespace EMotionFX
          * Set if the importer should log the processor details or not.
          * @param detailLoggingActive Set to true when you want to enable this feature, otherwise set it to false.
          */
-        void SetLogDetails(bool detailLoggingActive);
+        EMFX_API void SetLogDetails(bool detailLoggingActive);
 
         /**
          * Check if detail-logging is enabled or not.
@@ -343,7 +343,7 @@ namespace EMotionFX
          * @param filename The file on disk to check.
          * @result Returns the file type. The FILETYPE_UNKNOWN will be returned when something goes wrong or the file format is unknown.
          */
-        EFileType CheckFileType(const char* filename);
+        EMFX_API EFileType CheckFileType(const char* filename);
 
         /**
          * Check the type of a given file (in memory or disk).
@@ -351,7 +351,7 @@ namespace EMotionFX
          * @param file The file object to check.
          * @result Returns the file type. The FILETYPE_UNKNOWN will be returned when something goes wrong or the file format is unknown.
          */
-        EFileType CheckFileType(MCore::File* file);
+        EMFX_API EFileType CheckFileType(MCore::File* file);
 
 
     private:

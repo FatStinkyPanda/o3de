@@ -19,12 +19,12 @@ namespace AZ
 
 namespace EMotionFX
 {
-    class EMFX_API TwoStringEventData
+    class TwoStringEventData
         : public EventDataSyncable
     {
     public:
         AZ_RTTI(TwoStringEventData, "{A437CD65-4012-47DE-BC60-4F9EC2A9ACEE}", EventDataSyncable);
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         TwoStringEventData()
             : EventDataSyncable(0)
@@ -41,17 +41,17 @@ namespace EMotionFX
         {
         }
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
-        const AZStd::string& GetSubject() const;
+        EMFX_API const AZStd::string& GetSubject() const;
 
-        const AZStd::string& GetParameters() const;
+        EMFX_API const AZStd::string& GetParameters() const;
 
-        const AZStd::string& GetMirrorSubject() const;
+        EMFX_API const AZStd::string& GetMirrorSubject() const;
 
-        bool Equal(const EventData& rhs, bool ignoreEmptyFields = false) const override;
+        EMFX_API bool Equal(const EventData& rhs, bool ignoreEmptyFields = false) const override;
 
-        size_t HashForSyncing(bool isMirror) const override;
+        EMFX_API size_t HashForSyncing(bool isMirror) const override;
 
     private:
         const AZStd::string m_subject;

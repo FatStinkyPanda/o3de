@@ -31,7 +31,7 @@ namespace EMotionFX
      * These other classes will be a special soft skinning deformer for the Intel Pentium 4 and one for the AMD Athlon.
      * However, this class will work on all CPUs, but will be slower as the natively optimized ones.
      */
-    class EMFX_API SoftSkinDeformer
+    class SoftSkinDeformer
         : public MeshDeformer
     {
         AZ_CLASS_ALLOCATOR_DECL

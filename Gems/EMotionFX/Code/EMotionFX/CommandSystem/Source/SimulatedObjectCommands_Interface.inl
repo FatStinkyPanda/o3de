@@ -8,30 +8,32 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 namespace EMotionFX
 {
     class Actor;
     class SimulatedObject;
     class SimulatedJoint;
 
-    class EMFX_API CommandSimulatedObjectHelpers
+    class CommandSimulatedObjectHelpers
     {
     public:
-        static bool AddSimulatedObject(AZ::u32 actorId, AZStd::optional<AZStd::string> name = AZStd::nullopt, MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
-        static bool RemoveSimulatedObject(AZ::u32 actorId, size_t objectIndex, MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
-        static bool AddSimulatedJoints(AZ::u32 actorId, const AZStd::vector<size_t>& jointIndices, size_t objectIndex, bool addChildren, MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
-        static bool RemoveSimulatedJoints(AZ::u32 actorId, const AZStd::vector<size_t>& jointIndices, size_t objectIndex, bool removeChildren, MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
+        EMFX_API static bool AddSimulatedObject(AZ::u32 actorId, AZStd::optional<AZStd::string> name = AZStd::nullopt, MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
+        EMFX_API static bool RemoveSimulatedObject(AZ::u32 actorId, size_t objectIndex, MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
+        EMFX_API static bool AddSimulatedJoints(AZ::u32 actorId, const AZStd::vector<size_t>& jointIndices, size_t objectIndex, bool addChildren, MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
+        EMFX_API static bool RemoveSimulatedJoints(AZ::u32 actorId, const AZStd::vector<size_t>& jointIndices, size_t objectIndex, bool removeChildren, MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
 
         static void JointIndicesToString(const AZStd::vector<size_t>& jointIndices, AZStd::string& outJointIndicesString);
         static void StringToJointIndices(const AZStd::string& jointIndicesString, AZStd::vector<size_t>& outJointIndices);
 
-        static void ReplaceTag(const Actor* actor, const PhysicsSetup::ColliderConfigType colliderType, const AZStd::string& oldTag, const AZStd::string& newTag, MCore::CommandGroup& outCommandGroup);
+        EMFX_API static void ReplaceTag(const Actor* actor, const PhysicsSetup::ColliderConfigType colliderType, const AZStd::string& oldTag, const AZStd::string& newTag, MCore::CommandGroup& outCommandGroup);
 
     private:
-        static bool ReplaceTag(const AZStd::string& oldTag, const AZStd::string& newTag, AZStd::vector<AZStd::string>& outTags);
+        EMFX_API static bool ReplaceTag(const AZStd::string& oldTag, const AZStd::string& newTag, AZStd::vector<AZStd::string>& outTags);
     };
 
-    class EMFX_API CommandAddSimulatedObject
+    class CommandAddSimulatedObject
         : public MCore::Command
         , public ParameterMixinActorId
     {
@@ -57,7 +59,7 @@ namespace EMotionFX
 
         size_t GetObjectIndex() const { return m_objectIndex; }
 
-        static const char* s_commandName;
+        EMFX_API static const char* s_commandName;
         static const char* s_objectIndexParameterName;
         static const char* s_nameParameterName;
         static const char* s_contentParameterName;
@@ -69,7 +71,7 @@ namespace EMotionFX
         bool                m_oldDirtyFlag = false;
     };
 
-    class EMFX_API CommandRemoveSimulatedObject
+    class CommandRemoveSimulatedObject
         : public MCore::Command
         , public ParameterMixinActorId
     {
@@ -94,7 +96,7 @@ namespace EMotionFX
 
         size_t GetObjectIndex() const { return m_objectIndex; }
 
-        static const char* s_commandName;
+        EMFX_API static const char* s_commandName;
         static const char* s_objectIndexParameterName;
 
     private:
@@ -103,18 +105,18 @@ namespace EMotionFX
         bool               m_oldDirtyFlag = false;
     };
 
-    class EMFX_API CommandAdjustSimulatedObject
+    class CommandAdjustSimulatedObject
         : public MCore::Command
         , public ParameterMixinActorId
     {
     public:
         AZ_RTTI(CommandAdjustSimulatedObject, "{B0BCB1F0-E678-4189-9ADD-4B14CAF14B76}", MCore::Command, ParameterMixinActorId);
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-        explicit CommandAdjustSimulatedObject(MCore::Command* orgCommand = nullptr);
-        CommandAdjustSimulatedObject(AZ::u32 actorId, size_t objectIndex, MCore::Command* orgCommand = nullptr);
+        EMFX_API explicit CommandAdjustSimulatedObject(MCore::Command* orgCommand = nullptr);
+        EMFX_API CommandAdjustSimulatedObject(AZ::u32 actorId, size_t objectIndex, MCore::Command* orgCommand = nullptr);
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
         bool Execute(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         bool Undo(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         void InitSyntax() override;
@@ -125,21 +127,21 @@ namespace EMotionFX
         const char* GetDescription() const override { return "Adjust the attributes of a simulated object"; }
         MCore::Command* Create() override { return aznew CommandAdjustSimulatedObject(this); }
 
-        size_t GetObjectIndex() const;
+        EMFX_API size_t GetObjectIndex() const;
 
-        void SetObjectName(AZStd::optional<AZStd::string> newObjectName);
-        void SetGravityFactor(AZStd::optional<float> newGravityFactor);
-        void SetStiffnessFactor(AZStd::optional<float> newStiffnessFactor);
-        void SetDampingFactor(AZStd::optional<float> newDampingFactor);
+        EMFX_API void SetObjectName(AZStd::optional<AZStd::string> newObjectName);
+        EMFX_API void SetGravityFactor(AZStd::optional<float> newGravityFactor);
+        EMFX_API void SetStiffnessFactor(AZStd::optional<float> newStiffnessFactor);
+        EMFX_API void SetDampingFactor(AZStd::optional<float> newDampingFactor);
         void SetColliderTags(const AZStd::vector<AZStd::string>& newColliderTags) { m_colliderTags = newColliderTags; }
 
-        void SetOldObjectName(AZStd::optional<AZStd::string> newObjectName);
-        void SetOldGravityFactor(AZStd::optional<float> newGravityFactor);
-        void SetOldStiffnessFactor(AZStd::optional<float> newStiffnessFactor);
-        void SetOldDampingFactor(AZStd::optional<float> newDampingFactor);
+        EMFX_API void SetOldObjectName(AZStd::optional<AZStd::string> newObjectName);
+        EMFX_API void SetOldGravityFactor(AZStd::optional<float> newGravityFactor);
+        EMFX_API void SetOldStiffnessFactor(AZStd::optional<float> newStiffnessFactor);
+        EMFX_API void SetOldDampingFactor(AZStd::optional<float> newDampingFactor);
         void SetOldColliderTags(const AZStd::vector<AZStd::string>& colliderTags) { m_oldColliderTags = colliderTags; }
 
-        static const char* const s_commandName;
+        EMFX_API static const char* const s_commandName;
         static const char* const s_objectNameParameterName;
         static const char* const s_gravityFactorParameterName;
         static const char* const s_stiffnessFactorParameterName;
@@ -165,7 +167,7 @@ namespace EMotionFX
         AZStd::optional<AZStd::vector<AZStd::string>> m_oldColliderTags;
     };
 
-    class EMFX_API CommandAddSimulatedJoints
+    class CommandAddSimulatedJoints
         : public MCore::Command
         , public ParameterMixinActorId
     {
@@ -194,7 +196,7 @@ namespace EMotionFX
         size_t GetObjectIndex() { return m_objectIndex; }
         void SetObjectIndex(size_t newObjectIndex ) { m_objectIndex = newObjectIndex; }
 
-        static const char* s_commandName;
+        EMFX_API static const char* s_commandName;
         static const char* s_jointIndicesParameterName;
         static const char* s_objectIndexParameterName;
         static const char* s_addChildrenParameterName;
@@ -207,7 +209,7 @@ namespace EMotionFX
         bool                                    m_oldDirtyFlag = false;
     };
 
-    class EMFX_API CommandRemoveSimulatedJoints
+    class CommandRemoveSimulatedJoints
         : public MCore::Command
         , public ParameterMixinActorId
     {
@@ -233,7 +235,7 @@ namespace EMotionFX
         const AZStd::vector<size_t>& GetJointIndices() const { return m_jointIndices; }
         size_t GetObjectIndex() { return m_objectIndex; }
 
-        static const char* s_commandName;
+        EMFX_API static const char* s_commandName;
         static const char* s_jointIndicesParameterName;
         static const char* s_objectIndexParameterName;
 
@@ -246,18 +248,18 @@ namespace EMotionFX
         bool                                    m_oldDirtyFlag = false;
     };
 
-    class EMFX_API CommandAdjustSimulatedJoint
+    class CommandAdjustSimulatedJoint
         : public MCore::Command
         , public ParameterMixinActorId
     {
     public:
         AZ_RTTI(CommandAdjustSimulatedJoint, "{ADCCE17E-6841-46C4-9C46-9C65B2E2C0A0}", MCore::Command, ParameterMixinActorId);
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-        explicit CommandAdjustSimulatedJoint(MCore::Command* orgCommand = nullptr);
-        CommandAdjustSimulatedJoint(AZ::u32 actorId, size_t objectIndex, size_t jointIndex, MCore::Command* orgCommand = nullptr);
+        EMFX_API explicit CommandAdjustSimulatedJoint(MCore::Command* orgCommand = nullptr);
+        EMFX_API CommandAdjustSimulatedJoint(AZ::u32 actorId, size_t objectIndex, size_t jointIndex, MCore::Command* orgCommand = nullptr);
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
         bool Execute(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         bool Undo(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         void InitSyntax() override;
@@ -268,33 +270,33 @@ namespace EMotionFX
         const char* GetDescription() const override { return "Adjust the attributes of a simulated joint"; }
         MCore::Command* Create() override { return aznew CommandAdjustSimulatedJoint(this); }
 
-        SimulatedJoint* GetSimulatedJoint() const;
+        EMFX_API SimulatedJoint* GetSimulatedJoint() const;
 
-        void SetConeAngleLimit(float newConeAngleLimit);
-        void SetMass(float newMass);
-        void SetStiffness(float newStiffness);
-        void SetDamping(float newDamping);
-        void SetGravityFactor(float newGravityFactor);
-        void SetFriction(float newFriction);
-        void SetPinned(bool newPinned);
+        EMFX_API void SetConeAngleLimit(float newConeAngleLimit);
+        EMFX_API void SetMass(float newMass);
+        EMFX_API void SetStiffness(float newStiffness);
+        EMFX_API void SetDamping(float newDamping);
+        EMFX_API void SetGravityFactor(float newGravityFactor);
+        EMFX_API void SetFriction(float newFriction);
+        EMFX_API void SetPinned(bool newPinned);
         void SetColliderExclusionTags(const AZStd::vector<AZStd::string>& exclusionTagList) { m_colliderExclusionTags = exclusionTagList; }
-        void SetAutoExcludeMode(SimulatedJoint::AutoExcludeMode newMode);
-        void SetGeometricAutoExclusion(bool newEnabled);
+        EMFX_API void SetAutoExcludeMode(SimulatedJoint::AutoExcludeMode newMode);
+        EMFX_API void SetGeometricAutoExclusion(bool newEnabled);
 
-        void SetOldConeAngleLimit(float oldConeAngleLimit);
-        void SetOldMass(float oldMass);
-        void SetOldStiffness(float oldStiffness);
-        void SetOldDamping(float oldDamping);
-        void SetOldGravityFactor(float oldGravityFactor);
-        void SetOldFriction(float oldFriction);
-        void SetOldPinned(bool oldPinned);
+        EMFX_API void SetOldConeAngleLimit(float oldConeAngleLimit);
+        EMFX_API void SetOldMass(float oldMass);
+        EMFX_API void SetOldStiffness(float oldStiffness);
+        EMFX_API void SetOldDamping(float oldDamping);
+        EMFX_API void SetOldGravityFactor(float oldGravityFactor);
+        EMFX_API void SetOldFriction(float oldFriction);
+        EMFX_API void SetOldPinned(bool oldPinned);
         void SetOldColliderExclusionTags(const AZStd::vector<AZStd::string>& exclusionTagList) { m_oldColliderExclusionTags = exclusionTagList; }
-        void SetOldAutoExcludeMode(SimulatedJoint::AutoExcludeMode oldMode);
-        void SetOldGeometricAutoExclusion(bool oldEnabled);
+        EMFX_API void SetOldAutoExcludeMode(SimulatedJoint::AutoExcludeMode oldMode);
+        EMFX_API void SetOldGeometricAutoExclusion(bool oldEnabled);
 
-        static const char* const s_commandName;
-        static const char* const s_objectIndexParameterName;
-        static const char* const s_jointIndexParameterName;
+        EMFX_API static const char* const s_commandName;
+        EMFX_API static const char* const s_objectIndexParameterName;
+        EMFX_API static const char* const s_jointIndexParameterName;
         static const char* const s_coneAngleLimitParameterName;
         static const char* const s_massParameterName;
         static const char* const s_stiffnessParameterName;
@@ -302,7 +304,7 @@ namespace EMotionFX
         static const char* const s_gravityFactorParameterName;
         static const char* const s_frictionParameterName;
         static const char* const s_pinnedParameterName;
-        static const char* const s_colliderExclusionTagsParameterName;
+        EMFX_API static const char* const s_colliderExclusionTagsParameterName;
         static const char* const s_autoExcludeModeParameterName;
         static const char* const s_geometricAutoExclusionParameterName;
 

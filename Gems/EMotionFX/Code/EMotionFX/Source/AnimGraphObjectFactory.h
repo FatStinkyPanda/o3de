@@ -28,23 +28,23 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API AnimGraphObjectFactory
+    class AnimGraphObjectFactory
     {
     public:
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         using UITypesSet = AZStd::unordered_set<AZ::TypeId, AZStd::hash<AZ::TypeId>, AZStd::equal_to<AZ::TypeId>, MCore::StaticAllocator>;
 
-        AnimGraphObjectFactory();
-        ~AnimGraphObjectFactory();
+        EMFX_API AnimGraphObjectFactory();
+        EMFX_API ~AnimGraphObjectFactory();
 
-        static void ReflectTypes(AZ::ReflectContext* context);
+        EMFX_API static void ReflectTypes(AZ::ReflectContext* context);
 
-        static UITypesSet& GetUITypes();
+        EMFX_API static UITypesSet& GetUITypes();
 
         const AZStd::vector<AnimGraphObject*>& GetUiObjectPrototypes() const { return m_animGraphObjectPrototypes; }
 
-        static AnimGraphObject* Create(const AZ::TypeId& type, AnimGraph* animGraph = nullptr);
+        EMFX_API static AnimGraphObject* Create(const AZ::TypeId& type, AnimGraph* animGraph = nullptr);
 
     private:
         AZStd::vector<AnimGraphObject*> m_animGraphObjectPrototypes;

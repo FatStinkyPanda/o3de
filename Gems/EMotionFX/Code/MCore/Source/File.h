@@ -22,7 +22,7 @@ namespace MCore
      * to which can be written. Like a stream, but with more functionalities. For example the file could also be a
      * specified section in your systems main memory. Another example could be the file being some sort of network stream.
      */
-    class MCORE_API File
+    class File
         : public Stream
     {
     public:

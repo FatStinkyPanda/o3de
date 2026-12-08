@@ -29,12 +29,12 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API AnimGraphMotionNode
+    class AnimGraphMotionNode
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(AnimGraphMotionNode, "{B8B8AAE6-E532-4BF8-898F-3D40AA41BC82}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum : uint16
         {
@@ -62,7 +62,7 @@ namespace EMotionFX
             INDEXMODE_NUMMETHODS
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
@@ -82,8 +82,8 @@ namespace EMotionFX
             bool m_reload = false;
         };
 
-        AnimGraphMotionNode();
-        ~AnimGraphMotionNode();
+        EMFX_API AnimGraphMotionNode();
+        EMFX_API ~AnimGraphMotionNode();
 
         void Reinit() override;
         bool InitAfterLoading(AnimGraph* animGraph) override;
@@ -103,7 +103,7 @@ namespace EMotionFX
         const char* GetPaletteName() const override;
         AnimGraphObject::ECategory GetPaletteCategory() const override;
 
-        MotionInstance* FindMotionInstance(AnimGraphInstance* animGraphInstance) const;
+        EMFX_API MotionInstance* FindMotionInstance(AnimGraphInstance* animGraphInstance) const;
 
         AnimGraphPose* GetMainOutputPose(AnimGraphInstance* animGraphInstance) const override             { return GetOutputPose(animGraphInstance, OUTPUTPORT_POSE)->GetValue(); }
 
@@ -112,14 +112,14 @@ namespace EMotionFX
 
         void UpdatePlayBackInfo(AnimGraphInstance* animGraphInstance);
 
-        float ExtractCustomPlaySpeed(AnimGraphInstance* animGraphInstance) const;
-        void PickNewActiveMotion(AnimGraphInstance* animGraphInstance);
-        void PickNewActiveMotion(AnimGraphInstance* animGraphInstance, UniqueData* uniqueData);
+        EMFX_API float ExtractCustomPlaySpeed(AnimGraphInstance* animGraphInstance) const;
+        EMFX_API void PickNewActiveMotion(AnimGraphInstance* animGraphInstance);
+        EMFX_API void PickNewActiveMotion(AnimGraphInstance* animGraphInstance, UniqueData* uniqueData);
 
-        size_t GetNumMotions() const;
-        const char* GetMotionId(size_t index) const;
+        EMFX_API size_t GetNumMotions() const;
+        EMFX_API const char* GetMotionId(size_t index) const;
         void ReplaceMotionId(const char* what, const char* replaceWith);
-        void AddMotionId(const AZStd::string& name);
+        EMFX_API void AddMotionId(const AZStd::string& name);
 
         float GetMotionPlaySpeed() const            { return m_playSpeed; }
         bool GetIsLooping() const                   { return m_loop; }
@@ -130,20 +130,20 @@ namespace EMotionFX
         bool GetIsMotionExtraction() const          { return m_motionExtraction; }
         float GetDefaultPlaySpeed() const { return m_playSpeed; }
 
-        void SetMotionIds(const AZStd::vector<AZStd::string>& motionIds);
-        void SetLoop(bool loop);
-        void SetRetarget(bool retarget);
-        void SetReverse(bool reverse);
-        void SetEmitEvents(bool emitEvents);
-        void SetMirrorMotion(bool mirrorMotion);
-        void SetMotionExtraction(bool motionExtraction);
-        void SetMotionPlaySpeed(float playSpeed);
-        void SetIndexMode(EIndexMode eIndexMode);
-        void SetNextMotionAfterLoop(bool nextMotionAfterLoop);
+        EMFX_API void SetMotionIds(const AZStd::vector<AZStd::string>& motionIds);
+        EMFX_API void SetLoop(bool loop);
+        EMFX_API void SetRetarget(bool retarget);
+        EMFX_API void SetReverse(bool reverse);
+        EMFX_API void SetEmitEvents(bool emitEvents);
+        EMFX_API void SetMirrorMotion(bool mirrorMotion);
+        EMFX_API void SetMotionExtraction(bool motionExtraction);
+        EMFX_API void SetMotionPlaySpeed(float playSpeed);
+        EMFX_API void SetIndexMode(EIndexMode eIndexMode);
+        EMFX_API void SetNextMotionAfterLoop(bool nextMotionAfterLoop);
         void SetRewindOnZeroWeight(bool rewindOnZeroWeight);
         int FindCumulativeProbabilityIndex(float randomValue) const;
 
-        bool GetIsInPlace(AnimGraphInstance* animGraphInstance) const;
+        EMFX_API bool GetIsInPlace(AnimGraphInstance* animGraphInstance) const;
 
         static void Reflect(AZ::ReflectContext* context);
         static void InitializeDefaultMotionIdsRandomWeights(const AZStd::vector<AZStd::string>& motionIds, AZStd::vector<AZStd::pair<AZStd::string, float> >& motionIdsRandomWeights);

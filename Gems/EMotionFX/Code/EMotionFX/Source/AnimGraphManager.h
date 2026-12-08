@@ -30,7 +30,7 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API AnimGraphManager
+    class AnimGraphManager
         : public MCore::RefCounted
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -46,22 +46,22 @@ namespace EMotionFX
         void AddAnimGraph(AnimGraph* setup);
         void RemoveAnimGraph(size_t index, bool delFromMemory = true);
         bool RemoveAnimGraph(AnimGraph* animGraph, bool delFromMemory = true);
-        void RemoveAllAnimGraphs(bool delFromMemory = true);
+        EMFX_API void RemoveAllAnimGraphs(bool delFromMemory = true);
 
         MCORE_INLINE size_t GetNumAnimGraphs() const                                { MCore::LockGuardRecursive lock(m_animGraphLock); return m_animGraphs.size(); }
         MCORE_INLINE AnimGraph* GetAnimGraph(size_t index) const                    { MCore::LockGuardRecursive lock(m_animGraphLock); return m_animGraphs[index]; }
-        AnimGraph* GetFirstAnimGraph() const;
+        EMFX_API AnimGraph* GetFirstAnimGraph() const;
 
-        size_t FindAnimGraphIndex(AnimGraph* animGraph) const;
-        AnimGraph* FindAnimGraphByFileName(const char* filename, bool isTool = true) const;
-        AnimGraph* FindAnimGraphByID(uint32 animGraphID) const;
+        EMFX_API size_t FindAnimGraphIndex(AnimGraph* animGraph) const;
+        EMFX_API AnimGraph* FindAnimGraphByFileName(const char* filename, bool isTool = true) const;
+        EMFX_API AnimGraph* FindAnimGraphByID(uint32 animGraphID) const;
 
         // anim graph instance helper functions
         void AddAnimGraphInstance(AnimGraphInstance* animGraphInstance);
         void RemoveAnimGraphInstance(size_t index, bool delFromMemory = true);
         bool RemoveAnimGraphInstance(AnimGraphInstance* animGraphInstance, bool delFromMemory = true);
         void RemoveAnimGraphInstances(AnimGraph* animGraph, bool delFromMemory = true);
-        void RemoveAllAnimGraphInstances(bool delFromMemory = true);
+        EMFX_API void RemoveAllAnimGraphInstances(bool delFromMemory = true);
         void InvalidateInstanceUniqueDataUsingMotionSet(EMotionFX::MotionSet* motionSet);
 
         size_t GetNumAnimGraphInstances() const                        { MCore::LockGuardRecursive lock(m_animGraphInstanceLock); return m_animGraphInstances.size(); }

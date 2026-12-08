@@ -22,7 +22,7 @@ namespace EMotionFX
     using EventDataPtr = AZStd::shared_ptr<const EventData>;
     using EventDataSet = AZStd::vector<EventDataPtr>;
 
-    class EMFX_API Event
+    class Event
     {
     public:
         AZ_RTTI(Event, "{67549E9F-8E3F-4336-BDB8-716AFCBD4985}");
@@ -33,10 +33,10 @@ namespace EMotionFX
         explicit Event(EventDataSet&& datas);
         virtual ~Event() = default;
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
-        const EventDataSet& GetEventDatas() const;
-        EventDataSet& GetEventDatas();
+        EMFX_API const EventDataSet& GetEventDatas() const;
+        EMFX_API EventDataSet& GetEventDatas();
         void AppendEventData(EventDataPtr&& newData);
         void RemoveEventData(size_t index);
         void SetEventData(size_t index, EventDataPtr&& newData);

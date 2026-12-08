@@ -18,12 +18,12 @@ namespace EMotionFX
     /**
      * Footplant Inverse Kinematics solver node.
      */
-    class EMFX_API BlendTreeFootIKNode
+    class BlendTreeFootIKNode
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(BlendTreeFootIKNode, "{2F863ABA-8885-461F-98D0-F900745C45AF}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum
         {
@@ -106,7 +106,7 @@ namespace EMotionFX
             AZ_INLINE bool IsFlagEnabled(LegFlags flag) const   { return (m_flags & static_cast<AZ::u8>(flag)) != 0; }
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
         public:
@@ -142,7 +142,7 @@ namespace EMotionFX
             AnimGraphEventBuffer m_eventBuffer;
         };
 
-        BlendTreeFootIKNode();
+        EMFX_API BlendTreeFootIKNode();
         ~BlendTreeFootIKNode() override = default;
 
         bool InitAfterLoading(AnimGraph* animGraph) override;

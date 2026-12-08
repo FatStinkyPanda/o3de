@@ -18,23 +18,23 @@
 
 namespace EMotionFX
 {
-    class EMFX_API AnimGraphNodeGroup
+    class AnimGraphNodeGroup
     {
     public:
         AZ_RTTI(AnimGraphNodeGroup, "{27CFCB13-2799-41D1-9E9F-8182FD6C90BB}")
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         /**
          * The default constructor.
          * This does not assign a name and there will be nodes inside this group on default.
          */
-        AnimGraphNodeGroup();
+        EMFX_API AnimGraphNodeGroup();
 
         /**
          * Extended constructor.
          * @param groupName The name of the group. Please keep in mind that it is not allowed to have two groups with the same name inside a anim graph.
          */
-        AnimGraphNodeGroup(const char* groupName);
+        EMFX_API AnimGraphNodeGroup(const char* groupName);
 
         /**
          * Another extended constructor.
@@ -42,7 +42,7 @@ namespace EMotionFX
          * @param numNodes The number of nodes to create inside the group. This will have all uninitialized values for the node ids in the group, so be sure that you
          *                 set them all to some valid node index using the AnimGraphNodeGroup::SetNode(...) method. This constructor automatically calls the SetNumNodes(...) method.
          */
-        AnimGraphNodeGroup(const char* groupName, size_t numNodes);
+        EMFX_API AnimGraphNodeGroup(const char* groupName, size_t numNodes);
 
         /**
          * The destructor.
@@ -53,38 +53,38 @@ namespace EMotionFX
          * Set the name of the group. Please keep in mind that group names must be unique inside the anim graph objects. So you should not have two or more groups with the same name.
          * @param groupName The name of the group.
          */
-        void SetName(const char* groupName);
+        EMFX_API void SetName(const char* groupName);
 
         /**
          * Get the name of the group as null terminated character buffer.
          * @result The name of the group.
          */
-        const char* GetName() const;
+        EMFX_API const char* GetName() const;
 
         /**
          * Get the name of the group, in form of a AZStd::string object.
          * @result The name as a reference to a AZStd::string object.
          */
-        const AZStd::string& GetNameString() const;
+        EMFX_API const AZStd::string& GetNameString() const;
 
         /**
          * Set the color of the group.
          * @param color The 32-bit color in COLREF format (0xAABBGGRR) the nodes of the group will be filled with.
          */
-        void SetColor(const AZ::u32& color);
+        EMFX_API void SetColor(const AZ::u32& color);
 
         /**
          * Get the color of the group.
          * @result The 32-bit color in COLREF format (0xAABBGGRR) the nodes of the group will be filled with.
          */
-        AZ::u32 GetColor() const;
+        EMFX_API AZ::u32 GetColor() const;
 
         /**
          * Check the visibility flag.
          * This flag has been set by the user and identifies if this node group is visible or not.
          * @result True when the node group is marked as visible, otherwise false is returned.
          */
-        bool GetIsVisible() const;
+        EMFX_API bool GetIsVisible() const;
 
         /**
          * Change the visibility state.
@@ -103,7 +103,7 @@ namespace EMotionFX
          * Get the number of nodes that remain inside this group.
          * @result The number of nodes inside this group.
          */
-        size_t GetNumNodes() const;
+        EMFX_API size_t GetNumNodes() const;
 
         /**
          * Set the value of a given node.
@@ -118,14 +118,14 @@ namespace EMotionFX
          * @param index The node number inside this group, which must be in range of [0..GetNumNodes()-1].
          * @result The node id, which points inside the Actor object. Use AnimGraph::RecursiveFindNodeByID( nodeID ) to get access to the node information.
          */
-        AnimGraphNodeId GetNode(size_t index) const;
+        EMFX_API AnimGraphNodeId GetNode(size_t index) const;
 
         /**
          * Check if the node with the given id is inside the node group.
          * @param nodeID The node id to check.
          * @result True in case the node with the given id is inside the node group, false if not.
          */
-        bool Contains(AnimGraphNodeId nodeId) const;
+        EMFX_API bool Contains(AnimGraphNodeId nodeId) const;
 
         /**
          * Add a given node to this group.
@@ -167,27 +167,27 @@ namespace EMotionFX
          * Toggles the rendering of a QLineEdit widget to edit the name of the group from the graph widget.
          * @param nameEditOngoing Whether to trigger the rendering of a text edit widget to change the group name.
          */
-        void SetNameEditOngoing(bool nameEditOngoing);
+        EMFX_API void SetNameEditOngoing(bool nameEditOngoing);
 
         /**
          * Checks whether the group name is currently being edited from the graph widget.
          * @result True if the group name is currently being edited, false otherwise.
          */
-        bool IsNameEditOngoing() const;
+        EMFX_API bool IsNameEditOngoing() const;
 
         /**
          * Returns the id of the parent AnimGraphNode to which this group belongs.
          * If the group belongs to the root level, this function will return an invalid id.
          * This function is used to make sure that groups can be filtered by level.
          */
-        AnimGraphNodeId GetParentNodeId() const;
+        EMFX_API AnimGraphNodeId GetParentNodeId() const;
 
         /**
          * Sets the id of the parent AnimGraphNode for this group.
          */
-        void SetParentNodeId(AnimGraphNodeId nodeId);
+        EMFX_API void SetParentNodeId(AnimGraphNodeId nodeId);
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
     protected:
         AZStd::vector<AZ::u64>  m_nodeIds;          /**< The node ids that are inside this group. */

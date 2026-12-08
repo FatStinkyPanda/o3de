@@ -25,7 +25,7 @@ namespace EMotionFX
 {
     namespace Integration
     {
-        class EMFX_API SimpleLODComponent
+        class SimpleLODComponent
             : public AZ::Component
             , private AZ::TickBus::Handler
             , private ActorComponentNotificationBus::Handler
@@ -39,14 +39,14 @@ namespace EMotionFX
             /**
             * Configuration struct for procedural configuration of SimpleLODComponents.
             */
-            struct EMFX_API Configuration
+            struct Configuration
             {
                 AZ_TYPE_INFO(Configuration, "{262470E5-57D8-4C45-8BB4-88EDFBC54D7E}");
                 Configuration() = default;
-                void Reset();
+                EMFX_API void Reset();
 
                 // Generate the default value based on LOD level.
-                void GenerateDefaultValue(size_t numLODs);
+                EMFX_API void GenerateDefaultValue(size_t numLODs);
                 bool GetEnableLodSampling();
 
                 static void Reflect(AZ::ReflectContext* context);
@@ -56,7 +56,7 @@ namespace EMotionFX
                 bool m_enableLodSampling = false;            // Enable per LOD sampling rate. This will allow animation to sample at a lower rate for performance improvement.
             };
 
-            SimpleLODComponent(const Configuration* config = nullptr);
+            EMFX_API SimpleLODComponent(const Configuration* config = nullptr);
             ~SimpleLODComponent();
 
             // AZ::Component interface implementation
@@ -80,7 +80,7 @@ namespace EMotionFX
             {
                 incompatible.push_back(AZ_CRC_CE("EMotionFXSimpleLODService"));
             }
-            static void Reflect(AZ::ReflectContext* context);
+            EMFX_API static void Reflect(AZ::ReflectContext* context);
 
         private:
             // ActorComponentNotificationBus::Handler
@@ -91,7 +91,7 @@ namespace EMotionFX
             void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
 
             static size_t GetLodByDistance(const AZStd::vector<float>& distances, float distance);
-            static void UpdateLodLevelByDistance(EMotionFX::ActorInstance* actorInstance, const Configuration& configuration, AZ::EntityId entityId);
+            EMFX_API static void UpdateLodLevelByDistance(EMotionFX::ActorInstance* actorInstance, const Configuration& configuration, AZ::EntityId entityId);
 
             Configuration                               m_configuration;        // Component configuration.
             EMotionFX::ActorInstance*                   m_actorInstance;        // Associated actor instance (retrieved from Actor Component).

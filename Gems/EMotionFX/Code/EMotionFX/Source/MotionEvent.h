@@ -51,7 +51,7 @@ namespace EMotionFX
      * To listen to motion events, connect to the ActorNotificationBus, and
      * implement OnMotionEvent().
      */
-    class EMFX_API MotionEvent
+    class MotionEvent
         : public Event
     {
     public:
@@ -96,7 +96,7 @@ namespace EMotionFX
          */
         MotionEvent(float startTimeValue, float endTimeValue, EventDataSet&& datas);
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
         /**
          * Set the start time value of the event, which is when the event should be processed.
@@ -127,7 +127,7 @@ namespace EMotionFX
          * It is a tick event when both start and end time are equal.
          * @result Returns true when start and end time are equal, otherwise false is returned.
          */
-        bool GetIsTickEvent() const;
+        EMFX_API bool GetIsTickEvent() const;
 
         /**
          * Convert this event into a tick event.
@@ -147,7 +147,7 @@ namespace EMotionFX
          */
         void SetIsSyncEvent(bool newValue);
 
-        size_t HashForSyncing(bool isMirror) const;
+        EMFX_API size_t HashForSyncing(bool isMirror) const;
 
     private:
         /// Time value in seconds when the event start should be triggered.

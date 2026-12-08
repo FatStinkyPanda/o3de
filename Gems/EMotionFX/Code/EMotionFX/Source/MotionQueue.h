@@ -30,7 +30,7 @@ namespace EMotionFX
      * The motion queue schedules the motions, so that the run animation will be played when the walk
      * animation has been finished. A smooth transition between both motions can be made when desired.
      */
-    class EMFX_API MotionQueue
+    class MotionQueue
         : public MCore::RefCounted
 
     {

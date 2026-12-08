@@ -31,38 +31,38 @@ namespace EMotionFX
 {
     class Actor;
 
-    class EMFX_API CommandColliderHelpers
+    class CommandColliderHelpers
     {
     public:
         static Physics::CharacterColliderNodeConfiguration* GetNodeConfig(const Actor* actor, const AZStd::string& jointName, const Physics::CharacterColliderConfiguration& colliderConfig, AZStd::string& outResult);
-        static Physics::CharacterColliderNodeConfiguration* GetCreateNodeConfig(const Actor* actor, const AZStd::string& jointName, Physics::CharacterColliderConfiguration& colliderConfig, AZStd::string& outResult);
+        EMFX_API static Physics::CharacterColliderNodeConfiguration* GetCreateNodeConfig(const Actor* actor, const AZStd::string& jointName, Physics::CharacterColliderConfiguration& colliderConfig, AZStd::string& outResult);
 
-        static bool AddCollider(AZ::u32 actorId, const AZStd::string& jointName,
+        EMFX_API static bool AddCollider(AZ::u32 actorId, const AZStd::string& jointName,
             const PhysicsSetup::ColliderConfigType& configType,
             const AZ::TypeId& colliderType,
             MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
 
-        static bool AddCollider(AZ::u32 actorId, const AZStd::string& jointName,
+        EMFX_API static bool AddCollider(AZ::u32 actorId, const AZStd::string& jointName,
             const PhysicsSetup::ColliderConfigType& configType,
             const AZStd::string& contents, const AZStd::optional<size_t>& insertAtIndex = AZStd::nullopt,
             MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
 
-        static bool AddCollider(AZ::u32 actorId, const AZStd::string& jointName,
+        EMFX_API static bool AddCollider(AZ::u32 actorId, const AZStd::string& jointName,
             const PhysicsSetup::ColliderConfigType& configType,
             const AZStd::optional<AZ::TypeId>& colliderType, const AZStd::optional<AZStd::string>& contents, const AZStd::optional<size_t>& insertAtIndex = AZStd::nullopt,
             MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
 
-        static bool RemoveCollider(AZ::u32 actorId, const AZStd::string& jointName,
+        EMFX_API static bool RemoveCollider(AZ::u32 actorId, const AZStd::string& jointName,
             const PhysicsSetup::ColliderConfigType& configType,
             size_t colliderIndex,
             MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false, bool firstLastCommand = true);
 
-        static bool ClearColliders(AZ::u32 actorId, const AZStd::string& jointName,
+        EMFX_API static bool ClearColliders(AZ::u32 actorId, const AZStd::string& jointName,
             const PhysicsSetup::ColliderConfigType& configType,
             MCore::CommandGroup* commandGroup = nullptr);
     };
 
-    class EMFX_API CommandAddCollider
+    class CommandAddCollider
         : public MCore::Command
         , public ParameterMixinActorId
         , public ParameterMixinJointName
@@ -79,7 +79,7 @@ namespace EMotionFX
         bool Execute(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         bool Undo(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
 
-        static const char* s_commandName;
+        EMFX_API static const char* s_commandName;
         static const char* s_colliderConfigTypeParameterName;
         static const char* s_colliderTypeParameterName;
         static const char* s_contentsParameterName;
@@ -102,17 +102,17 @@ namespace EMotionFX
         AZStd::optional<size_t> m_oldColliderIndex;
     };
 
-    class EMFX_API CommandAdjustCollider
+    class CommandAdjustCollider
         : public MCore::Command
         , public ParameterMixinActorId
         , public ParameterMixinJointName
     {
     public:
         AZ_RTTI(CommandAdjustCollider, "{F20BE1AB-6058-43EA-B309-465EBFBAE6C3}", MCore::Command, ParameterMixinActorId, ParameterMixinJointName);
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-        explicit CommandAdjustCollider(MCore::Command* orgCommand = nullptr);
-        CommandAdjustCollider(AZ::u32 actorId, const AZStd::string& jointName, PhysicsSetup::ColliderConfigType configType, size_t colliderIndex, MCore::Command* orgCommand = nullptr);
+        EMFX_API explicit CommandAdjustCollider(MCore::Command* orgCommand = nullptr);
+        EMFX_API CommandAdjustCollider(AZ::u32 actorId, const AZStd::string& jointName, PhysicsSetup::ColliderConfigType configType, size_t colliderIndex, MCore::Command* orgCommand = nullptr);
 
         static void Reflect(AZ::ReflectContext* context);
         bool Execute(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
@@ -154,7 +154,7 @@ namespace EMotionFX
         void SetOldHeight(float height) { m_oldHeight = height; }
         void SetOldDimensions(AZ::Vector3 dimensions) { m_oldDimensions = AZStd::move(dimensions); }
 
-        static const char* s_commandName;
+        EMFX_API static const char* s_commandName;
 
     private:
         AzPhysics::ShapeColliderPair* GetShapeConfigPair(Actor** outActor, AZStd::string& outResult) const;
@@ -191,7 +191,7 @@ namespace EMotionFX
         bool m_oldIsDirty;
     };
 
-    class EMFX_API CommandRemoveCollider
+    class CommandRemoveCollider
         : public MCore::Command
         , public ParameterMixinActorId
         , public ParameterMixinJointName
@@ -207,7 +207,7 @@ namespace EMotionFX
         bool Execute(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         bool Undo(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
 
-        static const char* s_commandName;
+        EMFX_API static const char* s_commandName;
         static const char* s_colliderConfigTypeParameterName;
         static const char* s_colliderIndexParameterName;
         void InitSyntax() override;

@@ -38,7 +38,7 @@ namespace EMotionFX
     /**
      * Intersection information, used by the event system, to return the results of an intersection test.
      */
-    struct EMFX_API IntersectionInfo
+    struct IntersectionInfo
     {
         AZ::Vector3     m_position;
         AZ::Vector3     m_normal;
@@ -78,7 +78,7 @@ namespace EMotionFX
      * @see MotionEvent.
      * @see MotionEventTable.
      */
-    class EMFX_API EventManager
+    class EventManager
         : public MCore::RefCounted
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -96,13 +96,13 @@ namespace EMotionFX
          * Add event handler to the manager.
          * @param eventHandler The new event handler to register, this must not be nullptr.
          */
-        void AddEventHandler(EventHandler* eventHandler);
+        EMFX_API void AddEventHandler(EventHandler* eventHandler);
 
         /**
          * Remove the given event handler.
          * @param eventHandler A pointer to the event handler to remove.
          */
-        void RemoveEventHandler(EventHandler* eventHandler);
+        EMFX_API void RemoveEventHandler(EventHandler* eventHandler);
 
         //---------------------------------------------------------------------
         template<typename T, typename ... Args>
@@ -316,10 +316,10 @@ namespace EMotionFX
         void OnRemoveNode(AnimGraph* animGraph, AnimGraphNode* nodeToRemove);
         void OnRemovedChildNode(AnimGraph* animGraph, AnimGraphNode* parentNode);
 
-        void OnProgressStart();
-        void OnProgressEnd();
-        void OnProgressText(const char* text);
-        void OnProgressValue(float percentage);
+        EMFX_API void OnProgressStart();
+        EMFX_API void OnProgressEnd();
+        EMFX_API void OnProgressText(const char* text);
+        EMFX_API void OnProgressValue(float percentage);
         void OnSubProgressText(const char* text);
         void OnSubProgressValue(float percentage);
 
@@ -333,7 +333,7 @@ namespace EMotionFX
         void OnPostCreateActor(Actor* actor);
 
         // delete callbacks
-        void OnDeleteAnimGraph(AnimGraph* animGraph);
+        EMFX_API void OnDeleteAnimGraph(AnimGraph* animGraph);
         void OnDeleteAnimGraphInstance(AnimGraphInstance* animGraphInstance);
         void OnDeleteMotionSet(MotionSet* motionSet);
         void OnDeleteMotionSystem(MotionSystem* motionSystem);
@@ -345,7 +345,7 @@ namespace EMotionFX
          * The unique ID is passed to the ProcessEvent function to eliminate string compares to check what type of
          * event has been triggered.
          */
-        struct EMFX_API RegisteredEventType
+        struct RegisteredEventType
         {
             AZStd::string   m_eventType;                             /**< The string that describes the event, this is what artists type in 3DSMax/Maya. */
             uint32          m_eventId;                               /**< The unique ID for this event. */

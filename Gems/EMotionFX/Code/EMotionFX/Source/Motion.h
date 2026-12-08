@@ -37,15 +37,15 @@ namespace EMotionFX
      * skeletal motions (body motions) or facial motions. The main function inside this base class is the method
      * named Update, which will output the resulting transformations into a Pose object.
      */
-    class EMFX_API Motion
+    class Motion
         : public MCore::RefCounted
 
     {
     public:
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
         AZ_RTTI(Motion, "{CCC21150-37F5-477A-9EBF-B5E71C0B5D71}")
 
-        Motion(const char* name);
+        EMFX_API Motion(const char* name);
         virtual ~Motion();
 
         /**
@@ -58,31 +58,31 @@ namespace EMotionFX
          * Returns the name of the motion.
          * @result The name of the motion.
          */
-        const char* GetName() const;
+        EMFX_API const char* GetName() const;
 
         /**
          * Returns the name of the motion, as a AZStd::string object.
          * @result The name of the motion.
          */
-        const AZStd::string& GetNameString() const;
+        EMFX_API const AZStd::string& GetNameString() const;
 
         /**
          * Set the filename of the motion.
          * @param[in] filename The filename of the motion.
          */
-        void SetFileName(const char* filename);
+        EMFX_API void SetFileName(const char* filename);
 
         /**
          * Get the filename of the motion.
          * @result The filename of the motion.
          */
-        const char* GetFileName() const;
+        EMFX_API const char* GetFileName() const;
 
         /**
          * Returns the filename of the motion, as a AZStd::string object.
          * @result The filename of the motion.
          */
-        const AZStd::string& GetFileNameString() const;
+        EMFX_API const AZStd::string& GetFileNameString() const;
 
         /**
          * Set the unique identification number for the motion.
@@ -94,7 +94,7 @@ namespace EMotionFX
          * Get the unique identification number for the motion.
          * @return The unique identification number.
          */
-        uint32 GetID() const;
+        EMFX_API uint32 GetID() const;
 
         /**
          * Calculates the node transformation of the given node for this motion.
@@ -105,20 +105,20 @@ namespace EMotionFX
          * @param timeValue The time value.
          * @param enableRetargeting Set to true if you like to enable motion retargeting, otherwise set to false.
          */
-        void CalcNodeTransform(const MotionInstance* instance, Transform* outTransform, Actor* actor, Node* node, float timeValue, bool enableRetargeting);
+        EMFX_API void CalcNodeTransform(const MotionInstance* instance, Transform* outTransform, Actor* actor, Node* node, float timeValue, bool enableRetargeting);
 
         /**
          * Get the event table.
          * This event table stores all motion events and can execute them as well.
          * @result The event table, which stores the motion events.
          */
-        MotionEventTable* GetEventTable() const;
+        EMFX_API MotionEventTable* GetEventTable() const;
 
         /**
          * Set the event table.
          * @param newTable The new motion event table for the Motion to use.
          */
-        void SetEventTable(AZStd::unique_ptr<MotionEventTable> eventTable);
+        EMFX_API void SetEventTable(AZStd::unique_ptr<MotionEventTable> eventTable);
 
         /**
          * Set the motion framerate.
@@ -138,9 +138,9 @@ namespace EMotionFX
          * @param outputPose The output pose, which this motion will modify and write its output into.
          * @param instance The motion instance to calculate the pose for.
          */
-        void Update(const Pose* inputPose, Pose* outputPose, MotionInstance* instance);
+        EMFX_API void Update(const Pose* inputPose, Pose* outputPose, MotionInstance* instance);
 
-        void SamplePose(Pose* outputPose, const MotionDataSampleSettings& sampleSettings);
+        EMFX_API void SamplePose(Pose* outputPose, const MotionDataSampleSettings& sampleSettings);
 
         /**
          * Specify the actor to use as retargeting source.
@@ -177,34 +177,34 @@ namespace EMotionFX
         /**
          * Get the default playback info of this motion.
          */
-        PlayBackInfo* GetDefaultPlayBackInfo();
-        const PlayBackInfo* GetDefaultPlayBackInfo() const;
+        EMFX_API PlayBackInfo* GetDefaultPlayBackInfo();
+        EMFX_API const PlayBackInfo* GetDefaultPlayBackInfo() const;
 
         /**
          * Get the motion extraction flags.
          * @result The motion extraction flags, which can be a combination of the values inside the specific enum.
          */
-        EMotionExtractionFlags GetMotionExtractionFlags() const;
+        EMFX_API EMotionExtractionFlags GetMotionExtractionFlags() const;
 
         /**
          * Set the motion extraction flags.
          * @param mask The motion extraction flags to set.
          */
-        void SetMotionExtractionFlags(EMotionExtractionFlags flags);
+        EMFX_API void SetMotionExtractionFlags(EMotionExtractionFlags flags);
 
         /**
          * Set the dirty flag which indicates whether the user has made changes to the motion. This indicator should be set to true
          * when the user changed something like adding a motion event. When the user saves the motion, the indicator is usually set to false.
          * @param dirty The dirty flag.
          */
-        void SetDirtyFlag(bool dirty);
+        EMFX_API void SetDirtyFlag(bool dirty);
 
         /**
          * Get the dirty flag which indicates whether the user has made changes to the motion. This indicator is set to true
          * when the user changed something like adding a motion event. When the user saves the motion, the indicator is usually set to false.
          * @return The dirty flag.
          */
-        bool GetDirtyFlag() const;
+        EMFX_API bool GetDirtyFlag() const;
 
         /**
          * Set if we want to automatically unregister this motion from the motion manager when we delete this motion.
@@ -223,9 +223,9 @@ namespace EMotionFX
          * Marks the object as used by the engine runtime, as opposed to the tool suite.
          */
         void SetIsOwnedByRuntime(bool isOwnedByRuntime);
-        bool GetIsOwnedByRuntime() const;
+        EMFX_API bool GetIsOwnedByRuntime() const;
 
-        void SetUnitType(MCore::Distance::EUnitType unitType);
+        EMFX_API void SetUnitType(MCore::Distance::EUnitType unitType);
         MCore::Distance::EUnitType GetUnitType() const;
 
         void SetFileUnitType(MCore::Distance::EUnitType unitType);
@@ -246,16 +246,16 @@ namespace EMotionFX
          */
         void ScaleToUnitType(MCore::Distance::EUnitType targetUnitType);
 
-        void UpdateDuration();
-        float GetDuration() const;
+        EMFX_API void UpdateDuration();
+        EMFX_API float GetDuration() const;
 
-        const MotionData* GetMotionData() const;
-        MotionData* GetMotionData();
-        void SetMotionData(MotionData* motionData, bool delOldFromMem=true);
+        EMFX_API const MotionData* GetMotionData() const;
+        EMFX_API MotionData* GetMotionData();
+        EMFX_API void SetMotionData(MotionData* motionData, bool delOldFromMem=true);
 
         //------------------------------------------------
-        void SetRootMotionExtractionData(AZStd::shared_ptr<RootMotionExtractionData> data);
-        const AZStd::shared_ptr<RootMotionExtractionData>& GetRootMotionExtractionData() const;
+        EMFX_API void SetRootMotionExtractionData(AZStd::shared_ptr<RootMotionExtractionData> data);
+        EMFX_API const AZStd::shared_ptr<RootMotionExtractionData>& GetRootMotionExtractionData() const;
 
     protected:
         MotionData*                 m_motionData = nullptr; /**< The motion data, which can in theory be any data representation/compression. */

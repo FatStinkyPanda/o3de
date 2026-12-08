@@ -28,25 +28,25 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API AnimGraphNodeData
+    class AnimGraphNodeData
         : public AnimGraphObjectData
     {
         EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
 
     public:
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum
         {
             INHERITFLAGS_BACKWARD = 1 << 0
         };
 
-        AnimGraphNodeData(AnimGraphNode* node, AnimGraphInstance* animGraphInstance);
+        EMFX_API AnimGraphNodeData(AnimGraphNode* node, AnimGraphInstance* animGraphInstance);
         virtual ~AnimGraphNodeData() = default;
 
         static AnimGraphNodeData* Create(AnimGraphNode* node, AnimGraphInstance* animGraphInstance);
 
-        void Clear();
+        EMFX_API void Clear();
 
         void Init(AnimGraphInstance* animGraphInstance, AnimGraphNode* node);
         void Init(AnimGraphNodeData* nodeData);
@@ -137,7 +137,7 @@ namespace EMotionFX
         AnimGraphRefCountedData*   m_refCountedData;
         AnimGraphSyncTrack*        m_syncTrack;
 
-        void Delete() override;
+        EMFX_API void Delete() override;
     };
 
     /**
@@ -146,7 +146,7 @@ namespace EMotionFX
      * method due to ending or newly started transitions. We need some way to keep track of the nodes that increased the data and pose ref counts at a level
      * up in the hierarchy.
      */
-    class EMFX_API NodeDataAutoRefCountMixin
+    class NodeDataAutoRefCountMixin
     {
     public:
         void ClearRefCounts();

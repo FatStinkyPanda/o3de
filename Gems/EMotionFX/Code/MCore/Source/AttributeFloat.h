@@ -21,7 +21,7 @@ namespace MCore
      * The float attribute class.
      * This attribute represents one float.
      */
-    class MCORE_API AttributeFloat
+    class AttributeFloat
         : public Attribute
     {
         AZ_CLASS_ALLOCATOR_DECL

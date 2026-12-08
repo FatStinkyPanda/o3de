@@ -16,7 +16,7 @@
 
 namespace EMotionFX
 {
-    class EMFX_API BlendTreePoseSwitchNode
+    class BlendTreePoseSwitchNode
         : public AnimGraphNode
     {
     public:
@@ -55,7 +55,7 @@ namespace EMotionFX
             PORTID_OUTPUT_POSE          = 0
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE

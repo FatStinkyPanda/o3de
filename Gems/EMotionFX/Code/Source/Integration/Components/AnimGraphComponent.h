@@ -28,7 +28,7 @@ namespace EMotionFX
 {
     namespace Integration
     {
-        class EMFX_API AnimGraphComponent
+        class AnimGraphComponent
             : public AZ::Component
             , private AZ::Data::AssetBus::MultiHandler
             , private ActorComponentNotificationBus::Handler
@@ -46,11 +46,11 @@ namespace EMotionFX
              * Structure containing data-driven properties extracted from the anim graph,
              * to allow override control per-entity via the component inspector UI.
              */
-            struct EMFX_API ParameterDefaults
+            struct ParameterDefaults
             {
                 AZ_TYPE_INFO(ParameterDefaults, "{E6826EB9-C79B-43F3-A03F-3298DD3C724E}")
 
-                ~ParameterDefaults();
+                EMFX_API ~ParameterDefaults();
                 ParameterDefaults& operator=(const ParameterDefaults& rhs)
                 {
                     if (this == &rhs)
@@ -76,7 +76,7 @@ namespace EMotionFX
                 using ParameterList = AZStd::vector<AZ::ScriptProperty*>;
                 ParameterList m_parameters;
 
-                void Reset();
+                EMFX_API void Reset();
                 static void Reflect(AZ::ReflectContext* context);
             };
 
@@ -96,7 +96,7 @@ namespace EMotionFX
                 static void Reflect(AZ::ReflectContext* context);
             };
 
-            AnimGraphComponent(const Configuration* config = nullptr);
+            EMFX_API AnimGraphComponent(const Configuration* config = nullptr);
             ~AnimGraphComponent() override;
             
             //////////////////////////////////////////////////////////////////////////
@@ -197,15 +197,15 @@ namespace EMotionFX
                 required.push_back(AZ_CRC_CE("EMotionFXActorService"));
             }
 
-            static void Reflect(AZ::ReflectContext* context);
+            EMFX_API static void Reflect(AZ::ReflectContext* context);
             //////////////////////////////////////////////////////////////////////////
 
             // AZ::Data::AssetBus::Handler
             void OnAssetReady(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
             void OnAssetReloaded(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
 
-            void SetAnimGraphAssetId(const AZ::Data::AssetId& assetId);
-            void SetMotionSetAssetId(const AZ::Data::AssetId& assetId);
+            EMFX_API void SetAnimGraphAssetId(const AZ::Data::AssetId& assetId);
+            EMFX_API void SetMotionSetAssetId(const AZ::Data::AssetId& assetId);
 
         private:
             void CheckCreateAnimGraphInstance();

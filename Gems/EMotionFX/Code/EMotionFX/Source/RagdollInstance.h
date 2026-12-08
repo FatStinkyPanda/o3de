@@ -21,7 +21,7 @@ namespace EMotionFX
     class Node;
     class PoseDataRagdoll;
 
-    class EMFX_API RagdollInstance
+    class RagdollInstance
     {
     public:
         AZ_RTTI(RagdollInstance, "{B11169A1-2090-41A3-BA42-6B2E8E6AD191}")
@@ -44,7 +44,7 @@ namespace EMotionFX
 
         void SetRagdollRootNode(Node* node)                     { m_ragdollRootJoint = node; }
         Node* GetRagdollRootNode() const                        { return m_ragdollRootJoint; }
-        const AZ::Outcome<size_t> GetRootRagdollNodeIndex() const;
+        EMFX_API const AZ::Outcome<size_t> GetRootRagdollNodeIndex() const;
 
         Physics::Ragdoll* GetRagdoll() const;
         AzPhysics::SceneHandle GetRagdollSceneHandle() const;

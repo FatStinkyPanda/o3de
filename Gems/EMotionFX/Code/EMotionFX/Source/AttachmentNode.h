@@ -27,7 +27,7 @@ namespace EMotionFX
      * Please keep in mind that the actor instance you attach can be a fully animated character as well. It is just being influenced by one single node of
      * the actor instance you attach it to.
      */
-    class EMFX_API AttachmentNode
+    class AttachmentNode
         : public Attachment
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -44,7 +44,7 @@ namespace EMotionFX
          * @param attachment The actor instance that you want to attach to this node (for example a gun).
          * @param managedExternally Specify whether the parent transform (where we are attached to) propagates into the attachment actor instance.
          */
-        static AttachmentNode* Create(ActorInstance* attachToActorInstance, size_t attachToNodeIndex, ActorInstance* attachment, bool managedExternally = false);
+        EMFX_API static AttachmentNode* Create(ActorInstance* attachToActorInstance, size_t attachToNodeIndex, ActorInstance* attachment, bool managedExternally = false);
 
         /**
          * Get the attachment type ID.

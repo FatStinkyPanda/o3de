@@ -21,7 +21,7 @@ namespace MCore
      * This attribute represents a pointer to an object. It cannot be loaded or saved to streams/files.
      * It is mainly used to temporarily store pointers to objects.
      */
-    class MCORE_API AttributePointer
+    class AttributePointer
         : public Attribute
     {
         AZ_CLASS_ALLOCATOR(AttributePointer, AttributeAllocator)

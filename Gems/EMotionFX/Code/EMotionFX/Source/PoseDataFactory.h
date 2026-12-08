@@ -22,7 +22,7 @@ namespace EMotionFX
     class Pose;
     class PoseData;
 
-    class EMFX_API PoseDataFactory
+    class PoseDataFactory
     {
     public:
         AZ_RTTI(PoseDataFactory, "{F10014A0-2B6A-44E5-BA53-0E11ED566701}")
@@ -31,9 +31,9 @@ namespace EMotionFX
         PoseDataFactory();
         virtual ~PoseDataFactory() = default;
 
-        static PoseData* Create(Pose* pose, const AZ::TypeId& type);
+        EMFX_API static PoseData* Create(Pose* pose, const AZ::TypeId& type);
 
-        void AddPoseDataType(const AZ::TypeId& poseDataType);
+        EMFX_API void AddPoseDataType(const AZ::TypeId& poseDataType);
         const AZStd::unordered_set<AZ::TypeId>& GetTypeIds() const;
 
     private:

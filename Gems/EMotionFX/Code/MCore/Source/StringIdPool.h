@@ -8,8 +8,6 @@
 
 #pragma once
 
-#include <MCore/Source/Config.h>
-
 #include "StandardHeaders.h"
 #include <AzCore/RTTI/TypeInfoSimple.h>
 #include <AzCore/std/containers/unordered_map.h>
@@ -25,7 +23,7 @@ namespace AZ
 
 namespace MCore
 {
-    class MCORE_API StringIdPool
+    class StringIdPool
     {
         friend class Initializer;
         friend class MCoreSystem;
@@ -45,14 +43,14 @@ namespace MCore
          * @param objectName The name of the node to generate an id for.
          * @return The unique id of the given object.
          */
-        AZ::u32 GenerateIdForString(const AZStd::string& objectName);
+        MCORE_API AZ::u32 GenerateIdForString(const AZStd::string& objectName);
 
         /**
         * Return the name of the given id.
         * @param id The unique id to search for the name.
         * @return The name of the given object.
         */
-        const AZStd::string& GetName(AZ::u32 id);
+        MCORE_API const AZStd::string& GetName(AZ::u32 id);
 
         /**
          * Reserve space for a given amount of strings.
@@ -82,7 +80,7 @@ namespace MCore
      * type will serialize to a string, and deserialize to a AZ::u32, while
      * allowing the StringIdPool to deduplicate the strings.
      */
-    struct MCORE_API StringIdPoolIndex
+    struct StringIdPoolIndex
     {
         AZ::u32 m_index{};
 
@@ -90,7 +88,7 @@ namespace MCore
         bool operator==(const StringIdPoolIndex &rhs) const { return m_index == rhs.m_index; }
         bool operator==(AZ::u32 rhs) const { return m_index == rhs; }
 
-        static void Reflect(AZ::ReflectContext* context);
+        MCORE_API static void Reflect(AZ::ReflectContext* context);
     };
 
     AZ_TYPE_INFO_SPECIALIZE_WITH_NAME_DECL(StringIdPoolIndex);

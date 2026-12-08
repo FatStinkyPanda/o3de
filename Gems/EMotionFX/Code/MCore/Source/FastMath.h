@@ -18,7 +18,7 @@ namespace MCore
      * The math class.
      * All methods and attributes are static.
      */
-    class MCORE_API Math
+    class Math
     {
     public:
         /**
@@ -338,11 +338,11 @@ namespace MCore
 
 
     public:
-        static const float pi;              /**< The value of PI, which is 3.1415926 */
+        MCORE_API static const float pi;              /**< The value of PI, which is 3.1415926 */
         static const float twoPi;           /**< PI multiplied by two */
         static const float halfPi;          /**< PI divided by two */
         static const float invPi;           /**< 1.0 divided by PI */
-        static const float epsilon;         /**< A very small number, almost equal to zero (0.000001). */
+        MCORE_API static const float epsilon;         /**< A very small number, almost equal to zero (0.000001). */
         static const float sqrtHalf;        /**< The square root of 0.5. */
         static const float sqrt2;           /**< The square root of 2. */
         static const float sqrt3;           /**< The square root of 3. */

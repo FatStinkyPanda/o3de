@@ -22,7 +22,7 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API ThreadData
+    class ThreadData
         : public MCore::RefCounted
     {
         AZ_CLASS_ALLOCATOR_DECL

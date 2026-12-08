@@ -28,7 +28,7 @@ namespace MCore
      * is called when logging. It can for example be used to write into a combo box in a MFC environment or into
      * an in-game console.
      */
-    class MCORE_API LogCallback
+    class LogCallback
     {
     public:
         /**
@@ -50,7 +50,7 @@ namespace MCore
         /**
          * Default constructor.
          */
-        LogCallback();
+        MCORE_API LogCallback();
 
         /**
          * Destructor.
@@ -83,7 +83,7 @@ namespace MCore
          * The LogManager will automatically informed about the log level flags change by calling the LogManager::InitLogLevels() function.
          * @param logLevels The log levels packed as bit flags which are enabled on the callback.
          */
-        void SetLogLevels(ELogLevel logLevels);
+        MCORE_API void SetLogLevels(ELogLevel logLevels);
 
     protected:
         ELogLevel   m_logLevels; /**< The log levels that will pass the callback. All messages from log flags which are disabled won't be logged. The default value of the log level will be LOGLEVEL_DEFAULT. */
@@ -91,7 +91,7 @@ namespace MCore
 
     //----------------------------------------------------------------------------
 
-    class MCORE_API AzLogCallback
+    class AzLogCallback
         : public LogCallback
     {
         MCORE_MEMORYOBJECTCATEGORY(AzLogCallback, MCORE_DEFAULT_ALIGNMENT, MCORE_MEMCATEGORY_LOGFILECALLBACK)
@@ -114,7 +114,7 @@ namespace MCore
          * @param text The text to log.
          * @param logLevel The log message priority.
          */
-        void Log(const char* text, ELogLevel logLevel) override;
+        MCORE_API void Log(const char* text, ELogLevel logLevel) override;
     };
 
     //----------------------------------------------------------------------------
@@ -161,7 +161,7 @@ namespace MCore
      * can create and add your own log callbacks to the manager. This can be used to for
      * instance log into your in-game console or to some mfc combo box.
      */
-    class MCORE_API LogManager
+    class LogManager
     {
         MCORE_MEMORYOBJECTCATEGORY(LogManager, MCORE_DEFAULT_ALIGNMENT, MCORE_MEMCATEGORY_LOGMANAGER)
 
@@ -181,13 +181,13 @@ namespace MCore
          * Don't delete the callbacks yourself, the manager will keep track of the callbacks in the stack.
          * @param callback The callback to add.
          */
-        void AddLogCallback(LogCallback* callback);
+        MCORE_API void AddLogCallback(LogCallback* callback);
 
         /**
          * Remove the given callback from the stack.
          * @param index The index of the callback to remove.
          */
-        void RemoveLogCallback(size_t index);
+        MCORE_API void RemoveLogCallback(size_t index);
 
         /**
          * Remove all given log callbacks by type from the stack.
@@ -212,7 +212,7 @@ namespace MCore
          * @param callback The callback object to find.
          * @result Returns the index value, or MCORE_INVALIDINDEX32 when not found.
          */
-        size_t FindLogCallback(LogCallback* callback) const;
+        MCORE_API size_t FindLogCallback(LogCallback* callback) const;
 
         /**
          * Return the number of log callbacks managed by this class.
@@ -225,7 +225,7 @@ namespace MCore
          * To enable multiple log levels use the logical bitwise or operation, example: (LOGLEVEL_WARNING | LOGLEVEL_INFO).
          * @param logLevels The log levels packed as bit flags which are enabled on the callbacks.
          */
-        void SetLogLevels(LogCallback::ELogLevel logLevels);
+        MCORE_API void SetLogLevels(LogCallback::ELogLevel logLevels);
 
         /**
          * Get the log levels any of the callbacks will accept and pass through.

@@ -21,7 +21,7 @@ namespace EMotionFX
      * An example of an attribute could be physics properties.
      * In order to create your own node attribute, simply inherit a class from this base class.
      */
-    class EMFX_API NodeAttribute
+    class NodeAttribute
         : public MCore::RefCounted
     {
     public:

@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include <EMotionFX/CommandSystem/Source/CommandSystemConfig.h>
+#include <EMotionFX/Source/EMotionFXConfig.h>
 
 #include <AzCore/RTTI/TypeInfo.h>
 #include <AzCore/std/optional.h>
@@ -20,17 +20,17 @@
 
 namespace CommandSystem
 {
-    class COMMANDSYSTEM_API CommandAddTransitionCondition
+    class CommandAddTransitionCondition
         : public MCore::Command
         , public EMotionFX::ParameterMixinTransitionId
         , public EMotionFX::ParameterMixinSerializedContents
     {
     public:
         AZ_RTTI(CommandAddTransitionCondition, "{617FB76A-4BE8-47EA-B7F1-2FD0B961E352}", MCore::Command, ParameterMixinTransitionId, EMotionFX::ParameterMixinSerializedContents)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-        CommandAddTransitionCondition(MCore::Command* orgCommand = nullptr);
-        CommandAddTransitionCondition(
+        EMFX_API CommandAddTransitionCondition(MCore::Command* orgCommand = nullptr);
+        EMFX_API CommandAddTransitionCondition(
             AZ::u32 animGraphId,
             EMotionFX::AnimGraphConnectionId transitionId,
             AZ::TypeId conditionType,
@@ -42,7 +42,7 @@ namespace CommandSystem
         bool Execute(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         bool Undo(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
 
-        static const char* s_commandName;
+        EMFX_API static const char* s_commandName;
         static const char* s_insertAtParameterName;
         static const char* s_conditionTypeParameterName;
 
@@ -63,22 +63,22 @@ namespace CommandSystem
         AZStd::optional<AZStd::string> m_oldContents;
     };
 
-    class COMMANDSYSTEM_API CommandRemoveTransitionCondition
+    class CommandRemoveTransitionCondition
         : public MCore::Command
         , public EMotionFX::ParameterMixinConditionIndex
     {
     public:
         AZ_RTTI(CommandRemoveTransitionCondition, "{549FF52D-0A55-4094-A4F3-5A792B4D51CD}", MCore::Command, ParameterMixinConditionIndex)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-        CommandRemoveTransitionCondition(MCore::Command* orgCommand = nullptr);
-        CommandRemoveTransitionCondition(AZ::u32 animGraphId, EMotionFX::AnimGraphConnectionId transitionId, size_t conditionIndex, Command* orgCommand = nullptr);
+        EMFX_API CommandRemoveTransitionCondition(MCore::Command* orgCommand = nullptr);
+        EMFX_API CommandRemoveTransitionCondition(AZ::u32 animGraphId, EMotionFX::AnimGraphConnectionId transitionId, size_t conditionIndex, Command* orgCommand = nullptr);
 
         static void Reflect(AZ::ReflectContext* context);
         bool Execute(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         bool Undo(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
 
-        static const char* s_commandName;
+        EMFX_API static const char* s_commandName;
 
         bool GetIsUndoable() const override { return true; }
         const char* GetHistoryName() const override { return "Remove a transition condition"; }
@@ -94,7 +94,7 @@ namespace CommandSystem
          AZStd::optional<bool> m_oldDirtyFlag;
     };
     
-    class COMMANDSYSTEM_API CommandAdjustTransitionCondition
+    class CommandAdjustTransitionCondition
         : public MCore::Command
         , public EMotionFX::ParameterMixinConditionIndex
         , public EMotionFX::ParameterMixinAttributesString
@@ -104,16 +104,16 @@ namespace CommandSystem
             MCore::Command,
             EMotionFX::ParameterMixinConditionIndex,
             EMotionFX::ParameterMixinAttributesString)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-        CommandAdjustTransitionCondition(MCore::Command* orgCommand = nullptr);
-        CommandAdjustTransitionCondition(AZ::u32 animGraphId, EMotionFX::AnimGraphConnectionId transitionId, size_t conditionIndex, const AZStd::string& attributesString, Command* orgCommand = nullptr);
+        EMFX_API CommandAdjustTransitionCondition(MCore::Command* orgCommand = nullptr);
+        EMFX_API CommandAdjustTransitionCondition(AZ::u32 animGraphId, EMotionFX::AnimGraphConnectionId transitionId, size_t conditionIndex, const AZStd::string& attributesString, Command* orgCommand = nullptr);
 
         static void Reflect(AZ::ReflectContext* context);
         bool Execute(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         bool Undo(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
 
-        static const char* s_commandName;
+        EMFX_API static const char* s_commandName;
 
         bool GetIsUndoable() const override { return true; }
         const char* GetHistoryName() const override { return "Adjust a transition condition"; }

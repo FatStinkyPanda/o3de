@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <AzCore/std/optional.h>
 #include <MCore/Source/Command.h>
 #include <EMotionFX/Source/AnimGraphStateTransition.h>
@@ -19,15 +21,15 @@
 
 namespace CommandSystem
 {
-    COMMANDSYSTEM_API void AddTransitionAction(const EMotionFX::AnimGraphStateTransition* transition, const AZ::TypeId& actionType,
+    EMFX_API void AddTransitionAction(const EMotionFX::AnimGraphStateTransition* transition, const AZ::TypeId& actionType,
         const AZStd::optional<AZStd::string>& contents = AZStd::nullopt, const AZStd::optional<size_t>& insertAt = AZStd::nullopt,
         MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
 
-    COMMANDSYSTEM_API void AddTransitionAction(AZ::u32 animGraphId, const char* transitionIdString, const AZ::TypeId& actionType,
+    EMFX_API void AddTransitionAction(AZ::u32 animGraphId, const char* transitionIdString, const AZ::TypeId& actionType,
         const AZStd::optional<AZStd::string>& contents = AZStd::nullopt, const AZStd::optional<size_t>& insertAt = AZStd::nullopt,
         MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
 
-    class COMMANDSYSTEM_API CommandAnimGraphAddTransitionAction
+    class CommandAnimGraphAddTransitionAction
         : public MCore::Command
         , public EMotionFX::ParameterMixinTransitionId
     {
@@ -40,7 +42,7 @@ namespace CommandSystem
         bool Execute(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         bool Undo(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
 
-        static const char* s_commandName;
+        EMFX_API static const char* s_commandName;
         void InitSyntax() override;
         bool SetCommandParameters(const MCore::CommandLine& parameters) override;
 
@@ -56,10 +58,10 @@ namespace CommandSystem
     };
 
 
-    COMMANDSYSTEM_API void RemoveTransitionAction(const EMotionFX::AnimGraphStateTransition* transition, const size_t actionIndex,
+    EMFX_API void RemoveTransitionAction(const EMotionFX::AnimGraphStateTransition* transition, const size_t actionIndex,
         MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
 
-    class COMMANDSYSTEM_API CommandAnimGraphRemoveTransitionAction
+    class CommandAnimGraphRemoveTransitionAction
         : public MCore::Command
         , public EMotionFX::ParameterMixinTransitionId
     {
@@ -72,7 +74,7 @@ namespace CommandSystem
         bool Execute(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         bool Undo(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
 
-        static const char* s_commandName;
+        EMFX_API static const char* s_commandName;
         void InitSyntax() override;
         bool SetCommandParameters(const MCore::CommandLine& parameters) override;
 
@@ -89,11 +91,11 @@ namespace CommandSystem
     };
 
 
-    COMMANDSYSTEM_API void AddStateAction(const EMotionFX::AnimGraphNode* state, const AZ::TypeId& actionType,
+    EMFX_API void AddStateAction(const EMotionFX::AnimGraphNode* state, const AZ::TypeId& actionType,
         const AZStd::optional<AZStd::string>& contents = AZStd::nullopt, const AZStd::optional<size_t>& insertAt = AZStd::nullopt,
         MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
 
-    class COMMANDSYSTEM_API CommandAnimGraphAddStateAction
+    class CommandAnimGraphAddStateAction
         : public MCore::Command
         , public EMotionFX::ParameterMixinAnimGraphId
         , public EMotionFX::ParameterMixinAnimGraphNodeId
@@ -107,7 +109,7 @@ namespace CommandSystem
         bool Execute(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         bool Undo(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
 
-        static const char* s_commandName;
+        EMFX_API static const char* s_commandName;
         void InitSyntax() override;
         bool SetCommandParameters(const MCore::CommandLine& parameters) override;
 
@@ -123,10 +125,10 @@ namespace CommandSystem
     };
 
 
-    COMMANDSYSTEM_API void RemoveStateAction(const EMotionFX::AnimGraphNode* state, const size_t actionIndex,
+    EMFX_API void RemoveStateAction(const EMotionFX::AnimGraphNode* state, const size_t actionIndex,
         MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
 
-    class COMMANDSYSTEM_API CommandAnimGraphRemoveStateAction
+    class CommandAnimGraphRemoveStateAction
         : public MCore::Command
         , public EMotionFX::ParameterMixinAnimGraphId
         , public EMotionFX::ParameterMixinAnimGraphNodeId
@@ -140,7 +142,7 @@ namespace CommandSystem
         bool Execute(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         bool Undo(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
 
-        static const char* s_commandName;
+        EMFX_API static const char* s_commandName;
         void InitSyntax() override;
         bool SetCommandParameters(const MCore::CommandLine& parameters) override;
 

@@ -14,12 +14,12 @@
 
 namespace EMotionFX
 {
-    class EMFX_API BlendTreeRagdollNode
+    class BlendTreeRagdollNode
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(BlendTreeRagdollNode, "{DB81AD7E-15D4-4563-AD9D-B14A7BBB22DB}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum
         {
@@ -35,7 +35,7 @@ namespace EMotionFX
             PORTID_OUTPUT_POSE = 0
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
@@ -52,7 +52,7 @@ namespace EMotionFX
             bool m_isRagdollRootNodeSimulated = false;
         };
 
-        BlendTreeRagdollNode();
+        EMFX_API BlendTreeRagdollNode();
         ~BlendTreeRagdollNode() override = default;
 
         bool InitAfterLoading(AnimGraph* animGraph) override;
@@ -71,7 +71,7 @@ namespace EMotionFX
 
         void SetSimulatedJointNames(const AZStd::vector<AZStd::string>& simulatedJointNames) { m_simulatedJointNames = simulatedJointNames; }
         AZStd::vector<AZStd::string>& GetSimulatedJointNames()          { return m_simulatedJointNames; }
-        bool IsActivated(AnimGraphInstance* animGraphInstance) const;
+        EMFX_API bool IsActivated(AnimGraphInstance* animGraphInstance) const;
 
         static void Reflect(AZ::ReflectContext* context);
 

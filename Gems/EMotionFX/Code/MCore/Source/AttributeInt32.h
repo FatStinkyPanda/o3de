@@ -21,7 +21,7 @@ namespace MCore
      * The signed 32 bit integer attribute class.
      * This attribute represents one signed int.
      */
-    class MCORE_API AttributeInt32
+    class AttributeInt32
         : public Attribute
     {
         AZ_CLASS_ALLOCATOR_DECL

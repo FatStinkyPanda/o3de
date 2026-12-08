@@ -18,11 +18,11 @@ namespace EMotionFX
 {
     namespace Integration
     {
-        class EMFX_API RenderActor
+        class RenderActor
         {
         public:
             AZ_RTTI(EMotionFX::Integration::RenderActor, "{827A2CD5-C5FC-4D14-984D-B44A52EA92CC}")
-            AZ_CLASS_ALLOCATOR_DECL
+            AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
             RenderActor() = default;
             virtual ~RenderActor() = default;

@@ -45,7 +45,7 @@ namespace EMotionFX
      * Each actor instance is created from some Actor object, which contains all the hierarchy information and possibly also
      * the transformation and mesh information. Still, each actor instance can be controlled and animated individually.
      */
-    class EMFX_API ActorInstance
+    class ActorInstance
         : public MCore::RefCounted
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -63,13 +63,13 @@ namespace EMotionFX
             BOUNDS_STATIC_BASED         = 5     /**< Calculate the bounding volumes based on an approximate box, based on the mesh bounds, and move this box along with the actor instance position. */
         };
 
-        static ActorInstance* Create(Actor* actor, AZ::Entity* entity = nullptr, uint32 threadIndex = 0);
+        EMFX_API static ActorInstance* Create(Actor* actor, AZ::Entity* entity = nullptr, uint32 threadIndex = 0);
 
         /**
          * Get a pointer to the actor from which this is an instance.
          * @result A pointer to the actor from which this is an instance.
          */
-        Actor* GetActor() const;
+        EMFX_API Actor* GetActor() const;
 
         /**
          * Get the unique identification number for the actor instance.
@@ -89,7 +89,7 @@ namespace EMotionFX
          * what motions are currently active, you have to use the motion system class.
          * @result A pointer to the motion system.
          */
-        MotionSystem* GetMotionSystem() const;
+        EMFX_API MotionSystem* GetMotionSystem() const;
 
         /**
          * Set the current motion system to use.
@@ -111,7 +111,7 @@ namespace EMotionFX
          * This can be nullptr, in which case the motion system as returned by GetMotionSystem() will be used.
          * @param instance The anim graph instance.
          */
-        void SetAnimGraphInstance(AnimGraphInstance* instance);
+        EMFX_API void SetAnimGraphInstance(AnimGraphInstance* instance);
 
         /**
          * Get the transformation data class for this actor instance.
@@ -129,7 +129,7 @@ namespace EMotionFX
          * It is always faster not to have the actor instance created at all in such case though.
          * @param enabled Specifies whether this actor instance is enabled or not.
          */
-        void SetIsEnabled(bool enabled);
+        EMFX_API void SetIsEnabled(bool enabled);
 
         /**
          * Check whether this actor instance is enabled or not.
@@ -150,7 +150,7 @@ namespace EMotionFX
          * Change the visibility state.
          * @param isVisible Set to true when the actor instance is visible, otherwise set it to false.
          */
-        void SetIsVisible(bool isVisible);
+        EMFX_API void SetIsVisible(bool isVisible);
 
         /**
          * Specifies if this actor instance is visible or not.
@@ -199,13 +199,13 @@ namespace EMotionFX
          * are needed.
          * @result The current LOD level.
          */
-        size_t GetLODLevel() const;
+        EMFX_API size_t GetLODLevel() const;
 
         /**
          * Set the current geometry and skeletal detail level, where 0 is the highest detail.
          * @param level The LOD level. Values higher than [GetNumGeometryLODLevels()-1] will be clamped to the maximum LOD.
          */
-        void SetLODLevel(size_t level);
+        EMFX_API void SetLODLevel(size_t level);
 
         //--------------------------------
 
@@ -213,13 +213,13 @@ namespace EMotionFX
          * Get the entity to which the given actor instance belongs to.
          * @result Entity having an actor component added to it to which this actor instance belongs to. nullptr in case the actor instance is used without the entity component system.
          */
-        AZ::Entity* GetEntity() const;
+        EMFX_API AZ::Entity* GetEntity() const;
 
         /**
          * Get the entity id to which the given actor instance belongs to.
          * @result Entity id of the actor instance. EntityId::InvalidEntityId in case the actor instance is used without the entity component system.
          */
-        AZ::EntityId GetEntityId() const;
+        EMFX_API AZ::EntityId GetEntityId() const;
 
         /**
          * Set a pointer to some custom data you want to store and link with this actor instance object.
@@ -231,7 +231,7 @@ namespace EMotionFX
          * The pointer that you specify will not be deleted when the actor instance is being destructed.
          * @param customData A void pointer to the custom data to link with this actor instance.
          */
-        void SetCustomData(void* customData);
+        EMFX_API void SetCustomData(void* customData);
 
         /**
          * Get a pointer to the custom data you stored and linked with this actor instance object.
@@ -255,13 +255,13 @@ namespace EMotionFX
          */
         void ApplyMorphSetup();
 
-        void UpdateWorldTransform();
+        EMFX_API void UpdateWorldTransform();
 
         /**
          * Update the skinning matrices.
          * This will update the data inside the TransformData class.
          */
-        void UpdateSkinningMatrices();
+        EMFX_API void UpdateSkinningMatrices();
 
         /**
          * Update all the attachments.
@@ -277,7 +277,7 @@ namespace EMotionFX
          * @param updateJointTransforms When set to true the joint transformations will be calculated by calculating the animation graph output for example.
          * @param sampleMotions When set to true motions will be sampled, or whole anim graphs if using those. When updateMatrices is set to false, motions will never be sampled, even if set to true.
          */
-        void UpdateTransformations(float timePassedInSeconds, bool updateJointTransforms = true, bool sampleMotions = true);
+        EMFX_API void UpdateTransformations(float timePassedInSeconds, bool updateJointTransforms = true, bool sampleMotions = true);
 
         /**
          * Update/Process the mesh deformers.
@@ -287,7 +287,7 @@ namespace EMotionFX
          * @param timePassedInSeconds The time passed in seconds, since the last frame or update.
          * @param processDisabledDeformers When set to true, even mesh deformers that are disabled will even be processed.
          */
-        void UpdateMeshDeformers(float timePassedInSeconds, bool processDisabledDeformers = false);
+        EMFX_API void UpdateMeshDeformers(float timePassedInSeconds, bool processDisabledDeformers = false);
 
         /**
         * Update/Process the morph mesh deformers.
@@ -358,7 +358,7 @@ namespace EMotionFX
         * @param aabb The bounding box to expand
         * @param expandBoundsBy Percentage to expand the bounds by. A value of 0.0 means that the calculated bounding box won't be expanded at all, while .25 means it will become 125% the original size.
         */
-        static void ExpandBounds(AZ::Aabb& aabb, float expandByPercentage);
+        EMFX_API static void ExpandBounds(AZ::Aabb& aabb, float expandByPercentage);
 
         /**
          * Get the bounding volume auto-update item frequency.
@@ -462,7 +462,7 @@ namespace EMotionFX
          * @param nodeFrequency This will include every "nodeFrequency"-th node. So a value of 1 will include all nodes. A value of 2 would
          *                      process every second node, meaning that half of the nodes will be skipped. A value of 4 would process every 4th node, etc.
          */
-        void CalcNodeBasedAabb(AZ::Aabb* outResult, uint32 nodeFrequency = 1);
+        EMFX_API void CalcNodeBasedAabb(AZ::Aabb* outResult, uint32 nodeFrequency = 1);
 
         /**
          * Calculate the axis aligned bounding box based on the world space vertex coordinates of the meshes.
@@ -472,7 +472,7 @@ namespace EMotionFX
          * @param vertexFrequency This includes every "vertexFrequency"-th vertex. So for example a value of 2 would skip every second vertex and
          *                        so will process half of the vertices. A value of 4 would process only each 4th vertex, etc.
          */
-        void CalcMeshBasedAabb(size_t geomLODLevel, AZ::Aabb* outResult, uint32 vertexFrequency = 1);
+        EMFX_API void CalcMeshBasedAabb(size_t geomLODLevel, AZ::Aabb* outResult, uint32 vertexFrequency = 1);
 
         /**
          * Get the axis aligned bounding box.
@@ -480,7 +480,7 @@ namespace EMotionFX
          * That method is also called automatically when the bounds auto-update feature is enabled.
          * @result The axis aligned bounding box.
          */
-        const AZ::Aabb& GetAabb() const;
+        EMFX_API const AZ::Aabb& GetAabb() const;
 
         /**
          * Set the axis aligned bounding box.
@@ -566,7 +566,7 @@ namespace EMotionFX
          * Please note that each attachment can only belong to one actor instance.
          * @param attachment The attachment to add.
          */
-        void AddAttachment(Attachment* attachment);
+        EMFX_API void AddAttachment(Attachment* attachment);
 
         /**
          * Remove a given attachment.
@@ -575,7 +575,7 @@ namespace EMotionFX
          *                   When you set this to false, it will not be deleted from memory, but only removed from the array of attachments
          *                   that is stored locally inside this actor instance.
          */
-        void RemoveAttachment(size_t nr, bool delFromMem = true);
+        EMFX_API void RemoveAttachment(size_t nr, bool delFromMem = true);
 
         /**
          * Remove all attachments from this actor instance.
@@ -592,7 +592,7 @@ namespace EMotionFX
          *                   When you set this to false, it will not be deleted from memory, but only removed from the array of attachments
          *                   that is stored locally inside this actor instance.
          */
-        bool RemoveAttachment(ActorInstance* actorInstance, bool delFromMem = true);
+        EMFX_API bool RemoveAttachment(ActorInstance* actorInstance, bool delFromMem = true);
 
         /**
          * Find the attachment number that uses a given actor instance.
@@ -606,14 +606,14 @@ namespace EMotionFX
          * Get the number of attachments that have been added to this actor instance.
          * @result The number of attachments added to this actor instance.
          */
-        size_t GetNumAttachments() const;
+        EMFX_API size_t GetNumAttachments() const;
 
         /**
          * Get a specific attachment.
          * @param nr The attachment number, which must be in range of [0..GetNumAttachments()-1].
          * @result A pointer to the attachment.
          */
-        Attachment* GetAttachment(size_t nr) const;
+        EMFX_API Attachment* GetAttachment(size_t nr) const;
 
         /**
          * Check whether this actor instance also is an attachment or not.
@@ -628,7 +628,7 @@ namespace EMotionFX
          * This will return nullptr in case this actor instance is not an attachment.
          * @result A pointer to the actor instance where this actor instance is attached to.
          */
-        ActorInstance* GetAttachedTo() const;
+        EMFX_API ActorInstance* GetAttachedTo() const;
 
         /**
          * Find the root actor instance.
@@ -644,7 +644,7 @@ namespace EMotionFX
          * is returned here, is the attachment object for the gun that was added to the cowboy actor instance.
          * @result The attachment where this actor instance takes part of, or nullptr when this actor instance isn't an attachment.
          */
-        Attachment* GetSelfAttachment() const;
+        EMFX_API Attachment* GetSelfAttachment() const;
 
         /**
          * Check if the actor instance is a skin attachment.
@@ -689,7 +689,7 @@ namespace EMotionFX
          * When the morph setup instance object doesn't contain any morph targets, no morphing is used.
          * @result A pointer to the morph setup instance object for this actor instance.
          */
-        MorphSetupInstance* GetMorphSetupInstance() const;
+        EMFX_API MorphSetupInstance* GetMorphSetupInstance() const;
 
         /**
          * Check for an intersection between the collision mesh of this actor and a given ray.
@@ -728,7 +728,7 @@ namespace EMotionFX
          * @param ray The ray to test with.
          * @return Returns a pointer to itself when an intersection occurred, or nullptr when no intersection found.
          */
-        Node* IntersectsMesh(size_t lodLevel, const MCore::Ray& ray) const;
+        EMFX_API Node* IntersectsMesh(size_t lodLevel, const MCore::Ray& ray) const;
 
         /**
          * Checks for an intersection between the real mesh (if present) of this actor and a given ray.
@@ -748,10 +748,10 @@ namespace EMotionFX
          *                   A value of nullptr is allowed, which will skip storing the resulting triangle indices.
          * @return A pointer to the node we detected the closest intersection with, or nullptr when no intersection found.
          */
-        Node* IntersectsMesh(size_t lodLevel, const MCore::Ray& ray, AZ::Vector3* outIntersect, AZ::Vector3* outNormal = nullptr, AZ::Vector2* outUV = nullptr, float* outBaryU = nullptr, float* outBaryV = nullptr, uint32* outStartIndex = nullptr) const;
+        EMFX_API Node* IntersectsMesh(size_t lodLevel, const MCore::Ray& ray, AZ::Vector3* outIntersect, AZ::Vector3* outNormal = nullptr, AZ::Vector2* outUV = nullptr, float* outBaryU = nullptr, float* outBaryV = nullptr, uint32* outStartIndex = nullptr) const;
 
-        void SetRagdoll(Physics::Ragdoll* ragdoll);
-        RagdollInstance* GetRagdollInstance() const;
+        EMFX_API void SetRagdoll(Physics::Ragdoll* ragdoll);
+        EMFX_API RagdollInstance* GetRagdollInstance() const;
 
         void SetParentWorldSpaceTransform(const Transform& transform);
         const Transform& GetParentWorldSpaceTransform() const;
@@ -766,7 +766,7 @@ namespace EMotionFX
          * Check if calls to ActorUpdateCallBack::OnRender() for this actor instance are being made or not.
          * @result Returns true when the ActorUpdateCallBack::OnRender() is being called for this actor instance. False is returned in case this callback won't be executed for this actor instance.
          */
-        bool GetRender() const;
+        EMFX_API bool GetRender() const;
 
         void SetIsUsedForVisualization(bool enabled);
         bool GetIsUsedForVisualization() const;
@@ -774,8 +774,8 @@ namespace EMotionFX
         /**
          * Marks the actor instance as used by the engine runtime, as opposed to the tool suite.
          */
-        void SetIsOwnedByRuntime(bool isOwnedByRuntime);
-        bool GetIsOwnedByRuntime() const;
+        EMFX_API void SetIsOwnedByRuntime(bool isOwnedByRuntime);
+        EMFX_API bool GetIsOwnedByRuntime() const;
 
         /**
          * Enable a specific node.
@@ -828,15 +828,15 @@ namespace EMotionFX
          */
         void DisableAllNodes();
 
-        uint32 GetThreadIndex() const;
+        EMFX_API uint32 GetThreadIndex() const;
         void SetThreadIndex(uint32 index);
 
         void DrawSkeleton(const Pose& pose, const AZ::Color& color);
         static void ApplyMotionExtractionDelta(Transform& inOutTransform, const Transform& trajectoryDelta);
         void ApplyMotionExtractionDelta(const Transform& trajectoryDelta);
         void ApplyMotionExtractionDelta();
-        void MotionExtractionCompensate(EMotionExtractionFlags motionExtractionFlags = (EMotionExtractionFlags)0);
-        void MotionExtractionCompensate(Transform& inOutMotionExtractionNodeTransform,
+        EMFX_API void MotionExtractionCompensate(EMotionExtractionFlags motionExtractionFlags = (EMotionExtractionFlags)0);
+        EMFX_API void MotionExtractionCompensate(Transform& inOutMotionExtractionNodeTransform,
             EMotionExtractionFlags motionExtractionFlags = (EMotionExtractionFlags)0) const;
 
         /**
@@ -845,21 +845,21 @@ namespace EMotionFX
          * @param[in] localSpaceBindPoseTransform Bind pose transform of the motion extraction joint in local space.
          * @param[in] motionExtractionFlags Motion extraction capture options.
          */
-        static void MotionExtractionCompensate(Transform& inOutMotionExtractionNodeTransform,
+        EMFX_API static void MotionExtractionCompensate(Transform& inOutMotionExtractionNodeTransform,
             const Transform& localSpaceBindPoseTransform,
             EMotionExtractionFlags motionExtractionFlags = (EMotionExtractionFlags)0);
 
-        void SetMotionExtractionEnabled(bool enabled);
-        bool GetMotionExtractionEnabled() const;
+        EMFX_API void SetMotionExtractionEnabled(bool enabled);
+        EMFX_API bool GetMotionExtractionEnabled() const;
 
         void SetTrajectoryDeltaTransform(const Transform& transform);
-        const Transform& GetTrajectoryDeltaTransform() const;
+        EMFX_API const Transform& GetTrajectoryDeltaTransform() const;
 
         AnimGraphPose* RequestPose(uint32 threadIndex);
         void FreePose(uint32 threadIndex, AnimGraphPose* pose);
 
         void SetMotionSamplingTimer(float timeInSeconds);
-        void SetMotionSamplingRate(float updateRateInSeconds);
+        EMFX_API void SetMotionSamplingRate(float updateRateInSeconds);
         float GetMotionSamplingTimer() const;
         float GetMotionSamplingRate() const;
 

@@ -21,12 +21,12 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API AnimGraphExitNode
+    class AnimGraphExitNode
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(AnimGraphExitNode, "{B589D37C-2ECD-4033-8FA9-9483BB098C60}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         //
         enum
@@ -39,7 +39,7 @@ namespace EMotionFX
             PORTID_OUTPUT_POSE  = 0
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
@@ -57,7 +57,7 @@ namespace EMotionFX
             AnimGraphNode* m_previousNode = nullptr;
         };
 
-        AnimGraphExitNode();
+        EMFX_API AnimGraphExitNode();
         ~AnimGraphExitNode();
 
         bool InitAfterLoading(AnimGraph* animGraph) override;

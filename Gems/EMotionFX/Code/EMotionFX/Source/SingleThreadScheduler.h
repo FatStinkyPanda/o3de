@@ -26,7 +26,7 @@ namespace EMotionFX
      * Using this class will be faster than using the MultiThreadScheduler that has been setup to use only one CPU.
      * The reason for this is that this scheduler will not have the associated multithread management overhead.
      */
-    class EMFX_API SingleThreadScheduler
+    class SingleThreadScheduler
         : public ActorUpdateScheduler
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -42,7 +42,7 @@ namespace EMotionFX
         /**
          * The creation method.
          */
-        static SingleThreadScheduler* Create();
+        EMFX_API static SingleThreadScheduler* Create();
 
         /**
          * Get the name of this class, or a description.

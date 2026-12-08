@@ -19,7 +19,7 @@ namespace EMotionFX
     /**
      * A soft skinning influence between a vertex and a bone, with a given weight.
      */
-    class EMFX_API SkinInfluence
+    class SkinInfluence
     {
         MCORE_MEMORYOBJECTCATEGORY(SkinInfluence, EMFX_DEFAULT_ALIGNMENT, EMFX_MEMCATEGORY_GEOMETRY_VERTEXATTRIBUTES);
 
@@ -92,7 +92,7 @@ namespace EMotionFX
      * The vertex attribute layer that contains UV texture coordinates.
      * This layer represents an entire UV mapping channel.
      */
-    class EMFX_API SkinningInfoVertexAttributeLayer
+    class SkinningInfoVertexAttributeLayer
         : public VertexAttributeLayer
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -108,7 +108,7 @@ namespace EMotionFX
          * @param numAttributes The number of attributes to store inside this layer.
          * @param allocData When set to true, it will already allocate space for the amount of attributes.
          */
-        static SkinningInfoVertexAttributeLayer* Create(uint32 numAttributes, bool allocData = true);
+        EMFX_API static SkinningInfoVertexAttributeLayer* Create(uint32 numAttributes, bool allocData = true);
 
         /**
          * Get the unique layer type.
@@ -134,7 +134,7 @@ namespace EMotionFX
          * @param weight The weight to use in the influence.
          * @param boneNr The bone number, used for optimizations inside the softskin deformer.
          */
-        void AddInfluence(size_t attributeNr, size_t nodeNr, float weight, size_t boneNr = 0);
+        EMFX_API void AddInfluence(size_t attributeNr, size_t nodeNr, float weight, size_t boneNr = 0);
 
         /**
          * Remove the given influence.

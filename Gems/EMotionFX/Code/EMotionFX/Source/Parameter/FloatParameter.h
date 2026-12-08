@@ -17,13 +17,13 @@ namespace EMotionFX
     class FloatParameter;
     AZ_TYPE_INFO_SPECIALIZE(FloatParameter, "{0F0B8531-0B07-4D9B-A8AC-3A32D15E8762}");
 
-    class EMFX_API FloatParameter 
+    class FloatParameter 
         : public RangedValueParameter<float, FloatParameter>
     {
         using BaseType = RangedValueParameter<float, FloatParameter>;
     public:
-        AZ_RTTI_NO_TYPE_INFO_DECL()
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_RTTI_NO_TYPE_INFO_DECL_API(EMFX_API)
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         FloatParameter()
             : BaseType(0.0f, 0.0f, 1.0f)
@@ -37,15 +37,15 @@ namespace EMotionFX
 
         static void Reflect(AZ::ReflectContext* context);
 
-        MCore::Attribute* ConstructDefaultValueAsAttribute() const override;
-        uint32 GetType() const override;
-        bool AssignDefaultValueToAttribute(MCore::Attribute* attribute) const override;
+        EMFX_API MCore::Attribute* ConstructDefaultValueAsAttribute() const override;
+        EMFX_API uint32 GetType() const override;
+        EMFX_API bool AssignDefaultValueToAttribute(MCore::Attribute* attribute) const override;
 
-        bool SetDefaultValueFromAttribute(MCore::Attribute* attribute) override;
-        bool SetMinValueFromAttribute(MCore::Attribute* attribute) override;
-        bool SetMaxValueFromAttribute(MCore::Attribute* attribute) override;
+        EMFX_API bool SetDefaultValueFromAttribute(MCore::Attribute* attribute) override;
+        EMFX_API bool SetMinValueFromAttribute(MCore::Attribute* attribute) override;
+        EMFX_API bool SetMaxValueFromAttribute(MCore::Attribute* attribute) override;
 
-        static float GetUnboundedMinValue();
-        static float GetUnboundedMaxValue();
+        EMFX_API static float GetUnboundedMinValue();
+        EMFX_API static float GetUnboundedMaxValue();
     };
 } 

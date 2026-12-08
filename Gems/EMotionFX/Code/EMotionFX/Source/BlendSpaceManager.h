@@ -15,7 +15,7 @@
 
 namespace EMotionFX
 {
-    class EMFX_API BlendSpaceManager
+    class BlendSpaceManager
         : public MCore::RefCounted
     {
     public:
@@ -28,8 +28,8 @@ namespace EMotionFX
         void RegisterEvaluator(BlendSpaceParamEvaluator* evaluator);
         void ClearEvaluators();
 
-        size_t GetEvaluatorCount() const;
-        BlendSpaceParamEvaluator* GetEvaluator(size_t index) const;
+        EMFX_API size_t GetEvaluatorCount() const;
+        EMFX_API BlendSpaceParamEvaluator* GetEvaluator(size_t index) const;
         BlendSpaceParamEvaluator* FindEvaluatorByType(const AZ::TypeId& type) const;
 
     private:

@@ -24,10 +24,10 @@ namespace EMotionFX
     class SimulatedJoint;
     class SimulatedObject;
 
-    class EMFX_API SpringSolver
+    class SpringSolver
     {
     public:
-        struct EMFX_API Spring
+        struct Spring
         {
             size_t m_particleA = ~0UL; /**< The first particle index. */
             size_t m_particleB = ~0UL; /**< The second particle index (the parent). */
@@ -46,7 +46,7 @@ namespace EMotionFX
             }
         };
 
-        struct EMFX_API Particle
+        struct Particle
         {
             const SimulatedJoint* m_joint = nullptr;
             AZ::Vector3 m_pos = AZ::Vector3::CreateZero(); /**< The current (desired) particle position, in world space. */
@@ -58,7 +58,7 @@ namespace EMotionFX
             size_t m_parentParticleIndex = InvalidIndex; /**< The parent particle index. */
         };
 
-        class EMFX_API CollisionObject
+        class CollisionObject
         {
             friend class SpringSolver;
 
@@ -86,7 +86,7 @@ namespace EMotionFX
             const AzPhysics::ShapeColliderPair* m_shapePair = nullptr;
         };
 
-        struct EMFX_API InitSettings
+        struct InitSettings
         {
             ActorInstance* m_actorInstance = nullptr; /**< The actor instance to initialize for. */
             const SimulatedObject* m_simulatedObject = nullptr; /**< The simulated object to use inside this solver. */

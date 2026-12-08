@@ -23,7 +23,7 @@ namespace MCore
      * The Color attribute class.
      * This attribute represents one Color.
      */
-    class MCORE_API AttributeColor
+    class AttributeColor
         : public Attribute
     {
         AZ_CLASS_ALLOCATOR(AttributeColor, AttributeAllocator)

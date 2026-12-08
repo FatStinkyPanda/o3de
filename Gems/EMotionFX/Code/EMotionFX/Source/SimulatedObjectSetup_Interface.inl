@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 namespace EMotionFX
 {
     class Actor;
@@ -23,7 +25,7 @@ namespace EMotionFX
         virtual ~SimulatedCommon() = default;
     };
 
-    class EMFX_API SimulatedJoint
+    class SimulatedJoint
         : public SimulatedCommon
     {
     public:
@@ -42,12 +44,12 @@ namespace EMotionFX
         SimulatedJoint(SimulatedObject* object, size_t skeletonJointIndex);
         ~SimulatedJoint() override = default;
 
-        SimulatedJoint* FindParentSimulatedJoint() const;
-        SimulatedJoint* FindChildSimulatedJoint(size_t childIndex) const;
-        AZ::Outcome<size_t> CalculateSimulatedJointIndex() const;
-        size_t CalculateNumChildSimulatedJoints() const;
+        EMFX_API SimulatedJoint* FindParentSimulatedJoint() const;
+        EMFX_API SimulatedJoint* FindChildSimulatedJoint(size_t childIndex) const;
+        EMFX_API AZ::Outcome<size_t> CalculateSimulatedJointIndex() const;
+        EMFX_API size_t CalculateNumChildSimulatedJoints() const;
         size_t CalculateNumChildSimulatedJointsRecursive() const;
-        size_t CalculateChildIndex() const;
+        EMFX_API size_t CalculateChildIndex() const;
 
         bool InitAfterLoading(SimulatedObject* object);
 
@@ -105,7 +107,7 @@ namespace EMotionFX
         AutoExcludeMode m_autoExcludeMode = AutoExcludeMode::Self; /**< The auto exclusion mode for collider self-collision prevention. */
     };
 
-    class EMFX_API SimulatedObject
+    class SimulatedObject
         : public SimulatedCommon
     {
     public:
@@ -118,16 +120,16 @@ namespace EMotionFX
 
         void Clear();
 
-        SimulatedJoint* FindSimulatedJointBySkeletonJointIndex(size_t skeletonJointIndex) const;
+        EMFX_API SimulatedJoint* FindSimulatedJointBySkeletonJointIndex(size_t skeletonJointIndex) const;
         bool ContainsSimulatedJoint(const SimulatedJoint* joint) const;
-        SimulatedJoint* AddSimulatedJoint(size_t jointIndex);
+        EMFX_API SimulatedJoint* AddSimulatedJoint(size_t jointIndex);
         void AddSimulatedJoints(AZStd::vector<size_t> jointIndexes);
         void AddSimulatedJointAndChildren(size_t jointIndex);
         void RemoveSimulatedJoint(size_t jointIndex, bool removeChildren = false);
         size_t GetNumSimulatedJoints() const { return m_joints.size(); }
 
-        SimulatedJoint* GetSimulatedRootJoint(size_t rootIndex) const;
-        size_t GetNumSimulatedRootJoints() const;
+        EMFX_API SimulatedJoint* GetSimulatedRootJoint(size_t rootIndex) const;
+        EMFX_API size_t GetNumSimulatedRootJoints() const;
         size_t GetSimulatedRootJointIndex(const SimulatedJoint* rootJoint) const;
 
         const AZStd::vector<SimulatedJoint*>& GetSimulatedJoints() const { return m_joints; }
@@ -137,20 +139,20 @@ namespace EMotionFX
         void InitAfterLoading(SimulatedObjectSetup* setup);
         static void Reflect(AZ::ReflectContext* context);
 
-        const AZStd::vector<AZStd::string>& GetColliderTags() const;
+        EMFX_API const AZStd::vector<AZStd::string>& GetColliderTags() const;
         void SetColliderTags(const AZStd::vector<AZStd::string>& tags);
 
-        const AZStd::string& GetName() const;
-        void SetName(const AZStd::string& newName);
+        EMFX_API const AZStd::string& GetName() const;
+        EMFX_API void SetName(const AZStd::string& newName);
 
-        float GetGravityFactor() const;
-        void SetGravityFactor(float newGravityFactor);
+        EMFX_API float GetGravityFactor() const;
+        EMFX_API void SetGravityFactor(float newGravityFactor);
 
-        float GetStiffnessFactor() const;
-        void SetStiffnessFactor(float newStiffnessFactor);
+        EMFX_API float GetStiffnessFactor() const;
+        EMFX_API void SetStiffnessFactor(float newStiffnessFactor);
 
-        float GetDampingFactor() const;
-        void SetDampingFactor(float newDampingFactor);
+        EMFX_API float GetDampingFactor() const;
+        EMFX_API void SetDampingFactor(float newDampingFactor);
 
     private:
         void SetSimulatedObjectSetup(SimulatedObjectSetup* setup) { m_simulatedObjectSetup = setup; }
@@ -171,33 +173,33 @@ namespace EMotionFX
         float m_dampingFactor = 1.0f;
     };
 
-    class EMFX_API SimulatedObjectSetup
+    class SimulatedObjectSetup
     {
     public:
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
         AZ_RTTI(SimulatedObjectSetup, "{9FB39BF8-01B4-4CD7-83C1-A5AC9F6B1648}");
 
         SimulatedObjectSetup() = default;
         explicit SimulatedObjectSetup(Actor* actor);
-        virtual ~SimulatedObjectSetup();
+        EMFX_API virtual ~SimulatedObjectSetup();
 
         const Actor* GetActor() const { return m_actor; }
 
-        SimulatedObject* AddSimulatedObject(const AZStd::string& objectName = {});
+        EMFX_API SimulatedObject* AddSimulatedObject(const AZStd::string& objectName = {});
         SimulatedObject* InsertSimulatedObjectAt(size_t index);
         void RemoveSimulatedObject(size_t objectIndex);
 
         size_t GetNumSimulatedObjects() const { return m_simulatedObjects.size(); }
         const AZStd::vector<SimulatedObject*>& GetSimulatedObjects() const { return m_simulatedObjects; }
-        SimulatedObject* GetSimulatedObject(size_t index) const;
-        SimulatedObject* FindSimulatedObjectByJoint(const SimulatedJoint* joint) const;
-        SimulatedObject* FindSimulatedObjectByName(const char* name) const;
-        bool IsSimulatedObjectNameUnique(const AZStd::string& newNameCandidate, const SimulatedObject* checkedSimulatedObject) const;
-        AZ::Outcome<size_t> FindSimulatedObjectIndex(const SimulatedObject* object) const;
+        EMFX_API SimulatedObject* GetSimulatedObject(size_t index) const;
+        EMFX_API SimulatedObject* FindSimulatedObjectByJoint(const SimulatedJoint* joint) const;
+        EMFX_API SimulatedObject* FindSimulatedObjectByName(const char* name) const;
+        EMFX_API bool IsSimulatedObjectNameUnique(const AZStd::string& newNameCandidate, const SimulatedObject* checkedSimulatedObject) const;
+        EMFX_API AZ::Outcome<size_t> FindSimulatedObjectIndex(const SimulatedObject* object) const;
 
-        void InitAfterLoad(Actor* actor);
+        EMFX_API void InitAfterLoad(Actor* actor);
         AZStd::shared_ptr<SimulatedObjectSetup> Clone(Actor* newActor) const;
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
     private:
         AZStd::vector<SimulatedObject*> m_simulatedObjects;

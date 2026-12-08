@@ -55,7 +55,7 @@ namespace EMotionFX
      * The playback information, which are used when playing a motion on an actor.
      * You have to pass an object of this class to the Actor::PlayMotion(...) method.
      */
-    class EMFX_API PlayBackInfo
+    class PlayBackInfo
     {
     public:
         /**

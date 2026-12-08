@@ -21,7 +21,7 @@ namespace MCore
      * The Vector3 attribute class.
      * This attribute represents one Vector3.
      */
-    class MCORE_API AttributeVector3
+    class AttributeVector3
         : public Attribute
     {
         AZ_CLASS_ALLOCATOR(AttributeVector3, AttributeAllocator)

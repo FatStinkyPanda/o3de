@@ -36,7 +36,7 @@ namespace EMotionFX
      * bone deformations. And finally the result of that would be deformed by a twist modifier, which would twist the mesh.
      * People who know 3D Studio Max will recognise this system as the Max Modifier Stack.
      */
-    class EMFX_API MeshDeformerStack
+    class MeshDeformerStack
         : public MCore::RefCounted
 
     {
@@ -47,7 +47,7 @@ namespace EMotionFX
          * Creation method.
          * @param mesh The mesh to apply this deformer on.
          */
-        static MeshDeformerStack* Create(Mesh* mesh);
+        EMFX_API static MeshDeformerStack* Create(Mesh* mesh);
 
         /**
          * Update the stack calling the mesh deformers.
@@ -81,7 +81,7 @@ namespace EMotionFX
          * Add a given deformer to the back of the stack.
          * @param meshDeformer The deformer to add.
          */
-        void AddDeformer(MeshDeformer* meshDeformer);
+        EMFX_API void AddDeformer(MeshDeformer* meshDeformer);
 
         /**
          * Insert a given deformer at a given position in the deformer stack.

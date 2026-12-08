@@ -21,7 +21,7 @@ namespace MCore
      * This class describes the parameter syntax of a given command.
      * Using this syntax the command manager can automatically perform syntax error checking when executing a command.
      */
-    class MCORE_API CommandSyntax
+    class CommandSyntax
     {
         MCORE_MEMORYOBJECTCATEGORY(CommandSyntax, MCORE_DEFAULT_ALIGNMENT, MCORE_MEMCATEGORY_COMMANDSYSTEM)
 
@@ -44,7 +44,7 @@ namespace MCore
         /**
          * The parameter class, which describes details about a given parameter.
          */
-        struct MCORE_API Parameter
+        struct Parameter
         {
             Parameter(AZStd::string name, AZStd::string description, AZStd::string defaultValue, EParamType paramType, bool required)
                 : m_name(AZStd::move(name)), m_description(AZStd::move(description)), m_defaultValue(AZStd::move(defaultValue)), m_paramType(paramType), m_required(required)
@@ -74,7 +74,7 @@ namespace MCore
          * Reserve space for a given number of parameters, to prevent memory reallocs when adding new parameters.
          * @param numParamsToReserve The number of parameters to reserve space for.
          */
-        void ReserveParameters(size_t numParamsToReserve);
+        MCORE_API void ReserveParameters(size_t numParamsToReserve);
 
         /**
          * Add a new optional parameter to this syntax.
@@ -84,7 +84,7 @@ namespace MCore
          * @param paramType The type of the parameter.
          * @param defaultValue The default value of the parameter.
          */
-        void AddParameter(const char* name, const char* description, EParamType paramType, const char* defaultValue);
+        MCORE_API void AddParameter(const char* name, const char* description, EParamType paramType, const char* defaultValue);
 
         /**
          * Add a required parameter to the syntax.
@@ -92,7 +92,7 @@ namespace MCore
          * @param description The description of the parameter.
          * @param paramType The parameter type.
          */
-        void AddRequiredParameter(const char* name, const char* description, EParamType paramType);
+        MCORE_API void AddRequiredParameter(const char* name, const char* description, EParamType paramType);
 
         /**
          * Check if a given parameter is required or not.

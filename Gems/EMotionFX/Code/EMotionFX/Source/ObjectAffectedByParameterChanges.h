@@ -24,7 +24,7 @@ namespace EMotionFX
     // Interface class to be used for anim graph objects that get affected by changes in parameters. This interface
     // can deal with both: changes of parameters in a mask and addition/removal/reordering of parameters in the AnimGraph.
     //
-    class EMFX_API ObjectAffectedByParameterChanges
+    class ObjectAffectedByParameterChanges
     {
     public:
         AZ_RTTI(ObjectAffectedByParameterChanges, "{5B0BC730-F5FF-490F-93E6-706080058D08}")
@@ -34,26 +34,26 @@ namespace EMotionFX
         // Add parameters that are required in the mask for this node. For example, a BlendTreeParameterNode can 
         // add the parameters that belong to connected ports. This is using after the user inputs a new mask into
         // the UI. 
-        virtual void AddRequiredParameters(AZStd::vector<AZStd::string>& parameterNames) const;
+        EMFX_API virtual void AddRequiredParameters(AZStd::vector<AZStd::string>& parameterNames) const;
 
-        virtual AZStd::vector<AZStd::string> GetParameters() const;
-        virtual AnimGraph* GetParameterAnimGraph() const;
+        EMFX_API virtual AZStd::vector<AZStd::string> GetParameters() const;
+        EMFX_API virtual AnimGraph* GetParameterAnimGraph() const;
 
-        virtual void ParameterMaskChanged(const AZStd::vector<AZStd::string>& newParameterMask);
+        EMFX_API virtual void ParameterMaskChanged(const AZStd::vector<AZStd::string>& newParameterMask);
 
         // This method is called whenever a new parameter is being added. A node implementing this interface has to 
         // call or not the event manager to notify about changes in ports. If it is not affected by this new parameter
         // then it can do nothing.
-        virtual void ParameterAdded(const AZStd::string& newParameterName);
+        EMFX_API virtual void ParameterAdded(const AZStd::string& newParameterName);
         
         // Similar as above, this method is called after renaming a parameter.
-        virtual void ParameterRenamed(const AZStd::string& oldParameterName, const AZStd::string& newParameterName);
+        EMFX_API virtual void ParameterRenamed(const AZStd::string& oldParameterName, const AZStd::string& newParameterName);
         
         // Similar as above, this method is called when parameters change order.
-        virtual void ParameterOrderChanged(const ValueParameterVector& beforeChange, const ValueParameterVector& afterChange);
+        EMFX_API virtual void ParameterOrderChanged(const ValueParameterVector& beforeChange, const ValueParameterVector& afterChange);
         
         // Similar as above, this method is called when a parameter is removed.
-        virtual void ParameterRemoved(const AZStd::string& oldParameterName);
+        EMFX_API virtual void ParameterRemoved(const AZStd::string& oldParameterName);
 
         // This method is called when building the command group for removing a parameter.
         virtual void BuildParameterRemovedCommands([[maybe_unused]] MCore::CommandGroup& commandGroup, [[maybe_unused]] const AZStd::string& parameterNameToBeRemoved) {}

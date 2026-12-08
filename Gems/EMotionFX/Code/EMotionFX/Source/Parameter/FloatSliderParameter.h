@@ -14,12 +14,12 @@
 
 namespace EMotionFX
 {
-    class EMFX_API FloatSliderParameter
+    class FloatSliderParameter
         : public FloatParameter
     {
     public:
         AZ_RTTI(FloatSliderParameter, "{2ED6BBAF-5C82-4EAA-8678-B220667254F2}", FloatParameter)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         FloatSliderParameter()
             : FloatParameter()
@@ -32,6 +32,6 @@ namespace EMotionFX
 
         static void Reflect(AZ::ReflectContext* context);
 
-        const char* GetTypeDisplayName() const override;
+        EMFX_API const char* GetTypeDisplayName() const override;
     };
 } // namespace EMotionFX

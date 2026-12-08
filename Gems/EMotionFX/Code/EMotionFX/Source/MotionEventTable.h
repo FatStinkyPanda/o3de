@@ -38,7 +38,7 @@ namespace EMotionFX
      * The event table can also figure out what events to process within a given time range.
      * The handling of those events is done by the MotionEventHandler class that you specify to the MotionEventManager singleton.
      */
-    class EMFX_API MotionEventTable
+    class MotionEventTable
     {
         friend class MotionEvent;
 
@@ -49,9 +49,9 @@ namespace EMotionFX
         MotionEventTable() = default;
         virtual ~MotionEventTable();
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
-        void InitAfterLoading(Motion* motion);
+        EMFX_API void InitAfterLoading(Motion* motion);
 
         /**
          * Process all events within a given time range.
@@ -78,17 +78,17 @@ namespace EMotionFX
         void ReserveNumTracks(size_t numTracks);
         void RemoveAllTracks(bool delFromMem = true);
         void RemoveTrack(size_t index, bool delFromMem = true);
-        void AddTrack(MotionEventTrack* track);
+        EMFX_API void AddTrack(MotionEventTrack* track);
         void InsertTrack(size_t index, MotionEventTrack* track);
 
-        AZ::Outcome<size_t> FindTrackIndexByName(const char* trackName) const;
-        MotionEventTrack* FindTrackByName(const char* trackName) const;
+        EMFX_API AZ::Outcome<size_t> FindTrackIndexByName(const char* trackName) const;
+        EMFX_API MotionEventTrack* FindTrackByName(const char* trackName) const;
 
         size_t GetNumTracks() const                    { return m_tracks.size(); }
         MotionEventTrack* GetTrack(size_t index) const { return m_tracks[index]; }
         AnimGraphSyncTrack* GetSyncTrack() const       { return m_syncTrack; }
 
-        void AutoCreateSyncTrack(Motion* motion);
+        EMFX_API void AutoCreateSyncTrack(Motion* motion);
 
         void CopyTo(MotionEventTable* targetTable, Motion* targetTableMotion);
 

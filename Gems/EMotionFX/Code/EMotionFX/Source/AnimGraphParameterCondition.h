@@ -23,13 +23,13 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API AnimGraphParameterCondition
+    class AnimGraphParameterCondition
         : public AnimGraphTransitionCondition
         , public ObjectAffectedByParameterChanges
     {
     public:
         AZ_RTTI(AnimGraphParameterCondition, "{458D0D08-3F1E-4116-89FC-50F447EDC84E}", AnimGraphTransitionCondition, ObjectAffectedByParameterChanges)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum EFunction : AZ::u8
         {
@@ -49,16 +49,16 @@ namespace EMotionFX
             STRINGFUNCTION_NOTEQUAL_CASESENSITIVE   = 1
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphObjectData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
 
         public:
-            AZ_CLASS_ALLOCATOR_DECL
+            AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
             UniqueData() = delete;
-            UniqueData(AnimGraphObject* object, AnimGraphInstance* animGraphInstance);
+            EMFX_API UniqueData(AnimGraphObject* object, AnimGraphInstance* animGraphInstance);
             ~UniqueData() override = default;
 
         public:
@@ -66,40 +66,40 @@ namespace EMotionFX
         };
 
         AnimGraphParameterCondition() = default;
-        explicit AnimGraphParameterCondition(
+        EMFX_API explicit AnimGraphParameterCondition(
             AZStd::string parameterName,
             float testValue = 0.0f,
             EFunction function = FUNCTION_GREATER,
             float rangeValue = 0.0f
         );
-        AnimGraphParameterCondition(
+        EMFX_API AnimGraphParameterCondition(
             AZStd::string parameterName,
             AZStd::string testString,
             EStringFunction = STRINGFUNCTION_EQUAL_CASESENSITIVE
         );
-        AnimGraphParameterCondition(AnimGraph* animGraph);
+        EMFX_API AnimGraphParameterCondition(AnimGraph* animGraph);
 
-        void Reinit() override;
-        bool InitAfterLoading(AnimGraph* animGraph) override;
+        EMFX_API void Reinit() override;
+        EMFX_API bool InitAfterLoading(AnimGraph* animGraph) override;
 
-        void GetSummary(AZStd::string* outResult) const override;
-        void GetTooltip(AZStd::string* outResult) const override;
-        const char* GetPaletteName() const override;
+        EMFX_API void GetSummary(AZStd::string* outResult) const override;
+        EMFX_API void GetTooltip(AZStd::string* outResult) const override;
+        EMFX_API const char* GetPaletteName() const override;
 
-        bool TestCondition(AnimGraphInstance* animGraphInstance) const override;
+        EMFX_API bool TestCondition(AnimGraphInstance* animGraphInstance) const override;
 
         AnimGraphObjectData* CreateUniqueData(AnimGraphInstance* animGraphInstance) override { return aznew UniqueData(this, animGraphInstance); }
-        void Update(AnimGraphInstance* animGraphInstance, float timePassedInSeconds) override;
-        void Reset(AnimGraphInstance* animGraphInstance) override;
+        EMFX_API void Update(AnimGraphInstance* animGraphInstance, float timePassedInSeconds) override;
+        EMFX_API void Reset(AnimGraphInstance* animGraphInstance) override;
 
         // float
-        void SetFunction(EFunction func);
+        EMFX_API void SetFunction(EFunction func);
         EFunction GetFunction() const;
         static const char* GetTestFunctionString(EFunction function);
         const char* GetTestFunctionString() const;
-        void SetTestValue(float testValue);
+        EMFX_API void SetTestValue(float testValue);
         float GetTestValue() const;
-        void SetRangeValue(float rangeValue);
+        EMFX_API void SetRangeValue(float rangeValue);
         float GetRangeValue() const;
 
         // string
@@ -109,24 +109,24 @@ namespace EMotionFX
         void SetTestString(const AZStd::string& testString);
         const AZStd::string& GetTestString() const;
 
-        void SetParameterName(const AZStd::string& parameterName);
-        const AZStd::string& GetParameterName() const;
-        AZ::TypeId GetParameterType() const;
+        EMFX_API void SetParameterName(const AZStd::string& parameterName);
+        EMFX_API const AZStd::string& GetParameterName() const;
+        EMFX_API AZ::TypeId GetParameterType() const;
         bool IsFloatParameter() const;
 
         float GetTimeRequirement() const;
-        void SetTimeRequirement(float seconds);
+        EMFX_API void SetTimeRequirement(float seconds);
 
         // ParameterDrivenPorts
-        AZStd::vector<AZStd::string> GetParameters() const override;
-        AnimGraph* GetParameterAnimGraph() const override;
-        void ParameterMaskChanged(const AZStd::vector<AZStd::string>& newParameterMask) override;
-        void AddRequiredParameters(AZStd::vector<AZStd::string>& parameterNames) const override;
-        void ParameterAdded(const AZStd::string& newParameterName) override;
-        void ParameterRenamed(const AZStd::string& oldParameterName, const AZStd::string& newParameterName) override;
-        void ParameterOrderChanged(const ValueParameterVector& beforeChange, const ValueParameterVector& afterChange) override;
-        void ParameterRemoved(const AZStd::string& oldParameterName) override;
-        void BuildParameterRemovedCommands(MCore::CommandGroup& commandGroup, const AZStd::string& parameterNameToBeRemoved) override;
+        EMFX_API AZStd::vector<AZStd::string> GetParameters() const override;
+        EMFX_API AnimGraph* GetParameterAnimGraph() const override;
+        EMFX_API void ParameterMaskChanged(const AZStd::vector<AZStd::string>& newParameterMask) override;
+        EMFX_API void AddRequiredParameters(AZStd::vector<AZStd::string>& parameterNames) const override;
+        EMFX_API void ParameterAdded(const AZStd::string& newParameterName) override;
+        EMFX_API void ParameterRenamed(const AZStd::string& oldParameterName, const AZStd::string& newParameterName) override;
+        EMFX_API void ParameterOrderChanged(const ValueParameterVector& beforeChange, const ValueParameterVector& afterChange) override;
+        EMFX_API void ParameterRemoved(const AZStd::string& oldParameterName) override;
+        EMFX_API void BuildParameterRemovedCommands(MCore::CommandGroup& commandGroup, const AZStd::string& parameterNameToBeRemoved) override;
 
         static void Reflect(AZ::ReflectContext* context);
 
@@ -135,7 +135,7 @@ namespace EMotionFX
         typedef bool (MCORE_CDECL * BlendConditionParamValueFunction)(float paramValue, float testValue, float rangeValue);
 
         // float test functions
-        static bool MCORE_CDECL TestGreater(float paramValue, float testValue, float rangeValue);
+        EMFX_API static bool MCORE_CDECL TestGreater(float paramValue, float testValue, float rangeValue);
         static bool MCORE_CDECL TestGreaterEqual(float paramValue, float testValue, float rangeValue);
         static bool MCORE_CDECL TestLess(float paramValue, float testValue, float rangeValue);
         static bool MCORE_CDECL TestLessEqual(float paramValue, float testValue, float rangeValue);

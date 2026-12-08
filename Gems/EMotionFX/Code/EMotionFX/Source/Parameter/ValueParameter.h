@@ -23,13 +23,13 @@ namespace EMotionFX
     /**
      * ValueParameter inherits from Parameter and is the base type for all the parameters that contain a value (i.e. nOot groups)
      */
-    class EMFX_API ValueParameter
+    class ValueParameter
         : public Parameter
     {
     public:
         
         AZ_RTTI(ValueParameter, "{46549C79-6B4C-4DDE-A5E3-E5FBEC455816}", Parameter)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         ValueParameter() = default;
         explicit ValueParameter(

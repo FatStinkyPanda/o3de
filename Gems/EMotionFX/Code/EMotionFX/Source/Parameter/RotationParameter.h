@@ -18,13 +18,13 @@ namespace EMotionFX
     class RotationParameter;
     AZ_TYPE_INFO_SPECIALIZE(RotationParameter, "{D84302D2-2977-43DD-B953-F038222E65BF}");
 
-    class EMFX_API RotationParameter
+    class RotationParameter
         : public RangedValueParameter<AZ::Quaternion, RotationParameter>
     {
         using BaseType = RangedValueParameter<AZ::Quaternion, RotationParameter>;
     public:
-        AZ_RTTI_NO_TYPE_INFO_DECL();
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_RTTI_NO_TYPE_INFO_DECL_API(EMFX_API);
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         RotationParameter()
             : BaseType(
@@ -37,17 +37,17 @@ namespace EMotionFX
 
         static void Reflect(AZ::ReflectContext* context);
 
-        const char* GetTypeDisplayName() const override;
+        EMFX_API const char* GetTypeDisplayName() const override;
 
-        MCore::Attribute* ConstructDefaultValueAsAttribute() const override;
-        uint32 GetType() const override;
-        bool AssignDefaultValueToAttribute(MCore::Attribute* attribute) const override;
+        EMFX_API MCore::Attribute* ConstructDefaultValueAsAttribute() const override;
+        EMFX_API uint32 GetType() const override;
+        EMFX_API bool AssignDefaultValueToAttribute(MCore::Attribute* attribute) const override;
 
-        bool SetDefaultValueFromAttribute(MCore::Attribute* attribute) override;
-        bool SetMinValueFromAttribute(MCore::Attribute* attribute) override;
-        bool SetMaxValueFromAttribute(MCore::Attribute* attribute) override;
+        EMFX_API bool SetDefaultValueFromAttribute(MCore::Attribute* attribute) override;
+        EMFX_API bool SetMinValueFromAttribute(MCore::Attribute* attribute) override;
+        EMFX_API bool SetMaxValueFromAttribute(MCore::Attribute* attribute) override;
 
-        static AZ::Quaternion GetUnboundedMinValue();
-        static AZ::Quaternion GetUnboundedMaxValue();
+        EMFX_API static AZ::Quaternion GetUnboundedMinValue();
+        EMFX_API static AZ::Quaternion GetUnboundedMaxValue();
     };
 }

@@ -23,7 +23,7 @@ namespace EMotionFX
     * This is the base class. If you want to implement a trigger action for a specific purpose, you should
     * write a derived class and implement specific behaviors.
     */
-    class EMFX_API AnimGraphTriggerAction
+    class AnimGraphTriggerAction
         : public AnimGraphObject
     {
     public:

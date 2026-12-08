@@ -17,7 +17,7 @@ namespace EMotionFX
     /**
      *
      */
-    class EMFX_API BlendTreeSmoothingNode
+    class BlendTreeSmoothingNode
         : public AnimGraphNode
     {
     public:
@@ -36,7 +36,7 @@ namespace EMotionFX
             PORTID_OUTPUT_RESULT        = 0
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE

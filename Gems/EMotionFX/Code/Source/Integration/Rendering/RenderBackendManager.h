@@ -22,17 +22,17 @@ namespace EMotionFX
 {
     namespace Integration
     {
-        class EMFX_API RenderBackendManager
+        class RenderBackendManager
         {
         public:
             AZ_RTTI(EMotionFX::Integration::RenderBackendManager, "{D4C67563-0BFC-49CA-A3FC-40363F5BFC79}")
-            AZ_CLASS_ALLOCATOR_DECL
+            AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-            RenderBackendManager();
+            EMFX_API RenderBackendManager();
             virtual ~RenderBackendManager();
 
-            void SetRenderBackend(RenderBackend* backend);
-            RenderBackend* GetRenderBackend() const;
+            EMFX_API void SetRenderBackend(RenderBackend* backend);
+            EMFX_API RenderBackend* GetRenderBackend() const;
 
         private:
             AZStd::unique_ptr<RenderBackend> m_renderBackend;

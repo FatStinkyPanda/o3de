@@ -24,19 +24,17 @@ namespace EMotionFX
     {
         class ActorAsset;
 
-        class EMFX_API AnimGraphAsset 
+        class AnimGraphAsset 
             : public EMotionFXAsset
         {
         public:
 
             friend class AnimGraphAssetHandler;
 
-            AZ_CLASS_ALLOCATOR_DECL
+            AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
             AZ_RTTI(AnimGraphAsset, "{28003359-4A29-41AE-8198-0AEFE9FF5263}", EMotionFXAsset);
 
-            AnimGraphAsset(AZ::Data::AssetId id = AZ::Data::AssetId());
-            // Defined in AnimGraphAsset.cpp, where EMotionFX::AnimGraph is a complete type (m_emfxAnimGraph deletes it).
-            ~AnimGraphAsset();
+            EMFX_API AnimGraphAsset(AZ::Data::AssetId id = AZ::Data::AssetId());
 
             typedef EMotionFXPtr<EMotionFX::AnimGraphInstance> AnimGraphInstancePtr;
             AnimGraphInstancePtr CreateInstance(
@@ -45,7 +43,7 @@ namespace EMotionFX
 
             EMotionFX::AnimGraph* GetAnimGraph() { return m_emfxAnimGraph ? m_emfxAnimGraph.get() : nullptr; }
 
-            void SetData(EMotionFX::AnimGraph* animGraph);
+            EMFX_API void SetData(EMotionFX::AnimGraph* animGraph);
 
             void SetStatus(AssetStatus newStatus) { m_status = newStatus; }
 
@@ -54,25 +52,25 @@ namespace EMotionFX
             AZStd::unique_ptr<EMotionFX::AnimGraph> m_emfxAnimGraph;
         };
 
-        class EMFX_API AnimGraphAssetHandler : public EMotionFXAssetHandler<AnimGraphAsset>
+        class AnimGraphAssetHandler : public EMotionFXAssetHandler<AnimGraphAsset>
         {
         public:
-            AZ_CLASS_ALLOCATOR_DECL
+            AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-            bool OnInitAsset(const AZ::Data::Asset<AZ::Data::AssetData>& asset) override final;
-            void DestroyAsset(AZ::Data::AssetPtr ptr) override final;
-            AZ::Data::AssetType GetAssetType() const override final;
-            void GetAssetTypeExtensions(AZStd::vector<AZStd::string>& extensions) override final;
-            AZ::Uuid GetComponentTypeId() const override final;
-            const char* GetAssetTypeDisplayName() const override final;
-            const char* GetBrowserIcon() const override;
+            EMFX_API bool OnInitAsset(const AZ::Data::Asset<AZ::Data::AssetData>& asset) override final;
+            EMFX_API void DestroyAsset(AZ::Data::AssetPtr ptr) override final;
+            EMFX_API AZ::Data::AssetType GetAssetType() const override final;
+            EMFX_API void GetAssetTypeExtensions(AZStd::vector<AZStd::string>& extensions) override final;
+            EMFX_API AZ::Uuid GetComponentTypeId() const override final;
+            EMFX_API const char* GetAssetTypeDisplayName() const override final;
+            EMFX_API const char* GetBrowserIcon() const override;
         };
 
-        class EMFX_API AnimGraphAssetBuilderHandler : public AnimGraphAssetHandler
+        class AnimGraphAssetBuilderHandler : public AnimGraphAssetHandler
         {
         public:
-            void InitAsset(const AZ::Data::Asset<AZ::Data::AssetData>& asset, bool loadStageSucceeded, bool isReload) override;
-            AZ::Data::AssetHandler::LoadResult LoadAssetData(
+            EMFX_API void InitAsset(const AZ::Data::Asset<AZ::Data::AssetData>& asset, bool loadStageSucceeded, bool isReload) override;
+            EMFX_API AZ::Data::AssetHandler::LoadResult LoadAssetData(
                 const AZ::Data::Asset<AZ::Data::AssetData>& asset,
                 AZStd::shared_ptr<AZ::Data::AssetDataStream> stream,
                 const AZ::Data::AssetFilterCB& assetLoadFilterCB) override;

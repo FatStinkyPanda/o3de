@@ -33,26 +33,26 @@ namespace EMotionFX
          * and materials are created, since it's technically no longer necessary. At this stage it's worth keeping
          * around for testing.
          */
-        class EMFX_API ActorAsset
+        class ActorAsset
             : public EMotionFXAsset
         {
         public:
             friend class ActorAssetHandler;
 
             AZ_RTTI(ActorAsset, "{F67CC648-EA51-464C-9F5D-4A9CE41A7F86}", EMotionFXAsset)
-            AZ_CLASS_ALLOCATOR_DECL
+            AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-            ActorAsset(AZ::Data::AssetId id = AZ::Data::AssetId());
+            EMFX_API ActorAsset(AZ::Data::AssetId id = AZ::Data::AssetId());
 
             using ActorInstancePtr = EMotionFXPtr<EMotionFX::ActorInstance>;
-            ActorInstancePtr CreateInstance(AZ::Entity* entity);
+            EMFX_API ActorInstancePtr CreateInstance(AZ::Entity* entity);
 
             Actor* GetActor() const { return m_emfxActor.get(); }
             RenderActor* GetRenderActor() const { return m_renderActor.get(); }
 
-            void SetData(AZStd::shared_ptr<Actor> actor);
+            EMFX_API void SetData(AZStd::shared_ptr<Actor> actor);
 
-            void InitRenderActor();
+            EMFX_API void InitRenderActor();
 
         private:
             AZStd::shared_ptr<Actor> m_emfxActor;
@@ -64,19 +64,19 @@ namespace EMotionFX
          * The OnInitAsset stage constructs Open 3D Engine render meshes and materials by extracting
          * said data from the EMotionFX actor.
          */
-        class EMFX_API ActorAssetHandler
+        class ActorAssetHandler
             : public EMotionFXAssetHandler<ActorAsset>
         {
         public:
-            AZ_CLASS_ALLOCATOR_DECL
+            AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-            bool OnInitAsset(const AZ::Data::Asset<AZ::Data::AssetData>& asset) override;
-            AZ::Data::AssetType GetAssetType() const override;
-            void GetAssetTypeExtensions(AZStd::vector<AZStd::string>& extensions) override;
-            AZ::Uuid GetComponentTypeId() const override;
-            const char* GetAssetTypeDisplayName() const override;
-            const char* GetBrowserIcon() const override;
-            int GetAssetTypeDragAndDropCreationPriority() const override;
+            EMFX_API bool OnInitAsset(const AZ::Data::Asset<AZ::Data::AssetData>& asset) override;
+            EMFX_API AZ::Data::AssetType GetAssetType() const override;
+            EMFX_API void GetAssetTypeExtensions(AZStd::vector<AZStd::string>& extensions) override;
+            EMFX_API AZ::Uuid GetComponentTypeId() const override;
+            EMFX_API const char* GetAssetTypeDisplayName() const override;
+            EMFX_API const char* GetBrowserIcon() const override;
+            EMFX_API int GetAssetTypeDragAndDropCreationPriority() const override;
         };
     } // namespace Integration
 

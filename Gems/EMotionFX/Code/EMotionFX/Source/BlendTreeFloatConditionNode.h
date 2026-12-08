@@ -18,12 +18,12 @@ namespace EMotionFX
     /**
      *
      */
-    class EMFX_API BlendTreeFloatConditionNode
+    class BlendTreeFloatConditionNode
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(BlendTreeFloatConditionNode, "{1FA8AD35-8730-49AB-97FD-A602728DBF22}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         //
         enum : uint16
@@ -60,22 +60,22 @@ namespace EMotionFX
             MODE_Y      = 2
         };
 
-        BlendTreeFloatConditionNode();
+        EMFX_API BlendTreeFloatConditionNode();
         ~BlendTreeFloatConditionNode();
 
         void Reinit() override;
         bool InitAfterLoading(AnimGraph* animGraph) override;
 
-        void SetFunction(EFunction func);
+        EMFX_API void SetFunction(EFunction func);
 
         AZ::Color GetVisualColor() const override;
 
         const char* GetPaletteName() const override;
         AnimGraphObject::ECategory GetPaletteCategory() const override;
 
-        void SetDefaultValue(float defaultValue);
-        void SetTrueResult(float trueResult);
-        void SetFalseResult(float falseResult);
+        EMFX_API void SetDefaultValue(float defaultValue);
+        EMFX_API void SetTrueResult(float trueResult);
+        EMFX_API void SetFalseResult(float falseResult);
         void SetTrueReturnMode(EReturnMode returnMode);
         void SetFalseReturnMode(EReturnMode returnMode);
 

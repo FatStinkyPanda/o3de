@@ -26,18 +26,18 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API AnimGraphPosePool
+    class AnimGraphPosePool
     {
         MCORE_MEMORYOBJECTCATEGORY(AnimGraphPosePool, EMFX_DEFAULT_ALIGNMENT, EMFX_MEMCATEGORY_ANIMGRAPH_POSEPOOL);
 
     public:
-        AnimGraphPosePool();
-        ~AnimGraphPosePool();
+        EMFX_API AnimGraphPosePool();
+        EMFX_API ~AnimGraphPosePool();
 
         void Resize(size_t numPoses);
 
-        AnimGraphPose* RequestPose(const ActorInstance* actorInstance);
-        void FreePose(AnimGraphPose* pose);
+        EMFX_API AnimGraphPose* RequestPose(const ActorInstance* actorInstance);
+        EMFX_API void FreePose(AnimGraphPose* pose);
 
         void FreeAllPoses();
 

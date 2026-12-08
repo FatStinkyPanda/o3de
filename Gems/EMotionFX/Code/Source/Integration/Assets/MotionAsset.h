@@ -21,30 +21,28 @@ namespace EMotionFX
 
     namespace Integration
     {
-        class EMFX_API MotionAsset : public EMotionFXAsset
+        class MotionAsset : public EMotionFXAsset
         {
         public:
             AZ_RTTI(MotionAsset, "{00494B8E-7578-4BA2-8B28-272E90680787}", EMotionFXAsset)
-            AZ_CLASS_ALLOCATOR_DECL
+            AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-            MotionAsset(AZ::Data::AssetId id = AZ::Data::AssetId());
-            // Defined in MotionAsset.cpp, where EMotionFX::Motion is a complete type (m_emfxMotion releases it).
-            ~MotionAsset();
+            EMFX_API MotionAsset(AZ::Data::AssetId id = AZ::Data::AssetId());
 
-            void SetData(EMotionFX::Motion* motion);  // Only Used for testing
+            EMFX_API void SetData(EMotionFX::Motion* motion);  // Only Used for testing
             EMotionFXPtr<EMotionFX::Motion> m_emfxMotion;
         };
 
-        class EMFX_API MotionAssetHandler : public EMotionFXAssetHandler<MotionAsset>
+        class MotionAssetHandler : public EMotionFXAssetHandler<MotionAsset>
         {
         public:
-            AZ_CLASS_ALLOCATOR_DECL
+            AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-            bool OnInitAsset(const AZ::Data::Asset<AZ::Data::AssetData>& asset) override;
-            AZ::Data::AssetType GetAssetType() const override;
-            void GetAssetTypeExtensions(AZStd::vector<AZStd::string>& extensions) override;
-            const char* GetAssetTypeDisplayName() const override;
-            const char* GetBrowserIcon() const override;
+            EMFX_API bool OnInitAsset(const AZ::Data::Asset<AZ::Data::AssetData>& asset) override;
+            EMFX_API AZ::Data::AssetType GetAssetType() const override;
+            EMFX_API void GetAssetTypeExtensions(AZStd::vector<AZStd::string>& extensions) override;
+            EMFX_API const char* GetAssetTypeDisplayName() const override;
+            EMFX_API const char* GetBrowserIcon() const override;
         };
 
     } // namespace Integration

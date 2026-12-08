@@ -29,7 +29,7 @@ namespace EMotionFX
      * Every deformer has its own unique type ID number and the MeshDeformerStack contains a list of
      * deformers which are executed in the specified order.
      */
-    class EMFX_API MeshDeformer
+    class MeshDeformer
         : public MCore::RefCounted
     {
         AZ_CLASS_ALLOCATOR_DECL

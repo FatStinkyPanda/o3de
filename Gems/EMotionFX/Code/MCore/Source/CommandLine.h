@@ -29,7 +29,7 @@ namespace MCore
      * any given parameter in the command line. A parameter here is for example "xres" or "yres". Each parameter
      * can have a value associated with it.
      */
-    class MCORE_API CommandLine
+    class CommandLine
     {
         MCORE_MEMORYOBJECTCATEGORY(CommandLine, MCORE_DEFAULT_ALIGNMENT, MCORE_MEMCATEGORY_COMMANDLINE)
 
@@ -44,7 +44,7 @@ namespace MCore
          * The extended constructor.
          * @param commandLine The command line to parse. This automatically calls the SetCommandLine function.
          */
-        explicit CommandLine(const AZStd::string& commandLine);
+        MCORE_API explicit CommandLine(const AZStd::string& commandLine);
 
         /**
          * Get the value for a parameter with a specified name.
@@ -55,8 +55,8 @@ namespace MCore
          * @param outResult The resulting value for the parameter. This is NOT allowed to be nullptr.
          * @result The value for the parameter with the specified name.
          */
-        void GetValue(const char* paramName, const char* defaultValue, AZStd::string* outResult) const;
-        void GetValue(const char* paramName, const char* defaultValue, AZStd::string& outResult) const;
+        MCORE_API void GetValue(const char* paramName, const char* defaultValue, AZStd::string* outResult) const;
+        MCORE_API void GetValue(const char* paramName, const char* defaultValue, AZStd::string& outResult) const;
 
         /**
          * Get the value for a parameter with a specified name, as an integer value.
@@ -67,7 +67,7 @@ namespace MCore
          * @param defaultValue The default value to return in case there is no such parameter with the given name, or if its value has not been specified.
          * @result The value for the parameter with the specified name.
          */
-        int32 GetValueAsInt(const char* paramName, int32 defaultValue) const;
+        MCORE_API int32 GetValueAsInt(const char* paramName, int32 defaultValue) const;
 
         /**
          * Get the value for a parameter with a specified name, as a floating point value.
@@ -78,7 +78,7 @@ namespace MCore
          * @param defaultValue The default value to return in case there is no such parameter with the given name, or if its value has not been specified.
          * @result The value for the parameter with the specified name.
          */
-        float GetValueAsFloat(const char* paramName, float defaultValue) const;
+        MCORE_API float GetValueAsFloat(const char* paramName, float defaultValue) const;
 
         /**
          * Get the value for a parameter with a specified name, as a boolean.
@@ -99,7 +99,7 @@ namespace MCore
          * @param defaultValue The default value to return in case there is no such parameter with the given name, or if its value has not been specified.
          * @result The value for the parameter with the specified name.
          */
-        bool GetValueAsBool(const char* paramName, bool defaultValue) const;
+        MCORE_API bool GetValueAsBool(const char* paramName, bool defaultValue) const;
 
         /**
          * Get the value for a parameter with a specified name, as a three component vector.
@@ -131,11 +131,11 @@ namespace MCore
          * @param command The command to retrieve the default value from (using the command syntax). Returns an empty string if the command syntax can't help.
          * @param outResult The string that will contain the resulting value. This is not allowed to be nullptr.
          */
-        void GetValue(const char* paramName, Command* command, AZStd::string* outResult) const;
-        void GetValue(const char* paramName, Command* command, AZStd::string& outResult) const;
-        const AZStd::string& GetValue(const char* paramName, Command* command) const;
+        MCORE_API void GetValue(const char* paramName, Command* command, AZStd::string* outResult) const;
+        MCORE_API void GetValue(const char* paramName, Command* command, AZStd::string& outResult) const;
+        MCORE_API const AZStd::string& GetValue(const char* paramName, Command* command) const;
 
-        AZ::Outcome<AZStd::string> GetValueIfExists(const char* paramName, Command* command) const;
+        MCORE_API AZ::Outcome<AZStd::string> GetValueIfExists(const char* paramName, Command* command) const;
 
         /**
          * Get the value for a parameter with a specified name, as an integer value.
@@ -146,7 +146,7 @@ namespace MCore
          * @param command The command to retrieve the default value from (using the command syntax). Returns MCORE_INVALIDINDEX32 if the command syntax can't help.
          * @result The value for the parameter with the specified name.
          */
-        int32 GetValueAsInt(const char* paramName, Command* command) const;
+        MCORE_API int32 GetValueAsInt(const char* paramName, Command* command) const;
 
         /**
          * Get the value for a parameter with a specified name, as a floating point value.
@@ -157,7 +157,7 @@ namespace MCore
          * @param command The command to retrieve the default value from (using the command syntax). Returns 0.0 if the command syntax can't help.
          * @result The value for the parameter with the specified name.
          */
-        float GetValueAsFloat(const char* paramName, Command* command) const;
+        MCORE_API float GetValueAsFloat(const char* paramName, Command* command) const;
 
         /**
          * Get the value for a parameter with a specified name, as a boolean.
@@ -178,7 +178,7 @@ namespace MCore
          * @param command The command to retrieve the default value from (using the command syntax). Returns false if the command syntax can't help.
          * @result The value for the parameter with the specified name.
          */
-        bool GetValueAsBool(const char* paramName, Command* command) const;
+        MCORE_API bool GetValueAsBool(const char* paramName, Command* command) const;
 
         /**
          * Get the value for a parameter with a specified name, as a three component vector.
@@ -207,21 +207,21 @@ namespace MCore
          * to the extended constructor or to the SetCommandLine function.
          * @result The number of parameters that have been detected.
          */
-        size_t GetNumParameters() const;
+        MCORE_API size_t GetNumParameters() const;
 
         /**
          * Get the name of a given parameter.
          * @param nr The parameter number, which must be in range of [0 .. GetNumParameters()-1].
          * @result The name of the parameter.
          */
-        const AZStd::string& GetParameterName(size_t nr) const;
+        MCORE_API const AZStd::string& GetParameterName(size_t nr) const;
 
         /**
          * Get the value for a given parameter.
          * @param nr The parameter number, which must be in range of [0 .. GetNumParameters()-1].
          * @return The value of the parameter, or "" (an empty string) when no value has been specified.
          */
-        const AZStd::string& GetParameterValue(size_t nr) const;
+        MCORE_API const AZStd::string& GetParameterValue(size_t nr) const;
 
         /**
          * Find the parameter index for a parameter with a specific name.
@@ -229,7 +229,7 @@ namespace MCore
          * @param paramName The name of the parameter to search for.
          * @result The index/number of the parameter, or MCORE_INVALIDINDEX32 when no parameter with the specific name has been found.
          */
-        size_t FindParameterIndex(const char* paramName) const;
+        MCORE_API size_t FindParameterIndex(const char* paramName) const;
 
         /**
          * Check whether a given parameter has a value specified or not.
@@ -238,15 +238,15 @@ namespace MCore
          * The parameter name is not case sensitive.
          * @param paramName The parameter name to check.
          */
-        bool CheckIfHasValue(const char* paramName) const;
+        MCORE_API bool CheckIfHasValue(const char* paramName) const;
 
         /**
          * Check if the command line contains any parameter with a specified name.
          * The parameter name is not case sensitive.
          * @param paramName The parameter name to check.
          */
-        bool CheckIfHasParameter(const char* paramName) const;
-        bool CheckIfHasParameter(const AZStd::string& paramName) const;
+        MCORE_API bool CheckIfHasParameter(const char* paramName) const;
+        MCORE_API bool CheckIfHasParameter(const AZStd::string& paramName) const;
 
         /**
          * Specify the command line string that needs to be parsed.
@@ -269,7 +269,7 @@ namespace MCore
          * A parameter, which is for example "-XRES 1024", but then split in a name and value.
          * In this case the name would be "XRES" and the value would be "1024".
          */
-        struct MCORE_API Parameter
+        struct Parameter
         {
             AZStd::string   m_name;              /**< The parameter name, for example "XRES". */
             AZStd::string   m_value;             /**< The parameter value, for example "1024". */

@@ -37,7 +37,7 @@ namespace EMotionFX
      * the parent mesh, so that you do not have to deal with the offsets returned by GetStartIndex() and
      * GetStartVertex().
      */
-    class EMFX_API SubMesh
+    class SubMesh
         : public MCore::RefCounted
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -54,7 +54,7 @@ namespace EMotionFX
          * @param numPolygons The number of polygons inside this submesh.
          * @param numBones The number of bones inside the submesh.
          */
-        static SubMesh* Create(Mesh* parentMesh, uint32 startVertex, uint32 startIndex, uint32 startPolygon, uint32 numVerts, uint32 numIndices, uint32 numPolygons, size_t numBones);
+        EMFX_API static SubMesh* Create(Mesh* parentMesh, uint32 startVertex, uint32 startIndex, uint32 startPolygon, uint32 numVerts, uint32 numIndices, uint32 numPolygons, size_t numBones);
 
         /**
          * Get the start index. This is the offset in the index array of the parent mesh where the index data for this
@@ -74,7 +74,7 @@ namespace EMotionFX
          * parent mesh. The number of vertices to follow equals the amount returned by GetNumVertices().
          * @result The offset in the vertex data arrays in the parent mesh, where the vertex data for this submesh starts.
          */
-        uint32 GetStartVertex() const;
+        EMFX_API uint32 GetStartVertex() const;
 
         /**
          * Get the start polygon.
@@ -90,7 +90,7 @@ namespace EMotionFX
          * Mesh where this submesh belongs to.
          * @result The pointer to the index data for this submesh.
          */
-        uint32* GetIndices() const;
+        EMFX_API uint32* GetIndices() const;
 
         /**
          * Get the pointer to the polygon vertex counts.
@@ -103,19 +103,19 @@ namespace EMotionFX
          * Return the number of vertices.
          * @result The number of vertices contained in the submesh.
          */
-        uint32 GetNumVertices() const;
+        EMFX_API uint32 GetNumVertices() const;
 
         /**
          * Return the number of indices.
          * @result The number of indices contained in the submesh.
          */
-        uint32 GetNumIndices() const;
+        EMFX_API uint32 GetNumIndices() const;
 
         /**
          * Return the number of polygons.
          * @result The number of polygons contained in the submesh.
          */
-        uint32 GetNumPolygons() const;
+        EMFX_API uint32 GetNumPolygons() const;
 
         /**
          * Return parent mesh.
@@ -172,7 +172,7 @@ namespace EMotionFX
          * @param index The bone number, which must be in range of [0..GetNumBones()-1].
          * @param nodeIndex The node index number that acts as bone on this submesh.
          */
-        void SetBone(size_t index, size_t nodeIndex);
+        EMFX_API void SetBone(size_t index, size_t nodeIndex);
 
         /**
          * Get the number of bones used by this submesh.

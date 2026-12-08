@@ -20,7 +20,7 @@ namespace MCore
      * A standard file as we normally think of. In other words, a file stored on the harddisk or a CD or any other comparable medium.
      * This is for binary files only. If you plan to read text files, please use the MCore::DiskTextFile class.
      */
-    class MCORE_API DiskFile
+    class DiskFile
         : public File
     {
         MCORE_MEMORYOBJECTCATEGORY(DiskFile, MCORE_DEFAULT_ALIGNMENT, MCORE_MEMCATEGORY_DISKFILE)

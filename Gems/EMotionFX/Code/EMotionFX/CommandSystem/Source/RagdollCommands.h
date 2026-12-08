@@ -33,7 +33,7 @@ namespace EMotionFX
     class CommandAddRagdollJoint;
     class CommandRemoveRagdollJoint;
 
-    class EMFX_API CommandRagdollHelpers
+    class CommandRagdollHelpers
     {
     public:
         static const Physics::RagdollNodeConfiguration* GetNodeConfig(const Actor* actor, const AZStd::string& jointName,
@@ -43,13 +43,13 @@ namespace EMotionFX
             Physics::RagdollConfiguration& ragdollConfig, const AZStd::optional<size_t>& index,
             AZStd::string& outResult);
 
-        static AZStd::unique_ptr<AzPhysics::JointConfiguration> CreateJointLimitByType(
+        EMFX_API static AZStd::unique_ptr<AzPhysics::JointConfiguration> CreateJointLimitByType(
             AzPhysics::JointType jointType, const Skeleton* skeleton, const Node* node);
 
-        static void AddJointsToRagdoll(AZ::u32 actorId, const AZStd::vector<AZStd::string>& jointNames,
+        EMFX_API static void AddJointsToRagdoll(AZ::u32 actorId, const AZStd::vector<AZStd::string>& jointNames,
             MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false, bool addDefaultCollider = true);
 
-        static void RemoveJointsFromRagdoll(AZ::u32 actorId, const AZStd::vector<AZStd::string>& jointNames,
+        EMFX_API static void RemoveJointsFromRagdoll(AZ::u32 actorId, const AZStd::vector<AZStd::string>& jointNames,
             MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
 
     private:
@@ -63,27 +63,27 @@ namespace EMotionFX
         friend class CommandRemoveRagdollJoint;
     };
 
-    class EMFX_API CommandAddRagdollJoint
+    class CommandAddRagdollJoint
         : public MCore::Command
         , public ParameterMixinActorId
         , public ParameterMixinJointName
     {
     public:
         AZ_RTTI(CommandAddRagdollJoint, "{70F21A7D-8EC9-4F7B-B0FE-E63205E1F3FF}", MCore::Command, ParameterMixinActorId, ParameterMixinJointName)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-        explicit CommandAddRagdollJoint(MCore::Command* orgCommand = nullptr);
-        CommandAddRagdollJoint(AZ::u32 actorId, const AZStd::string& jointName, MCore::Command* orgCommand = nullptr);
+        EMFX_API explicit CommandAddRagdollJoint(MCore::Command* orgCommand = nullptr);
+        EMFX_API CommandAddRagdollJoint(AZ::u32 actorId, const AZStd::string& jointName, MCore::Command* orgCommand = nullptr);
 
         void SetContents(const AZStd::string& newContents) { m_contents = newContents; }
         void SetJointIndex(size_t newIndex) { m_index = newIndex;}
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
         bool Execute(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         bool Undo(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
 
-        static const char* s_commandName;
+        EMFX_API static const char* s_commandName;
         static const char* s_contentsParameterName;
         static const char* s_indexParameterName;
         void InitSyntax() override;
@@ -101,7 +101,7 @@ namespace EMotionFX
         bool m_oldIsDirty;
     };
 
-    class EMFX_API CommandRemoveRagdollJoint
+    class CommandRemoveRagdollJoint
         : public MCore::Command
         , public ParameterMixinActorId
         , public ParameterMixinJointName
@@ -112,12 +112,12 @@ namespace EMotionFX
 
         explicit CommandRemoveRagdollJoint(MCore::Command* orgCommand = nullptr);
         CommandRemoveRagdollJoint(AZ::u32 actorId, const AZStd::string& jointName, MCore::Command* orgCommand = nullptr);
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
         bool Execute(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         bool Undo(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
 
-        static const char* s_commandName;
+        EMFX_API static const char* s_commandName;
         void InitSyntax() override;
         bool SetCommandParameters(const MCore::CommandLine& parameters) override;
 
@@ -132,18 +132,18 @@ namespace EMotionFX
         bool m_oldIsDirty;
     };
 
-    class EMFX_API CommandAdjustRagdollJoint
+    class CommandAdjustRagdollJoint
         : public MCore::Command
         , public ParameterMixinActorId
         , public ParameterMixinJointName
     {
     public:
         AZ_RTTI(CommandAdjustRagdollJoint, "{B2ADE3E1-3A6C-40F2-8D12-BF17F5B3FDB2}", MCore::Command, ParameterMixinActorId, ParameterMixinJointName);
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-        explicit CommandAdjustRagdollJoint(MCore::Command* orgCommand = nullptr);
-        CommandAdjustRagdollJoint(AZ::u32 actorId, const AZStd::string& jointName, AZStd::optional<AZStd::string> serializedJointLimits = AZStd::nullopt, MCore::Command* orgCommand = nullptr);
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API explicit CommandAdjustRagdollJoint(MCore::Command* orgCommand = nullptr);
+        EMFX_API CommandAdjustRagdollJoint(AZ::u32 actorId, const AZStd::string& jointName, AZStd::optional<AZStd::string> serializedJointLimits = AZStd::nullopt, MCore::Command* orgCommand = nullptr);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
         bool Execute(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         bool Undo(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
@@ -157,9 +157,9 @@ namespace EMotionFX
 
         MCore::Command* Create() override { return aznew CommandAdjustRagdollJoint(this); }
 
-        static AZ::Outcome<AZStd::string> SerializeJointLimits(const Physics::RagdollNodeConfiguration* ragdollNodeConfig);
+        EMFX_API static AZ::Outcome<AZStd::string> SerializeJointLimits(const Physics::RagdollNodeConfiguration* ragdollNodeConfig);
 
-        static const char* s_commandName;
+        EMFX_API static const char* s_commandName;
     private:
         AZStd::optional<AZStd::string> m_serializedJointLimits;
         AZStd::optional<AZStd::string> m_oldSerializedJointLimits;

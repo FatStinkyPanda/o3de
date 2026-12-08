@@ -55,16 +55,16 @@ namespace EMotionFX
      * The actor instance objects are used as characters in the game and can all be controlled individually, while they
      * still share the same data from the Actor class. The Actor contains information about the hierarchy/structure of the characters.
      */
-    class EMFX_API Actor
+    class Actor
     {
     public:
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
         AZ_RTTI(Actor, "{15F0DAD5-6077-45E8-A628-1DB8FAFFE1BE}")
 
         /**
          * An actor dependency, which can be used during multithread scheduling.
          */
-        struct EMFX_API Dependency
+        struct Dependency
         {
             Actor*      m_actor;        /**< The actor where the instance is dependent on. */
             AnimGraph*  m_animGraph;    /**< The anim graph we depend on. */
@@ -86,7 +86,7 @@ namespace EMotionFX
         };
 
         // per node mirror info
-        struct EMFX_API NodeMirrorInfo
+        struct NodeMirrorInfo
         {
             uint16  m_sourceNode;        // from which node to extract the motion
             uint8   m_axis;              // X=0, Y=1, Z=2
@@ -104,9 +104,9 @@ namespace EMotionFX
         /**
         * @param name The name of the actor.
         */
-        explicit Actor(const char* name);
+        EMFX_API explicit Actor(const char* name);
 
-        virtual ~Actor();
+        EMFX_API virtual ~Actor();
 
         /**
          * Get the unique identification number for the actor.
@@ -124,12 +124,12 @@ namespace EMotionFX
          * Add a node to this actor.
          * @param node The node to add.
          */
-        void AddNode(Node* node);
+        EMFX_API void AddNode(Node* node);
 
         /**
          * Add a node to this actor.
          */
-        Node* AddNode(size_t nodeIndex, const char* name, size_t parentIndex = InvalidIndex);
+        EMFX_API Node* AddNode(size_t nodeIndex, const char* name, size_t parentIndex = InvalidIndex);
 
         /**
          * Remove a given node.
@@ -147,14 +147,14 @@ namespace EMotionFX
          * Clones this actor.
          * @return A pointer to the duplicated clone.
          */
-        AZStd::unique_ptr<Actor> Clone() const;
+        EMFX_API AZStd::unique_ptr<Actor> Clone() const;
 
         /**
          * Scale all transform and mesh positional data.
          * This is a very slow operation and is used to convert between different unit systems (cm, meters, etc).
          * @param scaleFactor The scale factor to scale the current data by.
          */
-        void Scale(float scaleFactor);
+        EMFX_API void Scale(float scaleFactor);
 
         /**
          * Scale to a given unit type.
@@ -171,13 +171,13 @@ namespace EMotionFX
          * It picks the node with the most number of child nodes down the hierarchy below that node.
          * @result A pointer to the best suitable motion extraction node, or nullptr when no node could be found.
          */
-        Node* FindBestMotionExtractionNode() const;
+        EMFX_API Node* FindBestMotionExtractionNode() const;
 
         /**
          * Automatically find the best motion extraction node, using FindBestMotionExtractionNode and set it as current
          * motion extraction node.
          */
-        void AutoSetMotionExtractionNode();
+        EMFX_API void AutoSetMotionExtractionNode();
 
         /**
          * Generate an update path from a given node towards the root.
@@ -195,7 +195,7 @@ namespace EMotionFX
          * You can set the node to nullptr in case you want to disable motion extraction.
          * @param node The motion extraction node, or nullptr to disable it.
          */
-        void SetMotionExtractionNode(Node* node);
+        EMFX_API void SetMotionExtractionNode(Node* node);
 
         /**
          * Set the motion extraction node index.
@@ -204,13 +204,13 @@ namespace EMotionFX
          * You can set the node to MCORE_INVALIDINDEX32 in case you want to disable motion extraction.
          * @param nodeIndex The motion extraction node, or MCORE_INVALIDINDEX32 to disable it.
          */
-        void SetMotionExtractionNodeIndex(size_t nodeIndex);
+        EMFX_API void SetMotionExtractionNodeIndex(size_t nodeIndex);
 
         /**
          * Get the motion extraction node.
          * @result The motion extraction node, or nullptr when it has not been set.
          */
-        Node* GetMotionExtractionNode() const;
+        EMFX_API Node* GetMotionExtractionNode() const;
 
         /**
          * Get the motion extraction node index.
@@ -243,21 +243,21 @@ namespace EMotionFX
          * @param outBoneList The array of indices to nodes that will be filled with the nodes that are bones. When the outBoneList array
          *                    already contains items, the array will first be cleared, so all existing contents will be lost.
          */
-        void ExtractBoneList(size_t lodLevel, AZStd::vector<size_t>* outBoneList) const;
+        EMFX_API void ExtractBoneList(size_t lodLevel, AZStd::vector<size_t>* outBoneList) const;
 
         //------------------------------------------------
-        void SetPhysicsSetup(const AZStd::shared_ptr<PhysicsSetup>& physicsSetup);
-        const AZStd::shared_ptr<PhysicsSetup>& GetPhysicsSetup() const;
+        EMFX_API void SetPhysicsSetup(const AZStd::shared_ptr<PhysicsSetup>& physicsSetup);
+        EMFX_API const AZStd::shared_ptr<PhysicsSetup>& GetPhysicsSetup() const;
 
         //------------------------------------------------
-        void SetSimulatedObjectSetup(const AZStd::shared_ptr<SimulatedObjectSetup>& setup);
-        const AZStd::shared_ptr<SimulatedObjectSetup>& GetSimulatedObjectSetup() const;
+        EMFX_API void SetSimulatedObjectSetup(const AZStd::shared_ptr<SimulatedObjectSetup>& setup);
+        EMFX_API const AZStd::shared_ptr<SimulatedObjectSetup>& GetSimulatedObjectSetup() const;
 
         /**
          * Add a LOD level.
          * @param[in] copyFromLastLevelLOD True in case the new LOD level should contain the same meshes as the last LOD level. In case of false the meshes and everything won't be copied over.
          */
-        void AddLODLevel(bool copyFromLastLODLevel = true);
+        EMFX_API void AddLODLevel(bool copyFromLastLODLevel = true);
 
         /**
          * Copy data from a given LOD level to another one.
@@ -275,7 +275,7 @@ namespace EMotionFX
          * This function will not copy any meshes, deformer, morph targets or materials but just insert an empty LOD level.
          * @param[in] insertAt The position to insert the new LOD level.
          */
-        void InsertLODLevel(size_t insertAt);
+        EMFX_API void InsertLODLevel(size_t insertAt);
 
         /**
          * Set the number of LOD levels.
@@ -287,7 +287,7 @@ namespace EMotionFX
          * Get the number of LOD levels inside this actor.
          * @result The number of LOD levels. This value is at least 1, since the full detail LOD is always there.
          */
-        size_t GetNumLODLevels() const;
+        EMFX_API size_t GetNumLODLevels() const;
 
         //--------------------------------------------------------------------------
 
@@ -296,7 +296,7 @@ namespace EMotionFX
          * This means all memory will be released and pointers to the meshes will not be valid anymore.
          * Also all mesh deformer stacks will be removed.
          */
-        void RemoveAllNodeMeshes();
+        EMFX_API void RemoveAllNodeMeshes();
 
         /**
          * Calculates the total number of vertices and indices of all node meshes for the given LOD.
@@ -305,7 +305,7 @@ namespace EMotionFX
          * @param outNumVertices The integer to write the number of vertices in.
          * @param outNumIndices The integer to write the number of indices in.
          */
-        void CalcMeshTotals(size_t lodLevel, uint32* outNumPolygons, uint32* outNumVertices, uint32* outNumIndices) const;
+        EMFX_API void CalcMeshTotals(size_t lodLevel, uint32* outNumPolygons, uint32* outNumVertices, uint32* outNumIndices) const;
 
         /**
          * Calculates the total number of vertices and indices of all STATIC node meshes for the given LOD.
@@ -389,19 +389,19 @@ namespace EMotionFX
          * Set the name of the actor.
          * @param name The name of the actor.
          */
-        void SetName(const char* name);
+        EMFX_API void SetName(const char* name);
 
         /**
          * Get the name of the actor.
          * @result The name of the actor.
          */
-        const char* GetName() const;
+        EMFX_API const char* GetName() const;
 
         /**
          * Get the name of the actor as a Core string object.
          * @result The string containing the name of the actor.
          */
-        const AZStd::string& GetNameString() const;
+        EMFX_API const AZStd::string& GetNameString() const;
 
         /**
          * Set the filename of the actor.
@@ -413,13 +413,13 @@ namespace EMotionFX
          * Get the filename of the actor.
          * @result The filename of the actor.
          */
-        const char* GetFileName() const;
+        EMFX_API const char* GetFileName() const;
 
         /**
          * Returns the filename of the actor, as a AZStd::string object.
          * @result The filename of the actor.
          */
-        const AZStd::string& GetFileNameString() const;
+        EMFX_API const AZStd::string& GetFileNameString() const;
 
         /**
          * Add a dependency to the actor.
@@ -472,19 +472,19 @@ namespace EMotionFX
          * @param lodLevel The LOD level, which must be in range of [0..GetNumLODLevels()-1].
          * @param setup The  morph setup for this LOD.
          */
-        void SetMorphSetup(size_t lodLevel, MorphSetup* setup);
+        EMFX_API void SetMorphSetup(size_t lodLevel, MorphSetup* setup);
 
         /**
          * Get the number of node groups inside this actor object.
          * @result The number of node groups.
          */
-        size_t GetNumNodeGroups() const;
+        EMFX_API size_t GetNumNodeGroups() const;
 
         /**
          * Get a pointer to a given node group.
          * @param index The node group index, which must be in range of [0..GetNumNodeGroups()-1].
          */
-        NodeGroup* GetNodeGroup(size_t index) const;
+        EMFX_API NodeGroup* GetNodeGroup(size_t index) const;
 
         /**
          * Add a node group.
@@ -547,7 +547,7 @@ namespace EMotionFX
          * Allocate data for the node motion mirror info.
          * This resizes the array of node motion infos and initializes it on default values.
          */
-        void AllocateNodeMirrorInfos();
+        EMFX_API void AllocateNodeMirrorInfos();
 
         /**
          * Remove memory for the motion node source array.
@@ -584,7 +584,7 @@ namespace EMotionFX
          * @param subStringA The first substring, which could be something like "Left" or "Bip01 " or " L ".
          * @param subStringB The second substring, which could be something like "Right" or "Bip01 R" or " R ".
          */
-        void MatchNodeMotionSources(const char* subStringA, const char* subStringB);
+        EMFX_API void MatchNodeMotionSources(const char* subStringA, const char* subStringB);
 
         /**
          * Map two nodes to eachother for motion mirroring.
@@ -610,7 +610,7 @@ namespace EMotionFX
          * @param firstPass Basically just set this to true always, which is also its default.
          * @result The node index for the node that matches best, or MCORE_INVALIDINDEX16 (please note the 16 and NOT 32) when no good match has been found.
          */
-        uint16 FindBestMatchForNode(const char* nodeName, const char* subStringA, const char* subStringB, bool firstPass = true) const;
+        EMFX_API uint16 FindBestMatchForNode(const char* nodeName, const char* subStringA, const char* subStringB, bool firstPass = true) const;
 
         void MatchNodeMotionSourcesGeometrical();
         uint16 FindBestMirrorMatchForNode(uint16 nodeIndex, Pose& pose) const;
@@ -620,17 +620,17 @@ namespace EMotionFX
          * when the user changed something like adding a new node group. When the user saves the actor, the indicator is usually set to false.
          * @param dirty The dirty flag.
          */
-        void SetDirtyFlag(bool dirty);
+        EMFX_API void SetDirtyFlag(bool dirty);
 
         /**
          * Get the dirty flag which indicates whether the user has made changes to the actor or not. This indicator is set to true
          * when the user changed something like adding a new node group. When the user saves the actor, the indicator is usually set to false.
          * @return The dirty flag.
          */
-        bool GetDirtyFlag() const;
+        EMFX_API bool GetDirtyFlag() const;
 
         void SetIsUsedForVisualization(bool flag);
-        bool GetIsUsedForVisualization() const;
+        EMFX_API bool GetIsUsedForVisualization() const;
 
         /**
          * Recursively find the parent bone that is enabled in a given LOD, starting from a given node.
@@ -651,9 +651,9 @@ namespace EMotionFX
         void MakeGeomLODsCompatibleWithSkeletalLODs();
 
         void ReinitializeMeshDeformers();
-        void PostCreateInit(bool makeGeomLodsCompatibleWithSkeletalLODs = true, bool convertUnitType = true);
+        EMFX_API void PostCreateInit(bool makeGeomLodsCompatibleWithSkeletalLODs = true, bool convertUnitType = true);
 
-        void AutoDetectMirrorAxes();
+        EMFX_API void AutoDetectMirrorAxes();
         const AZStd::vector<NodeMirrorInfo>& GetNodeMirrorInfos() const;
         AZStd::vector<NodeMirrorInfo>& GetNodeMirrorInfos();
         void SetNodeMirrorInfos(const AZStd::vector<NodeMirrorInfo>& mirrorInfos);
@@ -671,7 +671,7 @@ namespace EMotionFX
         MCORE_INLINE const Transform& GetInverseBindPoseTransform(size_t nodeIndex) const                         { return m_invBindPoseTransforms[nodeIndex]; }
 
         void ReleaseTransformData();
-        void ResizeTransformData();
+        EMFX_API void ResizeTransformData();
         void CopyTransformsFrom(const Actor* other);
 
         const AZ::Aabb& GetStaticAabb() const;
@@ -684,7 +684,7 @@ namespace EMotionFX
         void SetThreadIndex(uint32 index)                   { m_threadIndex = index; }
         uint32 GetThreadIndex() const                       { return m_threadIndex; }
 
-        Mesh* GetMesh(size_t lodLevel, size_t nodeIndex) const;
+        EMFX_API Mesh* GetMesh(size_t lodLevel, size_t nodeIndex) const;
         MeshDeformerStack* GetMeshDeformerStack(size_t lodLevel, size_t nodeIndex) const;
 
         /** Finds the mesh points for which the specified node is the node with the highest influence.
@@ -698,21 +698,21 @@ namespace EMotionFX
         MCORE_INLINE Skeleton* GetSkeleton() const          { return m_skeleton; }
         MCORE_INLINE size_t GetNumNodes() const             { return m_skeleton->GetNumNodes(); }
 
-        void SetMesh(size_t lodLevel, size_t nodeIndex, Mesh* mesh);
-        void SetMeshDeformerStack(size_t lodLevel, size_t nodeIndex, MeshDeformerStack* stack);
+        EMFX_API void SetMesh(size_t lodLevel, size_t nodeIndex, Mesh* mesh);
+        EMFX_API void SetMeshDeformerStack(size_t lodLevel, size_t nodeIndex, MeshDeformerStack* stack);
 
         bool CheckIfHasMorphDeformer(size_t lodLevel, size_t nodeIndex) const;
         bool CheckIfHasSkinningDeformer(size_t lodLevel, size_t nodeIndex) const;
 
         void RemoveNodeMeshForLOD(size_t lodLevel, size_t nodeIndex, bool destroyMesh = true);
 
-        void SetNumNodes(size_t numNodes);
+        EMFX_API void SetNumNodes(size_t numNodes);
 
-        void SetUnitType(MCore::Distance::EUnitType unitType);
+        EMFX_API void SetUnitType(MCore::Distance::EUnitType unitType);
         MCore::Distance::EUnitType GetUnitType() const;
 
-        void SetFileUnitType(MCore::Distance::EUnitType unitType);
-        MCore::Distance::EUnitType GetFileUnitType() const;
+        EMFX_API void SetFileUnitType(MCore::Distance::EUnitType unitType);
+        EMFX_API MCore::Distance::EUnitType GetFileUnitType() const;
 
         EAxis FindBestMatchingMotionExtractionAxis() const;
 
@@ -721,7 +721,7 @@ namespace EMotionFX
         void SetRetargetRootNodeIndex(size_t nodeIndex);
         void SetRetargetRootNode(Node* node);
 
-        void AutoSetupSkeletalLODsBasedOnSkinningData(const AZStd::vector<AZStd::string>& alwaysIncludeJoints);
+        EMFX_API void AutoSetupSkeletalLODsBasedOnSkinningData(const AZStd::vector<AZStd::string>& alwaysIncludeJoints);
         void PrintSkeletonLODs();
 
         // Optimize a server version of the actor. The optimized skeleton will only have critical joints, hit detection collider joints and all their ancestor joints.
@@ -763,7 +763,7 @@ namespace EMotionFX
         Node* FindJointByMeshName(const AZStd::string_view meshName) const;
 
         // data per node, per lod
-        struct EMFX_API NodeLODInfo
+        struct NodeLODInfo
         {
             Mesh*                   m_mesh;
             MeshDeformerStack*      m_stack;
@@ -798,17 +798,8 @@ namespace EMotionFX
         };
 
         // a lod level
-        struct EMFX_API LODLevel
+        struct LODLevel
         {
-            // NodeLODInfo is move-only, so a LODLevel cannot be copied. Stated explicitly so that exporting the
-            // class (EMFX_API in shared builds) does not try to generate the copy operations.
-            LODLevel() = default;
-            LODLevel(const LODLevel&) = delete;
-            LODLevel& operator=(const LODLevel&) = delete;
-            LODLevel(LODLevel&&) = default;
-            LODLevel& operator=(LODLevel&&) = default;
-            ~LODLevel() = default;
-
             AZStd::vector<NodeLODInfo> m_nodeInfos;
         };
 

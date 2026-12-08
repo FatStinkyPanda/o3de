@@ -25,7 +25,7 @@ namespace EMotionFX
     /**
     * GroupParameter inherits from Parameter and is the type that allows to nest parameters.
     */
-    class EMFX_API GroupParameter
+    class GroupParameter
         : public Parameter
     {
     public:
@@ -59,7 +59,7 @@ namespace EMotionFX
         * without counting the groups.
         * @result The number of value parameters.
         */
-        size_t GetNumValueParameters() const;
+        EMFX_API size_t GetNumValueParameters() const;
 
         /**
         * Get a pointer to the given parameter.
@@ -73,35 +73,35 @@ namespace EMotionFX
         * parameters, those are returned as well.
         * @result The value parameters contained in this group, recursively.
         */
-        ParameterVector RecursivelyGetChildParameters() const;
+        EMFX_API ParameterVector RecursivelyGetChildParameters() const;
 
         /**
         * Get all the group parameters contained in this group, recursively. This means that if a group is contained in
         * another group within this group, it is returned as well.
         * @result The group parameters contained in this group, recursively.
         */
-        GroupParameterVector RecursivelyGetChildGroupParameters() const;
+        EMFX_API GroupParameterVector RecursivelyGetChildGroupParameters() const;
 
         /**
         * Get all the value parameters contained in this group, recursively. This means that if a group contains more value
         * parameters, those are returned as well.
         * @result The value parameters contained in this group, recursively.
         */
-        ValueParameterVector RecursivelyGetChildValueParameters() const;
+        EMFX_API ValueParameterVector RecursivelyGetChildValueParameters() const;
 
         /**
         * Get all the parameters contained directly by this group. This means that if this group contains a group which contains
         * more parameters, those are not returned (but the group is).
         * @result The parameters contained directly by this group.
         */
-        const ParameterVector& GetChildParameters() const;
+        EMFX_API const ParameterVector& GetChildParameters() const;
 
         /**
         * Get all the value parameters contained directly by this group. This means that if this group contains a group which contains
         * more value parameters, those are not returned.
         * @result The value parameters contained directly by this group.
         */
-        ValueParameterVector GetChildValueParameters() const;
+        EMFX_API ValueParameterVector GetChildValueParameters() const;
         
         /**
         * Find parameter by name.

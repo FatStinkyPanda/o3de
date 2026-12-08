@@ -20,7 +20,7 @@ namespace EMotionFX
      * Implementations from https://www.youtube.com/watch?v=UNoX65PRehA
      * Reference: http://andreasaristidou.com/publications/papers/FABRIK.pdf
      */
-    class EMFX_API BlendTreeFabrikNode
+    class BlendTreeFabrikNode
         : public AnimGraphNode
     {
     public:
@@ -49,7 +49,7 @@ namespace EMotionFX
             PORTID_OUTPUT_POSE      = 0
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE

@@ -25,7 +25,7 @@ namespace EMotionFX
     class Skeleton;
     class MotionLinkData;
 
-    class EMFX_API Pose
+    class Pose
     {
         MCORE_MEMORYOBJECTCATEGORY(Pose, EMFX_DEFAULT_ALIGNMENT, EMFX_MEMCATEGORY_POSE);
 
@@ -36,46 +36,46 @@ namespace EMotionFX
             FLAG_MODELTRANSFORMREADY    = 1 << 1
         };
 
-        Pose();
-        Pose(const Pose& other);
-        ~Pose();
+        EMFX_API Pose();
+        EMFX_API Pose(const Pose& other);
+        EMFX_API ~Pose();
 
-        void Clear(bool clearMem = true);
-        void ClearFlags(uint8 newFlags = 0);
+        EMFX_API void Clear(bool clearMem = true);
+        EMFX_API void ClearFlags(uint8 newFlags = 0);
 
-        void InitFromPose(const Pose* sourcePose);
-        void InitFromBindPose(const ActorInstance* actorInstance);
-        void InitFromBindPose(const Actor* actor);
+        EMFX_API void InitFromPose(const Pose* sourcePose);
+        EMFX_API void InitFromBindPose(const ActorInstance* actorInstance);
+        EMFX_API void InitFromBindPose(const Actor* actor);
 
-        void LinkToActorInstance(const ActorInstance* actorInstance, uint8 initialFlags = 0);
-        void LinkToActor(const Actor* actor, uint8 initialFlags = 0, bool clearAllFlags = true);
-        void SetNumTransforms(size_t numTransforms);
+        EMFX_API void LinkToActorInstance(const ActorInstance* actorInstance, uint8 initialFlags = 0);
+        EMFX_API void LinkToActor(const Actor* actor, uint8 initialFlags = 0, bool clearAllFlags = true);
+        EMFX_API void SetNumTransforms(size_t numTransforms);
 
-        void ApplyMorphWeightsToActorInstance();
-        void ZeroMorphWeights();
+        EMFX_API void ApplyMorphWeightsToActorInstance();
+        EMFX_API void ZeroMorphWeights();
 
-        void UpdateAllLocalSpaceTranforms();
-        void UpdateAllModelSpaceTranforms();
-        void ForceUpdateFullLocalSpacePose();
-        void ForceUpdateFullModelSpacePose();
+        EMFX_API void UpdateAllLocalSpaceTranforms();
+        EMFX_API void UpdateAllModelSpaceTranforms();
+        EMFX_API void ForceUpdateFullLocalSpacePose();
+        EMFX_API void ForceUpdateFullModelSpacePose();
 
-        const Transform& GetLocalSpaceTransform(size_t nodeIndex) const;
-        const Transform& GetModelSpaceTransform(size_t nodeIndex) const;
-        Transform GetWorldSpaceTransform(size_t nodeIndex) const;
+        EMFX_API const Transform& GetLocalSpaceTransform(size_t nodeIndex) const;
+        EMFX_API const Transform& GetModelSpaceTransform(size_t nodeIndex) const;
+        EMFX_API Transform GetWorldSpaceTransform(size_t nodeIndex) const;
 
-        void GetLocalSpaceTransform(size_t nodeIndex, Transform* outResult) const;
-        void GetModelSpaceTransform(size_t nodeIndex, Transform* outResult) const;
-        void GetWorldSpaceTransform(size_t nodeIndex, Transform* outResult) const;
+        EMFX_API void GetLocalSpaceTransform(size_t nodeIndex, Transform* outResult) const;
+        EMFX_API void GetModelSpaceTransform(size_t nodeIndex, Transform* outResult) const;
+        EMFX_API void GetWorldSpaceTransform(size_t nodeIndex, Transform* outResult) const;
 
-        void SetLocalSpaceTransform(size_t nodeIndex, const Transform& newTransform, bool invalidateModelSpaceTransforms = true);
-        void SetModelSpaceTransform(size_t nodeIndex, const Transform& newTransform, bool invalidateChildModelSpaceTransforms = true);
-        void SetWorldSpaceTransform(size_t nodeIndex, const Transform& newTransform, bool invalidateChildModelSpaceTransforms = true);
+        EMFX_API void SetLocalSpaceTransform(size_t nodeIndex, const Transform& newTransform, bool invalidateModelSpaceTransforms = true);
+        EMFX_API void SetModelSpaceTransform(size_t nodeIndex, const Transform& newTransform, bool invalidateChildModelSpaceTransforms = true);
+        EMFX_API void SetWorldSpaceTransform(size_t nodeIndex, const Transform& newTransform, bool invalidateChildModelSpaceTransforms = true);
 
-        void UpdateModelSpaceTransform(size_t nodeIndex) const;
-        void UpdateLocalSpaceTransform(size_t nodeIndex) const;
+        EMFX_API void UpdateModelSpaceTransform(size_t nodeIndex) const;
+        EMFX_API void UpdateLocalSpaceTransform(size_t nodeIndex) const;
 
-        void CompensateForMotionExtraction(EMotionExtractionFlags motionExtractionFlags = (EMotionExtractionFlags)0);
-        void CompensateForMotionExtractionDirect(EMotionExtractionFlags motionExtractionFlags = (EMotionExtractionFlags)0);
+        EMFX_API void CompensateForMotionExtraction(EMotionExtractionFlags motionExtractionFlags = (EMotionExtractionFlags)0);
+        EMFX_API void CompensateForMotionExtractionDirect(EMotionExtractionFlags motionExtractionFlags = (EMotionExtractionFlags)0);
 
         /**
          * Use this method when you need to transform the mesh data like vertex positions into world space.
@@ -86,13 +86,13 @@ namespace EMotionFX
          * @param The LOD level, which must be in range of 0..m_actor->GetNumLODLevels().
          * @param nodeIndex The index of the node. If this node happens to have no mesh the regular current world space transform is returned.
          */
-        Transform GetMeshNodeWorldSpaceTransform(size_t lodLevel, size_t nodeIndex) const;
+        EMFX_API Transform GetMeshNodeWorldSpaceTransform(size_t lodLevel, size_t nodeIndex) const;
 
-        void InvalidateAllLocalSpaceTransforms();
+        EMFX_API void InvalidateAllLocalSpaceTransforms();
         void InvalidateAllModelSpaceTransforms();
         void InvalidateAllLocalAndModelSpaceTransforms();
 
-        Transform CalcTrajectoryTransform() const;
+        EMFX_API Transform CalcTrajectoryTransform() const;
 
         MCORE_INLINE const Transform* GetLocalSpaceTransforms() const                               { return m_localSpaceTransforms.data(); }
         MCORE_INLINE const Transform* GetModelSpaceTransforms() const                               { return m_modelSpaceTransforms.data(); }
@@ -113,7 +113,7 @@ namespace EMotionFX
         MCORE_INLINE void SetMorphWeight(size_t index, float weight)                                { m_morphWeights[index] = weight; }
         MCORE_INLINE float GetMorphWeight(size_t index) const                                       { return m_morphWeights[index]; }
         MCORE_INLINE size_t GetNumMorphWeights() const                                              { return m_morphWeights.size(); }
-        void ResizeNumMorphs(size_t numMorphTargets);
+        EMFX_API void ResizeNumMorphs(size_t numMorphTargets);
 
         /**
          * Blend this pose into a specified destination pose.
@@ -121,14 +121,14 @@ namespace EMotionFX
          * @param weight The weight value to use.
          * @param instance The motion instance settings to use.
          */
-        void Blend(const Pose* destPose, float weight, const MotionInstance* instance);
+        EMFX_API void Blend(const Pose* destPose, float weight, const MotionInstance* instance);
 
         /**
          * Blend the transforms for all enabled nodes in the actor instance.
          * @param destPose The destination pose to blend into.
          * @param weight The weight value to use, which must be in range of [0..1], where 1.0 is the dest pose.
          */
-        void Blend(const Pose* destPose, float weight);
+        EMFX_API void Blend(const Pose* destPose, float weight);
 
         /**
          * Additively blend the transforms for all enabled nodes in the actor instance.
@@ -136,7 +136,7 @@ namespace EMotionFX
          * @param destPose The destination pose to blend into, additively, so displacing the current pose.
          * @param weight The weight value to use, which must be in range of [0..1], where 1.0 is the dest pose.
          */
-        void BlendAdditiveUsingBindPose(const Pose* destPose, float weight);
+        EMFX_API void BlendAdditiveUsingBindPose(const Pose* destPose, float weight);
 
         /**
          * Blend this pose into a specified destination pose.
@@ -145,36 +145,36 @@ namespace EMotionFX
          * @param instance The motion instance settings to use.
          * @param outPose the output pose, in which we will write the result.
          */
-        void Blend(const Pose* destPose, float weight, const MotionInstance* instance, Pose* outPose);
+        EMFX_API void Blend(const Pose* destPose, float weight, const MotionInstance* instance, Pose* outPose);
 
-        Pose& PreMultiply(const Pose& other);
-        Pose& Multiply(const Pose& other);
-        Pose& MultiplyInverse(const Pose& other);
+        EMFX_API Pose& PreMultiply(const Pose& other);
+        EMFX_API Pose& Multiply(const Pose& other);
+        EMFX_API Pose& MultiplyInverse(const Pose& other);
 
-        void Zero();
-        void NormalizeQuaternions();
-        void Sum(const Pose* other, float weight);
+        EMFX_API void Zero();
+        EMFX_API void NormalizeQuaternions();
+        EMFX_API void Sum(const Pose* other, float weight);
 
-        Pose& MakeRelativeTo(const Pose& other);
-        Pose& MakeAdditive(const Pose& refPose);
-        Pose& ApplyAdditive(const Pose& additivePose);
-        Pose& ApplyAdditive(const Pose& additivePose, float weight);
+        EMFX_API Pose& MakeRelativeTo(const Pose& other);
+        EMFX_API Pose& MakeAdditive(const Pose& refPose);
+        EMFX_API Pose& ApplyAdditive(const Pose& additivePose);
+        EMFX_API Pose& ApplyAdditive(const Pose& additivePose, float weight);
 
         void Mirror(const MotionLinkData* motionLinkData);
 
-        Pose& operator=(const Pose& other);
+        EMFX_API Pose& operator=(const Pose& other);
 
         MCORE_INLINE uint8 GetFlags(size_t nodeIndex) const         { return m_flags[nodeIndex]; }
         MCORE_INLINE void SetFlags(size_t nodeIndex, uint8 flags)   { m_flags[nodeIndex] = flags; }
 
-        bool HasPoseData(const AZ::TypeId& typeId) const;
-        PoseData* GetPoseDataByType(const AZ::TypeId& typeId) const;
+        EMFX_API bool HasPoseData(const AZ::TypeId& typeId) const;
+        EMFX_API PoseData* GetPoseDataByType(const AZ::TypeId& typeId) const;
         template <class T>
         T* GetPoseData() const                   { return azdynamic_cast<T*>(GetPoseDataByType(azrtti_typeid<T>())); }
 
-        void AddPoseData(PoseData* poseData);
-        void ClearPoseDatas();
-        const AZStd::unordered_map<AZ::TypeId, AZStd::unique_ptr<PoseData> >& GetPoseDatas() const;
+        EMFX_API void AddPoseData(PoseData* poseData);
+        EMFX_API void ClearPoseDatas();
+        EMFX_API const AZStd::unordered_map<AZ::TypeId, AZStd::unique_ptr<PoseData> >& GetPoseDatas() const;
 
         /**
          * Guaranteed retrieval of a fully prepared and ready to use pose data of the given type.
@@ -184,7 +184,7 @@ namespace EMotionFX
          * @param[in] linkToActorInstance The actor instance to link to the pose data.
          * @result Valid pointer to the pose data of the given type.
          */
-        PoseData* GetAndPreparePoseData(const AZ::TypeId& typeId, const ActorInstance* linkToActorInstance);
+        EMFX_API PoseData* GetAndPreparePoseData(const AZ::TypeId& typeId, const ActorInstance* linkToActorInstance);
         template <class T>
         T* GetAndPreparePoseData(const ActorInstance* linkToActorInstance) { return azdynamic_cast<T*>(GetAndPreparePoseData(azrtti_typeid<T>(), linkToActorInstance)); }
 
@@ -194,7 +194,7 @@ namespace EMotionFX
          * @param[in] color The color the skeletal pose should be in.
          * @param[in] drawPoseDatas Draw the pose data debug visualizations (e.g. joint velocities) along with the actual skeletal pose. [Default = false]
          */
-        void DebugDraw(AzFramework::DebugDisplayRequests& debugDisplay, const AZ::Color& color, bool drawPoseDatas = false) const;
+        EMFX_API void DebugDraw(AzFramework::DebugDisplayRequests& debugDisplay, const AZ::Color& color, bool drawPoseDatas = false) const;
 
     private:
         mutable AZStd::vector<Transform>  m_localSpaceTransforms;

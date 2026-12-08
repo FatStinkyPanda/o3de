@@ -22,14 +22,14 @@ namespace EMotionFX
     /**
      * A connection between two nodes.
      */
-    class EMFX_API BlendTreeConnection
+    class BlendTreeConnection
     {
     public:
         AZ_RTTI(BlendTreeConnection, "{B48FFEDB-87FB-4085-AE54-0302AC49373A}");
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-        BlendTreeConnection();
-        BlendTreeConnection(AnimGraphNode* sourceNode, uint16 sourcePort, uint16 targetPort);
+        EMFX_API BlendTreeConnection();
+        EMFX_API BlendTreeConnection(AnimGraphNode* sourceNode, uint16 sourcePort, uint16 targetPort);
         virtual ~BlendTreeConnection();
 
         void Reinit();

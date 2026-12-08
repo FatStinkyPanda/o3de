@@ -46,7 +46,7 @@ namespace EMotionFX
     };
 
     //! Provides support for undoing and redoing modifications to joint limit configurations, and recording them in the Action History.
-    class EMFX_API CommandAdjustJointLimit
+    class CommandAdjustJointLimit
         : public MCore::Command
         , public ParameterMixinActorIdJointName
         , public ParameterMixinSerializedContents
@@ -58,10 +58,10 @@ namespace EMotionFX
             MCore::Command,
             ParameterMixinActorIdJointName,
             ParameterMixinSerializedContents);
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-        explicit CommandAdjustJointLimit(MCore::Command* orgCommand = nullptr);
-        CommandAdjustJointLimit(AZ::u32 actorId, const AZStd::string& jointName, MCore::Command* orgCommand = nullptr);
+        EMFX_API explicit CommandAdjustJointLimit(MCore::Command* orgCommand = nullptr);
+        EMFX_API CommandAdjustJointLimit(AZ::u32 actorId, const AZStd::string& jointName, MCore::Command* orgCommand = nullptr);
 
         static void Reflect(AZ::ReflectContext* context);
 
@@ -73,8 +73,8 @@ namespace EMotionFX
         const char* GetDescription() const override { return "Adjust properties of the given joint limit"; }
         MCore::Command* Create() override { return aznew CommandAdjustJointLimit(this); }
 
-        void SetJointConfiguration(const AzPhysics::JointConfiguration* jointConfiguration);
-        void SetOldJointConfiguration(const AzPhysics::JointConfiguration* jointConfiguration);
+        EMFX_API void SetJointConfiguration(const AzPhysics::JointConfiguration* jointConfiguration);
+        EMFX_API void SetOldJointConfiguration(const AzPhysics::JointConfiguration* jointConfiguration);
         
         static constexpr const char* const CommandName = "AdjustJointLimit";
 

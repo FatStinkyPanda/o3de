@@ -19,12 +19,12 @@ namespace EMotionFX
     class AnimGraphInstance;
 
 
-    class EMFX_API BlendTreePoseSubtractNode
+    class BlendTreePoseSubtractNode
         : public AnimGraphNode
     {
     public:        
         AZ_RTTI(BlendTreePoseSubtractNode, "{2CB9593E-BBE4-48DD-A5AF-6E6659CA7FB9}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum
         {
@@ -40,7 +40,7 @@ namespace EMotionFX
             PORTID_OUTPUT_POSE  = 0
         };
 
-        BlendTreePoseSubtractNode();
+        EMFX_API BlendTreePoseSubtractNode();
         ~BlendTreePoseSubtractNode();
 
         bool InitAfterLoading(AnimGraph* animGraph) override;

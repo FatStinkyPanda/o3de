@@ -29,7 +29,7 @@ namespace EMotionFX
      * It is important that you do not use the nodes that are disabled. For example if a given node is disabled and you try to get its transformation, then this transformation
      * might contain incorrect or even uninitialized data.
      */
-    class EMFX_API NodeGroup
+    class NodeGroup
     {
     public:
         AZ_CLASS_ALLOCATOR_DECL
@@ -54,7 +54,7 @@ namespace EMotionFX
          * Get the name of the group, in form of a AZStd::string object.
          * @result The name as a reference to a AZStd::string object.
          */
-        const AZStd::string& GetNameString() const;
+        EMFX_API const AZStd::string& GetNameString() const;
 
         /**
          * Set the number of nodes that remain inside this group.
@@ -67,7 +67,7 @@ namespace EMotionFX
          * Get the number of nodes that remain inside this group.
          * @result The number of nodes inside this group.
          */
-        size_t GetNumNodes() const;
+        EMFX_API size_t GetNumNodes() const;
 
         /**
          * Set the value of a given node.
@@ -82,7 +82,7 @@ namespace EMotionFX
          * @param index The node number inside this group, which must be in range of [0..GetNumNodes()-1].
          * @result The node number, which points inside the Actor object. Use Actor::GetNode( returnValue ) to get access to the node information.
          */
-        uint16 GetNode(size_t index) const;
+        EMFX_API uint16 GetNode(size_t index) const;
 
         /**
          * Enable all nodes that remain inside this group, for a given actor instance.

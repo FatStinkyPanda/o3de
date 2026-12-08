@@ -25,14 +25,14 @@ namespace EMotionFX
 {
     class Pose;
 
-    class EMFX_API UniformMotionData
+    class UniformMotionData
         : public MotionData
     {
     public:
         AZ_CLASS_ALLOCATOR(UniformMotionData, MotionAllocator)
         AZ_RTTI(UniformMotionData, "{822B1269-FF6F-4406-A3A5-E1E39C289941}", MotionData)
 
-        struct EMFX_API InitSettings
+        struct InitSettings
         {
             size_t m_numJoints = 0;
             size_t m_numMorphs = 0;
@@ -42,40 +42,40 @@ namespace EMotionFX
         };
 
         UniformMotionData() = default;
-        ~UniformMotionData() override;
+        EMFX_API ~UniformMotionData() override;
 
-        void InitFromNonUniformData(const NonUniformMotionData* motionData, bool keepSameSampleRate=true, float newSampleRate=30.0f, bool updateDuration=false) override;
-        bool Read(MCore::Stream* stream, const ReadSettings& readSettings) override;
-        bool Save(MCore::Stream* stream, const SaveSettings& saveSettings) const override;
-        size_t CalcStreamSaveSizeInBytes(const SaveSettings& saveSettings) const override;
-        AZ::u32 GetStreamSaveVersion() const override;
+        EMFX_API void InitFromNonUniformData(const NonUniformMotionData* motionData, bool keepSameSampleRate=true, float newSampleRate=30.0f, bool updateDuration=false) override;
+        EMFX_API bool Read(MCore::Stream* stream, const ReadSettings& readSettings) override;
+        EMFX_API bool Save(MCore::Stream* stream, const SaveSettings& saveSettings) const override;
+        EMFX_API size_t CalcStreamSaveSizeInBytes(const SaveSettings& saveSettings) const override;
+        EMFX_API AZ::u32 GetStreamSaveVersion() const override;
         bool GetSupportsOptimizeSettings() const override { return false; }
-        const char* GetSceneSettingsName() const override;
+        EMFX_API const char* GetSceneSettingsName() const override;
 
         // Overloaded.
-        Transform SampleJointTransform(const MotionDataSampleSettings& settings, size_t jointSkeletonIndex) const override;
-        void SamplePose(const MotionDataSampleSettings& settings, Pose* outputPose) const override;
-        float SampleMorph(float sampleTime, size_t morphDataIndex) const override;
-        float SampleFloat(float sampleTime, size_t floatDataIndex) const override;
-        Transform SampleJointTransform(float sampleTime, size_t jointDataIndex) const override;
-        AZ::Vector3 SampleJointPosition(float sampleTime, size_t jointDataIndex) const override;
-        AZ::Quaternion SampleJointRotation(float sampleTime, size_t jointDataIndex) const override;
+        EMFX_API Transform SampleJointTransform(const MotionDataSampleSettings& settings, size_t jointSkeletonIndex) const override;
+        EMFX_API void SamplePose(const MotionDataSampleSettings& settings, Pose* outputPose) const override;
+        EMFX_API float SampleMorph(float sampleTime, size_t morphDataIndex) const override;
+        EMFX_API float SampleFloat(float sampleTime, size_t floatDataIndex) const override;
+        EMFX_API Transform SampleJointTransform(float sampleTime, size_t jointDataIndex) const override;
+        EMFX_API AZ::Vector3 SampleJointPosition(float sampleTime, size_t jointDataIndex) const override;
+        EMFX_API AZ::Quaternion SampleJointRotation(float sampleTime, size_t jointDataIndex) const override;
 
         // Initialize, allocate and clear.
-        void Init(const InitSettings& settings);
+        EMFX_API void Init(const InitSettings& settings);
         void AllocateJointPositionSamples(size_t jointDataIndex);
         void AllocateJointRotationSamples(size_t jointDataIndex);
         void AllocateMorphSamples(size_t morphDataIndex);
         void AllocateFloatSamples(size_t floatDataIndex);
 
-        void ClearAllJointTransformSamples() override;
-        void ClearAllMorphSamples() override;
-        void ClearAllFloatSamples() override;
-        void ClearJointPositionSamples(size_t jointDataIndex) override;
-        void ClearJointRotationSamples(size_t jointDataIndex) override;
-        void ClearJointTransformSamples(size_t jointDataIndex) override;
-        void ClearMorphSamples(size_t morphDataIndex) override;
-        void ClearFloatSamples(size_t floatDataIndex) override;
+        EMFX_API void ClearAllJointTransformSamples() override;
+        EMFX_API void ClearAllMorphSamples() override;
+        EMFX_API void ClearAllFloatSamples() override;
+        EMFX_API void ClearJointPositionSamples(size_t jointDataIndex) override;
+        EMFX_API void ClearJointRotationSamples(size_t jointDataIndex) override;
+        EMFX_API void ClearJointTransformSamples(size_t jointDataIndex) override;
+        EMFX_API void ClearMorphSamples(size_t morphDataIndex) override;
+        EMFX_API void ClearFloatSamples(size_t floatDataIndex) override;
 
         // Get data.
         Vector3Key GetJointPositionSample(size_t jointDataIndex, size_t sampleIndex) const;
@@ -83,11 +83,11 @@ namespace EMotionFX
         FloatKey GetMorphSample(size_t morphDataIndex, size_t sampleIndex) const;
         FloatKey GetFloatSample(size_t floatDataIndex, size_t sampleIndex) const;
 
-        bool IsJointPositionAnimated(size_t jointDataIndex) const override;
-        bool IsJointRotationAnimated(size_t jointDataIndex) const override;
-        bool IsJointAnimated(size_t jointDataIndex) const override;
-        bool IsMorphAnimated(size_t morphDataIndex) const override;
-        bool IsFloatAnimated(size_t floatDataIndex) const override;
+        EMFX_API bool IsJointPositionAnimated(size_t jointDataIndex) const override;
+        EMFX_API bool IsJointRotationAnimated(size_t jointDataIndex) const override;
+        EMFX_API bool IsJointAnimated(size_t jointDataIndex) const override;
+        EMFX_API bool IsMorphAnimated(size_t morphDataIndex) const override;
+        EMFX_API bool IsFloatAnimated(size_t floatDataIndex) const override;
 
         void SetJointPositionSample(size_t jointDataIndex, size_t sampleIndex, const AZ::Vector3& position);
         void SetJointRotationSample(size_t jointDataIndex, size_t sampleIndex, const AZ::Quaternion& rotation);
@@ -98,21 +98,21 @@ namespace EMotionFX
 
 #ifndef EMFX_SCALE_DISABLED
         void AllocateJointScaleSamples(size_t jointDataIndex);
-        void ClearJointScaleSamples(size_t jointDataIndex) override;
+        EMFX_API void ClearJointScaleSamples(size_t jointDataIndex) override;
         Vector3Key GetJointScaleSample(size_t jointDataIndex, size_t sampleIndex) const;
-        bool IsJointScaleAnimated(size_t jointDataIndex) const override;
+        EMFX_API bool IsJointScaleAnimated(size_t jointDataIndex) const override;
         void SetJointScaleSample(size_t jointDataIndex, size_t sampleIndex, const AZ::Vector3& scale);
         void SetJointScaleSamples(size_t jointDataIndex, const AZStd::vector<AZ::Vector3>& scales);
-        AZ::Vector3 SampleJointScale(float sampleTime, size_t jointDataIndex) const override;
+        EMFX_API AZ::Vector3 SampleJointScale(float sampleTime, size_t jointDataIndex) const override;
 #endif
 
         size_t GetNumSamples() const;
         float GetSampleSpacing() const;
-        void SetSampleRate(float sampleRate) override;
-        void UpdateDuration() override;
+        EMFX_API void SetSampleRate(float sampleRate) override;
+        EMFX_API void UpdateDuration() override;
 
     private:
-        struct EMFX_API JointData
+        struct JointData
         {
             AZStd::vector<AZ::Vector3> m_positions;
             AZStd::vector<MCore::Compressed16BitQuaternion> m_rotations;
@@ -121,23 +121,23 @@ namespace EMotionFX
 #endif
         };
 
-        struct EMFX_API FloatData
+        struct FloatData
         {
             AZStd::vector<float> m_values;
         };
 
-        MotionData* CreateNew() const override;
-        void ResizeSampleData(size_t numJoints, size_t numMorphs, size_t numFloats) override;
-        void ClearAllData() override;
-        void AddJointSampleData(size_t jointDataIndex) override;
-        void AddMorphSampleData(size_t morphDataIndex) override;
-        void AddFloatSampleData(size_t floatDataIndex) override;
-        void RemoveJointSampleData(size_t jointDataIndex) override;
-        void RemoveMorphSampleData(size_t morphDataIndex) override;
-        void RemoveFloatSampleData(size_t floatDataIndex) override;
+        EMFX_API MotionData* CreateNew() const override;
+        EMFX_API void ResizeSampleData(size_t numJoints, size_t numMorphs, size_t numFloats) override;
+        EMFX_API void ClearAllData() override;
+        EMFX_API void AddJointSampleData(size_t jointDataIndex) override;
+        EMFX_API void AddMorphSampleData(size_t morphDataIndex) override;
+        EMFX_API void AddFloatSampleData(size_t floatDataIndex) override;
+        EMFX_API void RemoveJointSampleData(size_t jointDataIndex) override;
+        EMFX_API void RemoveMorphSampleData(size_t morphDataIndex) override;
+        EMFX_API void RemoveFloatSampleData(size_t floatDataIndex) override;
 
     private:
-        void ScaleData(float scaleFactor) override;
+        EMFX_API void ScaleData(float scaleFactor) override;
         void UpdateSampleSpacing();
 
         AZStd::vector<JointData> m_jointData;

@@ -21,7 +21,7 @@ namespace MCore
     * don't really care about the quality of the sequence.
     * This is similar to the SimpleLcgRandom class in AZ with a few modification.
     */
-    class MCORE_API LcgRandom
+    class LcgRandom
     {
     public:
 
@@ -47,7 +47,7 @@ namespace MCore
      * A random number generation class.
      * This class can generate both random numbers and vectors using several different algorithms.
      */
-    class MCORE_API Random
+    class Random
     {
     public:
         /**
@@ -238,7 +238,7 @@ namespace MCore
      * When not using Random::RandF() you can get areas where there are more points as in other areas, so no even distribution. This can lead to variance in estimates using random values.
      * HaltonSequences converge much faster, so result in a more accurate estimate.
      */
-    class MCORE_API HaltonSequence
+    class HaltonSequence
     {
     public:
         /**

@@ -36,15 +36,15 @@ namespace EMotionFX
         /**
          * Represents a shared motion set asset in-memory, and is registered with the AZ::Data::AssetDatabase.
          */
-        class EMFX_API MotionSetAsset
+        class MotionSetAsset
             : public EMotionFXAsset
             , public AZ::Data::AssetBus::MultiHandler
         {
         public:
             AZ_RTTI(MotionSetAsset, "{1DA936A0-F766-4B2F-B89C-9F4C8E1310F9}", EMotionFXAsset)
-            AZ_CLASS_ALLOCATOR_DECL
+            AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-            MotionSetAsset(AZ::Data::AssetId id = AZ::Data::AssetId());
+            EMFX_API MotionSetAsset(AZ::Data::AssetId id = AZ::Data::AssetId());
             ~MotionSetAsset() override;
 
             // AZ::Data::AssetBus::MultiHandler
@@ -52,7 +52,7 @@ namespace EMotionFX
 
             static void NotifyMotionSetModified(const AZ::Data::Asset<MotionSetAsset>& asset);
 
-            void SetData(EMotionFX::MotionSet* motionSet);
+            EMFX_API void SetData(EMotionFX::MotionSet* motionSet);
 
             AZStd::unique_ptr<EMotionFX::MotionSet>     m_emfxMotionSet;            ///< EMotionFX motion set
             AZStd::vector<AZ::Data::Asset<MotionAsset>> m_motionAssets;             ///< Handles to all contained motions
@@ -62,23 +62,23 @@ namespace EMotionFX
         /**
          * Handler responsible for creating, loading, and initializing shared motion set assets.
          */
-        class EMFX_API MotionSetAssetHandler : public EMotionFXAssetHandler<MotionSetAsset>
+        class MotionSetAssetHandler : public EMotionFXAssetHandler<MotionSetAsset>
         {
         public:
-            AZ_CLASS_ALLOCATOR_DECL
+            AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-            bool OnInitAsset(const AZ::Data::Asset<AZ::Data::AssetData>& asset) override;
-            AZ::Data::AssetType GetAssetType() const override;
-            void GetAssetTypeExtensions(AZStd::vector<AZStd::string>& extensions) override;
-            const char* GetAssetTypeDisplayName() const override;
-            const char* GetBrowserIcon() const override;
+            EMFX_API bool OnInitAsset(const AZ::Data::Asset<AZ::Data::AssetData>& asset) override;
+            EMFX_API AZ::Data::AssetType GetAssetType() const override;
+            EMFX_API void GetAssetTypeExtensions(AZStd::vector<AZStd::string>& extensions) override;
+            EMFX_API const char* GetAssetTypeDisplayName() const override;
+            EMFX_API const char* GetBrowserIcon() const override;
         };
 
-        class EMFX_API MotionSetAssetBuilderHandler : public MotionSetAssetHandler
+        class MotionSetAssetBuilderHandler : public MotionSetAssetHandler
         {
         public:
-            void InitAsset(const AZ::Data::Asset<AZ::Data::AssetData>& asset, bool loadStageSucceeded, bool isReload) override;
-            AZ::Data::AssetHandler::LoadResult LoadAssetData(
+            EMFX_API void InitAsset(const AZ::Data::Asset<AZ::Data::AssetData>& asset, bool loadStageSucceeded, bool isReload) override;
+            EMFX_API AZ::Data::AssetHandler::LoadResult LoadAssetData(
                 const AZ::Data::Asset<AZ::Data::AssetData>& asset,
                 AZStd::shared_ptr<AZ::Data::AssetDataStream> stream,
                 const AZ::Data::AssetFilterCB& assetLoadFilterCB) override;

@@ -26,7 +26,7 @@ namespace MCore
      * into another endian conversion. This is useful when loading files from disk, which are stored in another endian
      * than the platform you are running your code on.
      */
-    class MCORE_API Endian
+    class Endian
     {
     public:
         /**

@@ -37,7 +37,7 @@ namespace EMotionFX
      * playback information. This playback information allows us to play the same animation data at different actors
      * all with unique play positions and speeds, etc.
      */
-    class EMFX_API MotionInstance
+    class MotionInstance
         : public MCore::RefCounted
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -46,7 +46,7 @@ namespace EMotionFX
         friend class MotionInstancePool;
 
     public:
-        struct EMFX_API PlayStateIn
+        struct PlayStateIn
         {
             float m_currentTime = 0.0f;
             float m_duration = 0.0f;
@@ -60,7 +60,7 @@ namespace EMotionFX
             bool m_isPaused = false;
         };
 
-        struct EMFX_API PlayStateOut
+        struct PlayStateOut
         {
             float m_currentTime = 0.0f;
             float m_timeDiffToEnd = 0.0f;
@@ -69,14 +69,14 @@ namespace EMotionFX
             bool m_hasLooped = false;
         };
 
-        static MotionInstance* Create(Motion* motion, ActorInstance* actorInstance);
-        static MotionInstance* Create(void* memLocation, Motion* motion, ActorInstance* actorInstance);
+        EMFX_API static MotionInstance* Create(Motion* motion, ActorInstance* actorInstance);
+        EMFX_API static MotionInstance* Create(void* memLocation, Motion* motion, ActorInstance* actorInstance);
 
         /**
          * Update the motion info.
          * @param timePassed The time passed, in seconds.
          */
-        void Update(float timePassed);
+        EMFX_API void Update(float timePassed);
 
         /**
          * Update based on an old and new time value.
@@ -86,7 +86,7 @@ namespace EMotionFX
          * @param newTime The new current motion time.
          * @param outEventBuffer The output event buffer. This can be nullptr if you want to skip triggering events.
          */
-        void UpdateByTimeValues(float oldTime, float newTime, AnimGraphEventBuffer* outEventBuffer);
+        EMFX_API void UpdateByTimeValues(float oldTime, float newTime, AnimGraphEventBuffer* outEventBuffer);
 
         void ProcessEvents(float oldTime, float newTime);
 
@@ -133,7 +133,7 @@ namespace EMotionFX
          * Returns the current time in the playback of the motion.
          * @result The current time, in seconds.
          */
-        float GetCurrentTime() const;
+        EMFX_API float GetCurrentTime() const;
 
         /**
          * Get the maximum time of this motion.
@@ -145,7 +145,7 @@ namespace EMotionFX
          * Get the duration of the motion, which is the difference between the clip start and end time.
          * @result The playback duration of this motion instance, in seconds.
          */
-        float GetDuration() const;
+        EMFX_API float GetDuration() const;
 
         /**
          * Return the play speed factor (1.0 is normal, 0.5 is half speed, etc.).
@@ -157,15 +157,15 @@ namespace EMotionFX
          * Returns motion it is using.
          * @result The original motion it's using.
          */
-        Motion* GetMotion() const;
-        void SetMotion(Motion* motion);
+        EMFX_API Motion* GetMotion() const;
+        EMFX_API void SetMotion(Motion* motion);
 
         /**
          * Set the current time in the animation (automatic wrapping/looping performed when out of range).
          * Normalized in this case means from 0.0 to 1.0. The maximum time of this animation is then 1.0.
          * @param normalizedTimeValue The new normalized time value, in seconds.
          */
-        void SetCurrentTimeNormalized(float normalizedTimeValue);
+        EMFX_API void SetCurrentTimeNormalized(float normalizedTimeValue);
 
         /**
          * Returns the current time in the playback of the motion. Normalized in this
@@ -179,15 +179,15 @@ namespace EMotionFX
          * @param time The current time in the animation, in seconds.
          * @param resetLastTime When set to true, the last frame time will be set equal to the new current time as well.
          */
-        void SetCurrentTime(float time, bool resetLastTime = true);
+        EMFX_API void SetCurrentTime(float time, bool resetLastTime = true);
 
-        void SetLastCurrentTime(float timeInSeconds);
+        EMFX_API void SetLastCurrentTime(float timeInSeconds);
 
         /**
          * Get the current time of the previous update.
          * @result The time value, in seconds, of the current playback time, in the previous update.
          */
-        float GetLastCurrentTime() const;
+        EMFX_API float GetLastCurrentTime() const;
 
         /**
          * Set the current play speed (1.0 is normal, 0.5 is half speed, etc.).
@@ -195,19 +195,19 @@ namespace EMotionFX
          * If you want to play backward, use the SetPlayMode( PLAYMODE_BACKWARD ), or use the PlayBackInfo::m_playMode value.
          * @param speed The current play speed (1.0 is normal, 0.5 is half speed, etc.).
          */
-        void SetPlaySpeed(float speed);
+        EMFX_API void SetPlaySpeed(float speed);
 
         /**
          * Set the play mode, which defines the direction the motion is playing (forward or backward).
          * @param mode The playback mode to use.
          */
-        void SetPlayMode(EPlayMode mode);
+        EMFX_API void SetPlayMode(EPlayMode mode);
 
         /**
          * Get the play mode, which defines the deireciton the motion is playing (foward or backward).
          * @result The playback mode.
          */
-        EPlayMode GetPlayMode() const;
+        EMFX_API EPlayMode GetPlayMode() const;
 
         /**
          * Updates the current play time value.
@@ -238,14 +238,14 @@ namespace EMotionFX
         EMotionBlendMode GetBlendMode() const;
 
         bool GetIsInPlace() const;
-        void SetIsInPlace(bool inPlace);
+        EMFX_API void SetIsInPlace(bool inPlace);
 
         /**
          * Returns the current weight of the layer.
          * This weight is in range of [0..1], where 0 means no influence and 1 means full influence.
          * @result The current weight value.
          */
-        float GetWeight() const;
+        EMFX_API float GetWeight() const;
 
         /**
          * Returns the target weight. This is the weight we are blending towards.
@@ -301,7 +301,7 @@ namespace EMotionFX
          * When mirroring is enabled the motion mirror plane normal is used to determine how to mirror the motion. This can be set with SetMirrorPlaneNormal().
          * @param enabled Set to true if you want to enable motion mirroring, or false when you want to disable it.
          */
-        void SetMirrorMotion(bool enabled);
+        EMFX_API void SetMirrorMotion(bool enabled);
 
         /**
          * On default motion mirroring is disabled, so set to false.
@@ -312,19 +312,19 @@ namespace EMotionFX
          * the memory savings and art time savings.
          * @result Returns true when motion mirroring is enabled, or false when it is disabled. On default it is disabled.
          */
-        bool GetMirrorMotion() const;
+        EMFX_API bool GetMirrorMotion() const;
 
         /**
          * Rewinds the motion instance. It sets the current time to 0 seconds.
          */
-        void Rewind();
+        EMFX_API void Rewind();
 
         /**
          * Check if this motion instance has ended or not.
          * This will only happen when the play mode is PLAYMODE_ONCE, because a looping motion will of course never end.
          * @result Returns true when the motion has reached the end of the animation, otherwise false is returned.
          */
-        bool GetHasEnded() const;
+        EMFX_API bool GetHasEnded() const;
 
         /**
          * Set the motion to mix mode or not.
@@ -355,23 +355,23 @@ namespace EMotionFX
          * A blend could be the smooth fade in after starting the motion, or a smooth fade out when stopping the animation.
          * @result Returns true when the motion is currently in a blend process, otherwise false is returned.
          */
-        bool GetIsBlending() const;
+        EMFX_API bool GetIsBlending() const;
 
         /**
          * Pause the motion instance.
          */
-        void Pause();
+        EMFX_API void Pause();
 
         /**
          * Unpause the motion instance.
          */
-        void UnPause();
+        EMFX_API void UnPause();
 
         /**
          * Set the pause mode.
          * @param pauseEnabled When true, the motion will be set to pause, else it will be unpaused.
          */
-        void SetPause(bool pauseEnabled);
+        EMFX_API void SetPause(bool pauseEnabled);
 
         /**
          * Check if the motion currently is paused or not.
@@ -384,7 +384,7 @@ namespace EMotionFX
          * If you want to loop it forever, set the value to EMFX_LOOPFOREVER (which is defined in Actor.h).
          * @param numLoops The number of loops the motion should play, or EMFX_LOOPFOREVER in case it should play forever.
          */
-        void SetMaxLoops(AZ::u32 numLoops);
+        EMFX_API void SetMaxLoops(AZ::u32 numLoops);
 
         /**
          * Get the number of loops the motion will play.
@@ -400,13 +400,13 @@ namespace EMotionFX
          * playback mode object has been updated.
          * @result Returns true when the motion has looped, otherwise false is returned.
          */
-        bool GetHasLooped() const;
+        EMFX_API bool GetHasLooped() const;
 
         /**
          * Set the new number of times the motion has been played. Changing this value will misrepresent the exact number.
          * @param numCurrentLoops The number of times the motion has been played.
          */
-        void SetNumCurrentLoops(AZ::u32 numCurrentLoops);
+        EMFX_API void SetNumCurrentLoops(AZ::u32 numCurrentLoops);
 
         void SetNumLastLoops(AZ::u32 numCurrentLoops);
         AZ::u32 GetNumLastLoops() const;
@@ -415,7 +415,7 @@ namespace EMotionFX
          * Get the number of times the motion currently has been played.
          * @result The number of times the motion has been completely played.
          */
-        AZ::u32 GetNumCurrentLoops() const;
+        EMFX_API AZ::u32 GetNumCurrentLoops() const;
 
         /**
          * Check if the motion will play forever or not.
@@ -427,7 +427,7 @@ namespace EMotionFX
          * Get the actor instance we are playing this motion instance on.
          * @result A pointer to the actor where this motion instance is playing on.
          */
-        ActorInstance* GetActorInstance() const;
+        EMFX_API ActorInstance* GetActorInstance() const;
 
         /**
          * Get the priority level of the motion instance.
@@ -471,7 +471,7 @@ namespace EMotionFX
          * @param enable Set to true when you want to enable motion extraction.
          * @see GetMotionExtractionEnabled
          */
-        void SetMotionExtractionEnabled(bool enable);
+        EMFX_API void SetMotionExtractionEnabled(bool enable);
 
         /**
          * Check if this motion instance is allowed to overwrite (and thus delete) other motion instances/layers.
@@ -512,26 +512,26 @@ namespace EMotionFX
          * This will first modify the fade-out time and then fade to a zero weight.
          * @param fadeOutTime The time it takes, in seconds, to fade out the motion.
          */
-        void Stop(float fadeOutTime);
+        EMFX_API void Stop(float fadeOutTime);
 
         /**
          * Stop the motion, using the currently set fade-out time.
          * This will blend the weight into zero.
          */
-        void Stop();
+        EMFX_API void Stop();
 
         /**
          * Check if motion retargeting on this motion instance is enabled or not.
          * @result Returns true when motion retargeting is enabled on this motion instance. Otherwise false is returned.
          */
-        bool GetRetargetingEnabled() const;
+        EMFX_API bool GetRetargetingEnabled() const;
 
         /**
          * Enable or disable motion retargeting on this motion instance.
          * Retargeting takes a bit more speed, but it is a very small performance difference.
          * @param enabled Set to true when you wish to enable motion retargeting, otherwise set to false (false is the default).
          */
-        void SetRetargetingEnabled(bool enabled);
+        EMFX_API void SetRetargetingEnabled(bool enabled);
 
         /**
          * Check if the motion instance is active or not. On default the motion instance will be active.
@@ -557,7 +557,7 @@ namespace EMotionFX
          * has been reached. Instead of fading out the motion, it will remain in its last frame.
          * @result Returns true when the motion is frozen in its last frame.
          */
-        bool GetIsFrozen() const;
+        EMFX_API bool GetIsFrozen() const;
 
         /**
          * Set if we are frozen in the last frame or not.
@@ -633,7 +633,7 @@ namespace EMotionFX
          * at the last frame, keeping the character dead on the ground.
          * @param enabled Set to true when you want to enable the freeze at last frame option, otherwise set to false.
          */
-        void SetFreezeAtLastFrame(bool enabled);
+        EMFX_API void SetFreezeAtLastFrame(bool enabled);
 
         /**
          * Get the total time this motion has been playing already.
@@ -823,12 +823,12 @@ namespace EMotionFX
         void SetFreezeAtTime(float timeInSeconds);
 
         void CalcRelativeTransform(Node* rootNode, float curTime, float oldTime, Transform* outTransform) const;
-        bool ExtractMotion(Transform& outTrajectoryDelta);
+        EMFX_API bool ExtractMotion(Transform& outTrajectoryDelta);
         void CalcGlobalTransform(const AZStd::vector<size_t>& hierarchyPath, float timeValue, Transform* outTransform) const;
         void ResetTimes();
 
         AZ_DEPRECATED(void CalcNewTimeAfterUpdate(float timePassed, float* outNewTime) const, "MotionInstance::CalcNewTimeAfterUpdate has been deprecated, please use MotionInstance::CalcPlayStateAfterUpdate(timeDelta).m_currentTime instead.");
-        PlayStateOut CalcPlayStateAfterUpdate(float timePassed) const;
+        EMFX_API PlayStateOut CalcPlayStateAfterUpdate(float timePassed) const;
 
         PlayStateIn ConstructInputPlayState() const;
         void SetPlayState(const PlayStateIn& inState, const PlayStateOut& outState, bool triggerEvents);

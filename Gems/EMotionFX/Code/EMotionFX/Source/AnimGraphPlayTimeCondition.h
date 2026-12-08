@@ -17,12 +17,12 @@ namespace EMotionFX
     // forward declarations
     class AnimGraphInstance;
 
-    class EMFX_API AnimGraphPlayTimeCondition
+    class AnimGraphPlayTimeCondition
         : public AnimGraphTransitionCondition
     {
     public:
         AZ_RTTI(AnimGraphPlayTimeCondition, "{5368D058-9552-4282-A273-AA9344E65D2E}", AnimGraphTransitionCondition)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum Mode : AZ::u8
         {
@@ -31,9 +31,9 @@ namespace EMotionFX
             MODE_HASLESSTHAN    = 2
         };
 
-        AnimGraphPlayTimeCondition();
-        AnimGraphPlayTimeCondition(AnimGraph* animGraph);
-        ~AnimGraphPlayTimeCondition();
+        EMFX_API AnimGraphPlayTimeCondition();
+        EMFX_API AnimGraphPlayTimeCondition(AnimGraph* animGraph);
+        EMFX_API ~AnimGraphPlayTimeCondition();
 
         void Reinit() override;
         bool InitAfterLoading(AnimGraph* animGraph) override;
@@ -44,15 +44,15 @@ namespace EMotionFX
 
         bool TestCondition(AnimGraphInstance* animGraphInstance) const override;
 
-        void SetNodeId(AnimGraphNodeId nodeId);
+        EMFX_API void SetNodeId(AnimGraphNodeId nodeId);
         AnimGraphNodeId GetNodeId() const;
         AnimGraphNode* GetNode() const;
         void OnRemoveNode(AnimGraph* animGraph, AnimGraphNode* nodeToRemove) override;
 
-        void SetPlayTime(float playTime);
+        EMFX_API void SetPlayTime(float playTime);
         float GetPlayTime() const;
 
-        void SetMode(Mode mode);
+        EMFX_API void SetMode(Mode mode);
         Mode GetMode() const;
         const char* GetModeString() const;
 

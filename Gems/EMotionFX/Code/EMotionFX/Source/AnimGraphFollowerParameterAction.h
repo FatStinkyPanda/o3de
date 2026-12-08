@@ -20,7 +20,7 @@ namespace EMotionFX
     /**
      * AnimGraphFollowerParameterAction is a specific type of trigger action that send a parameter (change) event to the follower graph.
      */
-    class EMFX_API AnimGraphFollowerParameterAction
+    class AnimGraphFollowerParameterAction
         : public AnimGraphTriggerAction
         , private AZ::Data::AssetBus::MultiHandler
     {

@@ -19,12 +19,12 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API BlendTreeRangeRemapperNode
+    class BlendTreeRangeRemapperNode
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(BlendTreeRangeRemapperNode, "{D60E6686-ECBF-4B8F-A5A5-1164EE66C248}", AnimGraphNode);
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         //
         enum
@@ -39,7 +39,7 @@ namespace EMotionFX
             PORTID_OUTPUT_RESULT    = 1
         };
 
-        BlendTreeRangeRemapperNode();
+        EMFX_API BlendTreeRangeRemapperNode();
         ~BlendTreeRangeRemapperNode();
 
         bool InitAfterLoading(AnimGraph* animGraph) override;
@@ -50,10 +50,10 @@ namespace EMotionFX
         const char* GetPaletteName() const override;
         AnimGraphObject::ECategory GetPaletteCategory() const override;
 
-        void SetInputMin(float value);
-        void SetInputMax(float value);
-        void SetOutputMin(float value);
-        void SetOutputMax(float value);
+        EMFX_API void SetInputMin(float value);
+        EMFX_API void SetInputMax(float value);
+        EMFX_API void SetOutputMin(float value);
+        EMFX_API void SetOutputMax(float value);
 
         static void Reflect(AZ::ReflectContext* context);
 

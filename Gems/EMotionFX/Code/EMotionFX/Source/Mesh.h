@@ -53,7 +53,7 @@ namespace EMotionFX
      * @see FindVertexData.
      * @see FindOriginalVertexData.
      */
-    class EMFX_API Mesh final
+    class Mesh final
         : public MCore::RefCounted
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -85,7 +85,7 @@ namespace EMotionFX
         /**
          * Default constructor.
          */
-        static Mesh* Create();
+        EMFX_API static Mesh* Create();
 
         /**
          * Constructor which allocates mesh data.
@@ -96,7 +96,7 @@ namespace EMotionFX
          * @param numOrgVerts The number of original vertices.
          * @param isCollisionMesh Set to true if this mesh is a collision mesh.
          */
-        static Mesh* Create(uint32 numVerts, uint32 numIndices, uint32 numPolygons, uint32 numOrgVerts, bool isCollisionMesh);
+        EMFX_API static Mesh* Create(uint32 numVerts, uint32 numIndices, uint32 numPolygons, uint32 numOrgVerts, bool isCollisionMesh);
 
         static Mesh* CreateFromModelLod(const AZ::Data::Asset<AZ::RPI::ModelLodAsset>& sourceModelLod, const AZStd::unordered_map<AZ::u16, AZ::u16>& skinToSkeletonIndexMap);
 
@@ -276,21 +276,21 @@ namespace EMotionFX
          * @param layerNr The layer number to get the attributes from. Must be below the value returned by GetNumSharedVertexAttributeLayers().
          * @result A pointer to the array of shared vertex attributes. You can typecast this pointer if you know the type of the vertex attributes.
          */
-        VertexAttributeLayer* GetSharedVertexAttributeLayer(size_t layerNr);
+        EMFX_API VertexAttributeLayer* GetSharedVertexAttributeLayer(size_t layerNr);
 
         /**
          * Adds a new layer of shared vertex attributes.
          * The data will automatically be deleted from memory on destruction of the mesh.
          * @param layer The layer to add. The array must contain GetNumOrgVertices() elements.
          */
-        void AddSharedVertexAttributeLayer(VertexAttributeLayer* layer);
+        EMFX_API void AddSharedVertexAttributeLayer(VertexAttributeLayer* layer);
 
         /**
          * Get the number of shared vertex attributes.
          * This value is the same for all shared vertices.
          * @result The number of shared vertex attributes for every vertex.
          */
-        size_t GetNumSharedVertexAttributeLayers() const;
+        EMFX_API size_t GetNumSharedVertexAttributeLayers() const;
 
         /**
          * Find and return the shared vertex attribute layer of a given type.
@@ -315,7 +315,7 @@ namespace EMotionFX
          *                  want the second layer of the given type, etc.
          * @result A pointer to the vertex attribute layer, or nullptr when none could be found.
          */
-        VertexAttributeLayer* FindSharedVertexAttributeLayer(uint32 layerTypeID, size_t occurence = 0) const;
+        EMFX_API VertexAttributeLayer* FindSharedVertexAttributeLayer(uint32 layerTypeID, size_t occurence = 0) const;
 
         /**
          * Removes all shared vertex attributes for all shared vertices.
@@ -335,7 +335,7 @@ namespace EMotionFX
          * This value is the same for all vertices.
          * @result The number of vertex attributes for every vertex.
          */
-        size_t GetNumVertexAttributeLayers() const;
+        EMFX_API size_t GetNumVertexAttributeLayers() const;
 
         /**
          * Get the vertex attribute data of a given layer.
@@ -343,14 +343,14 @@ namespace EMotionFX
          * @param layerNr The layer number to get the attributes from. Must be below the value returned by GetNumVertexAttributeLayers().
          * @result A pointer to the array of vertex attributes. You can typecast this pointer if you know the type of the vertex attributes.
          */
-        VertexAttributeLayer* GetVertexAttributeLayer(size_t layerNr);
+        EMFX_API VertexAttributeLayer* GetVertexAttributeLayer(size_t layerNr);
 
         /**
          * Adds a new layer of vertex attributes.
          * The data will automatically be deleted from memory on destruction of the mesh.
          * @param layer The layer to add. The array must contain GetNumVertices() elements.
          */
-        void AddVertexAttributeLayer(VertexAttributeLayer* layer);
+        EMFX_API void AddVertexAttributeLayer(VertexAttributeLayer* layer);
 
         /**
          * Reserve space for the given amount of vertex attribute layers.
@@ -417,7 +417,7 @@ namespace EMotionFX
          * @param ray The ray to test with.
          * @result Returns true when an intersection has occurred, otherwise false.
          */
-        bool Intersects(const Transform& transform, const MCore::Ray& ray);
+        EMFX_API bool Intersects(const Transform& transform, const MCore::Ray& ray);
 
         /**
          * Check for an intersection between the mesh a given ray, and calculate the closest intersection point.
@@ -433,7 +433,7 @@ namespace EMotionFX
          *                   A value of nullptr is allowed, which will skip storing the resulting triangle indices.
          * @result Returns true when an intersection has occurred, otherwise false.
          */
-        bool Intersects(const Transform& transform, const MCore::Ray& ray, AZ::Vector3* outIntersect, float* outBaryU = nullptr, float* outBaryV = nullptr, uint32* outIndices = nullptr);
+        EMFX_API bool Intersects(const Transform& transform, const MCore::Ray& ray, AZ::Vector3* outIntersect, float* outBaryU = nullptr, float* outBaryV = nullptr, uint32* outIndices = nullptr);
 
         //---------------------------------------------------
 
@@ -459,7 +459,7 @@ namespace EMotionFX
          * This is calculated by for each vertex checking the number of bone influences, and take the maximum of that amount.
          * @result The maximum number of influences. This will be 0 for non-softskinned objects.
          */
-        size_t CalcMaxNumInfluences() const;
+        EMFX_API size_t CalcMaxNumInfluences() const;
 
         /**
          * Calculates the maximum number of bone influences.
@@ -469,7 +469,7 @@ namespace EMotionFX
          *                     which are effected by 4 bones.
          * @result The maximum number of influences. This will be 0 for non-softskinned objects.
          */
-        size_t CalcMaxNumInfluences(AZStd::vector<size_t>& outVertexCounts) const;
+        EMFX_API size_t CalcMaxNumInfluences(AZStd::vector<size_t>& outVertexCounts) const;
 
         /**
          * Extract a list of positions of the original vertices.
@@ -482,7 +482,7 @@ namespace EMotionFX
          * Clone the mesh.
          * @result A pointer to a mesh that contains exactly the same data as this mesh.
          */
-        Mesh* Clone();
+        EMFX_API Mesh* Clone();
 
         /**
          * Swap two vertices. This will swap all data elements, such as position and normals.
@@ -535,7 +535,7 @@ namespace EMotionFX
          *                   when there are multiple layers of the same type. An example is a mesh having multiple UV layers.
          * @result A void pointer to the layer data. You have to typecast yourself.
          */
-        void* FindVertexData(uint32 layerID, size_t occurrence = 0) const;
+        EMFX_API void* FindVertexData(uint32 layerID, size_t occurrence = 0) const;
 
         void* FindVertexDataByName(uint32 layerID, const char* name) const;
 
@@ -558,7 +558,7 @@ namespace EMotionFX
          *                   when there are multiple layers of the same type. An example is a mesh having multiple UV layers.
          * @result A void pointer to the layer data. You have to typecast yourself.
          */
-        void* FindOriginalVertexData(uint32 layerID, size_t occurrence = 0) const;
+        EMFX_API void* FindOriginalVertexData(uint32 layerID, size_t occurrence = 0) const;
 
         void* FindOriginalVertexDataByName(uint32 layerID, const char* name) const;
 
@@ -615,14 +615,14 @@ namespace EMotionFX
          * Please keep in mind that this method is quite heavy to process as it iterates over all polygons to check if the vertex count equals to 3 for all polygons in the worst case.
          * @result Returns true in case this mesh contains only triangles, otherwise false is returned.
          */
-        bool CheckIfIsTriangleMesh() const;
+        EMFX_API bool CheckIfIsTriangleMesh() const;
 
         /**
          * Check if this mesh is a pure quad mesh.
          * Please keep in mind that this method is quite heavy to process as it iterates over all polygons to check if the vertex count equals to 4 for all polygons in the worst case.
          * @result Returns true in case this mesh contains only quads, otherwise false is returned.
          */
-        bool CheckIfIsQuadMesh() const;
+        EMFX_API bool CheckIfIsQuadMesh() const;
 
         /**
          * Calculate how many triangles this mesh has.

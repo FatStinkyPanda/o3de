@@ -22,14 +22,14 @@ namespace EMotionFX
 {
     class AnimGraphModelFixture;
 
-    class EMFX_API AnimGraphReferenceNode
+    class AnimGraphReferenceNode
         : public AnimGraphNode
         , private AZ::Data::AssetBus::MultiHandler
         , public ObjectAffectedByParameterChanges
     {
     public:
         AZ_RTTI(AnimGraphReferenceNode, "{61B29119-CF2F-4CC6-8872-CC6BB5A198FD}", AnimGraphNode, ObjectAffectedByParameterChanges)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum
         {
@@ -41,7 +41,7 @@ namespace EMotionFX
             PORTID_OUTPUT_POSE = 0
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
@@ -79,7 +79,7 @@ namespace EMotionFX
         };
 
 
-        AnimGraphReferenceNode();
+        EMFX_API AnimGraphReferenceNode();
         ~AnimGraphReferenceNode();
 
         void Reinit() override;
@@ -122,13 +122,13 @@ namespace EMotionFX
         void OnAssetReloaded(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
         //////////////////////////////////////////////////////////////////////////
 
-        void SetAnimGraphAsset(AZ::Data::Asset<Integration::AnimGraphAsset> asset);
+        EMFX_API void SetAnimGraphAsset(AZ::Data::Asset<Integration::AnimGraphAsset> asset);
 
-        AnimGraph* GetReferencedAnimGraph() const;
-        MotionSet* GetMotionSet() const;
-        AZ::Data::Asset<Integration::AnimGraphAsset> GetReferencedAnimGraphAsset() const;
-        AZ::Data::Asset<Integration::MotionSetAsset> GetReferencedMotionSetAsset() const;
-        AnimGraphInstance* GetReferencedAnimGraphInstance(AnimGraphInstance* animGraphInstance) const;
+        EMFX_API AnimGraph* GetReferencedAnimGraph() const;
+        EMFX_API MotionSet* GetMotionSet() const;
+        EMFX_API AZ::Data::Asset<Integration::AnimGraphAsset> GetReferencedAnimGraphAsset() const;
+        EMFX_API AZ::Data::Asset<Integration::MotionSetAsset> GetReferencedMotionSetAsset() const;
+        EMFX_API AnimGraphInstance* GetReferencedAnimGraphInstance(AnimGraphInstance* animGraphInstance) const;
 
         // ObjectAffectedByParameterChanges
         AZStd::vector<AZStd::string> GetParameters() const override;

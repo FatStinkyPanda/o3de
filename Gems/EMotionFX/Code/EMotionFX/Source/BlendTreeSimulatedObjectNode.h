@@ -18,13 +18,13 @@ namespace EMotionFX
     class SimulatedObject;
     class SimulatedJoint;
 
-    class EMFX_API BlendTreeSimulatedObjectNode
+    class BlendTreeSimulatedObjectNode
         : public AnimGraphNode
         , private EMotionFX::SimulatedObjectNotificationBus::Handler
     {
     public:
         AZ_RTTI(BlendTreeSimulatedObjectNode, "{89FF51DF-0CB0-4E7D-9F56-E305C8E94D90}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum
         {
@@ -46,14 +46,14 @@ namespace EMotionFX
             PORTID_OUTPUT_POSE = 0
         };
 
-        struct EMFX_API Simulation
+        struct Simulation
         {
             AZ_CLASS_ALLOCATOR_DECL
             SpringSolver m_solver;
             const SimulatedObject* m_simulatedObject = nullptr;
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
@@ -70,7 +70,7 @@ namespace EMotionFX
             float m_timePassedInSeconds = 0.0f;
         };
 
-        BlendTreeSimulatedObjectNode();
+        EMFX_API BlendTreeSimulatedObjectNode();
         ~BlendTreeSimulatedObjectNode();
 
         void Reinit() override;
@@ -89,7 +89,7 @@ namespace EMotionFX
 
         // SimulatedObjectNotifications
         void OnSimulatedObjectChanged() override;
-        void SetSimulatedObjectNames(const AZStd::vector<AZStd::string>& simObjectNames);
+        EMFX_API void SetSimulatedObjectNames(const AZStd::vector<AZStd::string>& simObjectNames);
 
         static void Reflect(AZ::ReflectContext* context);
 

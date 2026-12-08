@@ -20,17 +20,17 @@ namespace EMotionFX
     class AnimGraphStateTransition;
     class AnimGraphInstance;
 
-    class EMFX_API AnimGraphTransitionCondition
+    class AnimGraphTransitionCondition
         : public AnimGraphObject
     {
     public:
         AZ_RTTI(AnimGraphTransitionCondition, "{DD14D0C7-AC88-4F90-BB4C-0F6810A6BAE7}", AnimGraphObject)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-        AnimGraphTransitionCondition();
-        virtual ~AnimGraphTransitionCondition();
+        EMFX_API AnimGraphTransitionCondition();
+        EMFX_API virtual ~AnimGraphTransitionCondition();
 
-        bool InitAfterLoading(AnimGraph* animGraph) override;
+        EMFX_API bool InitAfterLoading(AnimGraph* animGraph) override;
 
         void SetTransition(AnimGraphStateTransition* transition);
         AnimGraphStateTransition* GetTransition() const;
@@ -38,13 +38,13 @@ namespace EMotionFX
         virtual bool TestCondition(AnimGraphInstance* animGraphInstance) const = 0;
         virtual void Reset(AnimGraphInstance* animGraphInstance)       { MCORE_UNUSED(animGraphInstance); }
 
-        ECategory GetPaletteCategory() const override;
+        EMFX_API ECategory GetPaletteCategory() const override;
 
         // Returns an attribute string (MCore::CommandLine formatted) if this condition is affected by a convertion of
         // node ids. The method will return the attribute string that will be used to patch this condition on a command
-        virtual void GetAttributeStringForAffectedNodeIds(const AZStd::unordered_map<AZ::u64, AZ::u64>& convertedIds, AZStd::string& attributesString) const;
+        EMFX_API virtual void GetAttributeStringForAffectedNodeIds(const AZStd::unordered_map<AZ::u64, AZ::u64>& convertedIds, AZStd::string& attributesString) const;
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
     protected:
         AnimGraphStateTransition* m_transition = nullptr;

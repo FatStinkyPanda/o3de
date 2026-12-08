@@ -26,20 +26,20 @@ namespace EMotionFX
     /**
      *
      */
-    class EMFX_API MotionSet
+    class MotionSet
     {
     public:
         AZ_RTTI(MotionSet, "{FE63321D-3593-4214-AFA4-F620CDC17B9B}")
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-        class EMFX_API MotionEntry
+        class MotionEntry
         {
             friend class MotionSet;
         public:
             AZ_RTTI(MotionSet::MotionEntry, "{A1859687-2DE7-4B29-8A39-07836FDF5956}");
-            AZ_CLASS_ALLOCATOR_DECL
+            AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-            MotionEntry();
+            EMFX_API MotionEntry();
 
             /**
              * Constructor.
@@ -47,7 +47,7 @@ namespace EMotionFX
              * @param[in] motionId The motion name.
              * @param[in] motion A pointer to the motion.
              */
-            MotionEntry(const char* filename, const AZStd::string& motionId, Motion* motion = nullptr);
+            EMFX_API MotionEntry(const char* filename, const AZStd::string& motionId, Motion* motion = nullptr);
 
             virtual ~MotionEntry();
 
@@ -85,7 +85,7 @@ namespace EMotionFX
              * Get the id string of the motion.
              * @result The string identification of the the motion.
              */
-            const AZStd::string& GetId() const;
+            EMFX_API const AZStd::string& GetId() const;
 
             /**
              * Check if the last loading attempt failed or not.
@@ -110,15 +110,15 @@ namespace EMotionFX
              * Check if the filename assigned to the motion entry contains a file path relative to the media root folder or if it is an absolute file path.
              * @return True in case the filename is absolute, false in case it is relative to the media root folder.
              */
-            bool CheckIfIsAbsoluteFilename() const;
+            EMFX_API bool CheckIfIsAbsoluteFilename() const;
 
             /**
              * Check if the given filename contains a file path relative to the media root folder or if it is an absolute file path.
              * @return True in case the filename is absolute, false in case it is relative to the media root folder.
              */
-            static bool CheckIfIsAbsoluteFilename(const AZStd::string& filename);
+            EMFX_API static bool CheckIfIsAbsoluteFilename(const AZStd::string& filename);
 
-            static void Reflect(AZ::ReflectContext* context);
+            EMFX_API static void Reflect(AZ::ReflectContext* context);
 
         private:
             AZStd::string   m_filename;     /**< The local filename of the motion. */
@@ -132,14 +132,14 @@ namespace EMotionFX
         /**
          * Default constructor.
          */
-        MotionSet();
+        EMFX_API MotionSet();
 
         /**
          * Constructor.
          * @param[in] name The name of the motion set.
          * @param[in] parent The parent motion set. This parameter is optional.
          */
-        MotionSet(const char* name, MotionSet* parent = nullptr);
+        EMFX_API MotionSet(const char* name, MotionSet* parent = nullptr);
 
         /**
          * Destructor.
@@ -150,61 +150,61 @@ namespace EMotionFX
          * Set the unique identification number for the motion set.
          * @param[in] id The unique identification number.
          */
-        void SetID(uint32 id);
+        EMFX_API void SetID(uint32 id);
 
         /**
          * Get the unique identification number for the motion set.
          * @return The unique identification number.
          */
-        uint32 GetID() const;
+        EMFX_API uint32 GetID() const;
 
         /**
          * Set the name of the motion set.
          * @param name The name of the motion set.
          */
-        void SetName(const char* name);
+        EMFX_API void SetName(const char* name);
 
         /**
          * Returns the name of the motion set.
          * @result The name of the motion set.
          */
-        const char* GetName() const;
+        EMFX_API const char* GetName() const;
 
         /**
          * Returns the name of the motion set, as a string object.
          * @result The name of the motion set.
          */
-        const AZStd::string& GetNameString() const;
+        EMFX_API const AZStd::string& GetNameString() const;
 
         /**
          * Set the filename of the motion set.
          * @param[in] filename The filename of the motion set.
          */
-        void SetFilename(const char* filename);
+        EMFX_API void SetFilename(const char* filename);
 
         /**
          * Get the filename of the motion set.
          * @result The filename of the motion set.
          */
-        const char* GetFilename() const;
+        EMFX_API const char* GetFilename() const;
 
         /**
          * Returns the filename of the motion set, as a string object.
          * @result The filename of the motion set.
          */
-        const AZStd::string& GetFilenameString() const;
+        EMFX_API const AZStd::string& GetFilenameString() const;
 
         /**
          *
          *
          */
-        AZStd::string ConstructMotionFilename(const MotionEntry* motionEntry);
+        EMFX_API AZStd::string ConstructMotionFilename(const MotionEntry* motionEntry);
 
         /**
          * Add a motion entry to the motion set.
          * @param[in] motionEntry A pointer to the motion entry to add.
          */
-        void AddMotionEntry(MotionEntry* motionEntry);
+        EMFX_API void AddMotionEntry(MotionEntry* motionEntry);
 
         /**
          * Get the number of motion entries.
@@ -217,14 +217,14 @@ namespace EMotionFX
          * @result The motion entry hashmap.
          */
         typedef AZStd::unordered_map<AZStd::string, MotionSet::MotionEntry*> MotionEntries;
-        const MotionEntries& GetMotionEntries() const;
+        EMFX_API const MotionEntries& GetMotionEntries() const;
 
         /**
          * Gets child motions recursively.
          * Every Motion* returned in childMotions will have directly or indirectly this MotionSet as a parent
          * @param[out] childMotions set where the child motions are returned.
          */
-        void RecursiveGetMotions(AZStd::unordered_set<Motion*>& childMotions) const;
+        EMFX_API void RecursiveGetMotions(AZStd::unordered_set<Motion*>& childMotions) const;
 
         /**
          * Preallocate the array of motion entries.
@@ -236,7 +236,7 @@ namespace EMotionFX
         /**
          * Remove all motion entries from the motion set.
          */
-        void Clear();
+        EMFX_API void Clear();
 
         /**
          * Remove the given motion entry from the motion set.
@@ -249,13 +249,13 @@ namespace EMotionFX
          * @param[in] motion A pointer to the motion.
          * @result A pointer to the motion entry for the given motion. nullptr in case no motion entry has been found.
          */
-        MotionEntry* FindMotionEntry(const Motion* motion) const;
+        EMFX_API MotionEntry* FindMotionEntry(const Motion* motion) const;
 
 
-        MotionEntry* FindMotionEntryById(const AZStd::string& motionId) const;
-        MotionEntry* RecursiveFindMotionEntryById(const AZStd::string& motionId) const;
-        Motion* RecursiveFindMotionById(const AZStd::string& motionId, bool loadOnDemand = true) const;
-        MotionSet* RecursiveFindMotionSetByName(const AZStd::string& motionSetName, bool isOwnedByRuntime = false) const;
+        EMFX_API MotionEntry* FindMotionEntryById(const AZStd::string& motionId) const;
+        EMFX_API MotionEntry* RecursiveFindMotionEntryById(const AZStd::string& motionId) const;
+        EMFX_API Motion* RecursiveFindMotionById(const AZStd::string& motionId, bool loadOnDemand = true) const;
+        EMFX_API MotionSet* RecursiveFindMotionSetByName(const AZStd::string& motionSetName, bool isOwnedByRuntime = false) const;
 
         /**
          * Set a new motion id for the given motion entry.
@@ -263,20 +263,20 @@ namespace EMotionFX
          * @param[in] motionEntry The motion entry to change the id for.
          * @param[in] newMotionId The new motion id.
          */
-        void SetMotionEntryId(MotionEntry* motionEntry, const AZStd::string& newMotionId);
+        EMFX_API void SetMotionEntryId(MotionEntry* motionEntry, const AZStd::string& newMotionId);
 
         /**
          * Load the motion for a given entry.
          * @param[in] entry The entry to load the motion for.
          * @result The motion object.
          */
-        Motion* LoadMotion(MotionEntry* entry) const;
+        EMFX_API Motion* LoadMotion(MotionEntry* entry) const;
 
         /**
          * Pre-load all motions inside the set and all its child sets.
          * This prevents them from loading on demand only, in case loading performance is an issue.
          */
-        void Preload();
+        EMFX_API void Preload();
 
         /**
          * Resets all motion entries and pre-loads them once again using the latest media root folder path.
@@ -293,21 +293,21 @@ namespace EMotionFX
          * Get the number of child motion sets.
          * @result The number of child sets.
          */
-        size_t GetNumChildSets() const;
+        EMFX_API size_t GetNumChildSets() const;
 
         /**
          * Get the given child motion set.
          * @param[in] index The index of the child set to get. The index must be in range [0, GetNumChildSets()].
          * @result A pointer to the child set at the given index.
          */
-        MotionSet* GetChildSet(size_t index) const;
+        EMFX_API MotionSet* GetChildSet(size_t index) const;
 
         /**
          * Gets child motion sets recursively.
          * Every MotionSet* returned in childMotionSets will have directly or indirectly this MotionSet as a parent
          * @param[out] childMotionSets set where the child motion sets are returned.
          */
-        void RecursiveGetMotionSets(AZStd::vector<const MotionSet*>& childMotionSets, bool isOwnedByRuntime = false) const;
+        EMFX_API void RecursiveGetMotionSets(AZStd::vector<const MotionSet*>& childMotionSets, bool isOwnedByRuntime = false) const;
 
         /**
          * Remove the child set with the given id.
@@ -319,13 +319,13 @@ namespace EMotionFX
          * Get a pointer to the parent motion set. nullptr if this is a root set.
          * @result A pointer to the parent motion set. In case this is a root set nullptr will be returned.
          */
-        MotionSet* GetParentSet() const;
+        EMFX_API MotionSet* GetParentSet() const;
 
         /**
          * Generate a list of motion identifications strings. This will walk over all motions and get their id strings.
          * @param[out] idStrings A list of motion identification strings from the motions inside the motion set. Make sure the array is empty before calling this function.
          */
-        void BuildIdStringList(AZStd::vector<AZStd::string>& idStrings) const;
+        EMFX_API void BuildIdStringList(AZStd::vector<AZStd::string>& idStrings) const;
 
         /**
          * Recursively find the root motion set.
@@ -339,14 +339,14 @@ namespace EMotionFX
          * when the user changed something like adding a new motion entry. When the user saves the motion set, the indicator is usually set to false.
          * @param dirty The dirty flag.
          */
-        void SetDirtyFlag(bool dirty);
+        EMFX_API void SetDirtyFlag(bool dirty);
 
         /**
          * Get the dirty flag which indicates whether the user has made changes to the motion set. This indicator is set to true
          * when the user changed something like adding a new motion entry. When the user saves the motion set, the indicator is usually set to false.
          * @return The dirty flag.
          */
-        bool GetDirtyFlag() const;
+        EMFX_API bool GetDirtyFlag() const;
 
         /**
          * Set if we want to automatically unregister this motion from the motion manager when we delete this motion.
@@ -365,7 +365,7 @@ namespace EMotionFX
          * Marks the object as used by the engine runtime, as opposed to the tool suite.
          */
         void SetIsOwnedByRuntime(bool isOwnedByRuntime);
-        bool GetIsOwnedByRuntime() const;
+        EMFX_API bool GetIsOwnedByRuntime() const;
 
         /**
          * Marks the object as owned by an asset, as opposed to the tool suite.
@@ -377,12 +377,12 @@ namespace EMotionFX
 
         MotionSetCallback* GetCallback() const;
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
         static MotionSet* LoadFromFile(const AZStd::string& filename, AZ::SerializeContext* context, const AZ::ObjectStream::FilterDescriptor& loadFilter = AZ::ObjectStream::FilterDescriptor(nullptr, AZ::ObjectStream::FILTERFLAG_IGNORE_UNKNOWN_CLASSES));
         static MotionSet* LoadFromBuffer(const void* buffer, const AZStd::size_t length, AZ::SerializeContext* context);
 
-        bool SaveToFile(const AZStd::string& filename, AZ::SerializeContext* context) const;
+        EMFX_API bool SaveToFile(const AZStd::string& filename, AZ::SerializeContext* context) const;
 
         void Log();
 
@@ -420,7 +420,7 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API MotionSetCallback
+    class MotionSetCallback
     {
     public:
         AZ_RTTI(MotionSetCallback, "{687F0769-75F4-49B9-9BC9-FBE6EA472ED4}")

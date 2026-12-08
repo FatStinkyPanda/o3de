@@ -21,12 +21,12 @@ namespace EMotionFX
      * The input of this node will be what the motion tree's output will be.
      * The final node has only one single input.
      */
-    class EMFX_API BlendTreeFinalNode
+    class BlendTreeFinalNode
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(BlendTreeFinalNode, "{1A755218-AD9D-48EA-86FC-D571C11ECA4D}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum
         {
@@ -48,7 +48,7 @@ namespace EMotionFX
             PORTID_INPUT_POSE   = 0
         };
 
-        BlendTreeFinalNode();
+        EMFX_API BlendTreeFinalNode();
         ~BlendTreeFinalNode();
 
         bool InitAfterLoading(AnimGraph* animGraph) override;

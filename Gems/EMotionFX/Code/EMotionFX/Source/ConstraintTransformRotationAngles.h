@@ -29,7 +29,7 @@ namespace EMotionFX
      * The rotation angle constraint.
      * This constraint works on a transform and limits the rotation to be within a given range defined by minimum and maximum swing and twist angles in degrees.
      */
-    class EMFX_API ConstraintTransformRotationAngles
+    class ConstraintTransformRotationAngles
         : public ConstraintTransform
     {
     public:
@@ -71,7 +71,7 @@ namespace EMotionFX
         float GetMaxTwistAngle() const;
         EAxis GetTwistAxis() const;
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
     protected:
         AZ::Vector2     m_minRotationAngles;         ///< The minimum rotation angles, actually the precalculated sin(halfAngleRadians).

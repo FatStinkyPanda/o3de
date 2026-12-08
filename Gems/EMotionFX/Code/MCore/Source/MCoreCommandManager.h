@@ -26,7 +26,7 @@ namespace MCore
      * This manager has a set of registered commands (MCore::Command) that can be executed and undo-ed and redo-ed through this manager.
      * Also it keeps a command history. It also supports the usage of command groups, which batch sets of commands as single commands inside the command history.
      */
-    class MCORE_API CommandManager
+    class CommandManager
     {
         MCORE_MEMORYOBJECTCATEGORY(CommandManager, MCORE_DEFAULT_ALIGNMENT, MCORE_MEMCATEGORY_COMMANDSYSTEM)
 
@@ -35,7 +35,7 @@ namespace MCore
          * The command history entry stores all information which is relevant for a called command.
          * This information is needed for the undo/redo usage.
          */
-        struct MCORE_API CommandHistoryEntry
+        struct CommandHistoryEntry
         {
             CommandHistoryEntry()
                 : m_commandGroup(nullptr)
@@ -52,8 +52,8 @@ namespace MCore
 
             ~CommandHistoryEntry();
 
-            static AZStd::string ToString(CommandGroup* group, Command* command, size_t historyItemNr);
-            AZStd::string ToString() const;
+            MCORE_API static AZStd::string ToString(CommandGroup* group, Command* command, size_t historyItemNr);
+            MCORE_API AZStd::string ToString() const;
 
             CommandGroup*   m_commandGroup;          /**< A pointer to the command group, or nullptr when no group is used (in that case it uses a single command). */
             Command*        m_executedCommand;       /**< A pointer to the command object, or nullptr when no command is used (in that case it uses a group). */
@@ -65,12 +65,12 @@ namespace MCore
         /**
          * The default constructor.
          */
-        CommandManager();
+        MCORE_API CommandManager();
 
         /**
          * The destructor.
          */
-        virtual ~CommandManager();
+        MCORE_API virtual ~CommandManager();
 
         /**
          * Execute a command.
@@ -83,20 +83,20 @@ namespace MCore
          * @param[in] callFromCommandGroup True in case the command is called from a command group. False in case the command to be called is not part of a command group and called only by itself.
          * @return True if the command succeeded, false if not.
          */
-        bool ExecuteCommand(const char* command, AZStd::string& outCommandResult, bool addToHistory = true, Command** outExecutedCommand = nullptr, CommandLine* outExecutedParamters = nullptr, bool callFromCommandGroup = false, bool clearErrors = true, bool handleErrors = true);
-        bool ExecuteCommand(const AZStd::string& command, AZStd::string& outCommandResult, bool addToHistory = true, Command** outExecutedCommand = nullptr, CommandLine* outExecutedParamters = nullptr, bool callFromCommandGroup = false, bool clearErrors = true, bool handleErrors = true);
-        bool ExecuteCommand(Command* command,
+        MCORE_API bool ExecuteCommand(const char* command, AZStd::string& outCommandResult, bool addToHistory = true, Command** outExecutedCommand = nullptr, CommandLine* outExecutedParamters = nullptr, bool callFromCommandGroup = false, bool clearErrors = true, bool handleErrors = true);
+        MCORE_API bool ExecuteCommand(const AZStd::string& command, AZStd::string& outCommandResult, bool addToHistory = true, Command** outExecutedCommand = nullptr, CommandLine* outExecutedParamters = nullptr, bool callFromCommandGroup = false, bool clearErrors = true, bool handleErrors = true);
+        MCORE_API bool ExecuteCommand(Command* command,
             AZStd::string& outCommandResult,
             bool addToHistory = true,
             bool clearErrors = true,
             bool handleErrors = true,
             bool autoDeleteCommand = true);
-        bool ExecuteCommandInsideCommand(const char* command, AZStd::string& outCommandResult);
-        bool ExecuteCommandInsideCommand(const AZStd::string& command, AZStd::string& outCommandResult);
-        bool ExecuteCommandInsideCommand(Command* command, AZStd::string& outCommandResult);
+        MCORE_API bool ExecuteCommandInsideCommand(const char* command, AZStd::string& outCommandResult);
+        MCORE_API bool ExecuteCommandInsideCommand(const AZStd::string& command, AZStd::string& outCommandResult);
+        MCORE_API bool ExecuteCommandInsideCommand(Command* command, AZStd::string& outCommandResult);
 
-        bool ExecuteCommandOrAddToGroup(const AZStd::string& command, MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
-        bool ExecuteCommandOrAddToGroup(Command* command, MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
+        MCORE_API bool ExecuteCommandOrAddToGroup(const AZStd::string& command, MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
+        MCORE_API bool ExecuteCommandOrAddToGroup(Command* command, MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
 
         /**
          * Execute a command group.
@@ -108,7 +108,7 @@ namespace MCore
          * @param addToHistory Set to true when you want to add this group to the history.
          * @result Returns true when ALL commands inside the group executed successfully, otherwise false is returned.
          */
-        bool ExecuteCommandGroup(CommandGroup& commandGroup, AZStd::string& outCommandResult, bool addToHistory = true, bool clearErrors = true, bool handleErrors = true);
+        MCORE_API bool ExecuteCommandGroup(CommandGroup& commandGroup, AZStd::string& outCommandResult, bool addToHistory = true, bool clearErrors = true, bool handleErrors = true);
         bool ExecuteCommandGroupInsideCommand(CommandGroup& commandGroup, AZStd::string& outCommandResult);
 
         /**
@@ -116,14 +116,14 @@ namespace MCore
          * @param outCommandResult The return/result value of the command.
          * @return True if the undo succeeded, false if not.
          */
-        bool Undo(AZStd::string& outCommandResult);
+        MCORE_API bool Undo(AZStd::string& outCommandResult);
 
         /**
          * Redo the last command which has been undoed.
          * @param outCommandResult The return/result value of the command.
          * @return True if the redo succeeded, false if not.
          */
-        bool Redo(AZStd::string& outCommandResult);
+        MCORE_API bool Redo(AZStd::string& outCommandResult);
 
         /**
          * Register a command to the command manager. Each command has to be registered using this function before
@@ -132,7 +132,7 @@ namespace MCore
          * @param command The command to register.
          * @result True if command registration succeeded, false it not.
          */
-        bool RegisterCommand(Command* command);
+        MCORE_API bool RegisterCommand(Command* command);
 
         /**
          * Debug function to log the current command history.
@@ -144,7 +144,7 @@ namespace MCore
          * @param commandName The name of the command.
          * @return A pointer to the command object, nullptr if it hasn't been found.
          */
-        Command* FindCommand(const AZStd::string& commandName);
+        MCORE_API Command* FindCommand(const AZStd::string& commandName);
 
         /**
          * Remove and delete all callbacks from memory.
@@ -157,14 +157,14 @@ namespace MCore
          * This increases the number returned by GetNumCallbacks().
          * @param callback The callback to add to the list of registered callbacks.
          */
-        void RegisterCallback(CommandManagerCallback* callback);
+        MCORE_API void RegisterCallback(CommandManagerCallback* callback);
 
         /**
          * Remove a given callback from the manager.
          * @param callback The callback to remove.
          * @param delFromMem Set to true when you wish to also delete the callback object from memory.
          */
-        void RemoveCallback(CommandManagerCallback* callback, bool delFromMem = true);
+        MCORE_API void RemoveCallback(CommandManagerCallback* callback, bool delFromMem = true);
 
         /**
          * Get the number of registered callbacks.
@@ -183,7 +183,7 @@ namespace MCore
          * On default this value is 100. This means it will remember the last 100 executed commands, which can then be undo-ed and redo-ed.
          * @param maxItems The maximum number of items to remember.
          */
-        void SetMaxHistoryItems(size_t maxItems);
+        MCORE_API void SetMaxHistoryItems(size_t maxItems);
 
         /**
          * Get the maximum number of history items that the manager will remember.
@@ -197,16 +197,16 @@ namespace MCore
          * This value will be in range of [0..GetMaxHistoryItems()-1].
          * @result The current history index.
          */
-        ptrdiff_t GetHistoryIndex() const;
+        MCORE_API ptrdiff_t GetHistoryIndex() const;
 
         /**
          * Get the number of history items stored.
          * This is the number of executed commands that are stored in the history right now.
          * @result The number of history items currently stored.
          */
-        size_t GetNumHistoryItems() const;
+        MCORE_API size_t GetNumHistoryItems() const;
 
-        const CommandHistoryEntry& GetHistoryItem(size_t index) const;
+        MCORE_API const CommandHistoryEntry& GetHistoryItem(size_t index) const;
 
         /**
          * Get a given command from the command history.
@@ -218,7 +218,7 @@ namespace MCore
         /**
          * Clear the history.
          */
-        void ClearHistory();
+        MCORE_API void ClearHistory();
 
         /**
          * Get the command line for a given history item.
@@ -245,7 +245,7 @@ namespace MCore
          * @param callback The callback to remove.
          * @param delFromMem When set to true, the specified callback will be deleted from memory as well (even when not registered at any of the commands).
          */
-        void RemoveCommandCallback(Command::Callback* callback, bool delFromMem);
+        MCORE_API void RemoveCommandCallback(Command::Callback* callback, bool delFromMem);
 
         /**
          * Remove a given command callback from a given command with a given name.
@@ -253,7 +253,7 @@ namespace MCore
          * @param callback The callback to remove from the command with the specified name.
          * @param delFromMem When set to true, the specified callback will be deleted from memory as well (even when not registered at any of the commands).
          */
-        void RemoveCommandCallback(const char* commandName, Command::Callback* callback, bool delFromMem);
+        MCORE_API void RemoveCommandCallback(const char* commandName, Command::Callback* callback, bool delFromMem);
 
         /**
          * Register (add) a command callback to a given command with a given name.
@@ -261,7 +261,7 @@ namespace MCore
          * @param callback The callback to add to the given command.
          * @result Returns true when added successfully or false when there is no command with the specified name.
          */
-        bool RegisterCommandCallback(const char* commandName, Command::Callback* callback);
+        MCORE_API bool RegisterCommandCallback(const char* commandName, Command::Callback* callback);
 
         template<typename T, typename... Args>
         bool RegisterCommandCallback(const char* commandName, AZStd::vector<Command::Callback*>& callbacks, Args... args)
@@ -287,7 +287,7 @@ namespace MCore
          * Checks if an error occurred and calls the error handling callbacks.
          * @result True in case an error occurred, false if not.
          */
-        bool ShowErrorReport();
+        MCORE_API bool ShowErrorReport();
 
         /**
         * Checks if there are commands currently being executed
@@ -315,7 +315,7 @@ namespace MCore
          * @param addToHistory When set to true it is being added to the command history. This is set to false when redoing a command.
          * @return True if the command succeeded, false if not.
          */
-        bool ExecuteCommand(Command* command,
+        MCORE_API bool ExecuteCommand(Command* command,
             const CommandLine& commandLine,
             AZStd::string& outCommandResult,
             bool addToHistory,

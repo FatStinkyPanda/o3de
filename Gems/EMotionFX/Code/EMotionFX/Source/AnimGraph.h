@@ -37,11 +37,11 @@ namespace EMotionFX
     class BlendTree;
 
     //
-    class EMFX_API AnimGraph
+    class AnimGraph
     {
     public:
         AZ_RTTI(AnimGraph, "{BD543125-CFEE-426C-B0AC-129F2A4C6BC8}")
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         /**
         * Picks a random color for the anim graph.
@@ -49,32 +49,32 @@ namespace EMotionFX
         */
         static AZ::Color RandomGraphColor();
 
-        AnimGraph();
-        virtual ~AnimGraph();
+        EMFX_API AnimGraph();
+        EMFX_API virtual ~AnimGraph();
 
-        void RecursiveReinit();
-        bool InitAfterLoading();
+        EMFX_API void RecursiveReinit();
+        EMFX_API bool InitAfterLoading();
 
         /// Recursive invalidate unique data for all corresponding anim graph instances.
-        void RecursiveInvalidateUniqueDatas();
+        EMFX_API void RecursiveInvalidateUniqueDatas();
 
-        const char* GetFileName() const;
-        const AZStd::string& GetFileNameString() const;
-        void SetFileName(const char* fileName);
+        EMFX_API const char* GetFileName() const;
+        EMFX_API const AZStd::string& GetFileNameString() const;
+        EMFX_API void SetFileName(const char* fileName);
 
-        AnimGraphStateMachine* GetRootStateMachine() const;
-        void SetRootStateMachine(AnimGraphStateMachine* stateMachine);
+        EMFX_API AnimGraphStateMachine* GetRootStateMachine() const;
+        EMFX_API void SetRootStateMachine(AnimGraphStateMachine* stateMachine);
 
-        AnimGraphNode* RecursiveFindNodeByName(const char* nodeName) const;
-        bool IsNodeNameUnique(const AZStd::string& newNameCandidate, const AnimGraphNode* forNode) const;
-        AnimGraphNode* RecursiveFindNodeById(AnimGraphNodeId nodeId) const;
-        AnimGraphStateTransition* RecursiveFindTransitionById(AnimGraphConnectionId transitionId) const;
+        EMFX_API AnimGraphNode* RecursiveFindNodeByName(const char* nodeName) const;
+        EMFX_API bool IsNodeNameUnique(const AZStd::string& newNameCandidate, const AnimGraphNode* forNode) const;
+        EMFX_API AnimGraphNode* RecursiveFindNodeById(AnimGraphNodeId nodeId) const;
+        EMFX_API AnimGraphStateTransition* RecursiveFindTransitionById(AnimGraphConnectionId transitionId) const;
 
-        void RecursiveCollectNodesOfType(const AZ::TypeId& nodeType, AZStd::vector<AnimGraphNode*>* outNodes) const; // note: outNodes is NOT cleared internally, nodes are added to the array
+        EMFX_API void RecursiveCollectNodesOfType(const AZ::TypeId& nodeType, AZStd::vector<AnimGraphNode*>* outNodes) const; // note: outNodes is NOT cleared internally, nodes are added to the array
         void RecursiveCollectTransitionConditionsOfType(const AZ::TypeId& conditionType, AZStd::vector<AnimGraphTransitionCondition*>* outConditions) const; // note: outNodes is NOT cleared internally, nodes are added to the array
 
         // Collects all objects of type and/or derived type
-        void RecursiveCollectObjectsOfType(const AZ::TypeId& objectType, AZStd::vector<AnimGraphObject*>& outObjects);
+        EMFX_API void RecursiveCollectObjectsOfType(const AZ::TypeId& objectType, AZStd::vector<AnimGraphObject*>& outObjects);
 
         void RecursiveCollectObjectsAffectedBy(AnimGraph* animGraph, AZStd::vector<AnimGraphObject*>& outObjects);
 
@@ -106,63 +106,63 @@ namespace EMotionFX
         * counting the groups (therefore is the amount of parameters that have a value)
         * @result The number of parameters.
         */
-        size_t GetNumParameters() const;
+        EMFX_API size_t GetNumParameters() const;
 
         /**
          * Get the total number of value parameters inside this anim graph. This will be the number of parameters from all group parameters.
          * without counting the groups.
          * @result The number of value parameters.
          */
-        size_t GetNumValueParameters() const;
+        EMFX_API size_t GetNumValueParameters() const;
 
         /**
         * Find a parameter given an index.
         * @param[in] index The index of the parameter to return (index based on all parameters, returned parameter could be a group).
         * @result A pointer to the parameter.
         */
-        const Parameter* FindParameter(size_t index) const;
+        EMFX_API const Parameter* FindParameter(size_t index) const;
 
         /**
          * Find a value parameter given an index.
          * @param[in] index The index of the value parameter to return (index based on all the graph's value parameters).
          * @result A pointer to the value parameter.
          */
-        const ValueParameter* FindValueParameter(size_t index) const;
+        EMFX_API const ValueParameter* FindValueParameter(size_t index) const;
 
         /**
         * Get all the group parameters contained in this anim graph, recursively. This means that if a group is contained in
         * another group within this anim graph, it is returned as well.
         * @result The group parameters contained in this anim graph, recursively.
         */
-        GroupParameterVector RecursivelyGetGroupParameters() const;
+        EMFX_API GroupParameterVector RecursivelyGetGroupParameters() const;
 
         /**
         * Get all the value parameters contained in this anim graph, recursively. This means that if a group contains more value
         * parameters, those are returned as well.
         * @result The value parameters contained in this anim graph, recursively.
         */
-        const ValueParameterVector& RecursivelyGetValueParameters() const;
+        EMFX_API const ValueParameterVector& RecursivelyGetValueParameters() const;
 
         /**
         * Get all the parameters contained directly by this anim graph. This means that if this anim graph contains a group which contains
         * more parameters, those are not returned (but the group is).
         * @result The parameters contained directly by this anim graph.
         */
-        const ParameterVector& GetChildParameters() const;
+        EMFX_API const ParameterVector& GetChildParameters() const;
 
         /**
         * Get all the value parameters contained directly by this anim graph. This means that if this anim graph contains a group which contains
         * more value parameters, those are not returned.
         * @result The value parameters contained directly by this anim graph.
         */
-        ValueParameterVector GetChildValueParameters() const;
+        EMFX_API ValueParameterVector GetChildValueParameters() const;
 
         /**
          * Find parameter by name.
          * @param[in] paramName The name of the parameter to search for.
          * @result A pointer to the parameter with the given name. nullptr will be returned in case it has not been found.
          */
-        const Parameter* FindParameterByName(const AZStd::string& paramName) const;
+        EMFX_API const Parameter* FindParameterByName(const AZStd::string& paramName) const;
 
         /**
         * Find a value parameter by name. The above function is more generic and this more specific. If the client already knows that
@@ -170,21 +170,21 @@ namespace EMotionFX
         * @param[in] paramName The name of the value parameter to search for.
         * @result A pointer to the value parameter with the given name. nullptr will be returned in case it has not been found.
         */
-        const ValueParameter* FindValueParameterByName(const AZStd::string& paramName) const;
+        EMFX_API const ValueParameter* FindValueParameterByName(const AZStd::string& paramName) const;
 
         /**
         * Find a group parameter by name.
         * @param groupName The group name to search for.
         * @result A pointer to the group parameter with the given name. nullptr will be returned in case it has not been found.
         */
-        GroupParameter* FindGroupParameterByName(const AZStd::string& groupName) const;
+        EMFX_API GroupParameter* FindGroupParameterByName(const AZStd::string& groupName) const;
 
         /**
         * Find the group parameter the given parameter is part of.
         * @param[in] parameter The parameter to search the group parameter for.
         * @result A pointer to the group parameter in which the given parameter is in. nullptr will be returned in case the parameter is not part of a group parameter.
         */
-        const GroupParameter* FindParentGroupParameter(const Parameter* parameter) const;
+        EMFX_API const GroupParameter* FindParentGroupParameter(const Parameter* parameter) const;
 
         /**
          * Find parameter index by name.
@@ -198,22 +198,22 @@ namespace EMotionFX
         * @param[in] paramName The name of the value parameter to search for.
         * @result The index of the parameter with the given name. AZ::Failure will be returned in case it has not been found.
         */
-        AZ::Outcome<size_t> FindValueParameterIndexByName(const AZStd::string& paramName) const;
+        EMFX_API AZ::Outcome<size_t> FindValueParameterIndexByName(const AZStd::string& paramName) const;
 
         /**
         * Find parameter index by parameter.
         * @param[in] parameter The parameter to search for.
         * @result The index of the parameter. AZ::Failure will be returned in case it has not been found.
         */
-        AZ::Outcome<size_t> FindParameterIndex(Parameter* parameter) const;
-        AZ::Outcome<size_t> FindParameterIndex(const Parameter* parameter) const;
+        EMFX_API AZ::Outcome<size_t> FindParameterIndex(Parameter* parameter) const;
+        EMFX_API AZ::Outcome<size_t> FindParameterIndex(const Parameter* parameter) const;
 
         /**
         * Find value parameter index by parameter. Index is relative to other value parameters.
         * @param[in] parameter The parameter to search for.
         * @result The index of the parameter. AZ::Failure will be returned in case it has not been found.
         */
-        AZ::Outcome<size_t> FindValueParameterIndex(const ValueParameter* parameter) const;
+        EMFX_API AZ::Outcome<size_t> FindValueParameterIndex(const ValueParameter* parameter) const;
 
         /**
         * Find parameter index by parameter. Index is relative to its siblings.
@@ -229,7 +229,7 @@ namespace EMotionFX
          * @param[in] parent Parent group parameter. If nullptr, the parameter will be added to the root group parameter
          * @result true if the parameter was added
          */
-        bool AddParameter(Parameter* parameter, const GroupParameter* parent = nullptr);
+        EMFX_API bool AddParameter(Parameter* parameter, const GroupParameter* parent = nullptr);
 
         /**
          * Insert the given parameter at the specified index. The index is relative to the parent.
@@ -266,7 +266,7 @@ namespace EMotionFX
          * Get the unique identification number for this anim graph.
          * @return The unique identification number.
          */
-        uint32 GetID() const;
+        EMFX_API uint32 GetID() const;
 
         /**
          * Set the unique identification number for this anim graph.
@@ -279,14 +279,14 @@ namespace EMotionFX
          * when the user changed something like adding a node. When the user saves this anim graph, the indicator is usually set to false.
          * @param dirty The dirty flag.
          */
-        void SetDirtyFlag(bool dirty);
+        EMFX_API void SetDirtyFlag(bool dirty);
 
         /**
          * Get the dirty flag which indicates whether the user has made changes to this anim graph. This indicator is set to true
          * when the user changed something like adding a node. When the user saves this anim graph, the indicator is usually set to false.
          * @return The dirty flag.
          */
-        bool GetDirtyFlag() const;
+        EMFX_API bool GetDirtyFlag() const;
 
         /**
          * Set if we want to automatically unregister this anim graph from this anim graph manager when we delete this anim graph.
@@ -304,14 +304,14 @@ namespace EMotionFX
         /**
          * Marks the anim graph as used by the engine runtime, as opposed to the tool suite.
          */
-        void SetIsOwnedByRuntime(bool isOwnedByRuntime);
-        bool GetIsOwnedByRuntime() const;
+        EMFX_API void SetIsOwnedByRuntime(bool isOwnedByRuntime);
+        EMFX_API bool GetIsOwnedByRuntime() const;
 
         /**
          * Marks the anim graph as owned by an asset, as opposed to the tool suite.
          */
-        void SetIsOwnedByAsset(bool isOwnedByAsset);
-        bool GetIsOwnedByAsset() const;
+        EMFX_API void SetIsOwnedByAsset(bool isOwnedByAsset);
+        EMFX_API bool GetIsOwnedByAsset() const;
 
         //-------------------------------------------------------------------------------------------------------------
 
@@ -319,40 +319,40 @@ namespace EMotionFX
          * Get the number of node groups.
          * @result The number of node groups.
          */
-        size_t GetNumNodeGroups() const;
+        EMFX_API size_t GetNumNodeGroups() const;
 
         /**
          * Get a pointer to the given node group.
          * @param index The node group index, which must be in range of [0..GetNumNodeGroups()-1].
          */
-        AnimGraphNodeGroup* GetNodeGroup(size_t index) const;
+        EMFX_API AnimGraphNodeGroup* GetNodeGroup(size_t index) const;
 
         /**
          * Find a node group based on the name and return a pointer.
          * @param groupName The group name to search for.
          * @result A pointer to the node group with the given name. nullptr will be returned in case there is no node group in this anim graph with the given name.
          */
-        AnimGraphNodeGroup* FindNodeGroupByName(const char* groupName) const;
+        EMFX_API AnimGraphNodeGroup* FindNodeGroupByName(const char* groupName) const;
 
         /**
          * Find a node group index based on the name and return its index.
          * @param groupName The group name to search for.
          * @result The index of the node group inside this anim graph, MCORE_INVALIDINDEX32 in case the node group wasn't found.
          */
-        size_t FindNodeGroupIndexByName(const char* groupName) const;
+        EMFX_API size_t FindNodeGroupIndexByName(const char* groupName) const;
 
         /**
          * Add the given node group.
          * @param nodeGroup A pointer to the new node group to add.
          */
-        void AddNodeGroup(AnimGraphNodeGroup* nodeGroup);
+        EMFX_API void AddNodeGroup(AnimGraphNodeGroup* nodeGroup);
 
         /**
          * Remove the node group at the given index.
          * @param index The node group index to remove. This value must be in range of [0..GetNumNodeGroups()-1].
          * @param delFromMem Set to true (default) when you wish to also delete the specified group from memory.
          */
-        void RemoveNodeGroup(size_t index, bool delFromMem = true);
+        EMFX_API void RemoveNodeGroup(size_t index, bool delFromMem = true);
 
         /**
          * Remove all node groups.
@@ -365,7 +365,7 @@ namespace EMotionFX
          * @param[in] animGraphNode The node to search the node group for.
          * @result A pointer to the node group in which the given node is in. nullptr will be returned in case the node is not part of a node group.
          */
-        AnimGraphNodeGroup* FindNodeGroupForNode(AnimGraphNode* animGraphNode) const;
+        EMFX_API AnimGraphNodeGroup* FindNodeGroupForNode(AnimGraphNode* animGraphNode) const;
 
         /**
         * Finds cycles and removes connections that produce them. This method is intended to be used after loading
@@ -400,12 +400,12 @@ namespace EMotionFX
         void Lock();
         void Unlock();
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
         static AnimGraph* LoadFromFile(const AZStd::string& filename, AZ::SerializeContext* context, const AZ::ObjectStream::FilterDescriptor& loadFilter = AZ::ObjectStream::FilterDescriptor(nullptr, AZ::ObjectStream::FILTERFLAG_IGNORE_UNKNOWN_CLASSES));
-        static AnimGraph* LoadFromBuffer(const void* buffer, const AZStd::size_t length, AZ::SerializeContext* context);
+        EMFX_API static AnimGraph* LoadFromBuffer(const void* buffer, const AZStd::size_t length, AZ::SerializeContext* context);
 
-        bool SaveToFile(const AZStd::string& filename, AZ::SerializeContext* context) const;
+        EMFX_API bool SaveToFile(const AZStd::string& filename, AZ::SerializeContext* context) const;
 
         void RemoveInvalidConnections(bool logWarnings=false);
 

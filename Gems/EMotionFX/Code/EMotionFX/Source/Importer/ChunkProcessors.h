@@ -36,7 +36,7 @@ namespace EMotionFX
      * All types of shared data are inherited from this class, and can be added to the importer
      * during import time.
      */
-    class EMFX_API SharedData
+    class SharedData
         : public MCore::RefCounted
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -64,7 +64,7 @@ namespace EMotionFX
     /**
      * Helper class for reading strings from files and file information storage.
      */
-    class EMFX_API SharedHelperData
+    class SharedHelperData
         : public SharedData
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -127,7 +127,7 @@ namespace EMotionFX
      * processor implementations with different version numbers for one type of chunk. This gives us backward compatibility.
      * Logging can be actived or deactived by functions provided by the base class.
      */
-    class EMFX_API ChunkProcessor
+    class ChunkProcessor
         : public MCore::RefCounted
     {
     public:

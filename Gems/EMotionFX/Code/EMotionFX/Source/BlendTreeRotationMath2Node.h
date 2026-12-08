@@ -21,12 +21,12 @@ namespace EMotionFX
     /**
     *
     */
-    class EMFX_API BlendTreeRotationMath2Node
+    class BlendTreeRotationMath2Node
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(BlendTreeRotationMath2Node, "{7DDDBAA4-1FD5-47B0-8E34-BA27C1F52210}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum
         {
@@ -49,20 +49,20 @@ namespace EMotionFX
             MATHFUNCTION_NUMFUNCTIONS
         };
 
-        BlendTreeRotationMath2Node();
+        EMFX_API BlendTreeRotationMath2Node();
         ~BlendTreeRotationMath2Node();
 
         void Reinit() override;
         bool InitAfterLoading(AnimGraph* animGraph) override;
 
-        void SetMathFunction(EMathFunction func);
+        EMFX_API void SetMathFunction(EMathFunction func);
 
         AZ::Color GetVisualColor() const override { return AZ::Color(0.0f, 0.48f, 0.65f, 1.0f); }
 
         const char* GetPaletteName() const override;
         AnimGraphObject::ECategory GetPaletteCategory() const override;
 
-        void SetDefaultValue(const AZ::Quaternion& value);
+        EMFX_API void SetDefaultValue(const AZ::Quaternion& value);
 
         static void Reflect(AZ::ReflectContext* context);
 

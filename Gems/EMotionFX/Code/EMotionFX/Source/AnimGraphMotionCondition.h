@@ -25,7 +25,7 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API AnimGraphMotionCondition
+    class AnimGraphMotionCondition
         : public AnimGraphTransitionCondition
     {
     private:
@@ -33,7 +33,7 @@ namespace EMotionFX
 
     public:
         AZ_RTTI(AnimGraphMotionCondition, "{0E2EDE4E-BDEE-4383-AB18-208CE7F7A784}", AnimGraphTransitionCondition)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum TestFunction : AZ::u8
         {
@@ -48,7 +48,7 @@ namespace EMotionFX
         };
 
         // the unique data
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphObjectData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
@@ -63,9 +63,9 @@ namespace EMotionFX
             MotionInstance* m_motionInstance = nullptr;
         };
 
-        AnimGraphMotionCondition();
-        AnimGraphMotionCondition(AnimGraph* animGraph);
-        ~AnimGraphMotionCondition();
+        EMFX_API AnimGraphMotionCondition();
+        EMFX_API AnimGraphMotionCondition(AnimGraph* animGraph);
+        EMFX_API ~AnimGraphMotionCondition();
 
         void Reinit() override;
         bool InitAfterLoading(AnimGraph* animGraph) override;
@@ -79,21 +79,21 @@ namespace EMotionFX
 
         bool TestCondition(AnimGraphInstance* animGraphInstance) const override;
 
-        void SetTestFunction(TestFunction testFunction);
+        EMFX_API void SetTestFunction(TestFunction testFunction);
         TestFunction GetTestFunction() const;
         const char* GetTestFunctionString() const;
 
-        void SetEventDatas(EventDataSet&& eventData);
-        const EventDataSet& GetEventDatas() const;
+        EMFX_API void SetEventDatas(EventDataSet&& eventData);
+        EMFX_API const EventDataSet& GetEventDatas() const;
 
-        void SetMotionNodeId(AnimGraphNodeId motionNodeId);
+        EMFX_API void SetMotionNodeId(AnimGraphNodeId motionNodeId);
         AnimGraphNodeId GetMotionNodeId() const;
         AnimGraphNode* GetMotionNode() const;
 
-        void SetNumLoops(AZ::u32 numLoops);
+        EMFX_API void SetNumLoops(AZ::u32 numLoops);
         AZ::u32 GetNumLoops() const;
 
-        void SetPlayTime(float playTime);
+        EMFX_API void SetPlayTime(float playTime);
         float GetPlayTime() const;
 
         void GetAttributeStringForAffectedNodeIds(const AZStd::unordered_map<AZ::u64, AZ::u64>& convertedIds, AZStd::string& attributesString) const override;

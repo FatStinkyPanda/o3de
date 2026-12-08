@@ -29,7 +29,7 @@ namespace EMotionFX
      * created using this class. For example: if the hardware supports SSE, an SSE optimized softskin deformer
      * will be returned, instead of the normal C++ version.
      */
-    class EMFX_API SoftSkinManager
+    class SoftSkinManager
         : public MCore::RefCounted
 
     {
@@ -49,7 +49,7 @@ namespace EMotionFX
          * @param mesh The mesh that will be deformed.
          * @result A pointer to the created skin deformer.
          */
-        SoftSkinDeformer* CreateDeformer(Mesh* mesh);
+        EMFX_API SoftSkinDeformer* CreateDeformer(Mesh* mesh);
 
     private:
         /**

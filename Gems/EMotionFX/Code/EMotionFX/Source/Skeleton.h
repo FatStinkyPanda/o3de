@@ -22,7 +22,7 @@ namespace EMotionFX
     class Transform;
 
 
-    class EMFX_API Skeleton
+    class Skeleton
         : public MCore::RefCounted
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -37,7 +37,7 @@ namespace EMotionFX
 
         void ReserveNodes(size_t numNodes);
         void AddNode(Node* node);
-        void RemoveNode(size_t nodeIndex, bool delFromMem = true);
+        EMFX_API void RemoveNode(size_t nodeIndex, bool delFromMem = true);
         void RemoveAllNodes(bool delFromMem = true);
 
         MCORE_INLINE const Pose* GetBindPose() const            { return &m_bindPose; }
@@ -48,8 +48,8 @@ namespace EMotionFX
          * @param name The name of the node (case sensitive).
          * @return A pointer to the node, returns nullptr when not found.
          */
-        Node* FindNodeByName(const char* name) const;
-        Node* FindNodeByName(const AZStd::string& name) const;
+        EMFX_API Node* FindNodeByName(const char* name) const;
+        EMFX_API Node* FindNodeByName(const AZStd::string& name) const;
 
         /**
          * Find a joint's index and pointer by name.
@@ -57,7 +57,7 @@ namespace EMotionFX
          * @param outIndex This will contain the resulting index, or MCORE_INVALIDINDEX32 in case not found.
          * @result This returns a pointer to the joint or nullptr when not found. In case of a nullptr, the outIndex will be set to MCORE_INVALIDINDEX32 as well.
          */
-        Node* FindNodeAndIndexByName(const AZStd::string& name, size_t& outIndex) const;
+        EMFX_API Node* FindNodeAndIndexByName(const AZStd::string& name, size_t& outIndex) const;
 
         /**
          * Search for a node by name (non case sensitive), returns nullptr when no node can be found.
@@ -66,7 +66,7 @@ namespace EMotionFX
          * @param name The name of the node, non case sensitive.
          * @result A pointer to the node with the given name, or nullptr when none could be found.
          */
-        Node* FindNodeByNameNoCase(const char* name) const;
+        EMFX_API Node* FindNodeByNameNoCase(const char* name) const;
 
         /**
          * Search for a node on ID. Returns nullptr when no node found.
@@ -82,7 +82,7 @@ namespace EMotionFX
          * @param index The node number, which must be in range of [0..GetNumNodes()-1].
          * @param node The node value to set at this index.
          */
-        void SetNode(size_t index, Node* node);
+        EMFX_API void SetNode(size_t index, Node* node);
 
         /**
          * Set the number of nodes.
@@ -97,7 +97,7 @@ namespace EMotionFX
          * the nodes have to be updated. As node number 5 could become node number 4 in the example case.
          * @param startNode The node number to start updating from.
          */
-        void UpdateNodeIndexValues(size_t startNode = 0);
+        EMFX_API void UpdateNodeIndexValues(size_t startNode = 0);
 
         /**
          * Get the number of root nodes in the actor. A root node is a node without any parent.
@@ -124,7 +124,7 @@ namespace EMotionFX
          * This doesn't modify the node itself, but it will add the node to the list of root nodes.
          * @param nodeIndex The node number/index to add and mark as root node inside the actor.
          */
-        void AddRootNode(size_t nodeIndex);
+        EMFX_API void AddRootNode(size_t nodeIndex);
 
         /**
          * Remove a given root node from the list of root nodes stored inside the actor.

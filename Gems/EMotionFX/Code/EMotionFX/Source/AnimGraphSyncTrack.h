@@ -26,7 +26,7 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API AnimGraphSyncTrack
+    class AnimGraphSyncTrack
         : public MotionEventTrack
     {
     public:
@@ -41,7 +41,7 @@ namespace EMotionFX
 
         AnimGraphSyncTrack& operator=(const AnimGraphSyncTrack& other);
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
         /**
         * @brief: Finds the event to the left and right of @p timeInSeconds
@@ -52,7 +52,7 @@ namespace EMotionFX
         *
         * @return: bool true iff an event pair was found
         */
-        bool FindEventIndices(float timeInSeconds, size_t* outIndexA, size_t* outIndexB) const;
+        EMFX_API bool FindEventIndices(float timeInSeconds, size_t* outIndexA, size_t* outIndexB) const;
 
         /**
         * @brief: Finds the indices of the next event pair
@@ -72,7 +72,7 @@ namespace EMotionFX
         * track. This method attempts to find a pair of sequential events that
         * have the same hash value.
         */
-        bool FindMatchingEvents(size_t syncIndex, size_t firstEventID, size_t secondEventID, size_t* outIndexA, size_t* outIndexB, bool forward, bool mirror) const;
+        EMFX_API bool FindMatchingEvents(size_t syncIndex, size_t firstEventID, size_t secondEventID, size_t* outIndexA, size_t* outIndexB, bool forward, bool mirror) const;
         float CalcSegmentLength(size_t indexA, size_t indexB) const;
         bool ExtractOccurrence(size_t occurrence, size_t firstEventID, size_t secondEventID, size_t* outIndexA, size_t* outIndexB, bool mirror) const;
         size_t CalcOccurrence(size_t indexA, size_t indexB, bool mirror) const;
@@ -81,7 +81,7 @@ namespace EMotionFX
 
     private:
         using EventIterator = decltype(m_events)::const_iterator;
-        bool FindMatchingEvents(EventIterator start, size_t firstEventID, size_t secondEventID, size_t* outIndexA, size_t* outIndexB, bool forward, bool mirror) const;
+        EMFX_API bool FindMatchingEvents(EventIterator start, size_t firstEventID, size_t secondEventID, size_t* outIndexA, size_t* outIndexB, bool forward, bool mirror) const;
 
         bool AreEventsSyncable(const MotionEvent& eventA, const MotionEvent& eventB, bool isMirror) const;
 

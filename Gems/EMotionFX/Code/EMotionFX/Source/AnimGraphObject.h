@@ -44,15 +44,15 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API AnimGraphObject
+    class AnimGraphObject
     {
     public:
         AZ_RTTI(AnimGraphObject, "{532F5328-9AE3-4793-A7AA-8DEB0BAC9A9E}")
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         AnimGraphObject();
         AnimGraphObject(AnimGraph* animGraph);
-        virtual ~AnimGraphObject();
+        EMFX_API virtual ~AnimGraphObject();
 
         enum
         {
@@ -72,7 +72,7 @@ namespace EMotionFX
             CATEGORY_TRANSITIONCONDITIONS   = 11,
             CATEGORY_TRIGGERACTIONS         = 12
         };
-        static const char* GetCategoryName(ECategory category);
+        EMFX_API static const char* GetCategoryName(ECategory category);
 
         enum ESyncMode : AZ::u8
         {
@@ -103,9 +103,9 @@ namespace EMotionFX
          * but the runtime uses a cached parameter index to prevent runtime lookups. These cached values need to be updated on given events like when e.g. a parameter gets removed or changed or the whole
          * anim graph object gets constructed by a copy and paste operation.
          */
-        virtual void Reinit();
+        EMFX_API virtual void Reinit();
 
-        virtual void RecursiveReinit();
+        EMFX_API virtual void RecursiveReinit();
 
         virtual AnimGraphObjectData* CreateUniqueData(AnimGraphInstance* animGraphInstance) { return aznew AnimGraphObjectData(this, animGraphInstance); }
 
@@ -114,7 +114,7 @@ namespace EMotionFX
 
         // Invalidates given object including all owned objects that do not represent a hierarchy, e.g. transition invalidate conditions, nodes invalidate actions.
         // This will only invalidate already created unique datas and skip e.g. to invalidate unique datas for non yet reached nodes.
-        virtual void InvalidateUniqueData(AnimGraphInstance* animGraphInstance);
+        EMFX_API virtual void InvalidateUniqueData(AnimGraphInstance* animGraphInstance);
         virtual void RecursiveInvalidateUniqueDatas(AnimGraphInstance* animGraphInstance) { InvalidateUniqueData(animGraphInstance); }
 
         void ResetUniqueDatas();
@@ -123,19 +123,19 @@ namespace EMotionFX
         virtual bool InitAfterLoading(AnimGraph* animGraph) = 0;
 
         virtual void RegisterAttributes() {}
-        virtual void Unregister();
+        EMFX_API virtual void Unregister();
         virtual const char* GetPaletteName() const = 0;
-        virtual void GetSummary(AZStd::string* outResult) const;
-        virtual void GetTooltip(AZStd::string* outResult) const;
-        virtual const char* GetHelpUrl() const;
+        EMFX_API virtual void GetSummary(AZStd::string* outResult) const;
+        EMFX_API virtual void GetTooltip(AZStd::string* outResult) const;
+        EMFX_API virtual const char* GetHelpUrl() const;
         virtual ECategory GetPaletteCategory() const = 0;
 
-        void InitInternalAttributesForAllInstances();   // does the init for all anim graph instances in the parent animgraph
-        virtual void InitInternalAttributes(AnimGraphInstance* animGraphInstance);
-        virtual void RemoveInternalAttributesForAllInstances();
-        virtual void DecreaseInternalAttributeIndices(size_t decreaseEverythingHigherThan);
+        EMFX_API void InitInternalAttributesForAllInstances();   // does the init for all anim graph instances in the parent animgraph
+        EMFX_API virtual void InitInternalAttributes(AnimGraphInstance* animGraphInstance);
+        EMFX_API virtual void RemoveInternalAttributesForAllInstances();
+        EMFX_API virtual void DecreaseInternalAttributeIndices(size_t decreaseEverythingHigherThan);
 
-        virtual void Update(AnimGraphInstance* animGraphInstance, float timePassedInSeconds);
+        EMFX_API virtual void Update(AnimGraphInstance* animGraphInstance, float timePassedInSeconds);
 
 
         virtual void OnChangeMotionSet(AnimGraphInstance* animGraphInstance, MotionSet* newMotionSet)            { MCORE_UNUSED(animGraphInstance); MCORE_UNUSED(newMotionSet); }
@@ -152,7 +152,7 @@ namespace EMotionFX
         size_t SaveUniqueData(AnimGraphInstance* animGraphInstance, uint8* outputBuffer) const;  // save and return number of bytes written, when outputBuffer is nullptr only return num bytes it would write
         size_t LoadUniqueData(AnimGraphInstance* animGraphInstance, const uint8* dataBuffer);    // load and return number of bytes read, when dataBuffer is nullptr, 0 should be returned
 
-        virtual void RecursiveCollectObjects(AZStd::vector<AnimGraphObject*>& outObjects) const;
+        EMFX_API virtual void RecursiveCollectObjects(AZStd::vector<AnimGraphObject*>& outObjects) const;
 
         bool GetHasErrorFlag(AnimGraphInstance* animGraphInstance) const;
         void SetHasErrorFlag(AnimGraphInstance* animGraphInstance, bool hasError);
@@ -162,7 +162,7 @@ namespace EMotionFX
         static void CalculateMotionExtractionDelta(EExtractionMode extractionMode, AnimGraphRefCountedData* sourceRefData, AnimGraphRefCountedData* targetRefData, float weight, bool hasMotionExtractionNodeInMask, Transform& outTransform, Transform& outTransformMirrored);
         static void CalculateMotionExtractionDeltaAdditive(EExtractionMode extractionMode, AnimGraphRefCountedData* sourceRefData, AnimGraphRefCountedData* targetRefData, const Transform& basePoseTransform, float weight, bool hasMotionExtractionNodeInMask, Transform& outTransform, Transform& outTransformMirrored);
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
     protected:
         AnimGraph*                          m_animGraph;

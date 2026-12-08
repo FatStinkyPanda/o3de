@@ -20,26 +20,26 @@ namespace CommandSystem
     MCORE_DEFINECOMMAND_START(CommandSelect, "Select object", true)
     SelectionList m_data;
 public:
-    static const char* s_SelectCmdName;
+    DEFINECOMMAND_API static const char* s_SelectCmdName;
     static bool Select(MCore::Command* command, const MCore::CommandLine& parameters, AZStd::string& outResult, bool unselect);
     MCORE_DEFINECOMMAND_END
 
 
     MCORE_DEFINECOMMAND_1(CommandUnselect, "Unselect", "Unselect object", true, SelectionList)
 public:
-    static const char* s_unselectCmdName;
+    DEFINECOMMAND_API static const char* s_unselectCmdName;
     MCORE_DEFINECOMMAND_1_END
 
 
     MCORE_DEFINECOMMAND_1(CommandClearSelection, "ClearSelection", "Unselect all", true, SelectionList)
 public:
-    static const char* s_clearSelectionCmdName;
+    DEFINECOMMAND_API static const char* s_clearSelectionCmdName;
     MCORE_DEFINECOMMAND_1_END
 
 
     MCORE_DEFINECOMMAND_1(CommandToggleLockSelection, "ToggleLockSelection", "Selection (un)locked.", true, bool)
 public:
-    static const char* s_toggleLockSelectionCmdName;
+    DEFINECOMMAND_API static const char* s_toggleLockSelectionCmdName;
     MCORE_DEFINECOMMAND_1_END
 
     // helper functions

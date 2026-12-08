@@ -33,17 +33,17 @@ namespace MCore
      * The MCore system initializer.
      * This class handles the initialization and shutdown of the core system.
      */
-    class MCORE_API Initializer
+    class Initializer
     {
     public:
-        struct MCORE_API InitSettings
+        struct InitSettings
         {
             AllocateCallback            m_memAllocFunction;          /**< The memory allocation function, defaults to nullptr, which means the standard malloc function will be used. */
             ReallocCallback             m_memReallocFunction;        /**< The memory reallocation function, defaults to nullptr, which means the standard realloc function will be used. */
             FreeCallback                m_memFreeFunction;           /**< The memory free function, defaults to nullptr, which means the standard free function will be used. */
             bool                        m_trackMemoryUsage;          /**< Enable this to track memory usage statistics. This has a bit of an impact on memory allocation and release speed and memory usage though. You should really only use this in debug mode. On default it is disabled. */
 
-            InitSettings();
+            MCORE_API InitSettings();
         };
 
         /**
@@ -52,14 +52,14 @@ namespace MCore
          * @param initSettings A pointer to the init settings struct, or nullptr to use all default settings.
          * @result Returns true when successful or false when the init has failed for some reason.
          */
-        static bool MCORE_CDECL Init(InitSettings* initSettings = nullptr);
+        MCORE_API static bool MCORE_CDECL Init(InitSettings* initSettings = nullptr);
 
         /**
          * The shutdown method, which destructs the MCore::gMCore object.
          * Please keep in mind that you do not have any more allocations such as string or array allocations remaining
          * after you call the Shutdown method. Also don't create any String or Array allocations before MCore::Init() has been called.
          */
-        static void MCORE_CDECL Shutdown();
+        MCORE_API static void MCORE_CDECL Shutdown();
     };
 
 
@@ -71,7 +71,7 @@ namespace MCore
      * Please keep in mind that you do not have any more allocations such as string or array allocations remaining
      * after you call the Shutdown method. Also don't create any String or Array allocations before MCore::Init() has been called.
      */
-    class MCORE_API MCoreSystem
+    class MCoreSystem
     {
         friend class Initializer;
 

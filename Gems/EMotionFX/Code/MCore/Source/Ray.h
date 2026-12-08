@@ -32,7 +32,7 @@ namespace MCore
      * Example fields where rays are (often) used are: collision and hit detection, raytracing images, global illumination, lightmap generation, pathtracing,
      * real-time volumetric effects, lensflares, etc.
      */
-    class MCORE_API Ray
+    class Ray
     {
     public:
         /**

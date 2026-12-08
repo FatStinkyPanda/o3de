@@ -24,7 +24,7 @@ namespace EMotionFX
      * This type of  morph target supports vertex morphs (position, normals and first tangent layer) as well
      * as transformation morph targets.
      */
-    class EMFX_API MorphTargetStandard
+    class MorphTargetStandard
         : public MorphTarget
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -57,7 +57,7 @@ namespace EMotionFX
              * Relative (delta) vertex data offset values.
              * This can be used in context of: "newVertex += vertexDelta * morphTargetWeight"
              */
-            struct EMFX_API VertexDelta
+            struct VertexDelta
             {
                 MCore::Compressed16BitVector3   m_position;          /**< The position delta. */
                 MCore::Compressed8BitVector3    m_normal;            /**< The normal delta. */
@@ -98,7 +98,7 @@ namespace EMotionFX
          * Please keep in mind that the rotation is stored as non-delta value, while the position and scale are
          * stored as delta values.
          */
-        struct EMFX_API alignas(16) Transformation
+        struct alignas(16) Transformation
         {
             AZ::Quaternion      m_rotation;          /**< The rotation as absolute value. So not a delta value, but a target (absolute) rotation. */
             AZ::Quaternion      m_scaleRotation;     /**< The scale rotation, as absolute value. */
@@ -112,7 +112,7 @@ namespace EMotionFX
          * Please note that you will have to call the InitFromPose method in order to make it do something. Or use the extended constructor.
          * @param name The unique name of the morph target.
          */
-        static MorphTargetStandard* Create(const char* name);
+        EMFX_API static MorphTargetStandard* Create(const char* name);
 
         /**
          * Extended constructor.
@@ -121,7 +121,7 @@ namespace EMotionFX
          * @param targetPose The actor representing the pose of the character when the weight value would equal 1.
          * @param name The unique name of the morph target.
          */
-        static MorphTargetStandard* Create(bool captureTransforms, Actor* neutralPose, Actor* targetPose, const char* name);
+        EMFX_API static MorphTargetStandard* Create(bool captureTransforms, Actor* neutralPose, Actor* targetPose, const char* name);
 
         /**
          * Get the type of morph target.
@@ -174,14 +174,14 @@ namespace EMotionFX
          * Get the number of deform data objects.
          * @result The number of deform data objects.
          */
-        size_t GetNumDeformDatas() const;
+        EMFX_API size_t GetNumDeformDatas() const;
 
         /**
          * Get a given deform data object.
          * @param nr The deform data number, which must be in range of [0..GetNumDeformDatas()-1].
          * @result A pointer to the deform data object.
          */
-        DeformData* GetDeformData(size_t nr) const;
+        EMFX_API DeformData* GetDeformData(size_t nr) const;
 
         /**
          * Add a given deform data to the array of deform data objects.

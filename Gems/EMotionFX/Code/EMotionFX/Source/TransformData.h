@@ -24,7 +24,7 @@ namespace EMotionFX
      * This includes local space transforms, local space matrices as well as world space matrices.
      * If for example you wish to get the world space matrices for all nodes, to be used for rendering, you will have to use this class.
      */
-    class EMFX_API TransformData
+    class TransformData
         : public MCore::RefCounted
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -102,7 +102,7 @@ namespace EMotionFX
         MCORE_INLINE const ActorInstance* GetActorInstance() const      { return m_pose.GetActorInstance(); }
         MCORE_INLINE size_t GetNumTransforms() const                    { return m_numTransforms; }
 
-        void MakeBindPoseTransformsUnique();
+        EMFX_API void MakeBindPoseTransformsUnique();
 
         void SetNumMorphWeights(size_t numMorphWeights);
 

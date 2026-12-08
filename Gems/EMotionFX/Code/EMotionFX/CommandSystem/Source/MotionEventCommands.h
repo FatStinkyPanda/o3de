@@ -31,7 +31,7 @@ namespace CommandSystem
     //////////////////////////////////////////////////////////////////////////////////////////////////////////
     // EMotionFX::Motion* Event Track
     //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    class DEFINECOMMAND_API CommandCreateMotionEventTrack
+    class CommandCreateMotionEventTrack
         : public MCore::Command, public MotionIdCommandMixin
     {
     public:
@@ -40,7 +40,7 @@ namespace CommandSystem
 
         CommandCreateMotionEventTrack(MCore::Command* orgCommand = nullptr);
 
-        static void Reflect(AZ::ReflectContext* context);
+        DEFINECOMMAND_API static void Reflect(AZ::ReflectContext* context);
 
         bool Execute(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         bool Undo(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
@@ -64,7 +64,7 @@ namespace CommandSystem
     bool            m_oldEnabled;
     MCORE_DEFINECOMMAND_END
 
-    class DEFINECOMMAND_API CommandAdjustMotionEventTrack
+    class CommandAdjustMotionEventTrack
         : public MCore::Command, public MotionIdCommandMixin
     {
     public:
@@ -73,7 +73,7 @@ namespace CommandSystem
 
         CommandAdjustMotionEventTrack(MCore::Command* orgCommand = nullptr);
 
-        static void Reflect(AZ::ReflectContext* context);
+        DEFINECOMMAND_API static void Reflect(AZ::ReflectContext* context);
 
         bool Execute(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         bool Undo(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
@@ -96,7 +96,7 @@ namespace CommandSystem
         bool m_oldEnabled;
     };
 
-    class DEFINECOMMAND_API CommandClearMotionEvents
+    class CommandClearMotionEvents
         : public MCore::Command, public MotionIdCommandMixin
     {
     public:
@@ -105,7 +105,7 @@ namespace CommandSystem
 
         CommandClearMotionEvents(MCore::Command * orgCommand = nullptr);
 
-        static void Reflect(AZ::ReflectContext* context);
+        DEFINECOMMAND_API static void Reflect(AZ::ReflectContext* context);
 
         bool Execute(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         bool Undo(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
@@ -120,16 +120,16 @@ namespace CommandSystem
     //////////////////////////////////////////////////////////////////////////////////////////////////////////
     // EMotionFX::Motion* Events
     //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    class DEFINECOMMAND_API CommandCreateMotionEvent
+    class CommandCreateMotionEvent
         : public MCore::Command, public MotionIdCommandMixin
     {
     public:
         AZ_RTTI(CommandSystem::CommandCreateMotionEvent, "{D19C2AFB-A5AA-4367-BCFC-02EB88C1B61F}", MCore::Command, MotionIdCommandMixin)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(DEFINECOMMAND_API)
 
-        CommandCreateMotionEvent(MCore::Command* orgCommand = nullptr);
+        DEFINECOMMAND_API CommandCreateMotionEvent(MCore::Command* orgCommand = nullptr);
 
-        static void Reflect(AZ::ReflectContext* context);
+        DEFINECOMMAND_API static void Reflect(AZ::ReflectContext* context);
 
         bool Execute(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         bool Undo(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
@@ -160,12 +160,12 @@ namespace CommandSystem
     EMotionFX::EventDataSet m_oldEventDatas;
     MCORE_DEFINECOMMAND_END
 
-    class DEFINECOMMAND_API CommandAdjustMotionEvent
+    class CommandAdjustMotionEvent
         : public MCore::Command, public MotionIdCommandMixin
     {
     public:
         AZ_RTTI(CommandSystem::CommandAdjustMotionEvent, "{D175BD8D-674E-463A-AFCE-22EBE7A56D0F}", MCore::Command, MotionIdCommandMixin)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(DEFINECOMMAND_API)
 
         enum class EventDataAction : AZ::u8
         {
@@ -175,9 +175,9 @@ namespace CommandSystem
             Remove
         };
 
-        CommandAdjustMotionEvent(MCore::Command* orgCommand = nullptr);
+        DEFINECOMMAND_API CommandAdjustMotionEvent(MCore::Command* orgCommand = nullptr);
 
-        static void Reflect(AZ::ReflectContext* context);
+        DEFINECOMMAND_API static void Reflect(AZ::ReflectContext* context);
 
         bool Execute(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         bool Undo(const MCore::CommandLine& parameters, AZStd::string& outResult) override;

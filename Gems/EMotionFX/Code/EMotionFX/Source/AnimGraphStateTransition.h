@@ -26,12 +26,12 @@ namespace EMotionFX
     class Transform;
     class Pose;
 
-    class EMFX_API AnimGraphStateTransition
+    class AnimGraphStateTransition
         : public AnimGraphObject
     {
     public:
         AZ_RTTI(AnimGraphStateTransition, "{E69C8C6E-7066-43DD-B1BF-0D2FFBDDF457}", AnimGraphObject)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum EInterpolationType : AZ::u8
         {
@@ -51,7 +51,7 @@ namespace EMotionFX
             Stop = 1
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphObjectData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
@@ -70,27 +70,27 @@ namespace EMotionFX
             bool m_isDone = false;
         };
 
-        class EMFX_API StateFilterLocal final
+        class StateFilterLocal final
         {
         public:
             AZ_RTTI(AnimGraphStateTransition::StateFilterLocal, "{591DDCDE-F85D-4F35-957F-F2428ADE8579}")
-            AZ_CLASS_ALLOCATOR_DECL
+            AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-            bool IsEmpty() const;
-            void Clear();
+            EMFX_API bool IsEmpty() const;
+            EMFX_API void Clear();
 
             size_t GetNumStates() const;
             AnimGraphNodeId GetStateId(size_t index) const;
-            AZStd::vector<AnimGraphNodeId> CollectStateIds() const;
-            void SetStateIds(const AZStd::vector<AnimGraphNodeId>& stateIds);
+            EMFX_API AZStd::vector<AnimGraphNodeId> CollectStateIds() const;
+            EMFX_API void SetStateIds(const AZStd::vector<AnimGraphNodeId>& stateIds);
 
             size_t GetNumGroups() const;
             const AZStd::string& GetGroupName(size_t index) const;
-            const AZStd::vector<AZStd::string>& GetGroups() const;
-            void SetGroups(const AZStd::vector<AZStd::string>& groups);
+            EMFX_API const AZStd::vector<AZStd::string>& GetGroups() const;
+            EMFX_API void SetGroups(const AZStd::vector<AZStd::string>& groups);
 
             // Collect all individual states as well as the ones coming from node groups.
-            AZStd::vector<AnimGraphNodeId> CollectStates(AnimGraphStateMachine* stateMachine) const;
+            EMFX_API AZStd::vector<AnimGraphNodeId> CollectStates(AnimGraphStateMachine* stateMachine) const;
 
             bool Contains(AnimGraph* animGraph, AnimGraphNodeId stateId) const;
 
@@ -101,8 +101,8 @@ namespace EMotionFX
             AZStd::vector<AZStd::string> m_nodeGroupNames;
         };
 
-        AnimGraphStateTransition();
-        AnimGraphStateTransition(
+        EMFX_API AnimGraphStateTransition();
+        EMFX_API AnimGraphStateTransition(
             AnimGraphNode* source,
             AnimGraphNode* target,
             AZStd::vector<AnimGraphTransitionCondition*> conditions = {},
@@ -126,13 +126,13 @@ namespace EMotionFX
         void OnStartTransition(AnimGraphInstance* animGraphInstance);
         void OnEndTransition(AnimGraphInstance* animGraphInstance);
         bool GetIsDone(AnimGraphInstance* animGraphInstance) const;
-        float GetBlendWeight(AnimGraphInstance* animGraphInstance) const;
+        EMFX_API float GetBlendWeight(AnimGraphInstance* animGraphInstance) const;
 
         void CalcTransitionOutput(AnimGraphInstance* animGraphInstance, const AnimGraphPose& from, const AnimGraphPose& to, AnimGraphPose* outputPose) const;
 
-        bool CheckIfIsReady(AnimGraphInstance* animGraphInstance) const;
+        EMFX_API bool CheckIfIsReady(AnimGraphInstance* animGraphInstance) const;
 
-        void SetBlendTime(float blendTime);
+        EMFX_API void SetBlendTime(float blendTime);
         float GetBlendTime(AnimGraphInstance* animGraphInstance) const;
 
         const char* GetPaletteName() const override;
@@ -143,10 +143,10 @@ namespace EMotionFX
         void SetPriority(AZ::u32 priority);
         AZ::u32 GetPriority() const;
 
-        void SetCanBeInterrupted(bool canBeInterrupted);
+        EMFX_API void SetCanBeInterrupted(bool canBeInterrupted);
         void SetCanBeInterruptedBy(const AZStd::vector<AZ::u64>& transitionIds) { m_canBeInterruptedByTransitionIds = transitionIds; }
-        void SetCanBeInterruptedBy(const AZStd::vector<AnimGraphConnectionId>& transitionIds);
-        bool CanBeInterruptedBy(const AnimGraphStateTransition* transition, AnimGraphInstance* animGraphInstance = nullptr) const;
+        EMFX_API void SetCanBeInterruptedBy(const AZStd::vector<AnimGraphConnectionId>& transitionIds);
+        EMFX_API bool CanBeInterruptedBy(const AnimGraphStateTransition* transition, AnimGraphInstance* animGraphInstance = nullptr) const;
         const AZStd::vector<AZ::u64>& GetCanBeInterruptedByTransitionIds() const { return m_canBeInterruptedByTransitionIds; }
 
         void SetInterruptionMode(EInterruptionMode mode) { m_interruptionMode = mode; }
@@ -158,20 +158,20 @@ namespace EMotionFX
         void SetInterruptionBlendBehavior(EInterruptionBlendBehavior blendBehavior) { m_interruptionBlendBehavior = blendBehavior; }
         EInterruptionBlendBehavior GetInterruptionBlendBehavior() const { return m_interruptionBlendBehavior; }
 
-        void SetCanInterruptOtherTransitions(bool canInterruptOtherTransitions);
+        EMFX_API void SetCanInterruptOtherTransitions(bool canInterruptOtherTransitions);
         bool GetCanInterruptOtherTransitions() const;
-        bool GotInterrupted(AnimGraphInstance* animGraphInstance) const;
+        EMFX_API bool GotInterrupted(AnimGraphInstance* animGraphInstance) const;
 
         void SetCanInterruptItself(bool canInterruptItself);
         bool GetCanInterruptItself() const;
 
         void SetIsDisabled(bool isDisabled);
-        bool GetIsDisabled() const;
+        EMFX_API bool GetIsDisabled() const;
 
-        void SetSyncMode(AnimGraphStateTransition::ESyncMode syncMode);
-        ESyncMode GetSyncMode() const;
+        EMFX_API void SetSyncMode(AnimGraphStateTransition::ESyncMode syncMode);
+        EMFX_API ESyncMode GetSyncMode() const;
 
-        void SetEventFilterMode(AnimGraphObject::EEventMode eventMode);
+        EMFX_API void SetEventFilterMode(AnimGraphObject::EEventMode eventMode);
         EEventMode GetEventFilterMode() const;
 
         /**
@@ -193,24 +193,24 @@ namespace EMotionFX
          */
         void SetIsWildcardTransition(bool isWildcardTransition);
 
-        void SetSourceNode(AnimGraphInstance* animGraphInstance, AnimGraphNode* sourceNode);
-        void SetSourceNode(AnimGraphNode* node);
-        AnimGraphNode* GetSourceNode(AnimGraphInstance* animGraphInstance) const;
-        AnimGraphNode* GetSourceNode() const;
+        EMFX_API void SetSourceNode(AnimGraphInstance* animGraphInstance, AnimGraphNode* sourceNode);
+        EMFX_API void SetSourceNode(AnimGraphNode* node);
+        EMFX_API AnimGraphNode* GetSourceNode(AnimGraphInstance* animGraphInstance) const;
+        EMFX_API AnimGraphNode* GetSourceNode() const;
         AZ_FORCE_INLINE AnimGraphNodeId GetSourceNodeId() const                                     { return m_sourceNodeId; }
 
-        void SetTargetNode(AnimGraphNode* node);
-        AnimGraphNode* GetTargetNode() const;
+        EMFX_API void SetTargetNode(AnimGraphNode* node);
+        EMFX_API AnimGraphNode* GetTargetNode() const;
         AZ_FORCE_INLINE AnimGraphNodeId GetTargetNodeId() const                                     { return m_targetNodeId; }
 
-        void SetVisualOffsets(int32 startX, int32 startY, int32 endX, int32 endY);
-        int32 GetVisualStartOffsetX() const;
-        int32 GetVisualStartOffsetY() const;
-        int32 GetVisualEndOffsetX() const;
-        int32 GetVisualEndOffsetY() const;
+        EMFX_API void SetVisualOffsets(int32 startX, int32 startY, int32 endX, int32 endY);
+        EMFX_API int32 GetVisualStartOffsetX() const;
+        EMFX_API int32 GetVisualStartOffsetY() const;
+        EMFX_API int32 GetVisualEndOffsetX() const;
+        EMFX_API int32 GetVisualEndOffsetY() const;
 
         EExtractionMode GetExtractionMode() const;
-        void SetExtractionMode(EExtractionMode mode);
+        EMFX_API void SetExtractionMode(EExtractionMode mode);
 
         /**
          * Check if the transition is a wildcard transition. A wildcard transition is a transition that will be used in case there is no other path from the current
@@ -221,13 +221,13 @@ namespace EMotionFX
 
         bool CanWildcardTransitionFrom(AnimGraphNode* sourceNode) const;
 
-        AnimGraphStateMachine* GetStateMachine() const;
+        EMFX_API AnimGraphStateMachine* GetStateMachine() const;
 
         MCORE_INLINE size_t GetNumConditions() const                                            { return m_conditions.size(); }
         MCORE_INLINE AnimGraphTransitionCondition* GetCondition(size_t index) const            { return m_conditions[index]; }
         AZ::Outcome<size_t> FindConditionIndex(AnimGraphTransitionCondition* condition) const;
 
-        void AddCondition(AnimGraphTransitionCondition* condition);
+        EMFX_API void AddCondition(AnimGraphTransitionCondition* condition);
         void InsertCondition(AnimGraphTransitionCondition* condition, size_t index);
         void ReserveConditions(size_t numConditions);
         void RemoveCondition(size_t index, bool delFromMem = true);

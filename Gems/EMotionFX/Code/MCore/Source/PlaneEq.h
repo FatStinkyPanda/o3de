@@ -26,7 +26,7 @@ namespace MCore
      * This is for example used for constructing BSP trees.
      * So, from this we can conclude that the result of (normal.Dot(point) + d) is the distance from point to the plane, along the planes normal.
      */
-    class MCORE_API PlaneEq
+    class PlaneEq
     {
     public:
         /**

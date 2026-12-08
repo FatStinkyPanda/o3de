@@ -21,14 +21,14 @@ namespace EMotionFX
      * This class contains a collection of  morph targets.
      * Each LOD in an Actor object can have a morph setup.
      */
-    class EMFX_API MorphSetup
+    class MorphSetup
         : public MCore::RefCounted
 
     {
         AZ_CLASS_ALLOCATOR_DECL
 
     public:
-        static MorphSetup* Create();
+        EMFX_API static MorphSetup* Create();
 
         /**
          * Pre-allocate space for a given amount of morph targets.
@@ -54,7 +54,7 @@ namespace EMotionFX
          * Add a morph target to this  morph setup.
          * @param morphTarget The morph target to add.
          */
-        void AddMorphTarget(MorphTarget* morphTarget);
+        EMFX_API void AddMorphTarget(MorphTarget* morphTarget);
 
         /**
          * Remove a given morph target, by index.
@@ -84,7 +84,7 @@ namespace EMotionFX
          * @param id The ID to search for.
          * @result A pointer to the morph target that has the specified ID, or nullptr when none could be found.
          */
-        MorphTarget* FindMorphTargetByID(uint32 id) const;
+        EMFX_API MorphTarget* FindMorphTargetByID(uint32 id) const;
 
         /**
          * Find a morph target index by its unique ID, which has been calculated based on its name.
@@ -114,7 +114,7 @@ namespace EMotionFX
          * Please remember that this is case sensitive.
          * @result A pointer to the morph target, or nullptr when not found.
          */
-        MorphTarget* FindMorphTargetByName(const char* name) const;
+        EMFX_API MorphTarget* FindMorphTargetByName(const char* name) const;
 
         /**
          * Find a morph target by its name.

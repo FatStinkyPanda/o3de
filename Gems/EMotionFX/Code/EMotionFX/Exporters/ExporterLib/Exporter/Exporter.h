@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <AzCore/Math/Quaternion.h>
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/std/optional.h>

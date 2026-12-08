@@ -20,15 +20,15 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API BlendTreeParameterNode
+    class BlendTreeParameterNode
         : public AnimGraphNode
         , public ObjectAffectedByParameterChanges
     {
     public:
         AZ_RTTI(BlendTreeParameterNode, "{4510529A-323F-40F6-B773-9FA8FC4DE53D}", AnimGraphNode, ObjectAffectedByParameterChanges)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-        BlendTreeParameterNode();
+        EMFX_API BlendTreeParameterNode();
         ~BlendTreeParameterNode() override;
 
         void Reinit() override;
@@ -40,14 +40,14 @@ namespace EMotionFX
         AnimGraphObject::ECategory GetPaletteCategory() const override;
 
         const AZStd::vector<AZ::u32>& GetParameterIndices() const;
-        uint32 GetParameterIndex(size_t portNr) const;
+        EMFX_API uint32 GetParameterIndex(size_t portNr) const;
 
         /// Add a parameter to the parameter mask and also add a port for it.
         void AddParameter(const AZStd::string& parameterName);
 
         /// Set the parameter mask and create ports for each of them. (An empty parameter list means that all parameters are shown).
-        void SetParameters(const AZStd::string& parameterNamesWithSemicolons);
-        void SetParameters(const AZStd::vector<AZStd::string>& parameterNames);
+        EMFX_API void SetParameters(const AZStd::string& parameterNamesWithSemicolons);
+        EMFX_API void SetParameters(const AZStd::vector<AZStd::string>& parameterNames);
 
         /// Construct a string containing all parameter names separated by semicolons.
         AZStd::string ConstructParameterNamesString() const;

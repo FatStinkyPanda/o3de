@@ -25,7 +25,7 @@ namespace EMotionFX
      * Triggered event info.
      * This class holds the information for each event that gets triggered.
      */
-    class EMFX_API EventInfo
+    class EventInfo
     {
         MCORE_MEMORYOBJECTCATEGORY(EventInfo, EMFX_DEFAULT_ALIGNMENT, EMFX_MEMCATEGORY_EVENTS);
 

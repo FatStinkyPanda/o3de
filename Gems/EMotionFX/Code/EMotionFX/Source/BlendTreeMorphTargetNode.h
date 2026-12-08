@@ -14,12 +14,12 @@
 
 namespace EMotionFX
 {
-    class EMFX_API BlendTreeMorphTargetNode
+    class BlendTreeMorphTargetNode
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(BlendTreeMorphTargetNode, "{E9C9DFD0-565A-4B2D-9D0C-BB9F056D48D7}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum
         {
@@ -35,7 +35,7 @@ namespace EMotionFX
             PORTID_OUTPUT_POSE  = 0
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
@@ -52,7 +52,7 @@ namespace EMotionFX
             size_t m_morphTargetIndex = InvalidIndex;
         };
 
-        BlendTreeMorphTargetNode();
+        EMFX_API BlendTreeMorphTargetNode();
         ~BlendTreeMorphTargetNode() override = default;
 
         void Reinit() override;
@@ -66,7 +66,7 @@ namespace EMotionFX
         AnimGraphObject::ECategory GetPaletteCategory() const override;
         AnimGraphPose* GetMainOutputPose(AnimGraphInstance* animGraphInstance) const override     { return GetOutputPose(animGraphInstance, OUTPUTPORT_POSE)->GetValue(); }
 
-        void SetMorphTargetNames(const AZStd::vector<AZStd::string>& morphTargetNames);
+        EMFX_API void SetMorphTargetNames(const AZStd::vector<AZStd::string>& morphTargetNames);
         static void Reflect(AZ::ReflectContext* context);
 
     private:

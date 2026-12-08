@@ -22,12 +22,12 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API BlendTreeTransformNode
+    class BlendTreeTransformNode
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(BlendTreeTransformNode, "{348DB122-ABA7-4ED8-BB20-0F9560F7FA6B}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         // input ports
         enum
@@ -57,7 +57,7 @@ namespace EMotionFX
             PORTID_OUTPUT_POSE = 0
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
@@ -73,7 +73,7 @@ namespace EMotionFX
             size_t m_nodeIndex = InvalidIndex;
         };
 
-        BlendTreeTransformNode();
+        EMFX_API BlendTreeTransformNode();
         ~BlendTreeTransformNode();
 
         bool InitAfterLoading(AnimGraph* animGraph) override;
@@ -89,9 +89,9 @@ namespace EMotionFX
         const char* GetPaletteName() const override;
         AnimGraphObject::ECategory GetPaletteCategory() const override;
 
-        void SetTargetNodeName(const AZStd::string& targetNodeName);
-        void SetMinTranslation(const AZ::Vector3& minTranslation);
-        void SetMaxTranslation(const AZ::Vector3& maxTranslation);
+        EMFX_API void SetTargetNodeName(const AZStd::string& targetNodeName);
+        EMFX_API void SetMinTranslation(const AZ::Vector3& minTranslation);
+        EMFX_API void SetMaxTranslation(const AZ::Vector3& maxTranslation);
         void SetMinRotation(const AZ::Vector3& minRotation);
         void SetMaxRotation(const AZ::Vector3& maxRotation);
         void SetMinScale(const AZ::Vector3& minScale);

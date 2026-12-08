@@ -26,7 +26,7 @@ namespace MCore
      * For example you can get notified when a given command is being executed. This can be used to for example link the command manager to a graphical user interface.
      * It could show the command history in which the user can step back and forth to undo and redo commands.
      */
-    class MCORE_API CommandManagerCallback
+    class CommandManagerCallback
     {
         MCORE_MEMORYOBJECTCATEGORY(CommandManagerCallback, MCORE_DEFAULT_ALIGNMENT, MCORE_MEMCATEGORY_COMMANDSYSTEM)
 

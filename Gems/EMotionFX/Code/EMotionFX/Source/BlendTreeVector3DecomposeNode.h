@@ -18,12 +18,12 @@ namespace EMotionFX
     /**
      *
      */
-    class EMFX_API BlendTreeVector3DecomposeNode
+    class BlendTreeVector3DecomposeNode
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(BlendTreeVector3DecomposeNode, "{C893AECF-E2D7-47AB-BA47-148B7A2BBE39}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         //
         enum
@@ -42,7 +42,7 @@ namespace EMotionFX
             PORTID_OUTPUT_Z     = 2,
         };
 
-        BlendTreeVector3DecomposeNode();
+        EMFX_API BlendTreeVector3DecomposeNode();
         ~BlendTreeVector3DecomposeNode();
 
         bool InitAfterLoading(AnimGraph* animGraph) override;

@@ -18,13 +18,13 @@ namespace EMotionFX
     class Vector2Parameter;
     AZ_TYPE_INFO_SPECIALIZE(Vector2Parameter, "{4133BFD5-81F3-4CBC-AA9B-28CF0C1439E0}");
 
-    class EMFX_API Vector2Parameter
+    class Vector2Parameter
         : public RangedValueParameter<AZ::Vector2, Vector2Parameter>
     {
         using BaseType = RangedValueParameter<AZ::Vector2, Vector2Parameter>;
     public:
-        AZ_RTTI_NO_TYPE_INFO_DECL();
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_RTTI_NO_TYPE_INFO_DECL_API(EMFX_API);
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         Vector2Parameter()
             : BaseType(
@@ -39,17 +39,17 @@ namespace EMotionFX
 
         static void Reflect(AZ::ReflectContext* context);
 
-        const char* GetTypeDisplayName() const override;
+        EMFX_API const char* GetTypeDisplayName() const override;
 
-        MCore::Attribute* ConstructDefaultValueAsAttribute() const override;
-        uint32 GetType() const override;
-        bool AssignDefaultValueToAttribute(MCore::Attribute* attribute) const override;
+        EMFX_API MCore::Attribute* ConstructDefaultValueAsAttribute() const override;
+        EMFX_API uint32 GetType() const override;
+        EMFX_API bool AssignDefaultValueToAttribute(MCore::Attribute* attribute) const override;
 
-        bool SetDefaultValueFromAttribute(MCore::Attribute* attribute) override;
-        bool SetMinValueFromAttribute(MCore::Attribute* attribute) override;
-        bool SetMaxValueFromAttribute(MCore::Attribute* attribute) override;
+        EMFX_API bool SetDefaultValueFromAttribute(MCore::Attribute* attribute) override;
+        EMFX_API bool SetMinValueFromAttribute(MCore::Attribute* attribute) override;
+        EMFX_API bool SetMaxValueFromAttribute(MCore::Attribute* attribute) override;
         
-        static AZ::Vector2 GetUnboundedMinValue();
-        static AZ::Vector2 GetUnboundedMaxValue();
+        EMFX_API static AZ::Vector2 GetUnboundedMinValue();
+        EMFX_API static AZ::Vector2 GetUnboundedMaxValue();
     };
 }

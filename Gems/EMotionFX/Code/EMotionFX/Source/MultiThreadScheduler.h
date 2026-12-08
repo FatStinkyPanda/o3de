@@ -29,7 +29,7 @@ namespace EMotionFX
      * to use the SingleThreadScheduler class instead, as that will be faster in that specific case.
      * Significant performance gains can be achieved by using this scheduler on multi-processor or multi-core systems though.
      */
-    class EMFX_API MultiThreadScheduler
+    class MultiThreadScheduler
         : public ActorUpdateScheduler
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -48,7 +48,7 @@ namespace EMotionFX
          * Each actor instance will be executed in another thread.
          * The step will never contain more actor instances than the number of CPUs it is setup to use.
          */
-        struct EMFX_API ScheduleStep
+        struct ScheduleStep
         {
             AZStd::vector<Actor::Dependency>     m_dependencies;      /**< The dependencies of this scheduler step. No actor instances with the same dependencies are allowed to be added to this step. */
             AZStd::vector<ActorInstance*>       m_actorInstances;    /**< The actor instances used inside this step. Each array entry will execute in another thread. */
@@ -57,7 +57,7 @@ namespace EMotionFX
         /**
          * The constructor.
          */
-        static MultiThreadScheduler* Create();
+        EMFX_API static MultiThreadScheduler* Create();
 
         /**
          * Get the name of this class, or a description.

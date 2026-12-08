@@ -15,13 +15,13 @@
 
 namespace EMotionFX
 {
-    class EMFX_API BlendTreeMaskNode
+    class BlendTreeMaskNode
         : public AnimGraphNode
         , public ActorNotificationBus::Handler
     {
     public:
         AZ_RTTI(BlendTreeMaskNode, "{EC50F91C-8BB1-4D49-B13E-F639D2505DB7}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum
         {
@@ -35,7 +35,7 @@ namespace EMotionFX
             PORTID_OUTPUT_RESULT    = 0
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
@@ -57,7 +57,7 @@ namespace EMotionFX
             AZStd::optional<size_t> m_motionExtractionInputPortNr;
         };
 
-        BlendTreeMaskNode();
+        EMFX_API BlendTreeMaskNode();
         ~BlendTreeMaskNode();
 
         void Reinit() override;
@@ -77,7 +77,7 @@ namespace EMotionFX
 
         bool GetOutputEvents(size_t inputPortNr) const;
 
-        void SetMask(size_t maskIndex, const AZStd::vector<AZStd::string>& jointNames);
+        EMFX_API void SetMask(size_t maskIndex, const AZStd::vector<AZStd::string>& jointNames);
         void SetOutputEvents(size_t maskIndex, bool outputEvents);
 
         static void Reflect(AZ::ReflectContext* context);

@@ -33,13 +33,13 @@ namespace MCore
      * Also the RegisterAlloc, RegisterRealloc and RegisterFree functions do not actually perform the allocations or frees, but are purely there for statistical tracking.
      * You can use the LogLeaks method at application shutdown to log memory leaks. To log current memory statistics you can call LogStatistics at any moment.
      */
-    class MCORE_API MemoryTracker
+    class MemoryTracker
     {
     public:
         /**
          * Information about a single allocations.
          */
-        struct MCORE_API Allocation
+        struct Allocation
         {
             void*   m_memAddress;            /**< The memory address of the allocation. */
             size_t  m_numBytes;              /**< The number of bytes allocated at this address. */
@@ -49,7 +49,7 @@ namespace MCore
         /**
          * The global statistics.
          */
-        struct MCORE_API GlobalStats
+        struct GlobalStats
         {
             size_t  m_currentNumBytes;       /**< Current number of bytes allocated. */
             uint32  m_currentNumAllocs;      /**< The current number of allocations. */
@@ -63,7 +63,7 @@ namespace MCore
         /**
          * The per category statistics.
          */
-        struct MCORE_API CategoryStats
+        struct CategoryStats
         {
             size_t  m_currentNumBytes;       /**< Current number of bytes allocated. */
             uint32  m_currentNumAllocs;      /**< Current number of allocations active. */
@@ -78,7 +78,7 @@ namespace MCore
         /**
          * The memory statistics for a given group.
          */
-        struct MCORE_API GroupStats
+        struct GroupStats
         {
             size_t  m_currentNumBytes;
             uint32  m_currentNumAllocs;
@@ -92,7 +92,7 @@ namespace MCore
         /**
          * A group, which is a collection of memory categories.
          */
-        struct MCORE_API Group
+        struct Group
         {
             std::set<uint32>    m_categories;    /**< The ID values of the categories that are part of this group. */
             std::string         m_name;          /**< The name of the category. */

@@ -23,7 +23,7 @@ namespace MCore
      * The Vector2 attribute class.
      * This attribute represents one Vector2.
      */
-    class MCORE_API AttributeVector2
+    class AttributeVector2
         : public Attribute
     {
         AZ_CLASS_ALLOCATOR(AttributeVector2, AttributeAllocator)

@@ -20,7 +20,7 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API BlendTreeDirectionToWeightNode
+    class BlendTreeDirectionToWeightNode
         : public AnimGraphNode
     {
     public:

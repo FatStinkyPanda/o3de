@@ -29,7 +29,7 @@ namespace EMotionFX
      * These other classes will be a special soft skinning deformer for the Intel Pentium 4 and one for the AMD Athlon.
      * However, this class will work on all CPUs, but will be slower as the natively optimized ones.
      */
-    class EMFX_API DualQuatSkinDeformer
+    class DualQuatSkinDeformer
         : public MeshDeformer
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -118,7 +118,7 @@ namespace EMotionFX
         /**
          * Structure used for pre-calculating the skinning matrices.
          */
-        struct EMFX_API BoneInfo
+        struct BoneInfo
         {
             size_t                  m_nodeNr;        /**< The node number. */
             MCore::DualQuaternion   m_dualQuat;      /**< The dual quat of the pre-calculated matrix that contains the "globalMatrix * inverse(bindPoseMatrix)". */

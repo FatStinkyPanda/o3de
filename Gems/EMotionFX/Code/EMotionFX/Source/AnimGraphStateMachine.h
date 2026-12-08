@@ -22,12 +22,12 @@ namespace EMotionFX
     class ActorInstance;
     class AnimGraphStateTransition;
 
-    class EMFX_API AnimGraphStateMachine
+    class AnimGraphStateMachine
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(AnimGraphStateMachine, "{272E90D2-8A18-46AF-AD82-6A8B7EC508ED}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum
         {
@@ -39,7 +39,7 @@ namespace EMotionFX
             PORTID_OUTPUT_POSE  = 0
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
             , public NodeDataAutoRefCountMixin
         {
@@ -66,7 +66,7 @@ namespace EMotionFX
             AZStd::vector<AnimGraphNode*>               m_activeStates;         // TODO: See function comment.
         };
 
-        AnimGraphStateMachine();
+        EMFX_API AnimGraphStateMachine();
         ~AnimGraphStateMachine() override;
 
         void RecursiveReinit() override;
@@ -106,7 +106,7 @@ namespace EMotionFX
          * The state machine will take care of destructing the memory of the transition once it gets destructed itself or by using the RemoveTransition() function.
          * @param[in] transition A pointer to the state machine transition to add.
          */
-        void AddTransition(AnimGraphStateTransition* transition);
+        EMFX_API void AddTransition(AnimGraphStateTransition* transition);
 
         /**
          * Get the number of transitions inside this state machine. This includes all kinds of transitions, so also wildcard transitions.
@@ -154,7 +154,7 @@ namespace EMotionFX
          * @param[in] transitionId The identification number to search for.
          * @result A pointer to the transition. nullptr in case no transition has been found.
          */
-        AnimGraphStateTransition* FindTransitionById(AnimGraphConnectionId transitionId) const;
+        EMFX_API AnimGraphStateTransition* FindTransitionById(AnimGraphConnectionId transitionId) const;
 
         /**
          * Check if there is a wildcard transition with the given state as target node. Each state can only have one wildcard transition. The wildcard transition will be used in case there
@@ -177,7 +177,7 @@ namespace EMotionFX
          * @param[in] animGraphInstance The anim graph instance to check.
          * @return True in case the transition is active, on the transition stack and currently transitioning, false if not.
          */
-        bool IsTransitionActive(const AnimGraphStateTransition* transition, AnimGraphInstance* animGraphInstance) const;
+        EMFX_API bool IsTransitionActive(const AnimGraphStateTransition* transition, AnimGraphInstance* animGraphInstance) const;
 
         /**
          * Get the latest active transition. The latest active transition is the one that got started most recently, is still transitioning
@@ -185,20 +185,20 @@ namespace EMotionFX
          * @param[in] animGraphInstance The instance for the state machine to check.
          * @result The latest active transition.
          */
-        AnimGraphStateTransition* GetLatestActiveTransition(AnimGraphInstance* animGraphInstance) const;
+        EMFX_API AnimGraphStateTransition* GetLatestActiveTransition(AnimGraphInstance* animGraphInstance) const;
 
         /**
          * Get all currently active transitions.
          * @param[in] animGraphInstance The anim graph instance to check.
          * @return Transition stack containing all active transitions. An empty stack means that there is no transition active currently.
          */
-        const AZStd::vector<AnimGraphStateTransition*>& GetActiveTransitions(AnimGraphInstance* animGraphInstance) const;
+        EMFX_API const AZStd::vector<AnimGraphStateTransition*>& GetActiveTransitions(AnimGraphInstance* animGraphInstance) const;
 
         AnimGraphStateTransition* FindTransition(AnimGraphInstance* animGraphInstance, AnimGraphNode* currentState, AnimGraphNode* targetState) const;
 
-        uint32 CalcNumIncomingTransitions(AnimGraphNode* state) const;
-        uint32 CalcNumOutgoingTransitions(AnimGraphNode* state) const;
-        uint32 CalcNumWildcardTransitions(AnimGraphNode* state) const;
+        EMFX_API uint32 CalcNumIncomingTransitions(AnimGraphNode* state) const;
+        EMFX_API uint32 CalcNumOutgoingTransitions(AnimGraphNode* state) const;
+        EMFX_API uint32 CalcNumWildcardTransitions(AnimGraphNode* state) const;
 
         /**
          * In case blend times are set to 0.0, there are scenarios where the state machine starts and ends multiple transitions, going forward
@@ -210,14 +210,14 @@ namespace EMotionFX
 
         //----------------------------------------------------------------------------------------------------------------------------
 
-        const AZStd::vector<AnimGraphNode*>& GetActiveStates(AnimGraphInstance* animGraphInstance) const;
+        EMFX_API const AZStd::vector<AnimGraphNode*>& GetActiveStates(AnimGraphInstance* animGraphInstance) const;
 
         /**
          * Get the initial state of the state machine.
          * The start state is usually shown drawn with an arrow "pointing at it from any where".
          * @return A pointer to the start state of the state machine.
          */
-        AnimGraphNode* GetEntryState();
+        EMFX_API AnimGraphNode* GetEntryState();
 
         AZ_FORCE_INLINE AnimGraphNodeId GetEntryStateId() const                     { return m_entryStateId; }
 
@@ -226,7 +226,7 @@ namespace EMotionFX
          * The start state is usually shown drawn with an arrow "pointing at it from any where".
          * @param[in] entryState A pointer to the start state of the state machine.
          */
-        void SetEntryState(AnimGraphNode* entryState);
+        EMFX_API void SetEntryState(AnimGraphNode* entryState);
 
         /**
          * Get the currently active state.
@@ -249,7 +249,7 @@ namespace EMotionFX
          *
          */
         void SwitchToState(AnimGraphInstance* animGraphInstance, AnimGraphNode* targetState);
-        void TransitionToState(AnimGraphInstance* animGraphInstance, AnimGraphNode* targetState);
+        EMFX_API void TransitionToState(AnimGraphInstance* animGraphInstance, AnimGraphNode* targetState);
 
         void RecursiveSetUniqueDataFlag(AnimGraphInstance* animGraphInstance, uint32 flag, bool enabled) override;
         void RecursiveCollectActiveNodes(AnimGraphInstance* animGraphInstance, AZStd::vector<AnimGraphNode*>* outNodes, const AZ::TypeId& nodeType) const override;
@@ -309,7 +309,7 @@ namespace EMotionFX
          * @param[in] uniqueData The instance data for the state machine to check.
          * @result The latest active transition.
          */
-        AnimGraphStateTransition* GetLatestActiveTransition(const UniqueData* uniqueData) const;
+        EMFX_API AnimGraphStateTransition* GetLatestActiveTransition(const UniqueData* uniqueData) const;
 
         void EndTransition(AnimGraphStateTransition* transition, AnimGraphInstance* animGraphInstance, UniqueData* uniqueData);
         void EndAllActiveTransitions(AnimGraphInstance* animGraphInstance, UniqueData* uniqueData);

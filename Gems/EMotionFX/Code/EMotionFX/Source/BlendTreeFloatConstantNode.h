@@ -17,12 +17,12 @@ namespace EMotionFX
     /**
      *
      */
-    class EMFX_API BlendTreeFloatConstantNode
+    class BlendTreeFloatConstantNode
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(BlendTreeFloatConstantNode, "{033D3D2F-04D3-439F-BFC3-1BDE16BBE37A}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum
         {
@@ -34,7 +34,7 @@ namespace EMotionFX
             PORTID_OUTPUT_RESULT = 0
         };
 
-        BlendTreeFloatConstantNode();
+        EMFX_API BlendTreeFloatConstantNode();
         ~BlendTreeFloatConstantNode();
 
         bool InitAfterLoading(AnimGraph* animGraph) override;
@@ -46,7 +46,7 @@ namespace EMotionFX
         const char* GetPaletteName() const override;
         AnimGraphObject::ECategory GetPaletteCategory() const override;
 
-        void SetValue(float value);
+        EMFX_API void SetValue(float value);
         static void Reflect(AZ::ReflectContext* context);
 
     private:

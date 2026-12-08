@@ -8,8 +8,6 @@
 
 #pragma once
 
-#include <EMotionFX/CommandSystem/Source/CommandSystemConfig.h>
-
 #include "CommandSystemConfig.h"
 #include <MCore/Source/Command.h>
 #include <MCore/Source/CommandGroup.h>
@@ -20,12 +18,12 @@
 namespace CommandSystem
 {
     // adjust a node group
-    class COMMANDSYSTEM_API CommandAnimGraphAdjustNodeGroup
+    class CommandAnimGraphAdjustNodeGroup
         : public MCore::Command
         , public EMotionFX::ParameterMixinAnimGraphId
     {
     public:
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(COMMANDSYSTEM_API)
 
         static constexpr inline AZStd::string_view s_commandName = "AnimGraphAdjustNodeGroup";
 
@@ -36,7 +34,7 @@ namespace CommandSystem
             Replace
         };
 
-        explicit CommandAnimGraphAdjustNodeGroup(
+        COMMANDSYSTEM_API explicit CommandAnimGraphAdjustNodeGroup(
             MCore::Command* orgCommand = nullptr,
             AZ::u32 animGraphId = MCORE_INVALIDINDEX32,
             AZStd::string name = AZStd::string{},

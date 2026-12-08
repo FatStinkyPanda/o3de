@@ -25,7 +25,7 @@ namespace EMotionFX
     class AnimGraph;
     class MotionDataFactory;
 
-    class EMFX_API MotionManager
+    class MotionManager
         : public MCore::RefCounted
 
     {
@@ -113,7 +113,7 @@ namespace EMotionFX
          * @param[in] id The id of the motion.
          * @return A pointer to the motion with the given id. nullptr in case the motion has not been found.
          */
-        Motion* FindMotionByID(uint32 id) const;
+        EMFX_API Motion* FindMotionByID(uint32 id) const;
 
         /**
          * Find the motion index by name.
@@ -121,7 +121,7 @@ namespace EMotionFX
          * @param[in] isTool Set when calling this function from the tools environment (default).
          * @return The index of the motion with the given name. MCORE_INVALIDINDEX32 in case the motion has not been found.
          */
-        size_t FindMotionIndexByName(const char* motionName, bool isTool = true) const;
+        EMFX_API size_t FindMotionIndexByName(const char* motionName, bool isTool = true) const;
 
         /**
          * Find the motion index by file name.
@@ -129,21 +129,21 @@ namespace EMotionFX
          * @param[in] isTool Set when calling this function from the tools environment (default).
          * @return The index of the motion with the given name. MCORE_INVALIDINDEX32 in case the motion has not been found.
          */
-        size_t FindMotionIndexByFileName(const char* fileName, bool isTool = true) const;
+        EMFX_API size_t FindMotionIndexByFileName(const char* fileName, bool isTool = true) const;
 
         /**
          * Find the motion index by id.
          * @param[in] id The id of the motion.
          * @return The index of the motion with the given id. MCORE_INVALIDINDEX32 in case the motion has not been found.
          */
-        size_t FindMotionIndexByID(uint32 id) const;
+        EMFX_API size_t FindMotionIndexByID(uint32 id) const;
 
         /**
          * Find the index for the given motion.
          * @param[in] motion A pointer to the motion to search.
          * @return The index of the motion. MCORE_INVALIDINDEX32 in case the motion has not been found.
          */
-        size_t FindMotionIndex(Motion* motion) const;
+        EMFX_API size_t FindMotionIndex(Motion* motion) const;
 
         /**
          * Add a motion set to the motion manager.
@@ -169,14 +169,14 @@ namespace EMotionFX
          * This will iterate over all motion sets, check if they have a parent and sum all the root ones.
          * @return The number of root motion sets.
          */
-        size_t CalcNumRootMotionSets() const;
+        EMFX_API size_t CalcNumRootMotionSets() const;
 
         /**
          * Find the root motion set with the given index.
          * @param[in] index The index of the root motion set. The index must be in range [0, CalcNumRootMotionSets()-1].
          * @return A pointer to the given motion set.
          */
-        MotionSet* FindRootMotionSet(size_t index);
+        EMFX_API MotionSet* FindRootMotionSet(size_t index);
 
         /**
          * Find motion set by name.
@@ -184,14 +184,14 @@ namespace EMotionFX
          * @param[in] isOwnedByRuntime Set when calling this function from Ly environment (default false to mean called from EMotionStudio).
          * @return A pointer to the motion set with the given name. nullptr in case the motion set has not been found.
          */
-        MotionSet* FindMotionSetByName(const char* name, bool isOwnedByRuntime = false) const;
+        EMFX_API MotionSet* FindMotionSetByName(const char* name, bool isOwnedByRuntime = false) const;
 
         /**
          * Find motion set by id.
          * @param[in] id The id of the motion set.
          * @return A pointer to the motion set with the given id. nullptr in case the motion set has not been found.
          */
-        MotionSet* FindMotionSetByID(uint32 id) const;
+        EMFX_API MotionSet* FindMotionSetByID(uint32 id) const;
 
         /**
          * Find motion set by its filename.
@@ -199,7 +199,7 @@ namespace EMotionFX
          * @param[in] isTool Set when calling this function from the tools environment (default).
          * @return A pointer to the motion set with the given id. nullptr in case the motion set has not been found.
          */
-        MotionSet* FindMotionSetByFileName(const char* fileName, bool isTool = true) const;
+        EMFX_API MotionSet* FindMotionSetByFileName(const char* fileName, bool isTool = true) const;
 
         /**
          * Find motion set index by name.
@@ -207,7 +207,7 @@ namespace EMotionFX
          * @param[in] isTool Set when calling this function from the tools environment (default).
          * @return The index of the motion set with the given name. MCORE_INVALIDINDEX32 in case the motion has not been found.
          */
-        size_t FindMotionSetIndexByName(const char* name, bool isTool = true) const;
+        EMFX_API size_t FindMotionSetIndexByName(const char* name, bool isTool = true) const;
 
         /**
          * Find motion set index by id.
@@ -221,7 +221,7 @@ namespace EMotionFX
          * @param[in] motionSet A pointer to the motion set to search.
          * @return The index for the given motion set. MCORE_INVALIDINDEX32 in case the motion has not been found.
          */
-        size_t FindMotionSetIndex(MotionSet* motionSet) const;
+        EMFX_API size_t FindMotionSetIndex(MotionSet* motionSet) const;
 
         bool RemoveMotionSetByName(const char* motionName, bool delFromMemory = true, bool isTool = true);
         bool RemoveMotionSetByID(uint32 id, bool delFromMemory = true);
@@ -231,8 +231,8 @@ namespace EMotionFX
         void Lock();
         void Unlock();
 
-        MotionDataFactory& GetMotionDataFactory();
-        const MotionDataFactory& GetMotionDataFactory() const;
+        EMFX_API MotionDataFactory& GetMotionDataFactory();
+        EMFX_API const MotionDataFactory& GetMotionDataFactory() const;
 
     private:
         AZStd::vector<Motion*>       m_motions;               /**< The array of motions. */

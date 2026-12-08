@@ -34,7 +34,7 @@ namespace EMotionFX
     class AnimGraph;
     class AnimGraphNode;
 
-    class EMFX_API AttributePose
+    class AttributePose
         : public MCore::Attribute
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -82,7 +82,7 @@ namespace EMotionFX
     };
 
 
-    class EMFX_API AttributeMotionInstance
+    class AttributeMotionInstance
         : public MCore::Attribute
     {
         AZ_CLASS_ALLOCATOR_DECL

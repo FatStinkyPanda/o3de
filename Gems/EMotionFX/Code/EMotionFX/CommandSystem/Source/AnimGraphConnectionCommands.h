@@ -8,8 +8,6 @@
 
 #pragma once
 
-#include <EMotionFX/CommandSystem/Source/CommandSystemConfig.h>
-
 #include <AzCore/Outcome/Outcome.h>
 #include <AzCore/std/optional.h>
 #include <EMotionFX/Source/AnimGraph.h>
@@ -99,7 +97,7 @@ namespace CommandSystem
         const AZStd::optional<AZStd::string>& attributesString = AZStd::nullopt, const AZStd::optional<AZStd::string>& serializedMembers = AZStd::nullopt,
         MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
 
-    class COMMANDSYSTEM_API CommandAnimGraphAdjustTransition
+    class CommandAnimGraphAdjustTransition
         : public MCore::Command
         , public EMotionFX::ParameterMixinTransitionId
         , public EMotionFX::ParameterMixinAttributesString
@@ -116,7 +114,7 @@ namespace CommandSystem
         bool Execute(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
         bool Undo(const MCore::CommandLine& parameters, AZStd::string& outResult) override;
 
-        static const char* s_commandName;
+        COMMANDSYSTEM_API static const char* s_commandName;
         void InitSyntax() override;
         bool SetCommandParameters(const MCore::CommandLine& parameters) override;
 

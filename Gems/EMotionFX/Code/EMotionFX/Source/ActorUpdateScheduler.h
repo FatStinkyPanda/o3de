@@ -24,7 +24,7 @@ namespace EMotionFX
      * The actor update scheduler base class.
      * This class is responsible for updating the transformations of all actor instances, in the right order.
      */
-    class EMFX_API ActorUpdateScheduler
+    class ActorUpdateScheduler
         : public MCore::RefCounted
 
     {

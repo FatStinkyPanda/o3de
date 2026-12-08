@@ -18,7 +18,7 @@ namespace EMotionFX
     class ColorParameter;
     AZ_TYPE_INFO_SPECIALIZE(ColorParameter, "{F6F59F14-0A81-4BA0-BEB5-E5DFEE6787A0}");
 
-    class EMFX_API ColorParameter
+    class ColorParameter
         : public RangedValueParameter<AZ::Color, ColorParameter>
     {
         using BaseType = RangedValueParameter<AZ::Color, ColorParameter>;
@@ -47,7 +47,7 @@ namespace EMotionFX
         bool SetMinValueFromAttribute(MCore::Attribute* attribute) override;
         bool SetMaxValueFromAttribute(MCore::Attribute* attribute) override;
 
-        static AZ::Color GetUnboundedMinValue();
-        static AZ::Color GetUnboundedMaxValue();
+        EMFX_API static AZ::Color GetUnboundedMinValue();
+        EMFX_API static AZ::Color GetUnboundedMaxValue();
     };
 }

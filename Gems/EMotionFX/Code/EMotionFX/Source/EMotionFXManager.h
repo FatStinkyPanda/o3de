@@ -54,7 +54,7 @@ namespace EMotionFX
      * Also it will provide initialization functionality which will automatically register things such as
      * the EMotionFX related memory categories to the Core memory manager.
      */
-    class EMFX_API EMotionFXManager
+    class EMotionFXManager
         : public MCore::RefCounted
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -72,20 +72,20 @@ namespace EMotionFX
          * Get the version string, which can be like: "EMotion FX v3.0".
          * @result The version string.
          */
-        const char* GetVersionString() const;
+        EMFX_API const char* GetVersionString() const;
 
         /**
          * Get the compilation date string.
          * @result The compilation date string.
          */
-        const char* GetCompilationDate() const;
+        EMFX_API const char* GetCompilationDate() const;
 
         /**
          * Get the high version number.
          * This would be 3 in case of EMotion FX v3.01.
          * @result The high version number.
          */
-        uint32 GetHighVersion() const;
+        EMFX_API uint32 GetHighVersion() const;
 
         /**
          * Get the low version number.
@@ -93,7 +93,7 @@ namespace EMotionFX
          * And it would be 10 in case of v3.01, or 100 in case of v3.10.
          * @result The low version number.
          */
-        uint32 GetLowVersion() const;
+        EMFX_API uint32 GetLowVersion() const;
 
         /**
          * Get the global simulation speed factor. This value is multiplied with the timePassedInSeconds values (the frame times) when doing update calls.
@@ -107,7 +107,7 @@ namespace EMotionFX
          * On default this is 1.0, which is normal speed. The value you set is basically being multiplied with the timePassedInSeconds values (the frame times) when doing update calls.
          * @param speedFactor The speed factor, which can be any number equal to zero or higher.
          */
-        void SetGlobalSimulationSpeed(float speedFactor);
+        EMFX_API void SetGlobalSimulationSpeed(float speedFactor);
 
         /**
          * Build the low version string.
@@ -122,7 +122,7 @@ namespace EMotionFX
          * You normally will call this only once per frame. It will update all actor instances internally.
          * @param timePassedInSeconds The time delta to update with, so basically the time passed since the last time you called Update.
          */
-        void Update(float timePassedInSeconds);
+        EMFX_API void Update(float timePassedInSeconds);
 
         /**
          * Get the importer, which can be used to load actors and motions.
@@ -204,12 +204,12 @@ namespace EMotionFX
          * Set the path of the media root directory.
          * @param path The path of the media root folder.
          */
-        void SetMediaRootFolder(const char* path);
+        EMFX_API void SetMediaRootFolder(const char* path);
 
         /**
          * Initialize the asset source and cache folder paths.
          */
-        void InitAssetFolderPaths();
+        EMFX_API void InitAssetFolderPaths();
 
         /**
          * Convert relative filename (e.g. '$(MEDIAROOT)MyFolder/MyMotion.motion') to absolute one (e.g. 'C:/MyGame/Data/MyFolder/MyMotion.motion').
@@ -231,14 +231,14 @@ namespace EMotionFX
          * Convert the passed absolute filename to one relative to the media root folder.
          * @param inOutFileName Absolute filename to be changed to a relative one using the current media root folder.
          */
-        void GetFilenameRelativeToMediaRoot(AZStd::string* inOutFilename) const;
+        EMFX_API void GetFilenameRelativeToMediaRoot(AZStd::string* inOutFilename) const;
 
         /**
          * Convert the given absolute filename to one relative to the given folder path.
          * @param folderPath Base folder path to remove.
          * @param inOutFileName Absolute filename to be changed to a relative one.
          */
-        static void GetFilenameRelativeTo(AZStd::string* inOutFilename, const char* folderPath);
+        EMFX_API static void GetFilenameRelativeTo(AZStd::string* inOutFilename, const char* folderPath);
 
         /**
          * Accesses the FileIO instance to resolve file alias to full paths
@@ -246,7 +246,7 @@ namespace EMotionFX
          * @result The path with file aliases substituted to the registered
          * path entries in the FileIO instance
          */
-        static AZStd::string ResolvePath(const char* path);
+        EMFX_API static AZStd::string ResolvePath(const char* path);
 
         /**
          * Get the path of the media root folder.
@@ -304,7 +304,7 @@ namespace EMotionFX
          * Get the current unit type used. On default this is set to meters, so where one unit is one meter.
          * @result The unit type currently used.
          */
-        MCore::Distance::EUnitType GetUnitType() const;
+        EMFX_API MCore::Distance::EUnitType GetUnitType() const;
 
         /**
          * Initialize the internal unit type to a given one. A unit type is for example meters, centimeters, etc.
@@ -459,14 +459,14 @@ namespace EMotionFX
      * And also be sure that AFTER you call EMotionFX::Initializer::Shutdown() you also call MCore::Initializer::Shutdown(), unless your code
      * still uses other MCore classes/functions after that point.
      */
-    class EMFX_API Initializer
+    class Initializer
     {
     public:
         /**
          * The initialization settings for the EMotion FX API.
          * Here you can for example specify the unit type to use.
          */
-        struct EMFX_API InitSettings
+        struct InitSettings
         {
             MCore::Distance::EUnitType  m_unitType;      /**< The unit type to use. This specifies the size of one unit. On default this is a meter. */
 
@@ -484,14 +484,14 @@ namespace EMotionFX
          * @param initSettings The init settings, or nullptr to use defaults.
          * @result Returns true when initialization has succeeded. Otherwise false is returned.
          */
-        static bool MCORE_CDECL Init(InitSettings* initSettings = nullptr);
+        EMFX_API static bool MCORE_CDECL Init(InitSettings* initSettings = nullptr);
 
         /**
          * Shutdown EMotion FX.
          * After calling this method calling the EMotion FX API should not be used anymore.
          * Be sure to call MCore::Initializer::Shutdown() AFTER calling this method, and not before.
          */
-        static void MCORE_CDECL Shutdown();
+        EMFX_API static void MCORE_CDECL Shutdown();
     };
 
     //-----------------------------------------------------------------------------

@@ -23,7 +23,7 @@ namespace EMotionFX
      * to add and remove elements that make this event type fit for variaty needs.
      * The event data is serialized to motion event as a string, with floats data structed like "n0,n1,n2...n" with comma as a spliter.
      */
-    class EMFX_API EventDataFloatArray
+    class EventDataFloatArray
         : public EventData
     {
     public:
@@ -33,11 +33,11 @@ namespace EMotionFX
         EventDataFloatArray() = default;
         ~EventDataFloatArray() override = default;
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
         AZ_INLINE const AZStd::string& GetSubject() const { return m_subject;}
         AZ_INLINE float GetElement(size_t index) const;
-        AZStd::string DataToString() const;
+        EMFX_API AZStd::string DataToString() const;
 
         bool Equal(const EventData& rhs, bool ignoreEmptyFields = false) const override;
 

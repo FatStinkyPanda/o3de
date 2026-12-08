@@ -14,7 +14,7 @@
 
 namespace EMotionFX
 {
-    class EMFX_API BlendSpaceNode
+    class BlendSpaceNode
         : public AnimGraphNode
     {
     public:
@@ -34,11 +34,11 @@ namespace EMotionFX
             MANUAL = 1
         };
 
-        class EMFX_API BlendSpaceMotion final
+        class BlendSpaceMotion final
         {
         public:
             AZ_RTTI(BlendSpaceMotion, "{4D624F75-2179-47E4-80EE-6E5E8B9B2CA0}")
-            AZ_CLASS_ALLOCATOR_DECL
+            AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
             enum class TypeFlags : AZ::u8
             {
@@ -50,34 +50,34 @@ namespace EMotionFX
                 InvalidMotion = 1 << 4    // Flag set when the motion is invalid
             };
 
-            BlendSpaceMotion();
-            BlendSpaceMotion(const AZStd::string& motionId);
-            BlendSpaceMotion(const AZStd::string& motionId, const AZ::Vector2& coordinates, TypeFlags typeFlags);
-            ~BlendSpaceMotion();
+            EMFX_API BlendSpaceMotion();
+            EMFX_API BlendSpaceMotion(const AZStd::string& motionId);
+            EMFX_API BlendSpaceMotion(const AZStd::string& motionId, const AZ::Vector2& coordinates, TypeFlags typeFlags);
+            EMFX_API ~BlendSpaceMotion();
 
             void Set(const AZStd::string& motionId, const AZ::Vector2& coordinates, TypeFlags typeFlags = TypeFlags::None);
-            const AZStd::string& GetMotionId() const;
+            EMFX_API const AZStd::string& GetMotionId() const;
 
             const AZ::Vector2& GetCoordinates() const;
 
-            float GetXCoordinate() const;
-            float GetYCoordinate() const;
+            EMFX_API float GetXCoordinate() const;
+            EMFX_API float GetYCoordinate() const;
 
-            void SetXCoordinate(float x);
-            void SetYCoordinate(float y);
+            EMFX_API void SetXCoordinate(float x);
+            EMFX_API void SetYCoordinate(float y);
 
-            bool IsXCoordinateSetByUser() const;
-            bool IsYCoordinateSetByUser() const;
+            EMFX_API bool IsXCoordinateSetByUser() const;
+            EMFX_API bool IsYCoordinateSetByUser() const;
 
-            void MarkXCoordinateSetByUser(bool setByUser);
-            void MarkYCoordinateSetByUser(bool setByUser);
+            EMFX_API void MarkXCoordinateSetByUser(bool setByUser);
+            EMFX_API void MarkYCoordinateSetByUser(bool setByUser);
 
-            int GetDimension() const;
+            EMFX_API int GetDimension() const;
             void SetDimension(int dimension);
 
             void SetFlag(TypeFlags flag);
             void UnsetFlag(TypeFlags flag);
-            bool TestFlag(TypeFlags flag) const;
+            EMFX_API bool TestFlag(TypeFlags flag) const;
 
             static void Reflect(AZ::ReflectContext* context);
 

@@ -26,7 +26,7 @@ namespace EMotionFX
 {
     namespace Integration
     {
-        class EMFX_API SimpleMotionComponent
+        class SimpleMotionComponent
             : public AZ::Component
             , private AZ::Data::AssetBus::MultiHandler
             , private ActorComponentNotificationBus::Handler
@@ -41,10 +41,10 @@ namespace EMotionFX
             /**
             * Configuration struct for procedural configuration of SimpleMotionComponents.
             */
-            struct EMFX_API Configuration
+            struct Configuration
             {
                 AZ_TYPE_INFO(Configuration, "{DA661C5F-E79E-41C3-B055-5F5A4E353F84}")
-                Configuration();
+                EMFX_API Configuration();
 
                 AZ::Data::Asset<MotionAsset>         m_motionAsset;             ///< Assigned motion asset
                 bool                                 m_loop;                    ///< Toggles looping of the motion
@@ -64,7 +64,7 @@ namespace EMotionFX
                 AZ::Crc32 GetFreezeAtLastFrameVisibility() const;
             };
 
-            SimpleMotionComponent(const Configuration* config = nullptr);
+            EMFX_API SimpleMotionComponent(const Configuration* config = nullptr);
             ~SimpleMotionComponent();
 
             // AZ::Component interface implementation
@@ -89,7 +89,7 @@ namespace EMotionFX
                 incompatible.push_back(AZ_CRC_CE("EMotionFXSimpleMotionService"));
                 incompatible.push_back(AZ_CRC_CE("NonUniformScaleService"));
             }
-            static void Reflect(AZ::ReflectContext* /*context*/);
+            EMFX_API static void Reflect(AZ::ReflectContext* /*context*/);
 
             // SimpleMotionComponentRequestBus::Handler
             void LoopMotion(bool enable) override;
@@ -110,10 +110,10 @@ namespace EMotionFX
             float GetBlendOutTime() const override;
             void PlayMotion() override;
 
-            const EMotionFX::MotionInstance* GetMotionInstance();
+            EMFX_API const EMotionFX::MotionInstance* GetMotionInstance();
 
             // AZ::Data::AssetBus::Handler
-            void SetMotionAssetId(const AZ::Data::AssetId& assetId);
+            EMFX_API void SetMotionAssetId(const AZ::Data::AssetId& assetId);
             void OnAssetReady(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
             void OnAssetReloaded(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
 
@@ -124,11 +124,11 @@ namespace EMotionFX
 
             void RemoveMotionInstanceFromActor(EMotionFX::MotionInstance* motionInstance);
 
-            static EMotionFX::MotionInstance* PlayMotionInternal(const EMotionFX::ActorInstance* actorInstance, const SimpleMotionComponent::Configuration& cfg, bool deleteOnZeroWeight);
+            EMFX_API static EMotionFX::MotionInstance* PlayMotionInternal(const EMotionFX::ActorInstance* actorInstance, const SimpleMotionComponent::Configuration& cfg, bool deleteOnZeroWeight);
 
             static EMotionFX::MotionInstance* StartMotionInternal(EMotionFX::MotionInstance* motionInstance, const SimpleMotionComponent::Configuration& cfg);
 
-            static EMotionFX::MotionInstance* CheckMotionInstance(EMotionFX::MotionInstance* motionInstance);
+            EMFX_API static EMotionFX::MotionInstance* CheckMotionInstance(EMotionFX::MotionInstance* motionInstance);
 
             Configuration                               m_configuration;        ///< Component configuration.
             EMotionFXPtr<EMotionFX::ActorInstance>      m_actorInstance;        ///< Associated actor instance (retrieved from Actor Component).

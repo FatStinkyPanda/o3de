@@ -23,7 +23,7 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API AnimGraphStateCondition
+    class AnimGraphStateCondition
         : public AnimGraphTransitionCondition
     {
     private:
@@ -31,7 +31,7 @@ namespace EMotionFX
 
     public:
         AZ_RTTI(AnimGraphStateCondition, "{8C955719-5D14-4BB5-BA64-F2A3385CAF7E}", AnimGraphTransitionCondition)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum TestFunction : AZ::u8
         {
@@ -45,7 +45,7 @@ namespace EMotionFX
         };
 
         // the unique data
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphObjectData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
@@ -68,9 +68,9 @@ namespace EMotionFX
             bool                                        m_triggered;
         };
 
-        AnimGraphStateCondition();
-        AnimGraphStateCondition(AnimGraph* animGraph);
-        ~AnimGraphStateCondition();
+        EMFX_API AnimGraphStateCondition();
+        EMFX_API AnimGraphStateCondition(AnimGraph* animGraph);
+        EMFX_API ~AnimGraphStateCondition();
 
         void Reinit() override;
         bool InitAfterLoading(AnimGraph* animGraph) override;
@@ -87,14 +87,14 @@ namespace EMotionFX
 
         bool TestCondition(AnimGraphInstance* animGraphInstance) const override;
 
-        void SetStateId(AnimGraphNodeId stateId);
+        EMFX_API void SetStateId(AnimGraphNodeId stateId);
         AnimGraphNodeId GetStateId() const;
         AnimGraphNode* GetState() const;
 
         void SetPlayTime(float playTime);
         float GetPlayTime() const;
 
-        void SetTestFunction(TestFunction testFunction);
+        EMFX_API void SetTestFunction(TestFunction testFunction);
         TestFunction GetTestFunction() const;
         const char* GetTestFunctionString() const;
 
@@ -104,7 +104,7 @@ namespace EMotionFX
 
     private:
         // the event handler
-        class EMFX_API EventHandler
+        class EventHandler
             : public AnimGraphInstanceEventHandler
         {
         public:

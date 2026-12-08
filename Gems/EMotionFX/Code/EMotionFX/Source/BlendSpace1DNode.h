@@ -20,12 +20,12 @@ namespace EMotionFX
     class MotionInstance;
 
 
-    class EMFX_API BlendSpace1DNode
+    class BlendSpace1DNode
         : public BlendSpaceNode
     {
     public:
         AZ_RTTI(BlendSpace1DNode, "{E41B443C-8423-4764-97F0-6C57997C2E5B}", BlendSpaceNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum
         {
@@ -47,7 +47,7 @@ namespace EMotionFX
             float   m_weightForSegmentEnd; // weight for the segment start will be 1 minus this.
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
@@ -58,8 +58,8 @@ namespace EMotionFX
             UniqueData(AnimGraphNode* node, AnimGraphInstance* animGraphInstance);
             ~UniqueData();
 
-            float GetRangeMin() const;
-            float GetRangeMax() const;
+            EMFX_API float GetRangeMin() const;
+            EMFX_API float GetRangeMax() const;
 
             void Reset() override;
             void Update() override;
@@ -76,14 +76,14 @@ namespace EMotionFX
             bool                            m_hasOverlappingCoordinates; // indicates if two coordinates are overlapping, to notify the UI
         };
 
-        BlendSpace1DNode();
+        EMFX_API BlendSpace1DNode();
         ~BlendSpace1DNode();
 
         void Reinit() override;
         bool InitAfterLoading(AnimGraph* animGraph) override;
 
-        bool GetValidCalculationMethodAndEvaluator() const;
-        const char* GetAxisLabel() const;
+        EMFX_API bool GetValidCalculationMethodAndEvaluator() const;
+        EMFX_API const char* GetAxisLabel() const;
 
         // AnimGraphNode overrides
         bool    GetSupportsVisualization() const override { return true; }
@@ -104,22 +104,22 @@ namespace EMotionFX
         void UpdateMotionPositions(UniqueData& uniqueData);
 
         //! Called to set the current position from GUI.
-        void SetCurrentPosition(float point);
+        EMFX_API void SetCurrentPosition(float point);
 
         void SetCalculationMethod(ECalculationMethod calculationMethod);
         ECalculationMethod GetCalculationMethod() const;
 
         void SetSyncLeaderMotionId(const AZStd::string& syncLeaderMotionId);
-        const AZStd::string& GetSyncLeaderMotionId() const;
+        EMFX_API const AZStd::string& GetSyncLeaderMotionId() const;
 
-        void SetEvaluatorType(const AZ::TypeId& evaluatorType);
+        EMFX_API void SetEvaluatorType(const AZ::TypeId& evaluatorType);
         const AZ::TypeId& GetEvaluatorType() const;
         BlendSpaceParamEvaluator* GetEvaluator() const;
 
         void SetSyncMode(ESyncMode syncMode);
         ESyncMode GetSyncMode() const;
 
-        void SetEventFilterMode(EBlendSpaceEventMode eventFilterMode);
+        EMFX_API void SetEventFilterMode(EBlendSpaceEventMode eventFilterMode);
         EBlendSpaceEventMode GetEventFilterMode() const;
 
         void SetMotions(const AZStd::vector<BlendSpaceMotion>& motions) override;

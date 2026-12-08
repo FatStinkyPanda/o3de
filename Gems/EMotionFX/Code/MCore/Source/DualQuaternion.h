@@ -29,7 +29,7 @@ namespace MCore
      * Using dual quaternions in skinning fixes issues such as the famous candy-wrapper effect. It handles twisting of bones much nicer compared to the linear method.
      * This is often referred to as dual quaternion skinning.
      */
-    class MCORE_API DualQuaternion
+    class DualQuaternion
     {
     public:
         /**
@@ -88,7 +88,7 @@ namespace MCore
          * @result A reference to this same quaternion, but now normalized.
          * @note Please keep in mind that zero length quaternions will result in a division by zero!
          */
-        DualQuaternion& Normalize();
+        MCORE_API DualQuaternion& Normalize();
 
         /**
          * Calculate the normalized version of this dual quaternion.
@@ -215,7 +215,7 @@ namespace MCore
          * @param m The matrix to extract the rotation from.
          * @result The quaternion, now containing the rotation of the given matrix, in quaternion form.
          */
-        static DualQuaternion ConvertFromTransform(const AZ::Transform& transform);
+        MCORE_API static DualQuaternion ConvertFromTransform(const AZ::Transform& transform);
 
         /**
          * Convert a rotation and translation into a dual quaternion.

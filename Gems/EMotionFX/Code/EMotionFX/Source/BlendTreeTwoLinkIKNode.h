@@ -18,14 +18,14 @@ namespace EMotionFX
     /**
      *
      */
-    class EMFX_API BlendTreeTwoLinkIKNode
+    class BlendTreeTwoLinkIKNode
         : public AnimGraphNode
     {
     public:
         using NodeAlignmentData = AZStd::pair<AZStd::string, int>;
 
         AZ_RTTI(BlendTreeTwoLinkIKNode, "{0C3E8B7F-F810-47A6-B1A9-27BD4E4B5500}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum : uint16
         {
@@ -47,7 +47,7 @@ namespace EMotionFX
             PORTID_OUTPUT_POSE      = 0
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
@@ -68,7 +68,7 @@ namespace EMotionFX
             size_t m_bendDirNodeIndex = InvalidIndex;
         };
 
-        BlendTreeTwoLinkIKNode();
+        EMFX_API BlendTreeTwoLinkIKNode();
         ~BlendTreeTwoLinkIKNode();
 
         bool InitAfterLoading(AnimGraph* animGraph) override;
@@ -83,12 +83,12 @@ namespace EMotionFX
         const char* GetPaletteName() const override;
         AnimGraphObject::ECategory GetPaletteCategory() const override;
 
-        void SetEndNodeName(const AZStd::string& endNodeName);
+        EMFX_API void SetEndNodeName(const AZStd::string& endNodeName);
         void SetEndEffectorNodeName(const AZStd::string& endEffectorNodeName);
-        void SetAlignToNode(const NodeAlignmentData& alignToNode);
+        EMFX_API void SetAlignToNode(const NodeAlignmentData& alignToNode);
         void SetBendDirNodeName(const AZStd::string& bendDirNodeName);
-        void SetRotationEnabled(bool rotationEnabled);
-        void SetRelativeBendDir(bool relativeBendDir);
+        EMFX_API void SetRotationEnabled(bool rotationEnabled);
+        EMFX_API void SetRelativeBendDir(bool relativeBendDir);
         void SetExtractBendDir(bool extractBendDir);
 
         const AZStd::string& GetEndJointName() const { return m_endNodeName; }

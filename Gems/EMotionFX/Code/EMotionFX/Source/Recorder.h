@@ -41,7 +41,7 @@ namespace EMotionFX
     class AnimGraph;
     class Motion;
 
-    class EMFX_API Recorder
+    class Recorder
         : public MCore::RefCounted
         , private EMotionFX::ActorInstanceNotificationBus::Handler
     {
@@ -52,7 +52,7 @@ namespace EMotionFX
         /**
          * The recording settings.
          */
-        struct EMFX_API RecordSettings
+        struct RecordSettings
         {
             AZ_CLASS_ALLOCATOR_DECL
             AZ_TYPE_INFO(EMotionFX::Recorder::RecordSettings, "{A3F9D69E-3543-4B9D-B6F1-C0D5BAB1EDB1}");
@@ -91,7 +91,7 @@ namespace EMotionFX
         };
 
 
-        struct EMFX_API EventHistoryItem
+        struct EventHistoryItem
         {
             EventInfo       m_eventInfo;
             size_t          m_eventIndex;            /**< The index to use in combination with GetEventManager().GetEvent(index). */
@@ -106,7 +106,7 @@ namespace EMotionFX
             EventHistoryItem();
         };
 
-        struct EMFX_API NodeHistoryItem
+        struct NodeHistoryItem
         {
             AZStd::string           m_name;
             AZStd::string           m_motionFileName;
@@ -152,7 +152,7 @@ namespace EMotionFX
             VALUETYPE_PLAYTIME      = 2
         };
 
-        struct EMFX_API ExtractedNodeHistoryItem
+        struct ExtractedNodeHistoryItem
         {
             NodeHistoryItem*    m_nodeHistoryItem = nullptr;
             size_t              m_trackIndex = 0;
@@ -163,7 +163,7 @@ namespace EMotionFX
             friend bool operator==(const ExtractedNodeHistoryItem& a, const ExtractedNodeHistoryItem& b)    { return (a.m_value == b.m_value); }
         };
 
-        struct EMFX_API TransformTracks final
+        struct TransformTracks final
         {
             AZ_TYPE_INFO(EMotionFX::Recorder::TransformTracks, "{1ED907A9-EBA5-4317-86BD-4A05B145E903}");
 
@@ -178,24 +178,15 @@ namespace EMotionFX
         };
 
 
-        struct EMFX_API AnimGraphAnimObjectInfo
+        struct AnimGraphAnimObjectInfo
         {
             size_t              m_frameByteOffset;
             AnimGraphObject*   m_object;
         };
 
 
-        struct EMFX_API AnimGraphAnimFrame
+        struct AnimGraphAnimFrame
         {
-            // m_parameterValues holds unique_ptr, so a frame cannot be copied. Stated explicitly so that exporting the
-            // class (EMFX_API in shared builds) does not try to generate the copy operations.
-            AnimGraphAnimFrame() = default;
-            AnimGraphAnimFrame(const AnimGraphAnimFrame&) = delete;
-            AnimGraphAnimFrame& operator=(const AnimGraphAnimFrame&) = delete;
-            AnimGraphAnimFrame(AnimGraphAnimFrame&&) = default;
-            AnimGraphAnimFrame& operator=(AnimGraphAnimFrame&&) = default;
-            ~AnimGraphAnimFrame() = default;
-
             float                                       m_timeValue = 0.0f;
             size_t                                      m_byteOffset = 0;
             size_t                                      m_numBytes = 0;
@@ -203,7 +194,7 @@ namespace EMotionFX
             AZStd::vector<AZStd::unique_ptr<MCore::Attribute>>             m_parameterValues{};
         };
 
-        struct EMFX_API AnimGraphInstanceData
+        struct AnimGraphInstanceData
         {
             AnimGraphInstance* m_animGraphInstance = nullptr;
             size_t              m_numFrames = 0;
@@ -257,7 +248,7 @@ namespace EMotionFX
             }
         };
 
-        struct EMFX_API ActorInstanceData final
+        struct ActorInstanceData final
         {
             AZ_TYPE_INFO(EMotionFX::Recorder::ActorInstanceData, "{955A7EF9-5DC6-4548-BB72-10C974CF3886}");
             AZ_CLASS_ALLOCATOR_DECL
@@ -304,19 +295,19 @@ namespace EMotionFX
         Recorder();
         ~Recorder() override;
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
         static Recorder* Create();
 
-        bool HasRecording() const;
-        void Clear();
-        void StartRecording(const RecordSettings& settings);
+        EMFX_API bool HasRecording() const;
+        EMFX_API void Clear();
+        EMFX_API void StartRecording(const RecordSettings& settings);
         void UpdatePlayMode(float timeDelta);
         void Update(float timeDelta);
-        void StopRecording(bool lock = true);
+        EMFX_API void StopRecording(bool lock = true);
         void OptimizeRecording();
         bool SaveToFile(const char* outFile);
-        static Recorder* LoadFromFile(const char* filename);
+        EMFX_API static Recorder* LoadFromFile(const char* filename);
 
         void RemoveActorInstanceFromRecording(ActorInstance* actorInstance);
         void RemoveAnimGraphFromRecording(AnimGraph* animGraph);
@@ -342,20 +333,20 @@ namespace EMotionFX
         MCORE_INLINE size_t GetNumActorInstanceDatas() const                                    { return m_actorInstanceDatas.size(); }
         MCORE_INLINE ActorInstanceData& GetActorInstanceData(size_t index)                      { return *m_actorInstanceDatas[index]; }
         MCORE_INLINE const ActorInstanceData& GetActorInstanceData(size_t index) const          { return *m_actorInstanceDatas[index]; }
-        size_t FindActorInstanceDataIndex(ActorInstance* actorInstance) const;
+        EMFX_API size_t FindActorInstanceDataIndex(ActorInstance* actorInstance) const;
 
-        size_t CalcMaxNodeHistoryTrackIndex(const ActorInstanceData& actorInstanceData) const;
-        size_t CalcMaxNodeHistoryTrackIndex() const;
-        size_t CalcMaxEventHistoryTrackIndex(const ActorInstanceData& actorInstanceData) const;
+        EMFX_API size_t CalcMaxNodeHistoryTrackIndex(const ActorInstanceData& actorInstanceData) const;
+        EMFX_API size_t CalcMaxNodeHistoryTrackIndex() const;
+        EMFX_API size_t CalcMaxEventHistoryTrackIndex(const ActorInstanceData& actorInstanceData) const;
         size_t CalcMaxNumActiveMotions(const ActorInstanceData& actorInstanceData) const;
         size_t CalcMaxNumActiveMotions() const;
 
-        void ExtractNodeHistoryItems(const ActorInstanceData& actorInstanceData, float timeValue, bool sort, EValueType valueType, AZStd::vector<ExtractedNodeHistoryItem>* outItems, AZStd::vector<size_t>* outMap) const;
+        EMFX_API void ExtractNodeHistoryItems(const ActorInstanceData& actorInstanceData, float timeValue, bool sort, EValueType valueType, AZStd::vector<ExtractedNodeHistoryItem>* outItems, AZStd::vector<size_t>* outMap) const;
 
-        void StartPlayBack();
+        EMFX_API void StartPlayBack();
         void StopPlayBack();
-        void SetCurrentPlayTime(float timeInSeconds);
-        void SetAutoPlay(bool enabled);
+        EMFX_API void SetCurrentPlayTime(float timeInSeconds);
+        EMFX_API void SetAutoPlay(bool enabled);
         void Rewind();
 
         void Lock();

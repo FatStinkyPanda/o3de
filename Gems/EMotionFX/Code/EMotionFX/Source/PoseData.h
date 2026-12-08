@@ -21,17 +21,17 @@ namespace EMotionFX
     class ActorInstance;
     class Pose;
 
-    class EMFX_API PoseData
+    class PoseData
     {
     public:
         AZ_RTTI(PoseData, "{4F8BF249-8C9C-4F60-9642-8F1189D5CC7C}")
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-        PoseData();
-        virtual ~PoseData();
+        EMFX_API PoseData();
+        EMFX_API virtual ~PoseData();
 
-        virtual void LinkToActorInstance(const ActorInstance* actorInstance);
-        virtual void LinkToActor(const Actor* actor);
+        EMFX_API virtual void LinkToActorInstance(const ActorInstance* actorInstance);
+        EMFX_API virtual void LinkToActor(const Actor* actor);
         virtual void Reset() = 0;
 
         void SetPose(Pose* pose);
@@ -45,7 +45,7 @@ namespace EMotionFX
         bool IsUsed() const                     { return m_isUsed; }
         void SetIsUsed(bool isUsed)             { m_isUsed = isUsed; }
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
     protected:
         Pose* m_pose;

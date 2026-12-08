@@ -17,7 +17,7 @@ namespace EMotionFX
     class Actor;
 
     // Root motion extraction data is a collection of export settings used to extract hip/pelvis animation to root bone.
-    class EMFX_API RootMotionExtractionData
+    class RootMotionExtractionData
     {
     public:
         enum class SmoothingMethod : AZ::u8
@@ -30,9 +30,9 @@ namespace EMotionFX
         AZ_CLASS_ALLOCATOR(RootMotionExtractionData, AZ::SystemAllocator)
 
         virtual ~RootMotionExtractionData() = default;
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
         AZ::Crc32 GetVisibilitySmoothEnabled() const;
-        void FindBestMatchedJoints(const Actor* actor);
+        EMFX_API void FindBestMatchedJoints(const Actor* actor);
 
         bool m_transitionZeroXAxis = false;
         bool m_transitionZeroYAxis = false;

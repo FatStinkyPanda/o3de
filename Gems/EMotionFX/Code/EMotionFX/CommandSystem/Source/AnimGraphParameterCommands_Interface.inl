@@ -47,7 +47,7 @@ namespace CommandSystem
     // Helper functions
     //////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    struct COMMANDSYSTEM_API ParameterConnectionItem
+    struct ParameterConnectionItem
     {
         void SetParameterNodeName(const char* name)         { m_parameterNodeNameId  = MCore::GetStringIdPool().GenerateIdForString(name); }
         void SetTargetNodeName(const char* name)            { m_targetNodeNameId     = MCore::GetStringIdPool().GenerateIdForString(name); }

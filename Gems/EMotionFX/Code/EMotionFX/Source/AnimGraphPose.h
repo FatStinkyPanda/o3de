@@ -22,7 +22,7 @@ namespace EMotionFX
      * A pose of the character.
      * This includes transformation data.
      */
-    class EMFX_API AnimGraphPose
+    class AnimGraphPose
     {
         MCORE_MEMORYOBJECTCATEGORY(AnimGraphPose, EMFX_DEFAULT_ALIGNMENT, EMFX_MEMCATEGORY_ANIMGRAPH_POSE);
 
@@ -32,12 +32,12 @@ namespace EMotionFX
             FLAG_INUSE      = 1 << 0
         };
 
-        AnimGraphPose();
-        AnimGraphPose(const AnimGraphPose& other);
-        ~AnimGraphPose();
+        EMFX_API AnimGraphPose();
+        EMFX_API AnimGraphPose(const AnimGraphPose& other);
+        EMFX_API ~AnimGraphPose();
 
         void LinkToActorInstance(const ActorInstance* actorInstance);
-        void InitFromBindPose(const ActorInstance* actorInstance);
+        EMFX_API void InitFromBindPose(const ActorInstance* actorInstance);
 
         MCORE_INLINE size_t GetNumNodes() const                 { return m_pose.GetNumTransforms(); }
         MCORE_INLINE const Pose& GetPose() const                { return m_pose; }
@@ -58,7 +58,7 @@ namespace EMotionFX
             }
         }
 
-        AnimGraphPose& operator=(const AnimGraphPose& other);
+        EMFX_API AnimGraphPose& operator=(const AnimGraphPose& other);
 
     private:
         Pose    m_pose;      /**< The pose, containing the node transformation. */

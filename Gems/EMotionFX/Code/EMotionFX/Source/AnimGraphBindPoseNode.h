@@ -20,12 +20,12 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API AnimGraphBindPoseNode
+    class AnimGraphBindPoseNode
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(AnimGraphBindPoseNode, "{72595B5C-045C-4DB1-88A4-40BC4560D7AF}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         //
         enum : uint16
@@ -38,7 +38,7 @@ namespace EMotionFX
             PORTID_OUTPUT_POSE = 0
         };
 
-        AnimGraphBindPoseNode();
+        EMFX_API AnimGraphBindPoseNode();
         ~AnimGraphBindPoseNode();
 
         bool InitAfterLoading(AnimGraph* animGraph) override;

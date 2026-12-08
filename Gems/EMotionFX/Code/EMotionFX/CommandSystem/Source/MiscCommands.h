@@ -19,7 +19,7 @@ namespace CommandSystem
     // clear the recorder
     MCORE_DEFINECOMMAND_START(CommandRecorderClear, "Clear Recording", false)
 public:
-    static const char* s_RecorderClearCmdName;
+    DEFINECOMMAND_API static const char* s_RecorderClearCmdName;
     bool m_wasRecording;
     bool m_wasInPlayMode;
     MCORE_DEFINECOMMAND_END

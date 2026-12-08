@@ -22,15 +22,15 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API AnimGraphTimeCondition
+    class AnimGraphTimeCondition
         : public AnimGraphTransitionCondition
     {
     public:
         AZ_RTTI(AnimGraphTimeCondition, "{9CFC3B92-0D9B-4EC8-9999-625EF21A9993}", AnimGraphTransitionCondition)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         // the unique data
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphObjectData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
@@ -46,8 +46,8 @@ namespace EMotionFX
             float   m_countDownTime;     /**< The count down time in seconds for the given anim graph instance. */
         };
 
-        AnimGraphTimeCondition();
-        AnimGraphTimeCondition(AnimGraph* animGraph);
+        EMFX_API AnimGraphTimeCondition();
+        EMFX_API AnimGraphTimeCondition(AnimGraph* animGraph);
         ~AnimGraphTimeCondition();
 
         bool InitAfterLoading(AnimGraph* animGraph) override;
@@ -61,8 +61,8 @@ namespace EMotionFX
         void Reset(AnimGraphInstance* animGraphInstance) override;
         AnimGraphObjectData* CreateUniqueData(AnimGraphInstance* animGraphInstance) override { return aznew UniqueData(this, animGraphInstance); }
 
-        void SetCountDownTime(float countDownTime);
-        float GetCountDownTime() const;
+        EMFX_API void SetCountDownTime(float countDownTime);
+        EMFX_API float GetCountDownTime() const;
 
         void SetMinRandomTime(float minRandomTime);
         float GetMinRandomTime() const;

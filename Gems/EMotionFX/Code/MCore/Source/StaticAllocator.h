@@ -8,19 +8,19 @@
 
 #pragma once
 
-#include <MCore/Source/Config.h>
+#include <EMotionFX/Source/EMotionFXConfig.h>
 
 #include <AzCore/std/allocator.h>
 
 namespace MCore
 {
-    class MCORE_API StaticAllocator
+    class StaticAllocator
         : public AZStd::allocator
     {
     public:
-        StaticAllocator::pointer allocate(size_type byteSize, size_type alignment, int flags = 0);
+        EMFX_API StaticAllocator::pointer allocate(size_type byteSize, size_type alignment, int flags = 0);
 
-        void deallocate(pointer ptr, size_type byteSize, size_type alignment);
+        EMFX_API void deallocate(pointer ptr, size_type byteSize, size_type alignment);
 
         StaticAllocator::size_type resize(pointer ptr, size_type newSize);
 

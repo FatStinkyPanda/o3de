@@ -34,7 +34,7 @@ namespace MCore
 
     // define for easy command class creation
 #define MCORE_DEFINECOMMAND(CLASSNAME, COMMANDSTRING, HISTORYNAME, ISUNDOABLE)                                         \
-    class DEFINECOMMAND_API CLASSNAME                                                                                  \
+    class CLASSNAME                                                                                                    \
         : public MCore::Command                                                                                        \
     {                                                                                                                  \
         MCORE_MEMORYOBJECTCATEGORY(CLASSNAME, MCore::MCORE_DEFAULT_ALIGNMENT, MCore::MCORE_MEMCATEGORY_COMMANDSYSTEM); \
@@ -42,31 +42,31 @@ namespace MCore
         CLASSNAME(MCore::Command * orgCommand = nullptr)                                                               \
             : MCore::Command(COMMANDSTRING, orgCommand) {}                                                             \
         virtual ~CLASSNAME() {}                                                                                        \
-        bool Execute(const MCore::CommandLine & parameters, AZStd::string & outResult);                                \
-        bool Undo(const MCore::CommandLine & parameters, AZStd::string & outResult);                                   \
-        void InitSyntax();                                                                                             \
+        DEFINECOMMAND_API bool Execute(const MCore::CommandLine & parameters, AZStd::string & outResult);                                \
+        DEFINECOMMAND_API bool Undo(const MCore::CommandLine & parameters, AZStd::string & outResult);                                   \
+        DEFINECOMMAND_API void InitSyntax();                                                                                             \
         bool GetIsUndoable() const { return ISUNDOABLE; }                                                              \
         const char* GetHistoryName() const { return HISTORYNAME; }                                                     \
-        const char* GetDescription() const;                                                                            \
+        DEFINECOMMAND_API const char* GetDescription() const;                                                                            \
         MCore::Command* Create() { return new CLASSNAME(this); }                                                       \
     };
 
 
     // define for easy command class creation remembering one old value
 #define MCORE_DEFINECOMMAND_1(CLASSNAME, COMMANDSTRING, HISTORYNAME, ISUNDOABLE, OLDVALUETYPE)                         \
-    class DEFINECOMMAND_API CLASSNAME                                                                                  \
+    class CLASSNAME                                                                                                    \
         : public MCore::Command                                                                                        \
     {                                                                                                                  \
         MCORE_MEMORYOBJECTCATEGORY(CLASSNAME, MCore::MCORE_DEFAULT_ALIGNMENT, MCore::MCORE_MEMCATEGORY_COMMANDSYSTEM); \
     public:                                                                                                            \
-        CLASSNAME(MCore::Command * orgCommand = nullptr);                                                              \
-        virtual ~CLASSNAME();                                                                                          \
-        bool Execute(const MCore::CommandLine & parameters, AZStd::string & outResult);                                \
-        bool Undo(const MCore::CommandLine & parameters, AZStd::string & outResult);                                   \
-        void InitSyntax();                                                                                             \
+        DEFINECOMMAND_API CLASSNAME(MCore::Command * orgCommand = nullptr);                                                              \
+        DEFINECOMMAND_API virtual ~CLASSNAME();                                                                                          \
+        DEFINECOMMAND_API bool Execute(const MCore::CommandLine & parameters, AZStd::string & outResult);                                \
+        DEFINECOMMAND_API bool Undo(const MCore::CommandLine & parameters, AZStd::string & outResult);                                   \
+        DEFINECOMMAND_API void InitSyntax();                                                                                             \
         bool GetIsUndoable() const  { return ISUNDOABLE; }                                                             \
         const char* GetHistoryName() const { return HISTORYNAME; }                                                     \
-        const char* GetDescription() const;                                                                            \
+        DEFINECOMMAND_API const char* GetDescription() const;                                                                            \
         MCore::Command* Create() { return new CLASSNAME(this); }                                                       \
         OLDVALUETYPE& GetData() { return m_data; }                                                                      \
     protected:                                                                                                         \
@@ -76,19 +76,19 @@ namespace MCore
 
     // define for easy command class creation in two steps
 #define MCORE_DEFINECOMMAND_START_BASE(CLASSNAME, HISTORYNAME, ISUNDOABLE, BASECLASS)                                  \
-    class DEFINECOMMAND_API CLASSNAME                                                                                  \
+    class CLASSNAME                                                                                                    \
         : public BASECLASS                                                                                             \
     {                                                                                                                  \
         MCORE_MEMORYOBJECTCATEGORY(CLASSNAME, MCore::MCORE_DEFAULT_ALIGNMENT, MCore::MCORE_MEMCATEGORY_COMMANDSYSTEM); \
     public:                                                                                                            \
-        CLASSNAME(MCore::Command * orgCommand = nullptr);                                                              \
-        ~CLASSNAME() override;                                                                                         \
-        bool Execute(const MCore::CommandLine & parameters, AZStd::string & outResult) override;                       \
-        bool Undo(const MCore::CommandLine & parameters, AZStd::string & outResult) override;                          \
-        void InitSyntax() override;                                                                                    \
+        DEFINECOMMAND_API CLASSNAME(MCore::Command * orgCommand = nullptr);                                                              \
+        DEFINECOMMAND_API ~CLASSNAME() override;                                                                                         \
+        DEFINECOMMAND_API bool Execute(const MCore::CommandLine & parameters, AZStd::string & outResult) override;                       \
+        DEFINECOMMAND_API bool Undo(const MCore::CommandLine & parameters, AZStd::string & outResult) override;                          \
+        DEFINECOMMAND_API void InitSyntax() override;                                                                                    \
         bool GetIsUndoable() const override { return ISUNDOABLE; }                                                     \
         const char* GetHistoryName() const override { return HISTORYNAME; }                                            \
-        const char* GetDescription() const override;                                                                   \
+        DEFINECOMMAND_API const char* GetDescription() const override;                                                                   \
         MCore::Command* Create() override { return new CLASSNAME(this); }                                              \
     protected:
 #define MCORE_DEFINECOMMAND_END };
@@ -99,15 +99,15 @@ namespace MCore
 
     // define a command callback
 #define MCORE_DEFINECOMMANDCALLBACK(CLASSNAME)                                                                         \
-    class DEFINECOMMANDCALLBACK_API CLASSNAME                                                                          \
+    class CLASSNAME                                                                                                    \
         : public MCore::Command::Callback                                                                              \
     {                                                                                                                  \
         MCORE_MEMORYOBJECTCATEGORY(CLASSNAME, MCore::MCORE_DEFAULT_ALIGNMENT, MCore::MCORE_MEMCATEGORY_COMMANDSYSTEM); \
     public:                                                                                                            \
         CLASSNAME(bool executePreUndo, bool executePreCommand = false)                                                 \
             : MCore::Command::Callback(executePreUndo, executePreCommand) {}                                           \
-        bool Execute(MCore::Command * command, const MCore::CommandLine & commandLine);                                \
-        bool Undo(MCore::Command * command, const MCore::CommandLine & commandLine);                                   \
+        DEFINECOMMANDCALLBACK_API bool Execute(MCore::Command * command, const MCore::CommandLine & commandLine);                                \
+        DEFINECOMMANDCALLBACK_API bool Undo(MCore::Command * command, const MCore::CommandLine & commandLine);                                   \
     };
 
 
@@ -116,7 +116,7 @@ namespace MCore
      * checks if a command is undoable when executing it and if that method returns true the command will be remained and saved in
      * the command history. If it is not undoable, the command instance is destroyed right away.
      */
-    class MCORE_API Command
+    class Command
     {
         MCORE_MEMORYOBJECTCATEGORY(Command, MCore::MCORE_DEFAULT_ALIGNMENT, MCORE_MEMCATEGORY_COMMANDSYSTEM);
 
@@ -128,7 +128,7 @@ namespace MCore
          * You could for example link your 3D engine to loading of some 3D mesh command (outside of your engine), where the
          * callback would convert this data into an object inside your 3D engine.
          */
-        class MCORE_API Callback
+        class Callback
         {
             MCORE_MEMORYOBJECTCATEGORY(Callback, MCore::MCORE_DEFAULT_ALIGNMENT, MCORE_MEMCATEGORY_COMMANDSYSTEM);
 
@@ -138,12 +138,12 @@ namespace MCore
              * @param executePreUndo Flag which controls if the callback gets executed before the undo (true) or after it (false).
              * @param executePreCommand Flag which controls if the callback gets executed before the command (true) or after it (false).
              */
-            Callback(bool executePreUndo, bool executePreCommand = false);
+            MCORE_API Callback(bool executePreUndo, bool executePreCommand = false);
 
             /**
              * The destructor.
              */
-            virtual ~Callback();
+            MCORE_API virtual ~Callback();
 
             /**
              * Execute the callback.
@@ -185,14 +185,14 @@ namespace MCore
          * @param commandName The unique identifier for the command.
          * @param originalCommand The original command, or nullptr when this is the original command.
          */
-        Command(AZStd::string commandName, Command* originalCommand);
+        MCORE_API Command(AZStd::string commandName, Command* originalCommand);
 
         /**
          * Destructor.
          */
-        virtual ~Command();
+        MCORE_API virtual ~Command();
 
-        static void Reflect(AZ::ReflectContext* context);
+        MCORE_API static void Reflect(AZ::ReflectContext* context);
 
         /**
          * The do it method should call redo it to make the command happen. The redo it method should do the
@@ -228,14 +228,14 @@ namespace MCore
          * command history in the command manager.
          * @return True if the command is undoable and should be saved in the command history, false if not.
          */
-        virtual bool GetIsUndoable() const;
+        MCORE_API virtual bool GetIsUndoable() const;
 
         /**
          * Initialize the command syntax.
          * This is automatically called by the command constructor.
          * On default the syntax will be empty, which means the command would have no parameters.
          */
-        virtual void InitSyntax();
+        MCORE_API virtual void InitSyntax();
 
         virtual bool SetCommandParameters(const CommandLine& parameters) { MCORE_UNUSED(parameters); return false; }
 
@@ -259,13 +259,13 @@ namespace MCore
          * Get the command string that is associated with this command.
          * @return The unique command name used to identify the command.
          */
-        const char* GetName() const;
+        MCORE_API const char* GetName() const;
 
         /**
          * Get the command string that is associated with this command.
          * @return The unique command name used to identify the command.
          */
-        const AZStd::string& GetNameString() const;
+        MCORE_API const AZStd::string& GetNameString() const;
 
         /**
          * Get the command syntax.

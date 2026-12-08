@@ -35,7 +35,7 @@ namespace EMotionFX
     class Actor;
     class NonUniformMotionData;
 
-    class EMFX_API MotionLinkData
+    class MotionLinkData
     {
     public:
         AZ_CLASS_ALLOCATOR(MotionLinkData, MotionAllocator)
@@ -57,18 +57,18 @@ namespace EMotionFX
         AZStd::vector<size_t> m_jointDataLinks;
     };
 
-    class EMFX_API MotionLinkCache
+    class MotionLinkCache
         : public EventHandler
     {
     public:
         AZ_CLASS_ALLOCATOR(MotionLinkCache, MotionAllocator)
 
-        MotionLinkCache();
+        EMFX_API MotionLinkCache();
         MotionLinkCache(const MotionLinkCache&) = delete;
         MotionLinkCache(MotionLinkCache&&) = delete;
         MotionLinkCache& operator=(const MotionLinkCache&) = delete;
         MotionLinkCache& operator=(MotionLinkCache&&) = delete;
-        ~MotionLinkCache() override;
+        EMFX_API ~MotionLinkCache() override;
 
         void Register(const Actor* actor, AZStd::unique_ptr<const MotionLinkData> data);
         const MotionLinkData* FindMotionLinkData(const Actor* actor) const;
@@ -90,7 +90,7 @@ namespace EMotionFX
         mutable AZStd::shared_mutex m_mutex;
     };
 
-    class EMFX_API MotionData
+    class MotionData
     {
     public:
         AZ_CLASS_ALLOCATOR(MotionData, MotionAllocator)
@@ -100,7 +100,7 @@ namespace EMotionFX
 
         // Keyframes.
         template <class T>
-        struct EMFX_API Key
+        struct Key
         {
             float m_time;
             T m_value;
@@ -109,7 +109,7 @@ namespace EMotionFX
         using QuaternionKey = Key<AZ::Quaternion>;
         using FloatKey = Key<float>;
 
-        struct EMFX_API OptimizeSettings
+        struct OptimizeSettings
         {
             AZStd::vector<size_t> m_jointIgnoreList; // The joint data indices to skip optimization for.
             AZStd::vector<size_t> m_morphIgnoreList; // The morph data indices to skip optimization for.
@@ -122,14 +122,14 @@ namespace EMotionFX
             bool m_updateDuration = false;
         };
 
-        struct EMFX_API ReadSettings
+        struct ReadSettings
         {
             MCore::Endian::EEndianType m_sourceEndianType = MCore::Endian::EEndianType::ENDIAN_LITTLE;
             AZ::u32 m_version = 1;
             bool m_logDetails = false;
         };
 
-        struct EMFX_API SaveSettings
+        struct SaveSettings
         {
             MCore::Endian::EEndianType m_targetEndianType = MCore::Endian::EEndianType::ENDIAN_LITTLE;
             bool m_logDetails = false;
@@ -192,28 +192,28 @@ namespace EMotionFX
 
         void Resize(size_t numJoints, size_t numMorphs, size_t numFloats);
         void Clear();
-        size_t AddJoint(const AZStd::string& name, const Transform& poseTransform, const Transform& bindPoseTransform);
-        size_t AddMorph(const AZStd::string& name, float poseValue);
+        EMFX_API size_t AddJoint(const AZStd::string& name, const Transform& poseTransform, const Transform& bindPoseTransform);
+        EMFX_API size_t AddMorph(const AZStd::string& name, float poseValue);
         size_t AddFloat(const AZStd::string& name, float poseValue);
 
         void RemoveJoint(size_t jointDataIndex);
         void RemoveMorph(size_t morphDataIndex);
         void RemoveFloat(size_t floatDataIndex);
 
-        void Scale(float scaleFactor);
+        EMFX_API void Scale(float scaleFactor);
 
         float GetDuration() const;
         float GetSampleRate() const;
 
-        void SetDuration(float duration);
-        virtual void SetSampleRate(float sampleRate);
+        EMFX_API void SetDuration(float duration);
+        EMFX_API virtual void SetSampleRate(float sampleRate);
 
-        AZ::Outcome<size_t> FindJointIndexByNameId(size_t nameId) const;
+        EMFX_API AZ::Outcome<size_t> FindJointIndexByNameId(size_t nameId) const;
         AZ::Outcome<size_t> FindMorphIndexByNameId(AZ::u32 nameId) const;
         AZ::Outcome<size_t> FindFloatIndexByNameId(AZ::u32 nameId) const;
 
-        size_t GetNumJoints() const;
-        size_t GetNumMorphs() const;
+        EMFX_API size_t GetNumJoints() const;
+        EMFX_API size_t GetNumMorphs() const;
         size_t GetNumFloats() const;
 
         const AZStd::string& GetJointName(size_t jointDataIndex) const;
@@ -235,7 +235,7 @@ namespace EMotionFX
         AZ::u32 GetMorphNameId(size_t morphDataIndex) const;
         AZ::u32 GetFloatNameId(size_t floatDataIndex) const;
 
-        AZ::Outcome<size_t> FindJointIndexByName(const AZStd::string& name) const;
+        EMFX_API AZ::Outcome<size_t> FindJointIndexByName(const AZStd::string& name) const;
         AZ::Outcome<size_t> FindMorphIndexByName(const AZStd::string& name) const;
         AZ::Outcome<size_t> FindFloatIndexByName(const AZStd::string& name) const;
 
@@ -246,11 +246,11 @@ namespace EMotionFX
         void SetMorphNameId(size_t morphDataIndex, AZ::u32 id);
         void SetFloatNameId(size_t floatDataIndex, AZ::u32 id);
         void SetJointStaticTransform(size_t jointDataIndex, const Transform& transform);
-        void SetJointStaticPosition(size_t jointDataIndex, const AZ::Vector3& position);
-        void SetJointStaticRotation(size_t jointDataIndex, const AZ::Quaternion& rotation);
+        EMFX_API void SetJointStaticPosition(size_t jointDataIndex, const AZ::Vector3& position);
+        EMFX_API void SetJointStaticRotation(size_t jointDataIndex, const AZ::Quaternion& rotation);
         void SetJointBindPoseTransform(size_t jointDataIndex, const Transform& transform);
-        void SetJointBindPosePosition(size_t jointDataIndex, const AZ::Vector3& position);
-        void SetJointBindPoseRotation(size_t jointDataIndex, const AZ::Quaternion& rotation);
+        EMFX_API void SetJointBindPosePosition(size_t jointDataIndex, const AZ::Vector3& position);
+        EMFX_API void SetJointBindPoseRotation(size_t jointDataIndex, const AZ::Quaternion& rotation);
         void SetMorphStaticValue(size_t morphDataIndex, float poseValue);
         void SetFloatStaticValue(size_t floatDataIndex, float poseValue);
 
@@ -265,7 +265,7 @@ namespace EMotionFX
         void BasicRetarget(const ActorInstance* actorInstance, const MotionLinkData* motionLinkData, size_t jointIndex, Transform& inOutTransform) const;
 
         bool IsAdditive() const;
-        void SetAdditive(bool isAdditive);
+        EMFX_API void SetAdditive(bool isAdditive);
 
 #ifndef EMFX_SCALE_DISABLED
         virtual AZ::Vector3 SampleJointScale(float sampleTime, size_t jointDataIndex) const = 0;
@@ -274,23 +274,23 @@ namespace EMotionFX
         virtual bool IsJointScaleAnimated(size_t jointDataIndex) const = 0;
         AZ::Vector3 GetJointStaticScale(size_t jointDataIndex) const;
         AZ::Vector3 GetJointBindPoseScale(size_t jointDataIndex) const;
-        void SetJointStaticScale(size_t jointDataIndex, const AZ::Vector3& scale);
-        void SetJointBindPoseScale(size_t jointDataIndex, const AZ::Vector3& scale);
+        EMFX_API void SetJointStaticScale(size_t jointDataIndex, const AZ::Vector3& scale);
+        EMFX_API void SetJointBindPoseScale(size_t jointDataIndex, const AZ::Vector3& scale);
 #endif
 
-        virtual void ExtractRootMotion(size_t sampleJointDataIndex, size_t rootJointDataIndex, const RootMotionExtractionData& data);
+        EMFX_API virtual void ExtractRootMotion(size_t sampleJointDataIndex, size_t rootJointDataIndex, const RootMotionExtractionData& data);
 
         static AZStd::string ReadStringFromStream(MCore::Stream* stream, MCore::Endian::EEndianType sourceEndianType);
 
     protected:
-        struct EMFX_API StaticJointData
+        struct StaticJointData
         {
             Transform m_staticTransform = Transform::CreateIdentity();
             Transform m_bindTransform = Transform::CreateIdentity();
             AZ::u32 m_nameId = InvalidIndex32;
         };
 
-        struct EMFX_API StaticFloatData
+        struct StaticFloatData
         {
             float m_staticValue = 0.0f;
             AZ::u32 m_nameId = InvalidIndex32;
@@ -306,7 +306,7 @@ namespace EMotionFX
         virtual void ClearAllData() = 0;
         virtual void ScaleData(float scaleFactor) = 0;
 
-        virtual AZStd::unique_ptr<const MotionLinkData> CreateMotionLinkData(const Actor* actor) const;
+        EMFX_API virtual AZStd::unique_ptr<const MotionLinkData> CreateMotionLinkData(const Actor* actor) const;
         static AZ::Outcome<size_t> FindFloatDataIndexById(const AZStd::vector<StaticFloatData>& data, AZ::u32 id);
 
         void CopyBaseMotionData(const MotionData* motionData);

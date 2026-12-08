@@ -22,7 +22,7 @@ namespace MCore
      * The Vector4 attribute class.
      * This attribute represents one Vector4.
      */
-    class MCORE_API AttributeQuaternion
+    class AttributeQuaternion
         : public Attribute
     {
         AZ_CLASS_ALLOCATOR(AttributeQuaternion, AttributeAllocator)

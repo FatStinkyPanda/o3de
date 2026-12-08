@@ -8,8 +8,6 @@
 
 #pragma once
 
-#include <EMotionFX/Source/EMotionFXConfig.h>
-
 #include <AzCore/Math/Vector3.h>
 #include "EMotionFXConfig.h"
 #include "AnimGraphNode.h"
@@ -21,18 +19,18 @@ namespace EMotionFX
 {
 
 
-    class EMFX_API BlendTreeRotationLimitNode
+    class BlendTreeRotationLimitNode
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(BlendTreeRotationLimitNode, "{FFDFEDA2-1FFB-449A-B749-F4C8F7401D2D}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-        class EMFX_API RotationLimit
+        class RotationLimit
         {
         public:
             AZ_RTTI(BlendTreeRotationLimitNode::RotationLimit, "{C1B00477-DC27-4E9B-8822-B8241378B2F4}")
-            AZ_CLASS_ALLOCATOR_DECL
+            AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
             friend class BlendTreeRotationLimitNode;
 
@@ -47,16 +45,16 @@ namespace EMotionFX
             RotationLimit(BlendTreeRotationLimitNode::RotationLimit::Axis axis);
             virtual ~RotationLimit() = default;
 
-            float GetLimitMin() const;
-            float GetLimitMax() const;
+            EMFX_API float GetLimitMin() const;
+            EMFX_API float GetLimitMax() const;
             const char* GetLabel() const;
-            void SetMin(float min);
-            void SetMax(float max);
+            EMFX_API void SetMin(float min);
+            EMFX_API void SetMax(float max);
 
             static void Reflect(AZ::ReflectContext* context);
 
-            static const float s_rotationLimitRangeMin;
-            static const float s_rotationLimitRangeMax;
+            EMFX_API static const float s_rotationLimitRangeMin;
+            EMFX_API static const float s_rotationLimitRangeMax;
         private:
             float   m_min = 0.0f;
             float   m_max = 360.0f;
@@ -80,7 +78,7 @@ namespace EMotionFX
             PORTID_OUTPUT_QUATERNION = 0
         };
 
-        BlendTreeRotationLimitNode();
+        EMFX_API BlendTreeRotationLimitNode();
         ~BlendTreeRotationLimitNode() = default;
 
         bool InitAfterLoading(AnimGraph* animGraph) override;
@@ -90,10 +88,10 @@ namespace EMotionFX
         const char* GetPaletteName() const override;
         AnimGraphObject::ECategory GetPaletteCategory() const override;
 
-        void SetRotationLimitsX(float min, float max);
-        void SetRotationLimitsY(float min, float max);
-        void SetRotationLimitsZ(float min, float max);
-        void SetTwistAxis(ConstraintTransformRotationAngles::EAxis twistAxis);
+        EMFX_API void SetRotationLimitsX(float min, float max);
+        EMFX_API void SetRotationLimitsY(float min, float max);
+        EMFX_API void SetRotationLimitsZ(float min, float max);
+        EMFX_API void SetTwistAxis(ConstraintTransformRotationAngles::EAxis twistAxis);
 
         static void Reflect(AZ::ReflectContext* context);
 

@@ -20,12 +20,12 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API BlendTreeMotionFrameNode
+    class BlendTreeMotionFrameNode
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(BlendTreeMotionFrameNode, "{37B59DF1-496E-453C-91F3-D51821CC3919}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         //
         enum
@@ -42,7 +42,7 @@ namespace EMotionFX
             PORTID_OUTPUT_RESULT    = 0
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
@@ -66,7 +66,7 @@ namespace EMotionFX
             bool    m_rewindRequested;
         };
 
-        BlendTreeMotionFrameNode();
+        EMFX_API BlendTreeMotionFrameNode();
         ~BlendTreeMotionFrameNode();
 
         bool InitAfterLoading(AnimGraph* animGraph) override;
@@ -83,11 +83,11 @@ namespace EMotionFX
 
         static void Reflect(AZ::ReflectContext* context);
 
-        void SetNormalizedTimeValue(float value);
-        float GetNormalizedTimeValue() const;
+        EMFX_API void SetNormalizedTimeValue(float value);
+        EMFX_API float GetNormalizedTimeValue() const;
 
-        void SetEmitEventsFromStart(bool emitEventsFromStart);
-        bool GetEmitEventsFromStart() const;
+        EMFX_API void SetEmitEventsFromStart(bool emitEventsFromStart);
+        EMFX_API bool GetEmitEventsFromStart() const;
 
     private:
         void Output(AnimGraphInstance* animGraphInstance) override;

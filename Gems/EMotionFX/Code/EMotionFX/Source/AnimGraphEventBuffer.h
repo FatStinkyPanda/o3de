@@ -26,12 +26,12 @@ namespace EMotionFX
      * The anim graph event buffer class, which holds a collection of events which later have to be triggered.
      * This buffer is passed around the animgraph when processing it. The event buffer emitted by the root state machine of the animgraph will get triggered.
      */
-    class EMFX_API AnimGraphEventBuffer
+    class AnimGraphEventBuffer
     {
         MCORE_MEMORYOBJECTCATEGORY(AnimGraphEventBuffer, EMFX_DEFAULT_ALIGNMENT, EMFX_MEMCATEGORY_ANIMGRAPH_EVENTBUFFERS);
 
     public:
-        AnimGraphEventBuffer();
+        EMFX_API AnimGraphEventBuffer();
         ~AnimGraphEventBuffer() = default;
         AnimGraphEventBuffer(const AnimGraphEventBuffer&) = default;
         AnimGraphEventBuffer(AnimGraphEventBuffer&&) = default;
@@ -40,7 +40,7 @@ namespace EMotionFX
 
         void Reserve(size_t numEvents);
         void Resize(size_t numEvents);
-        void AddEvent(const EventInfo& newEvent);
+        EMFX_API void AddEvent(const EventInfo& newEvent);
         void AddAllEventsFrom(const AnimGraphEventBuffer& eventBuffer);
 
         template<typename... Args>
@@ -50,14 +50,14 @@ namespace EMotionFX
         }
 
         void SetEvent(size_t index, const EventInfo& eventInfo);
-        void Clear();
+        EMFX_API void Clear();
 
         MCORE_INLINE size_t GetNumEvents() const                    { return m_events.size(); }
         MCORE_INLINE const EventInfo& GetEvent(size_t index) const  { return m_events[index]; }
 
         void TriggerEvents() const;
         void UpdateWeights(AnimGraphInstance* animGraphInstance);
-        void UpdateEmitters(AnimGraphNode* emitterNode);
+        EMFX_API void UpdateEmitters(AnimGraphNode* emitterNode);
         void Log() const;
 
     private:

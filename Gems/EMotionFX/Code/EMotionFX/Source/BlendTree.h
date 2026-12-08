@@ -26,12 +26,12 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API BlendTree
+    class BlendTree
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(BlendTree, "{A8B5BB1E-5BA9-4B0A-88E9-21BB7A199ED2}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum
         {
@@ -43,7 +43,7 @@ namespace EMotionFX
             PORTID_OUTPUT_POSE = 0
         };
 
-        BlendTree();
+        EMFX_API BlendTree();
         ~BlendTree();
 
         void Reinit() override;
@@ -63,10 +63,10 @@ namespace EMotionFX
         void Rewind(AnimGraphInstance* animGraphInstance) override;
         bool GetHasOutputPose() const override                          { return true; }
 
-        void SetVirtualFinalNode(AnimGraphNode* node);
+        EMFX_API void SetVirtualFinalNode(AnimGraphNode* node);
         MCORE_INLINE AnimGraphNode* GetVirtualFinalNode() const         { return m_virtualFinalNode; }
 
-        void SetFinalNodeId(const AnimGraphNodeId finalNodeId);
+        EMFX_API void SetFinalNodeId(const AnimGraphNodeId finalNodeId);
         AZ_FORCE_INLINE AnimGraphNodeId GetFinalNodeId() const          { return m_finalNodeId; }
         AZ_FORCE_INLINE BlendTreeFinalNode* GetFinalNode()              { return m_finalNode; }
 
@@ -93,7 +93,7 @@ namespace EMotionFX
         * param[in] targetNdoe target node of the connection
         * @result  true if creating the connection will produce a cycle. False otherwise
         */
-        bool ConnectionWillProduceCycle(AnimGraphNode* sourceNode, AnimGraphNode* targetNode) const;
+        EMFX_API bool ConnectionWillProduceCycle(AnimGraphNode* sourceNode, AnimGraphNode* targetNode) const;
 
         static void Reflect(AZ::ReflectContext* context);
 

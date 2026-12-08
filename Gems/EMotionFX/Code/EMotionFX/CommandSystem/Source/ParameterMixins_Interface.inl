@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 namespace EMotionFX
 {
     class Actor;
@@ -16,7 +18,7 @@ namespace EMotionFX
     class AnimGraphStateTransition;
     class AnimGraphTransitionCondition;
 
-    class EMFX_API ParameterMixinActorId
+    class ParameterMixinActorId
     {
     public:
         AZ_RTTI(ParameterMixinActorId, "{EE5FAA4B-FC04-4323-820F-FFE46EFC8038}")
@@ -28,7 +30,7 @@ namespace EMotionFX
 
         static void Reflect(AZ::ReflectContext* context);
 
-        static const char* s_actorIdParameterName;
+        EMFX_API static const char* s_actorIdParameterName;
         void InitSyntax(MCore::CommandSyntax& syntax, bool isParameterRequired = true);
         bool SetCommandParameters(const MCore::CommandLine& parameters);
 
@@ -62,7 +64,7 @@ namespace EMotionFX
         AZStd::string m_jointName;
     };
 
-    class EMFX_API ParameterMixinAnimGraphId
+    class ParameterMixinAnimGraphId
     {
     public:
         AZ_RTTI(ParameterMixinAnimGraphId, "{3F48199E-6566-471F-A7EA-ADF67CAC4DCD}")
@@ -81,13 +83,13 @@ namespace EMotionFX
         void SetAnimGraphId(AZ::u32 animGraphId) { m_animGraphId = animGraphId; }
         AZ::u32 GetAnimGraphId() const { return m_animGraphId; }
 
-        AnimGraph* GetAnimGraph(AZStd::string& outResult) const;
+        EMFX_API AnimGraph* GetAnimGraph(AZStd::string& outResult) const;
 
     protected:
         AZ::u32 m_animGraphId = MCORE_INVALIDINDEX32;
     };
 
-    class EMFX_API ParameterMixinTransitionId
+    class ParameterMixinTransitionId
         : public ParameterMixinAnimGraphId
     {
     public:
@@ -105,8 +107,8 @@ namespace EMotionFX
         void SetTransitionId(AnimGraphConnectionId transitionId) { m_transitionId = transitionId; }
         AnimGraphConnectionId GetTransitionId() const { return m_transitionId; }
 
-        AnimGraphStateTransition* GetTransition(const AnimGraph* animGraph, AZStd::string& outResult) const;
-        AnimGraphStateTransition* GetTransition(AZStd::string& outResult) const;
+        EMFX_API AnimGraphStateTransition* GetTransition(const AnimGraph* animGraph, AZStd::string& outResult) const;
+        EMFX_API AnimGraphStateTransition* GetTransition(AZStd::string& outResult) const;
 
     protected:
         AnimGraphConnectionId m_transitionId;
@@ -137,7 +139,7 @@ namespace EMotionFX
         AZStd::optional<size_t> m_conditionIndex;
     };
 
-    class EMFX_API ParameterMixinAnimGraphNodeId
+    class ParameterMixinAnimGraphNodeId
     {
     public:
         AZ_RTTI(ParameterMixinAnimGraphNodeId, "{D5329E34-B20C-43D2-A169-A0E446CC244E}")
@@ -154,7 +156,7 @@ namespace EMotionFX
         void SetNodeId(AnimGraphNodeId nodeId) { m_nodeId = nodeId; }
         AnimGraphNodeId GetNodeId() const { return m_nodeId; }
 
-        AnimGraphNode* GetNode(const AnimGraph* animGraph, const MCore::Command* command, AZStd::string& outResult) const;
+        EMFX_API AnimGraphNode* GetNode(const AnimGraph* animGraph, const MCore::Command* command, AZStd::string& outResult) const;
 
     protected:
         AnimGraphNodeId m_nodeId;

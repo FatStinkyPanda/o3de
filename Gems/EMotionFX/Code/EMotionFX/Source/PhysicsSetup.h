@@ -27,7 +27,7 @@ namespace EMotionFX
     class Node;
     class Skeleton;
 
-    class EMFX_API PhysicsSetup
+    class PhysicsSetup
     {
     public:
         AZ_RTTI(PhysicsSetup, "{4749DFCB-5CBE-434D-9551-34F4C0CCA428}")
@@ -36,11 +36,11 @@ namespace EMotionFX
         PhysicsSetup() = default;
         virtual ~PhysicsSetup() = default;
 
-        Physics::CharacterColliderConfiguration& GetHitDetectionConfig();
-        Physics::RagdollConfiguration& GetRagdollConfig();
-        const Physics::RagdollConfiguration& GetRagdollConfig() const;
+        EMFX_API Physics::CharacterColliderConfiguration& GetHitDetectionConfig();
+        EMFX_API Physics::RagdollConfiguration& GetRagdollConfig();
+        EMFX_API const Physics::RagdollConfiguration& GetRagdollConfig() const;
 
-        Physics::AnimationConfiguration& GetConfig();
+        EMFX_API Physics::AnimationConfiguration& GetConfig();
 
         enum ColliderConfigType
         {
@@ -50,17 +50,17 @@ namespace EMotionFX
             SimulatedObjectCollider = 3,
             Unknown = 4
         };
-        static const char* GetStringForColliderConfigType(ColliderConfigType configType);
-        static const char* GetVisualNameForColliderConfigType(ColliderConfigType configType);
+        EMFX_API static const char* GetStringForColliderConfigType(ColliderConfigType configType);
+        EMFX_API static const char* GetVisualNameForColliderConfigType(ColliderConfigType configType);
         static ColliderConfigType GetColliderConfigTypeFromString(const AZStd::string& configTypeString);
-        Physics::CharacterColliderConfiguration* GetColliderConfigByType(ColliderConfigType configType);
+        EMFX_API Physics::CharacterColliderConfiguration* GetColliderConfigByType(ColliderConfigType configType);
 
-        const Node* FindRagdollParentNode(const Node* node) const;
+        EMFX_API const Node* FindRagdollParentNode(const Node* node) const;
 
-        Physics::CharacterColliderConfiguration& GetClothConfig();
-        const Physics::CharacterColliderConfiguration& GetClothConfig() const;
-        Physics::CharacterColliderConfiguration& GetSimulatedObjectColliderConfig();
-        const Physics::CharacterColliderConfiguration& GetSimulatedObjectColliderConfig() const;
+        EMFX_API Physics::CharacterColliderConfiguration& GetClothConfig();
+        EMFX_API const Physics::CharacterColliderConfiguration& GetClothConfig() const;
+        EMFX_API Physics::CharacterColliderConfiguration& GetSimulatedObjectColliderConfig();
+        EMFX_API const Physics::CharacterColliderConfiguration& GetSimulatedObjectColliderConfig() const;
 
         void LogRagdollConfig(Actor* actor, const char* title);
 
@@ -70,7 +70,7 @@ namespace EMotionFX
         static AZ::Outcome<AzPhysics::ShapeColliderPair> CreateColliderByType(const AZ::TypeId& typeId, AZStd::string& outResult);
         static void AutoSizeCollider(AzPhysics::ShapeColliderPair& collider, const Actor* actor, const Node* node);
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
     private:
         static const char* s_colliderConfigTypeVisualNames[5];

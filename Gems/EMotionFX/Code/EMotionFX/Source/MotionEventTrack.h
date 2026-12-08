@@ -35,13 +35,13 @@ namespace EMotionFX
      * The event table can also figure out what events to process within a given time range.
      * The handling of those events is done by the MotionEventHandler class that you specify to the MotionEventManager singleton.
      */
-    class EMFX_API MotionEventTrack
+    class MotionEventTrack
     {
         friend class MotionEvent;
 
     public:
         AZ_RTTI(MotionEventTrack, "{D142399D-C7DF-4E4A-A099-7E4E662F1E81}")
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         MotionEventTrack() = default;
         virtual ~MotionEventTrack() = default;
@@ -50,38 +50,38 @@ namespace EMotionFX
          * The constructor.
          * @param motion The motion object this track belongs to.
          */
-        MotionEventTrack(Motion* motion);
+        EMFX_API MotionEventTrack(Motion* motion);
 
         /**
          * Extended constructor.
          * @param name The name of the track.
          * @param motion The motion object this track belongs to.
          */
-        MotionEventTrack(const char* name, Motion* motion);
-        MotionEventTrack(const MotionEventTrack& other);
+        EMFX_API MotionEventTrack(const char* name, Motion* motion);
+        EMFX_API MotionEventTrack(const MotionEventTrack& other);
 
         MotionEventTrack& operator=(const MotionEventTrack& other);
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
         /**
          * Creation method.
          * @param motion The motion object this track belongs to.
          */
-        static MotionEventTrack* Create(Motion* motion);
+        EMFX_API static MotionEventTrack* Create(Motion* motion);
 
         /**
          * Extended creation.
          * @param name The name of the track.
          * @param motion The motion object this track belongs to.
          */
-        static MotionEventTrack* Create(const char* name, Motion* motion);
+        EMFX_API static MotionEventTrack* Create(const char* name, Motion* motion);
 
         /**
          * Set the name of the motion event track.
          * @param name The name of the motion event track.
          */
-        void SetName(const char* name);
+        EMFX_API void SetName(const char* name);
 
         /**
          * Add a tick event to the event table.
@@ -96,8 +96,8 @@ namespace EMotionFX
          * @note Please beware that when you use this method, the event numbers/indices might change! This is because the events are stored
          *       in an ordered way, sorted on their time value. Adding events might insert events somewhere in the middle of the array, changing all event numbers.
          */
-        size_t AddEvent(float timeValue, EventDataPtr&& data);
-        size_t AddEvent(float timeValue, EventDataSet&& datas);
+        EMFX_API size_t AddEvent(float timeValue, EventDataPtr&& data);
+        EMFX_API size_t AddEvent(float timeValue, EventDataSet&& datas);
 
         /**
          * Add an event to the event table.
@@ -111,8 +111,8 @@ namespace EMotionFX
          * @note Please beware that when you use this method, the event numbers/indices might change! This is because the events are stored
          *       in an ordered way, sorted on their time value. Adding events might insert events somewhere in the middle of the array, changing all event numbers.
          */
-        size_t AddEvent(float startTimeValue, float endTimeValue, EventDataPtr&& data);
-        size_t AddEvent(float startTimeValue, float endTimeValue, EventDataSet&& data);
+        EMFX_API size_t AddEvent(float startTimeValue, float endTimeValue, EventDataPtr&& data);
+        EMFX_API size_t AddEvent(float startTimeValue, float endTimeValue, EventDataSet&& data);
 
         /**
          * Process all events within a given time range.
@@ -122,15 +122,15 @@ namespace EMotionFX
          * @param motionInstance The motion instance which triggers the event.
          * @note The end time is also allowed to be smaller than the start time.
          */
-        void ProcessEvents(float startTime, float endTime, const MotionInstance* motionInstance) const;
-        void ExtractEvents(float startTime, float endTime, const MotionInstance* motionInstance, AnimGraphEventBuffer* outEventBuffer) const;
+        EMFX_API void ProcessEvents(float startTime, float endTime, const MotionInstance* motionInstance) const;
+        EMFX_API void ExtractEvents(float startTime, float endTime, const MotionInstance* motionInstance, AnimGraphEventBuffer* outEventBuffer) const;
 
         /**
          * Get the number of events stored inside the table.
          * @result The number of events stored inside this table.
          * @see GetEvent
          */
-        size_t GetNumEvents() const;
+        EMFX_API size_t GetNumEvents() const;
 
         /**
          * Get a given event from the table.
@@ -162,13 +162,13 @@ namespace EMotionFX
          */
         void Clear();
 
-        const char* GetName() const;
-        const AZStd::string& GetNameString() const;
+        EMFX_API const char* GetName() const;
+        EMFX_API const AZStd::string& GetNameString() const;
 
         void SetIsEnabled(bool enabled);
-        bool GetIsEnabled() const;
+        EMFX_API bool GetIsEnabled() const;
 
-        bool GetIsDeletable() const;
+        EMFX_API bool GetIsDeletable() const;
         void SetIsDeletable(bool isDeletable);
 
         Motion* GetMotion() const;

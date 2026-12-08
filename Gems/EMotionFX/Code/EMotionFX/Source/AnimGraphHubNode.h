@@ -16,12 +16,12 @@ namespace EMotionFX
 {
     class AnimGraphInstance;
 
-    class EMFX_API AnimGraphHubNode
+    class AnimGraphHubNode
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(AnimGraphHubNode, "{61771820-2619-462B-8114-75B8B701795D}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum
         {
@@ -33,7 +33,7 @@ namespace EMotionFX
             PORTID_OUTPUT_POSE = 0
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
@@ -49,7 +49,7 @@ namespace EMotionFX
             AnimGraphNode*  m_sourceNode;
         };
 
-        AnimGraphHubNode();
+        EMFX_API AnimGraphHubNode();
         ~AnimGraphHubNode();
 
         bool InitAfterLoading(AnimGraph* animGraph) override;

@@ -17,7 +17,7 @@ namespace EMotionFX
     /**
      *
      */
-    class EMFX_API BlendTreeVector2ComposeNode
+    class BlendTreeVector2ComposeNode
         : public AnimGraphNode
     {
     public:

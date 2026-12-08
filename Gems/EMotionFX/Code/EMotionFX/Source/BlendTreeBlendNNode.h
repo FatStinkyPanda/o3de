@@ -8,8 +8,6 @@
 
 #pragma once
 
-#include <EMotionFX/Source/EMotionFXConfig.h>
-
 #include "EMotionFXConfig.h"
 #include "AnimGraphNode.h"
 #include <AzCore/std/containers/vector.h>
@@ -25,20 +23,20 @@ namespace EMotionFX
     // forward declarations
     class ActorInstance;
 
-    class EMFX_API BlendNParamWeight
+    class BlendNParamWeight
     {
     public:
         AZ_RTTI(BlendNParamWeight, "{072E5508-B119-41DD-9915-717E750A984B}")
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         friend class BlendTreeBlendNNode;
 
         BlendNParamWeight() = default;
-        BlendNParamWeight(AZ::u32 portId, float weightRange);
+        EMFX_API BlendNParamWeight(AZ::u32 portId, float weightRange);
         virtual ~BlendNParamWeight() = default;
 
-        AZ::u32 GetPortId() const;
-        float GetWeightRange() const;
+        EMFX_API AZ::u32 GetPortId() const;
+        EMFX_API float GetWeightRange() const;
         const char* GetPortLabel() const;
 
         static void Reflect(AZ::ReflectContext* context);
@@ -48,12 +46,12 @@ namespace EMotionFX
         float           m_weightRange = 0;
     };
 
-    class EMFX_API BlendTreeBlendNNode
+    class BlendTreeBlendNNode
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(BlendTreeBlendNNode, "{CBFFDE41-008D-45A1-AC2A-E9A25C8CE62A}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum : uint16
         {
@@ -88,7 +86,7 @@ namespace EMotionFX
             PORTID_OUTPUT_POSE  = 0
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE
@@ -104,7 +102,7 @@ namespace EMotionFX
             uint32 m_indexB = InvalidIndex32;
         };
 
-        BlendTreeBlendNNode();
+        EMFX_API BlendTreeBlendNNode();
         ~BlendTreeBlendNNode() = default;
 
         bool InitAfterLoading(AnimGraph* animGraph) override;
@@ -120,19 +118,19 @@ namespace EMotionFX
 
         AnimGraphPose* GetMainOutputPose(AnimGraphInstance* animGraphInstance) const override     { return GetOutputPose(animGraphInstance, OUTPUTPORT_POSE)->GetValue(); }
 
-        void FindBlendNodes(AnimGraphInstance* animGraphInstance, AnimGraphNode** outNodeA, AnimGraphNode** outNodeB, uint32* outIndexA, uint32* outIndexB, float* outWeight) const;
+        EMFX_API void FindBlendNodes(AnimGraphInstance* animGraphInstance, AnimGraphNode** outNodeA, AnimGraphNode** outNodeB, uint32* outIndexA, uint32* outIndexB, float* outWeight) const;
 
         static void Reflect(AZ::ReflectContext* context);
-        void SetSyncMode(ESyncMode syncMode);
+        EMFX_API void SetSyncMode(ESyncMode syncMode);
         void SetEventMode(EEventMode eventMode);
         bool HasRequiredInputs() const;
 
-        void UpdateParamWeights();
+        EMFX_API void UpdateParamWeights();
         void UpdateParamWeightRanges();
-        void SetParamWeightsEquallyDistributed(float min, float max);
-        const AZStd::vector<BlendNParamWeight>& GetParamWeights();
+        EMFX_API void SetParamWeightsEquallyDistributed(float min, float max);
+        EMFX_API const AZStd::vector<BlendNParamWeight>& GetParamWeights();
 
-        static const char* GetPoseInputPortName(AZ::u32 portId);
+        EMFX_API static const char* GetPoseInputPortName(AZ::u32 portId);
 
     private:
         void SyncMotions(AnimGraphInstance* animGraphInstance, AnimGraphNode* nodeA, AnimGraphNode* nodeB, uint32 poseIndexA, uint32 poseIndexB, float blendWeight, ESyncMode syncMode);

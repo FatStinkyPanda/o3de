@@ -21,16 +21,16 @@ namespace EMotionFX
     /**
      * AnimGraphParameterAction is a specific type of trigger action that modifies the parameter.
      */
-    class EMFX_API AnimGraphParameterAction
+    class AnimGraphParameterAction
         : public AnimGraphTriggerAction
         , public ObjectAffectedByParameterChanges
     {
     public:
         AZ_RTTI(AnimGraphParameterAction, "{57329F53-3E8F-47FA-997D-FEF390CB2E57}", AnimGraphTriggerAction, ObjectAffectedByParameterChanges)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-        AnimGraphParameterAction();
-        AnimGraphParameterAction(AnimGraph* animGraph);
+        EMFX_API AnimGraphParameterAction();
+        EMFX_API AnimGraphParameterAction(AnimGraph* animGraph);
         ~AnimGraphParameterAction();
 
         void Reinit() override;
@@ -42,9 +42,9 @@ namespace EMotionFX
 
         void TriggerAction(AnimGraphInstance* animGraphInstance) const override;
 
-        AZ::Outcome<size_t> GetParameterIndex() const;
-        void SetParameterName(const AZStd::string& parameterName);
-        const AZStd::string& GetParameterName() const;
+        EMFX_API AZ::Outcome<size_t> GetParameterIndex() const;
+        EMFX_API void SetParameterName(const AZStd::string& parameterName);
+        EMFX_API const AZStd::string& GetParameterName() const;
         AZ::TypeId GetParameterType() const;
 
         void SetTriggerValue(float value) { m_triggerValue = value; }

@@ -22,7 +22,7 @@ namespace MCore
      * The file system class.
      * This currently contains some utility classes to deal with files on disk.
      */
-    class MCORE_API FileSystem
+    class FileSystem
     {
     public:
         /**
@@ -32,8 +32,8 @@ namespace MCore
          * @param[in] commandManager Command manager used to add error.
          * @result True in case everything went fine, false it something wrong happened. Check log for these cases.
          */
-        static bool SaveToFileSecured(const char* filename, const AZStd::function<bool()>& saveFunction, CommandManager* commandManager = nullptr);
+        MCORE_API static bool SaveToFileSecured(const char* filename, const AZStd::function<bool()>& saveFunction, CommandManager* commandManager = nullptr);
 
-        static StaticString     s_secureSavePath;        /**< The folder path used to keep a backup in SaveToFileSecured. */
+        MCORE_API static StaticString     s_secureSavePath;        /**< The folder path used to keep a backup in SaveToFileSecured. */
     };
 } // namespace MCore

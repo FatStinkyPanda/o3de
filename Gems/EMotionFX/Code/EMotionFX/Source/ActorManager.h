@@ -34,7 +34,7 @@ namespace EMotionFX
      * Also it stores a list of root actor instances, which are roots in the chains of attachments.
      * For example if you attach a cowboy to a horse, the horse is the root actor instance.
      */
-    class EMFX_API ActorManager
+    class ActorManager
         : public MCore::RefCounted
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -48,20 +48,20 @@ namespace EMotionFX
          * Register an actor.
          * @param actor The actor to register.
          */
-        void RegisterActor(ActorAssetData actorAsset);
+        EMFX_API void RegisterActor(ActorAssetData actorAsset);
 
         /**
          * Unregister all actors.
          * This does not release/delete the actual actor objects, but just clears the internal array of actor instances.
          * This method is automatically called at shutdown of your application.
          */
-        void UnregisterAllActors();
+        EMFX_API void UnregisterAllActors();
 
         /**
          * Unregister a specific actor.
          * @param actor The actor you passed to the RegisterActor function sometime before.
          */
-        void UnregisterActor(AZ::Data::AssetId actorAssetID);
+        EMFX_API void UnregisterActor(AZ::Data::AssetId actorAssetID);
 
         /**
          * Get the number of registered actors.
@@ -78,15 +78,15 @@ namespace EMotionFX
          * @param nr The actor number, which must be in range of [0..GetNumActors()-1].
          * @result A reference to the actor object that contains the array of Actor objects.
          */
-        Actor* GetActor(size_t nr) const;
-        ActorAssetData GetActorAsset(size_t nr) const;
+        EMFX_API Actor* GetActor(size_t nr) const;
+        EMFX_API ActorAssetData GetActorAsset(size_t nr) const;
 
         /**
          * Find the given actor by name.
          * @param[in] actorName The name of the actor.
          * @return A pointer to the actor with the given name. nullptr in case the actor has not been found.
          */
-        Actor* FindActorByName(const char* actorName) const;
+        EMFX_API Actor* FindActorByName(const char* actorName) const;
 
         /**
          * Find the given actor by filename.
@@ -140,7 +140,7 @@ namespace EMotionFX
          * Get a given registered actor instance owned by editor (not owned by runtime).
          * @result A pointer to the actor instance.
          */
-        ActorInstance* GetFirstEditorActorInstance() const;
+        EMFX_API ActorInstance* GetFirstEditorActorInstance() const;
 
         /**
          * Get the array of actor instances.
@@ -160,14 +160,14 @@ namespace EMotionFX
          * @param[in] id The unique identification number of the actor instance to be searched.
          * @result A pointer to the actor instance, nullptr in case the actor instance hasn't been found.
          */
-        ActorInstance* FindActorInstanceByID(uint32 id) const;
+        EMFX_API ActorInstance* FindActorInstanceByID(uint32 id) const;
 
         /**
          * Find an actor inside the actor manager by its id.
          * @param[in] id The unique identification number of the actor to be searched.
          * @result A pointer to the actor, nullptr in case the actor hasn't been found.
          */
-        Actor* FindActorByID(uint32 id) const;
+        EMFX_API Actor* FindActorByID(uint32 id) const;
 
         AZ::Data::AssetId FindAssetIdByActorId(uint32 id) const;
 
@@ -176,7 +176,7 @@ namespace EMotionFX
          * @param actorInstance A pointer to the actor instance to be checked.
          * @result True if the actor instance has been found in the registered actor instances, false if not.
          */
-        bool CheckIfIsActorInstanceRegistered(ActorInstance* actorInstance);
+        EMFX_API bool CheckIfIsActorInstanceRegistered(ActorInstance* actorInstance);
 
         /**
          * Unregister all actor instances.
@@ -226,7 +226,7 @@ namespace EMotionFX
          * Get the currently used actor update scheduler.
          * @result A pointer to the actor update scheduler that is currently used.
          */
-        ActorUpdateScheduler* GetScheduler() const;
+        EMFX_API ActorUpdateScheduler* GetScheduler() const;
 
         /**
          * Set the scheduler to use.
@@ -237,7 +237,7 @@ namespace EMotionFX
          * @param scheduler The new scheduler to use.
          * @param delExisting When set to true, the existing scheduler, as returned by GetScheduler() will be deleted from memory.
          */
-        void SetScheduler(ActorUpdateScheduler* scheduler, bool delExisting = true);
+        EMFX_API void SetScheduler(ActorUpdateScheduler* scheduler, bool delExisting = true);
 
         /**
          * Update the actor instance status for a given actor instance.

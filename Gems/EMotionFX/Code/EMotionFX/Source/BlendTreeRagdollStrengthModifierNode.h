@@ -13,7 +13,7 @@
 
 namespace EMotionFX
 {
-    class EMFX_API BlendTreeRagdollStrenghModifierNode
+    class BlendTreeRagdollStrenghModifierNode
         : public AnimGraphNode
     {
     public:
@@ -49,7 +49,7 @@ namespace EMotionFX
             DAMPINGRATIOINPUTTYPE_OVERWRITE = 1
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE

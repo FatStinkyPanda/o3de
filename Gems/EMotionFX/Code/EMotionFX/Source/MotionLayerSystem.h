@@ -57,7 +57,7 @@ namespace EMotionFX
      * When a motion is being played we don't have to bother about the adding and removing of layers
      * and things such as smooth transitions etc. This is all performed by this system.
      */
-    class EMFX_API MotionLayerSystem
+    class MotionLayerSystem
         : public MotionSystem
     {
         AZ_CLASS_ALLOCATOR_DECL

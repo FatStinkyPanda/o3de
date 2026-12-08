@@ -14,7 +14,7 @@
 
 namespace EMotionFX
 {
-    class EMFX_API BlendTreeMaskLegacyNode
+    class BlendTreeMaskLegacyNode
         : public AnimGraphNode
     {
     public:
@@ -40,7 +40,7 @@ namespace EMotionFX
             PORTID_OUTPUT_RESULT    = 0
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE

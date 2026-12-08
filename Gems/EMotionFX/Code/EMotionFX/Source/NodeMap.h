@@ -31,7 +31,7 @@ namespace EMotionFX
      * The first name is always the key, and the second name is the name it is mapped to.
      * You should not have any duplicated firstName entries. The multiple entries can have the same second name though.
      */
-    class EMFX_API NodeMap
+    class NodeMap
         : public MCore::RefCounted
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -43,19 +43,19 @@ namespace EMotionFX
             uint32 m_secondNameId = InvalidIndex32;  /**< The second name ID. */
         };
 
-        static NodeMap* Create();
+        EMFX_API static NodeMap* Create();
 
         // prealloc space in the map
-        void Reserve(size_t numEntries);
+        EMFX_API void Reserve(size_t numEntries);
         void Resize(size_t numEntries);
 
         // get data
-        size_t GetNumEntries() const;
-        const char* GetFirstName(size_t entryIndex) const;
-        const char* GetSecondName(size_t entryIndex) const;
+        EMFX_API size_t GetNumEntries() const;
+        EMFX_API const char* GetFirstName(size_t entryIndex) const;
+        EMFX_API const char* GetSecondName(size_t entryIndex) const;
         const AZStd::string& GetFirstNameString(size_t entryIndex) const;
         const AZStd::string& GetSecondNameString(size_t entryIndex) const;
-        bool GetHasEntry(const char* firstName) const;
+        EMFX_API bool GetHasEntry(const char* firstName) const;
         size_t FindEntryIndexByName(const char* firstName) const;
         size_t FindEntryIndexByNameID(uint32 firstNameID) const;
         const char* FindSecondName(const char* firstName) const;
@@ -65,23 +65,23 @@ namespace EMotionFX
         void SetFirstName(size_t entryIndex, const char* name);
         void SetSecondName(size_t entryIndex, const char* name);
         void SetEntry(size_t entryIndex, const char* firstName, const char* secondName);
-        void AddEntry(const char* firstName, const char* secondName);
+        EMFX_API void AddEntry(const char* firstName, const char* secondName);
         void SetEntry(const char* firstName, const char* secondName, bool addIfNotExists);
         void RemoveEntryByIndex(size_t entryIndex);
         void RemoveEntryByName(const char* firstName);
         void RemoveEntryByNameID(uint32 firstNameID);
 
         // filename
-        void SetFileName(const char* fileName);
+        EMFX_API void SetFileName(const char* fileName);
         const char* GetFileName() const;
         const AZStd::string& GetFileNameString() const;
 
         // source actor
         void SetSourceActor(Actor* actor);
-        Actor* GetSourceActor() const;
+        EMFX_API Actor* GetSourceActor() const;
 
         // saving
-        bool Save(const char* fileName, MCore::Endian::EEndianType targetEndianType) const;
+        EMFX_API bool Save(const char* fileName, MCore::Endian::EEndianType targetEndianType) const;
 
     private:
         AZStd::vector<MapEntry>  m_entries;                   /**< The array of entries. */

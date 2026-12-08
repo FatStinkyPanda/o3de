@@ -22,11 +22,11 @@ namespace EMotionFX
     {
         class RenderActor;
 
-        class EMFX_API RenderBackend
+        class RenderBackend
         {
         public:
             AZ_RTTI(EMotionFX::Integration::RenderBackend, "{999AC1A7-0FBA-4F36-81B8-939FC80F1042}")
-            AZ_CLASS_ALLOCATOR_DECL
+            AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
             RenderBackend() = default;
             virtual ~RenderBackend() = default;

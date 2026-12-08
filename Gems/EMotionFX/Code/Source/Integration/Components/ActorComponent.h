@@ -35,7 +35,7 @@ namespace EMotionFX
 {
     namespace Integration
     {
-        class EMFX_API ActorComponent
+        class ActorComponent
             : public AZ::Component
             , private AZ::Data::AssetBus::Handler
             , private AZ::TransformNotificationBus::MultiHandler
@@ -51,7 +51,7 @@ namespace EMotionFX
             AZ_COMPONENT(ActorComponent, "{BDC97E7F-A054-448B-A26F-EA2B5D78E377}");
             friend class EditorActorComponent;
 
-            class EMFX_API BoundingBoxConfiguration
+            class BoundingBoxConfiguration
             {
             public:
                 AZ_TYPE_INFO(BoundingBoxConfiguration, "{EBCFF975-00A5-4578-85C7-59909F52067C}");
@@ -68,12 +68,12 @@ namespace EMotionFX
                 void Set(ActorInstance* actorInstance) const;
 
                 // Set the bounding box configuration, then update the bounds of the actor instance
-                void SetAndUpdate(ActorInstance* actorInstance) const;
+                EMFX_API void SetAndUpdate(ActorInstance* actorInstance) const;
 
                 static void Reflect(AZ::ReflectContext* context);
 
-                AZ::Crc32 GetVisibilityAutoUpdate() const;
-                AZ::Crc32 GetVisibilityAutoUpdateSettings() const;
+                EMFX_API AZ::Crc32 GetVisibilityAutoUpdate() const;
+                EMFX_API AZ::Crc32 GetVisibilityAutoUpdateSettings() const;
             };
 
             /**
@@ -105,7 +105,7 @@ namespace EMotionFX
                 static void Reflect(AZ::ReflectContext* context);
             };
 
-            ActorComponent(const Configuration* configuration = nullptr);
+            EMFX_API ActorComponent(const Configuration* configuration = nullptr);
             ~ActorComponent() override;
 
             //////////////////////////////////////////////////////////////////////////
@@ -176,16 +176,16 @@ namespace EMotionFX
                 required.push_back(AZ_CRC_CE("TransformService"));
             }
 
-            static void Reflect(AZ::ReflectContext* context);
+            EMFX_API static void Reflect(AZ::ReflectContext* context);
 
             // AZ::Data::AssetBus::Handler
             void OnAssetReady(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
             void OnAssetReloaded(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
 
-            bool IsPhysicsSceneSimulationFinishEventConnected() const;
+            EMFX_API bool IsPhysicsSceneSimulationFinishEventConnected() const;
             AZ::Data::Asset<ActorAsset> GetActorAsset() const { return m_configuration.m_actorAsset; }
 
-            void SetRenderFlag(ActorRenderFlags renderFlags);
+            EMFX_API void SetRenderFlag(ActorRenderFlags renderFlags);
 
         private:
             // AZ::TransformNotificationBus::MultiHandler

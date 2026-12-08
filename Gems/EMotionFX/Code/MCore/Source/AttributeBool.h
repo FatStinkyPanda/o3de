@@ -20,7 +20,7 @@ namespace MCore
      * The boolean attribute class.
      * This attribute represents one bool.
      */
-    class MCORE_API AttributeBool
+    class AttributeBool
         : public Attribute
     {
         AZ_CLASS_ALLOCATOR_DECL

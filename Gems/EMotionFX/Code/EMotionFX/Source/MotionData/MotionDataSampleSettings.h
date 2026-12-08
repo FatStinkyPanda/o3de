@@ -15,7 +15,7 @@ namespace EMotionFX
     class ActorInstance;
     class Pose;
 
-    struct EMFX_API MotionDataSampleSettings
+    struct MotionDataSampleSettings
     {
         const ActorInstance* m_actorInstance = nullptr;
         const Pose* m_inputPose = nullptr;

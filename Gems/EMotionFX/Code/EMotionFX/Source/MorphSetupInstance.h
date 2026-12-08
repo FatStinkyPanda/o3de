@@ -24,7 +24,7 @@ namespace EMotionFX
      * This contains all unique information per actor instance, which for example allows each actor instance to have different
      * weight values per morph target, while still the real morph targets are being shared between all actor instances.
      */
-    class EMFX_API MorphSetupInstance
+    class MorphSetupInstance
         : public MCore::RefCounted
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -34,7 +34,7 @@ namespace EMotionFX
          * The unique settings per morph target for each actor instance.
          * These values are used in all geometry LOD levels.
          */
-        class EMFX_API MorphTarget
+        class MorphTarget
         {
         public:
             /**
@@ -146,7 +146,7 @@ namespace EMotionFX
          * @param id The ID value of the morph target to search for.
          * @result Returns a pointer to the morph target with the given ID, or nullptr when not found.
          */
-        MorphTarget* FindMorphTargetByID(uint32 id);
+        EMFX_API MorphTarget* FindMorphTargetByID(uint32 id);
 
     private:
         AZStd::vector<MorphTarget>   m_morphTargets;  /**< The unique morph target information. */

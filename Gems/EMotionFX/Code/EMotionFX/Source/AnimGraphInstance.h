@@ -42,7 +42,7 @@ namespace EMotionFX
     /**
      * The anim graph instance class.
      */
-    class EMFX_API AnimGraphInstance
+    class AnimGraphInstance
         : public MCore::RefCounted
     {
     public:
@@ -62,7 +62,7 @@ namespace EMotionFX
             OBJECTFLAGS_IS_SYNCLEADER               = 1 << 8
         };
 
-        struct EMFX_API InitSettings
+        struct InitSettings
         {
             bool    m_preInitMotionInstances;
 
@@ -72,9 +72,9 @@ namespace EMotionFX
             }
         };
 
-        static AnimGraphInstance* Create(AnimGraph* animGraph, ActorInstance* actorInstance, MotionSet* motionSet, const InitSettings* initSettings = nullptr);
+        EMFX_API static AnimGraphInstance* Create(AnimGraph* animGraph, ActorInstance* actorInstance, MotionSet* motionSet, const InitSettings* initSettings = nullptr);
 
-        void Output(Pose* outputPose);
+        EMFX_API void Output(Pose* outputPose);
 
         void Start();
         void Stop();
@@ -87,7 +87,7 @@ namespace EMotionFX
         MCORE_INLINE AnimGraphInstance* GetParentAnimGraphInstance() const { return m_parentAnimGraphInstance; }
         void RemoveChildAnimGraphInstance(AnimGraphInstance* childAnimGraphInstance);
 
-        bool GetParameterValueAsFloat(const char* paramName, float* outValue);
+        EMFX_API bool GetParameterValueAsFloat(const char* paramName, float* outValue);
         bool GetParameterValueAsBool(const char* paramName, bool* outValue);
         bool GetParameterValueAsInt(const char* paramName, int32* outValue);
         bool GetVector2ParameterValue(const char* paramName, AZ::Vector2* outValue);
@@ -95,7 +95,7 @@ namespace EMotionFX
         bool GetVector4ParameterValue(const char* paramName, AZ::Vector4* outValue);
         bool GetRotationParameterValue(const char* paramName, AZ::Quaternion* outRotation);
 
-        bool GetParameterValueAsFloat(size_t paramIndex, float* outValue);
+        EMFX_API bool GetParameterValueAsFloat(size_t paramIndex, float* outValue);
         bool GetParameterValueAsBool(size_t paramIndex, bool* outValue);
         bool GetParameterValueAsInt(size_t paramIndex, int32* outValue);
         bool GetVector2ParameterValue(size_t paramIndex, AZ::Vector2* outValue);
@@ -106,7 +106,7 @@ namespace EMotionFX
         void SetMotionSet(MotionSet* motionSet);
 
         void CreateParameterValues();
-        void AddMissingParameterValues();   // add the missing parameters that the anim graph has to this anim graph instance
+        EMFX_API void AddMissingParameterValues();   // add the missing parameters that the anim graph has to this anim graph instance
         void ReInitParameterValue(size_t index);
         void ReInitParameterValues();
         void RemoveParameterValue(size_t index, bool delFromMem = true);
@@ -127,14 +127,14 @@ namespace EMotionFX
         }
 
         MCORE_INLINE MCore::Attribute* GetParameterValue(size_t index) const                            { return m_paramValues[index]; }
-        MCore::Attribute* FindParameter(const AZStd::string& name) const;
-        AZ::Outcome<size_t> FindParameterIndex(const AZStd::string& name) const;
+        EMFX_API MCore::Attribute* FindParameter(const AZStd::string& name) const;
+        EMFX_API AZ::Outcome<size_t> FindParameterIndex(const AZStd::string& name) const;
 
         bool SwitchToState(const char* stateName);
-        bool TransitionToState(const char* stateName);
+        EMFX_API bool TransitionToState(const char* stateName);
 
         void ResetUniqueDatas();
-        void RecursiveInvalidateUniqueDatas();
+        EMFX_API void RecursiveInvalidateUniqueDatas();
 
         /**
          * Get the number of currently allocated unique datas.
@@ -142,7 +142,7 @@ namespace EMotionFX
          * The number of allocated unique datas will equal GetNumUniqueObjectDatas() after all objects were activated.
          * @return The number of currently allocated unique datas.
          */
-        size_t CalcNumAllocatedUniqueDatas() const;
+        EMFX_API size_t CalcNumAllocatedUniqueDatas() const;
 
         void ApplyMotionExtraction();
 
@@ -155,15 +155,15 @@ namespace EMotionFX
 
         void InitInternalAttributes();
         size_t GetNumInternalAttributes() const;
-        MCore::Attribute* GetInternalAttribute(size_t attribIndex) const;
+        EMFX_API MCore::Attribute* GetInternalAttribute(size_t attribIndex) const;
 
         void RemoveAllInternalAttributes();
         void ReserveInternalAttributes(size_t totalNumInternalAttributes);
         void RemoveInternalAttribute(size_t index, bool delFromMem = true);   // removes the internal attribute (does not update any indices of other attributes)
         size_t AddInternalAttribute(MCore::Attribute* attribute);           // returns the index of the new added attribute
 
-        AnimGraphObjectData* FindOrCreateUniqueObjectData(const AnimGraphObject* object);
-        AnimGraphNodeData* FindOrCreateUniqueNodeData(const AnimGraphNode* node);
+        EMFX_API AnimGraphObjectData* FindOrCreateUniqueObjectData(const AnimGraphObject* object);
+        EMFX_API AnimGraphNodeData* FindOrCreateUniqueNodeData(const AnimGraphNode* node);
 
         void AddUniqueObjectData();
 
@@ -173,7 +173,7 @@ namespace EMotionFX
         void RemoveUniqueObjectData(AnimGraphObjectData* uniqueData, bool delFromMem);
         void RemoveAllObjectData(bool delFromMem);
 
-        void Update(float timePassedInSeconds);
+        EMFX_API void Update(float timePassedInSeconds);
         void OutputEvents();
 
         /**
@@ -198,7 +198,7 @@ namespace EMotionFX
         ActorInstance* FindActorInstanceFromParentDepth(size_t parentDepth) const;
 
         void SetVisualizeScale(float scale);
-        float GetVisualizeScale() const;
+        EMFX_API float GetVisualizeScale() const;
 
         void SetVisualizationEnabled(bool enabled);
         bool GetVisualizationEnabled() const;
@@ -214,13 +214,13 @@ namespace EMotionFX
          * Add event handler to the anim graph instance.
          * @param eventHandler The new event handler to register, this must not be nullptr.
          */
-        void AddEventHandler(AnimGraphInstanceEventHandler* eventHandler);
+        EMFX_API void AddEventHandler(AnimGraphInstanceEventHandler* eventHandler);
 
         /**
          * Remove the given event handler.
          * @param eventHandler A pointer to the event handler to remove.
          */
-        void RemoveEventHandler(AnimGraphInstanceEventHandler* eventHandler);
+        EMFX_API void RemoveEventHandler(AnimGraphInstanceEventHandler* eventHandler);
 
         /**
          * Remove all event handlers.
@@ -234,7 +234,7 @@ namespace EMotionFX
         void OnStartTransition(AnimGraphStateTransition* transition);
         void OnEndTransition(AnimGraphStateTransition* transition);
 
-        void CollectActiveAnimGraphNodes(AZStd::vector<AnimGraphNode*>* outNodes, const AZ::TypeId& nodeType = AZ::TypeId::CreateNull()); // MCORE_INVALIDINDEX32 means all node types
+        EMFX_API void CollectActiveAnimGraphNodes(AZStd::vector<AnimGraphNode*>* outNodes, const AZ::TypeId& nodeType = AZ::TypeId::CreateNull()); // MCORE_INVALIDINDEX32 means all node types
         void CollectActiveNetTimeSyncNodes(AZStd::vector<AnimGraphNode*>* outNodes);
 
         MCORE_INLINE uint32 GetObjectFlags(size_t objectIndex) const                                            { return m_objectFlags[objectIndex]; }
@@ -273,7 +273,7 @@ namespace EMotionFX
         MCORE_INLINE void SetIsPostUpdateReady(size_t objectIndex, bool isReady)                                { SetObjectFlags(objectIndex, OBJECTFLAGS_POSTUPDATE_READY, isReady); }
 
         const InitSettings& GetInitSettings() const;
-        const AnimGraphEventBuffer& GetEventBuffer() const;
+        EMFX_API const AnimGraphEventBuffer& GetEventBuffer() const;
 
         void AddFollowerGraph(AnimGraphInstance* follower, bool registerLeaderInsideFollower);
         void RemoveFollowerGraph(AnimGraphInstance* follower, bool removeLeaderFromFollower);
@@ -292,10 +292,10 @@ namespace EMotionFX
         void OnNetworkActiveNodesUpdate(const AZStd::vector<AZ::u32>& activeNodes);
         void OnNetworkMotionNodePlaytimesUpdate(const MotionNodePlaytimeContainer& motionNodePlaytimes);
 
-        void SetAutoReleaseRefDatas(bool automaticallyFreeRefDatas);
-        void SetAutoReleasePoses(bool automaticallyFreePoses);
-        void ReleaseRefDatas();
-        void ReleasePoses();
+        EMFX_API void SetAutoReleaseRefDatas(bool automaticallyFreeRefDatas);
+        EMFX_API void SetAutoReleasePoses(bool automaticallyFreePoses);
+        EMFX_API void ReleaseRefDatas();
+        EMFX_API void ReleasePoses();
 
     private:
         AnimGraph*                                          m_animGraph;

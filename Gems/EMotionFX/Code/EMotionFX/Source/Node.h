@@ -35,7 +35,7 @@ namespace EMotionFX
      * Examples of nodes could be a bone, like an upper arm or lower arm, a finger, a head, a gun, a cigarette, a camera, a light, etc.
      * So basically it can be everything, which can be animated (but it doesn't have to be animated of course).
      */
-    class EMFX_API Node
+    class Node
         : public MCore::RefCounted
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -62,14 +62,14 @@ namespace EMotionFX
          * @param name The name of the node.
          * @param skeleton The skeleton where this node will belong to, you still need to manually add it to the skeleton though.
          */
-        static Node* Create(const char* name, Skeleton* skeleton);
+        EMFX_API static Node* Create(const char* name, Skeleton* skeleton);
 
         /**
          * Create method using a name ID.
          * @param nameID The name ID, generated using the MCore::GetStringIdPool().
          * @param skeleton The skeleton where this node will belong to, you still need to manually add it to the skeleton though.
          */
-        static Node* Create(uint32 nameID, Skeleton* skeleton);
+        EMFX_API static Node* Create(uint32 nameID, Skeleton* skeleton);
 
         /**
          * Clone the node.
@@ -84,7 +84,7 @@ namespace EMotionFX
          * In that case this node is a root node.
          * @param parentNodeIndex The node index of the node where to link this node to.
          */
-        void SetParentIndex(size_t parentNodeIndex);
+        EMFX_API void SetParentIndex(size_t parentNodeIndex);
 
         /**
          * Get the parent node's index.
@@ -97,7 +97,7 @@ namespace EMotionFX
          * Get the parent node as node pointer.
          * @result Returns the pointer to the parent node, or nullptr in case there is no parent.
          */
-        Node* GetParentNode() const;
+        EMFX_API Node* GetParentNode() const;
 
         /**
          * Recursively go through the parents until a root node is reached and store all parents inside an array.
@@ -110,19 +110,19 @@ namespace EMotionFX
          * Set the node name.
          * @param name The new node name, which should be unique.
          */
-        void SetName(const char* name);
+        EMFX_API void SetName(const char* name);
 
         /**
          * Gets the name of the node in form of a C character buffer.
          * @result A pointer to the null terminated buffer, containing the name of the node.
          */
-        const char* GetName() const;
+        EMFX_API const char* GetName() const;
 
         /**
          * Gets the name of the node in form of String object.
          * @result The string containing the node name.
          */
-        const AZStd::string& GetNameString() const;
+        EMFX_API const AZStd::string& GetNameString() const;
 
         /**
          * Set the semantic name.
@@ -194,7 +194,7 @@ namespace EMotionFX
          * Add a child to this node.
          * @param nodeIndex The index of the child node to add.
          */
-        void AddChild(size_t nodeIndex);
+        EMFX_API void AddChild(size_t nodeIndex);
 
         /**
          * Set the value for a given child node.
@@ -237,7 +237,7 @@ namespace EMotionFX
          * So if Node::GetParentNode() equals nullptr we are dealing with a root node.
          * @result Returns true when this node is a root node, otherwise false is returned.
          */
-        bool GetIsRootNode() const;
+        EMFX_API bool GetIsRootNode() const;
 
         /**
          * Check if this node has any child nodes.
@@ -261,7 +261,7 @@ namespace EMotionFX
          * Get the number of node attributes.
          * @result The number of node attributes for this node.
          */
-        size_t GetNumAttributes() const;
+        EMFX_API size_t GetNumAttributes() const;
 
         /**
          * Get a given node attribute.
@@ -272,7 +272,7 @@ namespace EMotionFX
          * @result A pointer to the node attribute.
          * @see FindNodeAttributeNumber
          */
-        NodeAttribute* GetAttribute(size_t attributeNr);
+        EMFX_API NodeAttribute* GetAttribute(size_t attributeNr);
 
         /**
          * Get a given node attribute of a given type.
@@ -327,7 +327,7 @@ namespace EMotionFX
          * So Actor::GetNode( nodeIndex ) will return this node.
          * @param index The index to use.
          */
-        void SetNodeIndex(size_t index);
+        EMFX_API void SetNodeIndex(size_t index);
 
         /**
          * Get the node index value.
@@ -356,7 +356,7 @@ namespace EMotionFX
          * @param lodLevel The skeletal LOD level to change the settings for. This must be in range of [0..31].
          * @param enabled Set to true when you wish the node to be enabled in the given LOD, or false when you wish to disable it in the given LOD.
          */
-        void SetSkeletalLODStatus(size_t lodLevel, bool enabled);
+        EMFX_API void SetSkeletalLODStatus(size_t lodLevel, bool enabled);
 
         /**
          * Get the skeletal LOD status for this node at a given skeletal LOD.
@@ -386,7 +386,7 @@ namespace EMotionFX
          * @param includeThisNode Set to true when you want this node to be included in the bounds calculation, or set to false when
          *                        it should be excluded.
          */
-        void SetIncludeInBoundsCalc(bool includeThisNode);
+        EMFX_API void SetIncludeInBoundsCalc(bool includeThisNode);
 
         /**
          * Check whether this node is critcal and should not be optimized out in any situations.
@@ -399,7 +399,7 @@ namespace EMotionFX
          * Specify whether this node is critcal and should not be optimized out in any situations.
          * @param isCritical Set to true when you want this node to be critical.
          */
-        void SetIsCritical(bool isCritical);
+        EMFX_API void SetIsCritical(bool isCritical);
 
         /**
          * Check if the node is an attachment node.

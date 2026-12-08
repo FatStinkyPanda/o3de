@@ -20,7 +20,7 @@ namespace EMotionFX
 {
     class MotionData;
 
-    class EMFX_API MotionDataFactory
+    class MotionDataFactory
     {
     public:
         AZ_CLASS_ALLOCATOR(MotionDataFactory, MotionAllocator)
@@ -37,13 +37,13 @@ namespace EMotionFX
         void Clear();
         void Register(MotionData* motionData);
         void Unregister(const AZ::TypeId& typeId);
-        MotionData* Create(const AZ::TypeId& typeId) const;
+        EMFX_API MotionData* Create(const AZ::TypeId& typeId) const;
 
-        size_t GetNumRegistered() const;
-        const MotionData* GetRegistered(size_t index) const;
-        AZ::Outcome<size_t> FindRegisteredIndexByTypeId(const AZ::TypeId& typeId) const;
+        EMFX_API size_t GetNumRegistered() const;
+        EMFX_API const MotionData* GetRegistered(size_t index) const;
+        EMFX_API AZ::Outcome<size_t> FindRegisteredIndexByTypeId(const AZ::TypeId& typeId) const;
         AZ::Outcome<size_t> FindRegisteredIndexByTypeName(const AZStd::string& typeName) const;
-        bool IsRegisteredTypeId(const AZ::TypeId& typeId) const;
+        EMFX_API bool IsRegisteredTypeId(const AZ::TypeId& typeId) const;
         bool IsRegisteredTypeName(const AZStd::string& typeName) const;
 
     private:

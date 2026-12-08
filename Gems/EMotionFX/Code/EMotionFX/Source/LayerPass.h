@@ -24,7 +24,7 @@ namespace EMotionFX
      * Layer passes can be seen as post processes that take the motion layers of the MotionLayerSystem class as input.
      * Sometimes it is needed to manually process blending of some specific properties such as facial expression weights.
      */
-    class EMFX_API LayerPass
+    class LayerPass
         : public MCore::RefCounted
     {
     public:

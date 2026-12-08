@@ -17,13 +17,13 @@ namespace EMotionFX
     class StringParameter;
     AZ_TYPE_INFO_SPECIALIZE(StringParameter, "{2ADFD165-B5F9-4C6F-977C-2879610B2445}");
 
-    class EMFX_API StringParameter
+    class StringParameter
         : public DefaultValueParameter<AZStd::string, StringParameter>
     {
         using BaseType = DefaultValueParameter<AZStd::string, StringParameter>;
     public:
-        AZ_RTTI_NO_TYPE_INFO_DECL();
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_RTTI_NO_TYPE_INFO_DECL_API(EMFX_API);
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
         StringParameter()
             : BaseType("")
         {
@@ -41,12 +41,12 @@ namespace EMotionFX
 
         static void Reflect(AZ::ReflectContext* context);
 
-        const char* GetTypeDisplayName() const override;
+        EMFX_API const char* GetTypeDisplayName() const override;
 
-        MCore::Attribute* ConstructDefaultValueAsAttribute() const override;
-        uint32 GetType() const override;
-        bool AssignDefaultValueToAttribute(MCore::Attribute* attribute) const override;
+        EMFX_API MCore::Attribute* ConstructDefaultValueAsAttribute() const override;
+        EMFX_API uint32 GetType() const override;
+        EMFX_API bool AssignDefaultValueToAttribute(MCore::Attribute* attribute) const override;
 
-        bool SetDefaultValueFromAttribute(MCore::Attribute* attribute) override;
+        EMFX_API bool SetDefaultValueFromAttribute(MCore::Attribute* attribute) override;
     };
 } // namespace EMotionFX

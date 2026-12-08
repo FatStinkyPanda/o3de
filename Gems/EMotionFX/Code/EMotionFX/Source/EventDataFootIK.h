@@ -18,7 +18,7 @@ namespace AZ
 
 namespace EMotionFX
 {
-    class EMFX_API EventDataFootIK
+    class EventDataFootIK
         : public EventData
     {
     public:
@@ -35,7 +35,7 @@ namespace EMotionFX
         EventDataFootIK() = default;
         ~EventDataFootIK() override = default;
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
         AZ_INLINE Foot GetFoot() const          { return m_foot; }
         AZ_INLINE bool GetIKEnabled() const     { return m_ikEnabled; }

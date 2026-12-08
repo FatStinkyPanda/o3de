@@ -105,10 +105,10 @@ namespace EMotionFX
      * Every event your derived class handles has to be returned by the GetHandledEventTypes method. This helps filtering
      * the event dispatching to only the handlers that are interested about such event.
      */
-    class EMFX_API EventHandler
+    class EventHandler
     {
     public:
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         EventHandler() = default;
         virtual ~EventHandler() = default;
@@ -356,10 +356,10 @@ namespace EMotionFX
      * The per anim graph instance event handlers.
      * This allows you to capture events triggered on a specific anim graph instance, rather than globally.
      */
-    class EMFX_API AnimGraphInstanceEventHandler
+    class AnimGraphInstanceEventHandler
     {
     public:
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         AnimGraphInstanceEventHandler() = default;
         virtual ~AnimGraphInstanceEventHandler() = default;
@@ -382,7 +382,7 @@ namespace EMotionFX
      * The per motion instance event handlers.
      * This allows you to capture events triggered on a specific motion instance, rather than globally.
      */
-    class EMFX_API MotionInstanceEventHandler
+    class MotionInstanceEventHandler
     {
     public:
         AZ_CLASS_ALLOCATOR_DECL

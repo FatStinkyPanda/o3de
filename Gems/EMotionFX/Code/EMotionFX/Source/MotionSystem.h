@@ -34,7 +34,7 @@ namespace EMotionFX
      * are overwritten by a given motion.
      * The motion system also contains a motion queue, which is responsible for some very basic scheduling of motions.
      */
-    class EMFX_API MotionSystem
+    class MotionSystem
         : public MCore::RefCounted
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -114,7 +114,7 @@ namespace EMotionFX
          * @result A pointer to the motion instance.
          * @see IsValidMotionInstance
          */
-        MotionInstance* GetMotionInstance(size_t nr) const;
+        EMFX_API MotionInstance* GetMotionInstance(size_t nr) const;
 
         /**
          * Recursively search for the first non mixing motion and return the motion instance.
@@ -132,7 +132,7 @@ namespace EMotionFX
          * @result The number of active motion instances inside this actor.
          * @see IsValidMotionInstance
          */
-        size_t GetNumMotionInstances() const;
+        EMFX_API size_t GetNumMotionInstances() const;
 
         /**
          * Checks if a given motion instance is still valid.
@@ -167,7 +167,7 @@ namespace EMotionFX
          * Motions which are in pause mode will also count as playing. So in case of motions being paused a value of "true" will be returned as well.
          * @result True if there is a motion playing, false if not.
          */
-        bool GetIsPlaying() const;
+        EMFX_API bool GetIsPlaying() const;
 
         /**
          * Check if there is a motion instance playing which is an instance of a specified motion.
@@ -177,7 +177,7 @@ namespace EMotionFX
          * @param ignorePausedMotions Ignore paused motions and make sure to only return true in case there is an actually playing motion.
          * @result Returns true when there still is a motion instance active, which uses the specified motion, otherwise false is returned.
          */
-        bool CheckIfIsPlayingMotion(Motion* motion, bool ignorePausedMotions = false) const;
+        EMFX_API bool CheckIfIsPlayingMotion(Motion* motion, bool ignorePausedMotions = false) const;
 
         /**
          * Set a new motion queue. Old one will be deleted.
@@ -208,14 +208,14 @@ namespace EMotionFX
          * Stop playing all motion instances.
          * The fade-out times used are the ones setup in the motion instances.
          */
-        void StopAllMotions();
+        EMFX_API void StopAllMotions();
 
         /**
          * Stop playing all motion instances using a given motion object.
          * The fade-out times used are the ones setup in the motion instances.
          * @param motion All motion instances that use this given motion will be stopped.
          */
-        void StopAllMotions(Motion* motion);
+        EMFX_API void StopAllMotions(Motion* motion);
 
         /**
          * Add a given motion instance to this motion system.

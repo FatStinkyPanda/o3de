@@ -8,8 +8,6 @@
 
 #pragma once
 
-#include <EMotionFX/CommandSystem/Source/CommandSystemConfig.h>
-
 #include "CommandSystemConfig.h"
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/std/containers/span.h>
@@ -29,7 +27,7 @@ namespace EMotionFX
 
 namespace CommandSystem
 {
-    class COMMANDSYSTEM_API MotionIdCommandMixin
+    class MotionIdCommandMixin
     {
     public:
         AZ_RTTI(CommandSystem::MotionIdCommandMixin, "{968E9513-3159-4469-B5FA-97D0920456E3}")
@@ -37,7 +35,7 @@ namespace CommandSystem
 
         virtual ~MotionIdCommandMixin() = default;
 
-        static void Reflect(AZ::ReflectContext* context);
+        DEFINECOMMAND_API static void Reflect(AZ::ReflectContext* context);
 
         bool SetCommandParameters(const MCore::CommandLine& parameters);
 
@@ -48,7 +46,7 @@ namespace CommandSystem
     };
 
     // Adjust motion command.
-    class DEFINECOMMAND_API CommandAdjustMotion
+    class CommandAdjustMotion
         : public MCore::Command, public MotionIdCommandMixin
     {
     public:
@@ -58,7 +56,7 @@ namespace CommandSystem
         CommandAdjustMotion(MCore::Command * orgCommand = nullptr);
         ~CommandAdjustMotion() override = default;
 
-        static void Reflect(AZ::ReflectContext* context);
+        DEFINECOMMAND_API static void Reflect(AZ::ReflectContext* context);
 
         bool Execute(const MCore::CommandLine & parameters, AZStd::string & outResult) override;
         bool Undo(const MCore::CommandLine & parameters, AZStd::string & outResult) override;
@@ -121,7 +119,7 @@ namespace CommandSystem
         AZStd::vector<UndoObject> m_oldData; /**< Array of undo items. Each item means we started a motion on an actor and have to stop it again in the undo process. */
     
         static void CommandParametersToPlaybackInfo(MCore::Command* command, const MCore::CommandLine& parameters, EMotionFX::PlayBackInfo* outPlaybackInfo);
-        static AZStd::string PlayBackInfoToCommandParameters(const EMotionFX::PlayBackInfo* playbackInfo);
+        DEFINECOMMAND_API static AZStd::string PlayBackInfoToCommandParameters(const EMotionFX::PlayBackInfo* playbackInfo);
     MCORE_DEFINECOMMAND_END
 
 
@@ -134,7 +132,7 @@ namespace CommandSystem
     // Adjust default playback info command.
     MCORE_DEFINECOMMAND_START(CommandAdjustDefaultPlayBackInfo, "Adjust default playback info", true)
     public:
-        static EMotionFX::Motion* GetMotionFromFilenameParameter(MCore::Command* command, const MCore::CommandLine& parameters);
+        DEFINECOMMAND_API static EMotionFX::Motion* GetMotionFromFilenameParameter(MCore::Command* command, const MCore::CommandLine& parameters);
     private:
     EMotionFX::PlayBackInfo m_oldPlaybackInfo;
     bool                    m_oldDirtyFlag;
@@ -143,7 +141,7 @@ namespace CommandSystem
     // Stop all motion instances command.
     MCORE_DEFINECOMMAND_START(CommandStopAllMotionInstances, "Stop all motion instances", false)
 public:
-    static const char* s_stopAllMotionInstancesCmdName;
+    DEFINECOMMAND_API static const char* s_stopAllMotionInstancesCmdName;
     MCORE_DEFINECOMMAND_END
 
     //////////////////////////////////////////////////////////////////////////////////////////////////////////

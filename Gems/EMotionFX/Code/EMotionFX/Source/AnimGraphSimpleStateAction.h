@@ -18,7 +18,7 @@ namespace EMotionFX
     /**
      * AnimGraphSimpleStateAction is a specific type of trigger action that modifies the parameter.
      */
-    class EMFX_API AnimGraphSimpleStateAction
+    class AnimGraphSimpleStateAction
         : public AnimGraphTriggerAction
     {
     public:

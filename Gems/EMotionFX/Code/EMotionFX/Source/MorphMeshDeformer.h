@@ -30,7 +30,7 @@ namespace EMotionFX
      * Basically what it does is:
      * output = input + morphTargetA*weightA + morphTargetB*weightB + morphTargetC*weightC.... etc.
      */
-    class EMFX_API MorphMeshDeformer
+    class MorphMeshDeformer
         : public MeshDeformer
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -52,7 +52,7 @@ namespace EMotionFX
          * A deform pass.
          * This basically links the mesh with each morph target that is being applied on this mesh.
          */
-        struct EMFX_API DeformPass
+        struct DeformPass
         {
             MorphTargetStandard*    m_morphTarget;   /**< The morph target working on the mesh. */
             size_t                  m_deformDataNr;  /**< An index inside the deform datas of the standard morph target. */

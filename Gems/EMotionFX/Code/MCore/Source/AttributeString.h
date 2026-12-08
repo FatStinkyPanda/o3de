@@ -20,7 +20,7 @@ namespace MCore
      * The string attribute class.
      * This attribute represents one string.
      */
-    class MCORE_API AttributeString
+    class AttributeString
         : public Attribute
     {
         AZ_CLASS_ALLOCATOR(AttributeString, AttributeAllocator)

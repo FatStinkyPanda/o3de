@@ -15,19 +15,19 @@
 
 namespace CommandSystem
 {
-    class COMMANDSYSTEM_API CommandManager
+    class CommandManager
         : public MCore::CommandManager
     {
     public:
         /**
          * Default constructor.
          */
-        CommandManager();
+        COMMANDSYSTEM_API CommandManager();
 
         /**
          * Destructor.
          */
-        ~CommandManager();
+        COMMANDSYSTEM_API ~CommandManager();
 
         /**
          * Get current selection.
@@ -48,7 +48,7 @@ namespace CommandSystem
         MCORE_INLINE bool GetWorkspaceDirtyFlag() const                                     { return m_workspaceDirtyFlag; }
 
         // Only true when user create or open a workspace.
-        void SetUserOpenedWorkspaceFlag(bool flag);
+        COMMANDSYSTEM_API void SetUserOpenedWorkspaceFlag(bool flag);
         bool GetUserOpenedWorkspaceFlag() const                                             { return m_userOpenedWorkspaceFlag; }
 
     private:

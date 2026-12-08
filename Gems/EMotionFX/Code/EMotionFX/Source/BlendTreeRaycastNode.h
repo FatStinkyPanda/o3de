@@ -15,7 +15,7 @@
 
 namespace EMotionFX
 {
-    class EMFX_API BlendTreeRaycastNode
+    class BlendTreeRaycastNode
         : public AnimGraphNode
     {
     public:

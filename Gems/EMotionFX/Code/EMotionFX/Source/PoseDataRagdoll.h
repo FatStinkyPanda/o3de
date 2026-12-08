@@ -15,7 +15,7 @@
 
 namespace EMotionFX
 {
-    class EMFX_API PoseDataRagdoll
+    class PoseDataRagdoll
         : public PoseData
     {
     public:
@@ -41,7 +41,7 @@ namespace EMotionFX
         const AZStd::vector<Physics::RagdollNodeState>& GetRagdollNodeStates() const            { return m_nodeStates; }
         Physics::RagdollNodeState& GetRagdollNodeState(size_t ragdollNodeIndex)                 { return m_nodeStates[ragdollNodeIndex]; }
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
     private:
         AZStd::vector<Physics::RagdollNodeState> m_nodeStates;

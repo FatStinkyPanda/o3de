@@ -19,13 +19,13 @@ namespace EMotionFX
     // forward declarations
     class AnimGraphInstance;
 
-    class EMFX_API AnimGraphVector2Condition 
+    class AnimGraphVector2Condition 
         : public AnimGraphTransitionCondition
         , public ObjectAffectedByParameterChanges
     {
     public:
         AZ_RTTI(AnimGraphVector2Condition, "{605DF8B0-C39A-4BB4-B1A9-ABAF528E0739}", AnimGraphTransitionCondition, ObjectAffectedByParameterChanges)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum EOperation : AZ::u8
         {
@@ -34,8 +34,8 @@ namespace EMotionFX
             OPERATION_GETY = 2
         };
 
-        AnimGraphVector2Condition();
-        AnimGraphVector2Condition(AnimGraph* animGraph);
+        EMFX_API AnimGraphVector2Condition();
+        EMFX_API AnimGraphVector2Condition(AnimGraph* animGraph);
         ~AnimGraphVector2Condition();
 
         void Reinit() override;
@@ -47,17 +47,17 @@ namespace EMotionFX
 
         bool TestCondition(AnimGraphInstance* animGraphInstance) const override;
 
-        void SetFunction(AnimGraphParameterCondition::EFunction func);
+        EMFX_API void SetFunction(AnimGraphParameterCondition::EFunction func);
         const char* GetTestFunctionString() const;
 
-        void SetOperation(EOperation operation);
+        EMFX_API void SetOperation(EOperation operation);
         const char* GetOperationString() const;
 
         AZ::TypeId GetParameterType() const;
-        AZ::Outcome<size_t> GetParameterIndex() const;
-        void SetParameterName(const AZStd::string& parameterName);
-        void SetTestValue(float testValue);
-        void SetRangeValue(float rangeValue);
+        EMFX_API AZ::Outcome<size_t> GetParameterIndex() const;
+        EMFX_API void SetParameterName(const AZStd::string& parameterName);
+        EMFX_API void SetTestValue(float testValue);
+        EMFX_API void SetRangeValue(float rangeValue);
 
         // ObjectAffectedByParameterChanges overrides
         void ParameterRenamed(const AZStd::string& oldParameterName, const AZStd::string& newParameterName) override;

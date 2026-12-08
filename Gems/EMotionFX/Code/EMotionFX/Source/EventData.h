@@ -47,16 +47,16 @@ namespace EMotionFX
      * @sa MotionEvent EventDataSyncable
      *
      */
-    class EMFX_API EventData
+    class EventData
     {
     public:
         AZ_RTTI(EventData, "{F6AFCD3B-D58E-4821-9E7C-D1F437304E5D}");
 
         virtual ~EventData() = default;
 
-        virtual bool operator==(const EventData& rhs) const;
+        EMFX_API virtual bool operator==(const EventData& rhs) const;
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
         /** @brief Test if two EventData instances are equal
          *
@@ -87,7 +87,7 @@ namespace EMotionFX
          */
         virtual bool Equal(const EventData& rhs, bool ignoreEmptyFields = false) const = 0;
 
-        virtual AZStd::string ToString() const;
+        EMFX_API virtual AZStd::string ToString() const;
     };
 
     /*

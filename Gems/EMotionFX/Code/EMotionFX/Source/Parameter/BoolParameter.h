@@ -17,13 +17,13 @@ namespace EMotionFX
     class BoolParameter;
     AZ_TYPE_INFO_SPECIALIZE(BoolParameter, "{1057BEFA-09A8-4B13-93CD-614BACF18106}");
 
-    class EMFX_API BoolParameter 
+    class BoolParameter 
         : public DefaultValueParameter<bool, BoolParameter>
     {
         using BaseType = DefaultValueParameter<bool, BoolParameter>;
     public:
-        AZ_RTTI_NO_TYPE_INFO_DECL()
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_RTTI_NO_TYPE_INFO_DECL_API(EMFX_API)
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         BoolParameter()
             : BaseType(false)
@@ -40,14 +40,14 @@ namespace EMotionFX
         {
         }
 
-        const char* GetTypeDisplayName() const override;
+        EMFX_API const char* GetTypeDisplayName() const override;
 
         static void Reflect(AZ::ReflectContext* context);
 
-        MCore::Attribute* ConstructDefaultValueAsAttribute() const override;
-        uint32 GetType() const override;
-        bool AssignDefaultValueToAttribute(MCore::Attribute* attribute) const override;
+        EMFX_API MCore::Attribute* ConstructDefaultValueAsAttribute() const override;
+        EMFX_API uint32 GetType() const override;
+        EMFX_API bool AssignDefaultValueToAttribute(MCore::Attribute* attribute) const override;
 
-        bool SetDefaultValueFromAttribute(MCore::Attribute* attribute) override;
+        EMFX_API bool SetDefaultValueFromAttribute(MCore::Attribute* attribute) override;
     };
 } 

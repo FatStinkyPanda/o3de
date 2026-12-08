@@ -22,7 +22,7 @@ namespace EMotionFX
      * An example could be if you want to put on some pair of pants on the character. This can be used to customize your characters.
      * So this attachment will basically copy the tranformations of the main character to the joints inside the actor instance that represents this attachment.
      */
-    class EMFX_API AttachmentSkin
+    class AttachmentSkin
         : public Attachment
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -35,13 +35,13 @@ namespace EMotionFX
         /**
          * The joint map entry, which contains a link to a joint inside the actor instance you attach to.
          */
-        struct EMFX_API JointMapping
+        struct JointMapping
         {
             size_t m_sourceJoint; /**< The source joint in the actor where this is attached to. */
             size_t m_targetJoint; /**< The target joint in the attachment actor instance. */
         };
 
-        struct EMFX_API MorphMapping
+        struct MorphMapping
         {
             size_t m_sourceMorphIndex; /**< The source morph target index. The source is the actor instance we are attaching to. */
             size_t m_targetMorphIndex; /**< The target morph target index. The target is the attachment actor instance. */
@@ -52,7 +52,7 @@ namespace EMotionFX
          * @param attachToActorInstance The actor instance to attach to, for example your main character.
          * @param attachment The actor instance that you want to attach to this actor instance, for example an actor instance that represents some new pants.
          */
-        static AttachmentSkin* Create(ActorInstance* attachToActorInstance, ActorInstance* attachment);
+        EMFX_API static AttachmentSkin* Create(ActorInstance* attachToActorInstance, ActorInstance* attachment);
 
         /**
          * Get the attachment type ID.

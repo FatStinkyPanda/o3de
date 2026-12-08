@@ -16,11 +16,11 @@
 
 namespace EMotionFX
 {
-    class EMFX_API Parameter
+    class Parameter
     {
     public:
         AZ_RTTI(Parameter, "{4AF0BAFC-98F8-4EA3-8946-4AD87D7F2A6C}")
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         Parameter() = default;
         explicit Parameter(AZStd::string name, AZStd::string description = {})
@@ -40,7 +40,7 @@ namespace EMotionFX
         const AZStd::string& GetDescription() const { return m_description; }
         void SetDescription(const AZStd::string& description) { m_description = description; }
 
-        static bool IsNameValid(const AZStd::string& name, AZStd::string* outInvalidCharacters);
+        EMFX_API static bool IsNameValid(const AZStd::string& name, AZStd::string* outInvalidCharacters);
 
     protected:
         AZStd::string       m_name;              /**< The name as it will appear in the interface. */

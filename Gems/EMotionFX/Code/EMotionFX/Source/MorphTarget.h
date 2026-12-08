@@ -29,7 +29,7 @@ namespace EMotionFX
      * The  morph target base class.
      * Morph targets apply additive modifications to nodes or meshes or anything else.
      */
-    class EMFX_API MorphTarget
+    class MorphTarget
         : public MCore::RefCounted
 
     {
@@ -84,13 +84,13 @@ namespace EMotionFX
          * Get the unique name of the morph target.
          * @result The name of the morph target.
          */
-        const char* GetName() const;
+        EMFX_API const char* GetName() const;
 
         /**
          * Get the unique name of the morph target, in form of a AZStd::string object.
          * @result The name of the morph target.
          */
-        const AZStd::string& GetNameString() const;
+        EMFX_API const AZStd::string& GetNameString() const;
 
         /**
          * Set the minimum weight range value of this morph target.
@@ -101,7 +101,7 @@ namespace EMotionFX
          * However, this can be changed. The range is used inside LM Studio only.
          * @param rangeMin The minimum weight value.
          */
-        void SetRangeMin(float rangeMin);
+        EMFX_API void SetRangeMin(float rangeMin);
 
         /**
          * Set the maximum weight range value of this morph target.
@@ -110,7 +110,7 @@ namespace EMotionFX
          * @param rangeMax The maximum weight value.
          * @see SetRangeMin
          */
-        void SetRangeMax(float rangeMax);
+        EMFX_API void SetRangeMax(float rangeMax);
 
         /**
          * Get the minimum weight range value of this morph target.
@@ -119,7 +119,7 @@ namespace EMotionFX
          * @result The minumim weight range value.
          * @see SetRangeMin
          */
-        float GetRangeMin() const;
+        EMFX_API float GetRangeMin() const;
 
         /**
          * Get the maximum weight range value of this morph target.
@@ -128,7 +128,7 @@ namespace EMotionFX
          * @result The maximum weight range value.
          * @see SetRangeMin
          */
-        float GetRangeMax() const;
+        EMFX_API float GetRangeMax() const;
 
         /**
          * Get the type of morph target.
@@ -157,7 +157,7 @@ namespace EMotionFX
          * It allows us to link the visual representation of a phoneme with one detected in the audio file/stream.
          * @result The phoneme sets represented by this morph target.
          */
-        EPhonemeSet GetPhonemeSets() const;
+        EMFX_API EPhonemeSet GetPhonemeSets() const;
 
         /**
          * Link or unlink this morph target with a given phoneme set.
@@ -170,7 +170,7 @@ namespace EMotionFX
          * Check if this morph target represents a given phoneme set or not.
          * @result Returns true when this morph target represents the specified phoneme set. Otherwise false is returned.
          */
-        bool GetIsPhonemeSetEnabled(EPhonemeSet set) const;
+        EMFX_API bool GetIsPhonemeSetEnabled(EPhonemeSet set) const;
 
         /**
          * Convert the given phoneme name to a phoneme set. Searches all phoneme sets and checks if the passed phoneme
@@ -178,7 +178,7 @@ namespace EMotionFX
          * @param phonemeName The name of the phoneme (e.g. "UW", TH", "EY").
          * @result The corresponding phoneme set. If the phoneme set has not been found or if it is empty the PHONEMESET_NEUTRAL_POSE value will be returned.
          */
-        static EPhonemeSet FindPhonemeSet(const AZStd::string& phonemeName);
+        EMFX_API static EPhonemeSet FindPhonemeSet(const AZStd::string& phonemeName);
 
         /**
          * Get the name of a phoneme set from the given phoneme set type.
@@ -188,14 +188,14 @@ namespace EMotionFX
          * @param phonemeSet The phoneme set value.
          * @return String describing the given phoneme set.
          */
-        static AZStd::string GetPhonemeSetString(const EPhonemeSet phonemeSet);
+        EMFX_API static AZStd::string GetPhonemeSetString(const EPhonemeSet phonemeSet);
 
         /**
          * Get the number of available phoneme sets inside the enum EPhonemeSet.
          * The PHONEMESET_NONE enum value is not included in this amount.
          * @result Amount of available phoneme sets.
          */
-        static uint32 GetNumAvailablePhonemeSets();
+        EMFX_API static uint32 GetNumAvailablePhonemeSets();
 
         /**
          * Initializes this expresion part from a given actor representing the pose.
@@ -230,7 +230,7 @@ namespace EMotionFX
          * This method calculates the normalized weight value that is in range of [0..1] which would result in a ranged (un-normalized) weight of zero.
          * @result The normalized weight value that will result in a ranged weight of zero, which would mean no influence.
          */
-        float CalcZeroInfluenceWeight() const;
+        EMFX_API float CalcZeroInfluenceWeight() const;
 
         /**
          * Calculate a normalized weight, in range of [0..1], based on the current weight, and the currently setup min and max range
@@ -247,7 +247,7 @@ namespace EMotionFX
          * the morph target is not a phoneme.
          * @result Returns true if this morph target represents a phoneme, false is returned in the other case.
          */
-        bool GetIsPhoneme() const;
+        EMFX_API bool GetIsPhoneme() const;
 
         /**
          * Apply the relative deformations for this morph target to the given actor instance.

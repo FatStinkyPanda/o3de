@@ -21,7 +21,7 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API AnimGraphRefCountedDataPool
+    class AnimGraphRefCountedDataPool
     {
         MCORE_MEMORYOBJECTCATEGORY(AnimGraphRefCountedDataPool, EMFX_DEFAULT_ALIGNMENT, EMFX_MEMCATEGORY_ANIMGRAPH_REFCOUNTEDDATA);
 

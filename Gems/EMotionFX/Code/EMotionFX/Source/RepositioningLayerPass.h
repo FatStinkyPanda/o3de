@@ -27,7 +27,7 @@ namespace EMotionFX
      * This layer pass is responsible to apply relative movements from the actor's repositioning node to the actor itself,
      * instead of to moving the repositioning node.
      */
-    class EMFX_API RepositioningLayerPass
+    class RepositioningLayerPass
         : public LayerPass
     {
         AZ_CLASS_ALLOCATOR_DECL

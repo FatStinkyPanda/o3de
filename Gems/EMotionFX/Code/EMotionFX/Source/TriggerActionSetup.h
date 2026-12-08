@@ -24,19 +24,19 @@ namespace EMotionFX
     class AnimGraphInstance;
     class AnimGraphTriggerAction;
 
-    class EMFX_API TriggerActionSetup
+    class TriggerActionSetup
     {
     public:
         AZ_RTTI(TriggerActionSetup, "{7B4E270C-2C7F-41C4-BFA5-FE6104B789BF}")
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         TriggerActionSetup();
-        virtual ~TriggerActionSetup();
+        EMFX_API virtual ~TriggerActionSetup();
 
         size_t GetNumActions() const { return m_actions.size(); }
         AnimGraphTriggerAction* GetAction(size_t index) const { return m_actions[index]; }
         AZ::Outcome<size_t> FindActionIndex(AnimGraphTriggerAction* action) const;
-        void AddAction(AnimGraphTriggerAction* action);
+        EMFX_API void AddAction(AnimGraphTriggerAction* action);
         void InsertAction(AnimGraphTriggerAction* action, size_t index);
         void ReserveActions(size_t numActions);
         void RemoveAction(size_t index, bool delFromMem = true);

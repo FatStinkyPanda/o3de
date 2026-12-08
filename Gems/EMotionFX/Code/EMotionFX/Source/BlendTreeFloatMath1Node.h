@@ -17,12 +17,12 @@ namespace EMotionFX
     /**
      *
      */
-    class EMFX_API BlendTreeFloatMath1Node
+    class BlendTreeFloatMath1Node
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(BlendTreeFloatMath1Node, "{F6B9FDF5-6192-4CB7-A18D-447C0363C041}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         //
         enum
@@ -68,13 +68,13 @@ namespace EMotionFX
             MATHFUNCTION_NUMFUNCTIONS
         };
 
-        BlendTreeFloatMath1Node();
+        EMFX_API BlendTreeFloatMath1Node();
         ~BlendTreeFloatMath1Node();
 
         void Reinit() override;
         bool InitAfterLoading(AnimGraph* animGraph) override;
 
-        void SetMathFunction(EMathFunction func);
+        EMFX_API void SetMathFunction(EMathFunction func);
 
         AZ::Color GetVisualColor() const override;
         bool GetSupportsDisable() const override;

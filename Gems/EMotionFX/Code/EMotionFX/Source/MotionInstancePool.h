@@ -26,7 +26,7 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API MotionInstancePool
+    class MotionInstancePool
         : public MCore::RefCounted
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -44,8 +44,8 @@ namespace EMotionFX
         void Init(size_t numInitialInstances = 256, EPoolType poolType = POOLTYPE_DYNAMIC, size_t subPoolSize = 512); // auto called on EMotion FX init
 
         // with lock
-        MotionInstance* RequestNew(Motion* motion, ActorInstance* actorInstance);
-        void Free(MotionInstance* motionInstance);
+        EMFX_API MotionInstance* RequestNew(Motion* motion, ActorInstance* actorInstance);
+        EMFX_API void Free(MotionInstance* motionInstance);
 
         // without lock
         MotionInstance* RequestNewWithoutLock(Motion* motion, ActorInstance* actorInstance);
@@ -60,7 +60,7 @@ namespace EMotionFX
         void Unlock();
 
     private:
-        class EMFX_API SubPool
+        class SubPool
         {
             MCORE_MEMORYOBJECTCATEGORY(SubPool, EMFX_DEFAULT_ALIGNMENT, EMFX_MEMCATEGORY_MOTIONINSTANCEPOOL)
 
@@ -73,13 +73,13 @@ namespace EMotionFX
             size_t      m_numInUse;
         };
 
-        struct EMFX_API MemLocation
+        struct MemLocation
         {
             void*       m_address;
             SubPool*    m_subPool;
         };
 
-        class EMFX_API Pool
+        class Pool
         {
             MCORE_MEMORYOBJECTCATEGORY(Pool, EMFX_DEFAULT_ALIGNMENT, EMFX_MEMCATEGORY_MOTIONINSTANCEPOOL)
 

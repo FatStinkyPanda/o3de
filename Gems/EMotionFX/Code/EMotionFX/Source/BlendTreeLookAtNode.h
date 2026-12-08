@@ -20,7 +20,7 @@ namespace EMotionFX
     /**
      *
      */
-    class EMFX_API BlendTreeLookAtNode
+    class BlendTreeLookAtNode
         : public AnimGraphNode
     {
     public:
@@ -50,7 +50,7 @@ namespace EMotionFX
             TWISTAXIS_Z = 2
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE

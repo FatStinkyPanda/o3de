@@ -27,7 +27,7 @@ namespace EMotionFX
      * Each layer must be inherited from this base class and must store its custom data, such as texture coordinates
      * or vertex color or softskinning information.
      */
-    class EMFX_API VertexAttributeLayer
+    class VertexAttributeLayer
         : public MCore::RefCounted
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -123,8 +123,8 @@ namespace EMotionFX
         virtual void Scale(float scaleFactor)   { MCORE_UNUSED(scaleFactor); }
 
         void SetName(const char* name);
-        const char* GetName() const;
-        const AZStd::string& GetNameString() const;
+        EMFX_API const char* GetName() const;
+        EMFX_API const AZStd::string& GetNameString() const;
         uint32 GetNameID() const;
 
 

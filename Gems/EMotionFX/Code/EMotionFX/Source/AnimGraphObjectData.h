@@ -56,19 +56,19 @@ public:                                                                  \
      *
      *
      */
-    class EMFX_API AnimGraphObjectData
+    class AnimGraphObjectData
         : public MCore::RefCounted
     {
     public:
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum
         {
             FLAGS_HAS_ERROR = 1 << 0
         };
 
-        AnimGraphObjectData(AnimGraphObject* object, AnimGraphInstance* animGraphInstance);
-        virtual ~AnimGraphObjectData();
+        EMFX_API AnimGraphObjectData(AnimGraphObject* object, AnimGraphInstance* animGraphInstance);
+        EMFX_API virtual ~AnimGraphObjectData();
 
         MCORE_INLINE AnimGraphObject* GetObject() const                { return m_object; }
         void SetObject(AnimGraphObject* object)                        { m_object = object; }

@@ -22,7 +22,7 @@
 namespace MCore
 {
 
-    class MCORE_API Mutex
+    class Mutex
     {
         friend class ConditionVariable;
     public:
@@ -38,7 +38,7 @@ namespace MCore
     };
 
 
-    class MCORE_API MutexRecursive
+    class MutexRecursive
     {
     public:
         MCORE_INLINE MutexRecursive()       {}
@@ -53,7 +53,7 @@ namespace MCore
     };
 
 
-    class MCORE_API ConditionVariable
+    class ConditionVariable
     {
     public:
         MCORE_INLINE ConditionVariable()    {}
@@ -69,7 +69,7 @@ namespace MCore
     };
 
 
-    class MCORE_API AtomicInt32
+    class AtomicInt32
     {
     public:
         MCORE_INLINE AtomicInt32()                  { SetValue(0); }
@@ -87,7 +87,7 @@ namespace MCore
 
 
 
-    class MCORE_API AtomicUInt32
+    class AtomicUInt32
     {
     public:
         MCORE_INLINE AtomicUInt32()                 { SetValue(0); }
@@ -104,7 +104,7 @@ namespace MCore
     };
 
 
-    class MCORE_API AtomicSizeT
+    class AtomicSizeT
     {
     public:
         MCORE_INLINE AtomicSizeT()                  { SetValue(0); }
@@ -120,7 +120,7 @@ namespace MCore
     };
 
 
-    class MCORE_API Thread
+    class Thread
     {
     public:
         Thread() {}
@@ -135,7 +135,7 @@ namespace MCore
     };
 
 
-    class MCORE_API LockGuard
+    class LockGuard
     {
     public:
         MCORE_INLINE LockGuard(Mutex& mutex)        { m_mutex = &mutex; mutex.Lock(); }
@@ -146,7 +146,7 @@ namespace MCore
     };
 
 
-    class MCORE_API LockGuardRecursive
+    class LockGuardRecursive
     {
     public:
         MCORE_INLINE LockGuardRecursive(MutexRecursive& mutex)  { m_mutex = &mutex; mutex.Lock(); }
@@ -157,7 +157,7 @@ namespace MCore
     };
 
 
-    class MCORE_API ConditionEvent
+    class ConditionEvent
     {
     public:
         ConditionEvent()            { m_conditionValue = false; }

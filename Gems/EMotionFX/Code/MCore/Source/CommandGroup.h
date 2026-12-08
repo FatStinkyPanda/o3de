@@ -20,7 +20,7 @@ namespace MCore
      * The command group class, which executes a set of commands internally, while showing just one item inside the command history.
      * Undoing a command group would undo all commands inside the group.
      */
-    class MCORE_API CommandGroup
+    class CommandGroup
     {
         MCORE_MEMORYOBJECTCATEGORY(Command, MCore::MCORE_DEFAULT_ALIGNMENT, MCORE_MEMCATEGORY_COMMANDSYSTEM);
 
@@ -29,36 +29,36 @@ namespace MCore
          * Default constructor.
          * You can set the name of the group with SetGroupName() manually.
          */
-        CommandGroup();
+        MCORE_API CommandGroup();
 
         /**
          * The constructor.
          * @param groupName The name of the command group, which is the name that will appear inside the command history.
          * @param numCommandsToReserve Pre-allocate memory for a given amount of commands. This can be used to prevent memory reallocations.
          */
-        CommandGroup(const AZStd::string& groupName, size_t numCommandsToReserve = 3);
+        MCORE_API CommandGroup(const AZStd::string& groupName, size_t numCommandsToReserve = 3);
 
         /**
          * The destructor.
          * Please note that this does NOT delete the actual Command objects after the group has been executed. They are deleted by the command manager automatically.
          */
-        ~CommandGroup();
+        MCORE_API ~CommandGroup();
 
         /**
          * Add a command string to the group.
          * This will be added to the back of the list of commands to be executed when executing this group.
          * @param commandString The full command string, like you would execute using CommandManager::ExecuteCommand(...).
          */
-        void AddCommandString(const char* commandString);
+        MCORE_API void AddCommandString(const char* commandString);
 
-        void AddCommand(MCore::Command* command);
+        MCORE_API void AddCommand(MCore::Command* command);
 
         /**
          * Add a command string to the group.
          * This will be added to the back of the list of commands to be executed when executing this group.
          * @param commandString The full command string, like you would execute using CommandManager::ExecuteCommand(...).
          */
-        void AddCommandString(const AZStd::string& commandString);
+        MCORE_API void AddCommandString(const AZStd::string& commandString);
 
         /**
          * Get the command execution string for a given command inside the group.
@@ -80,7 +80,7 @@ namespace MCore
          * @param index The command number to get the pointer to. This must be in range of [0..GetNumCommands()-1].
          * @result A pointer to the command, which can be nullptr.
          */
-        Command* GetCommand(size_t index);
+        MCORE_API Command* GetCommand(size_t index);
 
         /**
          * Get the parameter commandline object for the given command.
@@ -95,7 +95,7 @@ namespace MCore
          * This is the name that will appear inside the command history also.
          * @result The name of the group.
          */
-        const char* GetGroupName() const;
+        MCORE_API const char* GetGroupName() const;
 
         /**
          * Get the group name in form of a string object.
@@ -108,13 +108,13 @@ namespace MCore
          * Set the name of the group, which is the name as it will appear inside the command history.
          * @param groupName The name of the group.
          */
-        void SetGroupName(const char* groupName);
+        MCORE_API void SetGroupName(const char* groupName);
 
         /**
          * Set the name of the group, which is the name as it will appear inside the command history.
          * @param groupName The name of the group.
          */
-        void SetGroupName(const AZStd::string& groupName);
+        MCORE_API void SetGroupName(const AZStd::string& groupName);
 
         /**
          * Set the command line string for a given command.
@@ -160,7 +160,7 @@ namespace MCore
          * The default value is false.
          * @param returnAfterError Set to true if you wish the group to fail and return false in case an error occurred.
          */
-        void SetReturnFalseAfterError(bool returnAfterError);
+        MCORE_API void SetReturnFalseAfterError(bool returnAfterError);
 
         /**
          * Check if we want to continue when one of the internal commands fails.
@@ -189,7 +189,7 @@ namespace MCore
          * Using AddCommandString will increase the number returned by this method.
          * @result The number of commands inside this group.
          */
-        size_t GetNumCommands() const;
+        MCORE_API size_t GetNumCommands() const;
 
         bool IsEmpty() const { return GetNumCommands() == 0; }
 
@@ -197,7 +197,7 @@ namespace MCore
          * Remove all commands from the group.
          * @param delFromMem Set to true if you wish to delete the Command objects from memory as well. Normally you shouldn't do this as the command manager handles this.
          */
-        void RemoveAllCommands(bool delFromMem = false);
+        MCORE_API void RemoveAllCommands(bool delFromMem = false);
         void Clear(bool delFromMem = false) { RemoveAllCommands(delFromMem); }
 
         /**
@@ -217,7 +217,7 @@ namespace MCore
          * The command entry.
          * This contains information about the commands that have to be executed, or information needed to undo and redo the commands.
          */
-        struct MCORE_API CommandEntry
+        struct CommandEntry
         {
             MCore::Command*     m_command = nullptr; /**< The command object, which gets set when you execute the group inside the command manager. */
             MCore::CommandLine  m_commandLine{};     /**< The command line that was used when executing this command. */

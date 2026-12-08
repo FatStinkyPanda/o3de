@@ -22,7 +22,7 @@ namespace MCore
      * A file stored in memory, located at a given position with a known length in bytes.
      * It is also possible to write to the file. In this case, when writing past the end of the file, new memory will be allocated.
      */
-    class MCORE_API MemoryFile
+    class MemoryFile
         : public File
     {
         MCORE_MEMORYOBJECTCATEGORY(MemoryFile, MCORE_DEFAULT_ALIGNMENT, MCORE_MEMCATEGORY_MEMORYFILE)
@@ -55,7 +55,7 @@ namespace MCore
          * Get the unique type ID.
          * @result The type identification number.
          */
-        uint32 GetType() const override;
+        MCORE_API uint32 GetType() const override;
 
         /**
          * Open the file from a given memory location, with a given length in bytes.
@@ -70,44 +70,44 @@ namespace MCore
         /**
          * Close the file.
          */
-        void Close() override;
+        MCORE_API void Close() override;
 
         /**
          * Flush the file. All cached (not yet written) data will be forced to written when calling this method.
          */
-        void Flush() override;
+        MCORE_API void Flush() override;
 
         /**
          * Check if we reached the end of the file or not.
          * @result Returns true when we have returned the end of the file. Otherwise false is returned.
          */
-        bool GetIsEOF() const override;
+        MCORE_API bool GetIsEOF() const override;
 
         /**
          * Reads and returns the next byte/character in the file. So this will increase the position in the file with one.
          * @result The character or byte read.
          */
-        uint8 GetNextByte() override;
+        MCORE_API uint8 GetNextByte() override;
 
         /**
          * Returns the position in the file.
          * @result The offset in the file in bytes.
          */
-        size_t GetPos() const override;
+        MCORE_API size_t GetPos() const override;
 
         /**
          * Write a character or byte in the file.
          * @param value The character or byte to write.
          * @result Returns true when successfully written, otherwise false is returned.
          */
-        bool WriteByte(uint8 value) override;
+        MCORE_API bool WriteByte(uint8 value) override;
 
         /**
          * Seek ahead a given number of bytes. This can be used to skip a given number of upcoming bytes in the file.
          * @param numBytes The number of bytes to seek ahead.
          * @result Returns true when succeeded or false when an error occured (for example when we where trying to read past the end of the file).
          */
-        bool Forward(size_t numBytes) override;
+        MCORE_API bool Forward(size_t numBytes) override;
 
         /**
          * Seek to a given byte position in the file, where 0 would be the beginning of the file.
@@ -116,7 +116,7 @@ namespace MCore
          * @param offset The offset in bytes (the position) in the file to seek to.
          * @result Returns true when successfully moved to the given position in the file, otherwise false.
          */
-        bool Seek(size_t offset) override;
+        MCORE_API bool Seek(size_t offset) override;
 
         /**
          * Writes a given amount of data to the file.
@@ -124,7 +124,7 @@ namespace MCore
          * @param length The size in bytes of the data to write.
          * @result Returns the number of written bytes.
          */
-        size_t Write(const void* data, size_t length) override;
+        MCORE_API size_t Write(const void* data, size_t length) override;
 
         /**
          * Read a given amount of data from the file.
@@ -132,25 +132,25 @@ namespace MCore
          * @param length The size in bytes of the data to read.
          * @result The number of bytes read.
          */
-        size_t Read(void* data, size_t length) override;
+        MCORE_API size_t Read(void* data, size_t length) override;
 
         /**
          * Check if the file has been opened already.
          * @result Returns true when the file has been opened, otherwise false.
          */
-        bool GetIsOpen() const override;
+        MCORE_API bool GetIsOpen() const override;
 
         /**
          * Returns the size of this file in bytes.
          * @result The filesize in bytes.
          */
-        size_t GetFileSize() const override;
+        MCORE_API size_t GetFileSize() const override;
 
         /**
          * Get the memory start address, where the data is stored.
          * @result The memory start address that points to the start of the file.
          */
-        uint8* GetMemoryStart() const;
+        MCORE_API uint8* GetMemoryStart() const;
 
         /**
          * Get the pre-allocation size, which is the number of bytes that are allocated extra when

@@ -16,7 +16,7 @@
 
 namespace MCore
 {
-    class MCORE_API IDGenerator
+    class IDGenerator
     {
         MCORE_MEMORYOBJECTCATEGORY(IDGenerator, MCORE_DEFAULT_ALIGNMENT, MCORE_MEMCATEGORY_IDGENERATOR);
         friend class Initializer;
@@ -28,7 +28,7 @@ namespace MCore
          * This is thread safe.
          * @return The unique id.
          */
-        size_t GenerateID();
+        MCORE_API size_t GenerateID();
 
     private:
         AZStd::atomic<size_t>    m_nextId;    /**< The id used for the next GenerateID() call. */

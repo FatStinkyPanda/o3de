@@ -47,7 +47,7 @@ namespace MCore
         ATTRIBUTE_INTERFACETYPE_DEFAULT         = 0xFFFFFFFF// use the default attribute type that the specific attribute class defines as default
     };
 
-    class MCORE_API Attribute
+    class Attribute
     {
         friend class AttributeFactory;
     public:

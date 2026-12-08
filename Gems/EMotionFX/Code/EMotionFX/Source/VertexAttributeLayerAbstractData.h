@@ -25,7 +25,7 @@ namespace EMotionFX
      * The abstract data vertex attribute layer base class.
      * This abstract data class can hold any type of attribute that has a fixed size per vertex.
      */
-    class EMFX_API VertexAttributeLayerAbstractData
+    class VertexAttributeLayerAbstractData
         : public VertexAttributeLayer
     {
         AZ_CLASS_ALLOCATOR_DECL
@@ -40,7 +40,7 @@ namespace EMotionFX
          * @param keepOriginals Specifies whether a copy of the original data should be stored as well. The current data values wil then be restored
          *                      to their original values every frame, before passing them through any mesh deformers.
          */
-        static VertexAttributeLayerAbstractData* Create(uint32 numAttributes, uint32 typeID, uint32 attribSizeInBytes, bool keepOriginals = false);
+        EMFX_API static VertexAttributeLayerAbstractData* Create(uint32 numAttributes, uint32 typeID, uint32 attribSizeInBytes, bool keepOriginals = false);
 
         /**
          * Get the unique layer type.

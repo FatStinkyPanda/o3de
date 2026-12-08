@@ -45,17 +45,17 @@ namespace EMotionFX
      *
      *
      */
-    class EMFX_API AnimGraphNode
+    class AnimGraphNode
         : public AnimGraphObject
     {
     public:
         AZ_RTTI(AnimGraphNode, "{7F1C0E1D-4D32-4A6D-963C-20193EA28F95}", AnimGraphObject)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
-        struct EMFX_API Port
+        struct Port
         {
             AZ_RTTI(AnimGraphNode::Port, "{F66CF090-468F-419A-9518-97988304FEB6}")
-            AZ_CLASS_ALLOCATOR_DECL
+            AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
             BlendTreeConnection*    m_connection;            // the connection plugged in this port
             uint32                  m_compatibleTypes[4];    // four possible compatible types
@@ -146,13 +146,13 @@ namespace EMotionFX
             virtual ~Port() { }
         };
 
-        AnimGraphNode();
-        AnimGraphNode(AnimGraph* animGraph, const char* name);
-        virtual ~AnimGraphNode();
+        EMFX_API AnimGraphNode();
+        EMFX_API AnimGraphNode(AnimGraph* animGraph, const char* name);
+        EMFX_API virtual ~AnimGraphNode();
 
-        virtual void RecursiveReinit() override;
-        bool InitAfterLoading(AnimGraph* animGraph) override;
-        void InitTriggerActions();
+        EMFX_API virtual void RecursiveReinit() override;
+        EMFX_API bool InitAfterLoading(AnimGraph* animGraph) override;
+        EMFX_API void InitTriggerActions();
 
         virtual bool GetSupportsVisualization() const { return false; }
         virtual bool GetSupportsPreviewMotion() const { return false; }
@@ -172,27 +172,27 @@ namespace EMotionFX
         virtual AZ::Color GetVisualColor() const                { return AZ::Color(0.28f, 0.24f, 0.93f, 1.0f); }
         virtual AZ::Color GetHasChildIndicatorColor() const     { return AZ::Color(1.0f, 1.0f, 0.f, 1.0f); }
 
-        void InitInternalAttributes(AnimGraphInstance* animGraphInstance) override;
-        void RemoveInternalAttributesForAllInstances() override;
-        void DecreaseInternalAttributeIndices(size_t decreaseEverythingHigherThan) override;
+        EMFX_API void InitInternalAttributes(AnimGraphInstance* animGraphInstance) override;
+        EMFX_API void RemoveInternalAttributesForAllInstances() override;
+        EMFX_API void DecreaseInternalAttributeIndices(size_t decreaseEverythingHigherThan) override;
 
         void OutputAllIncomingNodes(AnimGraphInstance* animGraphInstance);
-        void UpdateAllIncomingNodes(AnimGraphInstance* animGraphInstance, float timePassedInSeconds);
+        EMFX_API void UpdateAllIncomingNodes(AnimGraphInstance* animGraphInstance, float timePassedInSeconds);
         void UpdateIncomingNode(AnimGraphInstance* animGraphInstance, AnimGraphNode* node, float timePassedInSeconds);
 
         AnimGraphObjectData* CreateUniqueData(AnimGraphInstance* animGraphInstance) override { return aznew AnimGraphNodeData(this, animGraphInstance); }
 
-        virtual void RecursiveResetUniqueDatas(AnimGraphInstance* animGraphInstance);
+        EMFX_API virtual void RecursiveResetUniqueDatas(AnimGraphInstance* animGraphInstance);
 
-        void InvalidateUniqueData(AnimGraphInstance* animGraphInstance) override;
-        void RecursiveInvalidateUniqueDatas(AnimGraphInstance* animGraphInstance) override;
+        EMFX_API void InvalidateUniqueData(AnimGraphInstance* animGraphInstance) override;
+        EMFX_API void RecursiveInvalidateUniqueDatas(AnimGraphInstance* animGraphInstance) override;
 
-        void OnRemoveNode(AnimGraph* animGraph, AnimGraphNode* nodeToRemove) override;
+        EMFX_API void OnRemoveNode(AnimGraph* animGraph, AnimGraphNode* nodeToRemove) override;
 
         void PerformOutput(AnimGraphInstance* animGraphInstance);
         void PerformTopDownUpdate(AnimGraphInstance* animGraphInstance, float timePassedInSeconds);
         void PerformUpdate(AnimGraphInstance* animGraphInstance, float timePassedInSeconds);
-        void PerformPostUpdate(AnimGraphInstance* animGraphInstance, float timePassedInSeconds);
+        EMFX_API void PerformPostUpdate(AnimGraphInstance* animGraphInstance, float timePassedInSeconds);
 
         /**
          * Inform a node that PostUpdate will not be called for the current evaluation cycle
@@ -223,16 +223,16 @@ namespace EMotionFX
 
         virtual void SetPlaySpeed(AnimGraphInstance* animGraphInstance, float speedFactor)         { FindOrCreateUniqueNodeData(animGraphInstance)->SetPlaySpeed(speedFactor); }
         virtual float GetPlaySpeed(AnimGraphInstance* animGraphInstance) const                     { return FindOrCreateUniqueNodeData(animGraphInstance)->GetPlaySpeed(); }
-        virtual void SetCurrentPlayTimeNormalized(AnimGraphInstance* animGraphInstance, float normalizedTime);
-        virtual void Rewind(AnimGraphInstance* animGraphInstance);
+        EMFX_API virtual void SetCurrentPlayTimeNormalized(AnimGraphInstance* animGraphInstance, float normalizedTime);
+        EMFX_API virtual void Rewind(AnimGraphInstance* animGraphInstance);
 
         void AutoSync(AnimGraphInstance* animGraphInstance, AnimGraphNode* leaderNode, float weight, ESyncMode syncMode, bool resync);
         void SyncFullNode(AnimGraphInstance* animGraphInstance, AnimGraphNode* leaderNode, float weight, bool modifyLeaderSpeed = true);
         void SyncPlayTime(AnimGraphInstance* animGraphInstance, AnimGraphNode* leaderNode);
         void SyncUsingSyncTracks(AnimGraphInstance* animGraphInstance, AnimGraphNode* syncWithNode, const AnimGraphSyncTrack* syncTrackA, const AnimGraphSyncTrack* syncTrackB, float weight, bool resync, bool modifyLeaderSpeed = true);
-        static AZStd::tuple<float, float, float> SyncPlaySpeeds(float playSpeedA, float durationA, float playSpeedB, float durationB, float weight);
-        void SyncPlaySpeeds(AnimGraphInstance* animGraphInstance, AnimGraphNode* leaderNode, float weight, bool modifyLeaderSpeed = true);
-        virtual void HierarchicalSyncInputNode(AnimGraphInstance* animGraphInstance, AnimGraphNode* inputNode, AnimGraphNodeData* uniqueDataOfThisNode);
+        EMFX_API static AZStd::tuple<float, float, float> SyncPlaySpeeds(float playSpeedA, float durationA, float playSpeedB, float durationB, float weight);
+        EMFX_API void SyncPlaySpeeds(AnimGraphInstance* animGraphInstance, AnimGraphNode* leaderNode, float weight, bool modifyLeaderSpeed = true);
+        EMFX_API virtual void HierarchicalSyncInputNode(AnimGraphInstance* animGraphInstance, AnimGraphNode* inputNode, AnimGraphNodeData* uniqueDataOfThisNode);
         void HierarchicalSyncAllInputNodes(AnimGraphInstance* animGraphInstance, AnimGraphNodeData* uniqueDataOfThisNode);
 
         static void CalcSyncFactors(AnimGraphInstance* animGraphInstance, const AnimGraphNode* leaderNode, const AnimGraphNode* followerNode, ESyncMode syncMode, float weight, float* outLeaderFactor, float* outFollowerFactor, float* outPlaySpeed);
@@ -240,12 +240,12 @@ namespace EMotionFX
             float followerPlaySpeed, const AnimGraphSyncTrack* followerSyncTrack, size_t followerSyncTrackIndex, float followerDuration,
             ESyncMode syncMode, float weight, float* outLeaderFactor, float* outFollowerFactor, float* outPlaySpeed);
 
-        void RequestPoses(AnimGraphInstance* animGraphInstance);
+        EMFX_API void RequestPoses(AnimGraphInstance* animGraphInstance);
         void FreeIncomingPoses(AnimGraphInstance* animGraphInstance);
         void IncreaseInputRefCounts(AnimGraphInstance* animGraphInstance);
         void DecreaseRef(AnimGraphInstance* animGraphInstance);
 
-        void RequestRefDatas(AnimGraphInstance* animGraphInstance);
+        EMFX_API void RequestRefDatas(AnimGraphInstance* animGraphInstance);
         void FreeIncomingRefDatas(AnimGraphInstance* animGraphInstance);
         void IncreaseInputRefDataRefCounts(AnimGraphInstance* animGraphInstance);
         void DecreaseRefDataRef(AnimGraphInstance* animGraphInstance);
@@ -266,10 +266,10 @@ namespace EMotionFX
 
         virtual AnimGraphPose* GetMainOutputPose(AnimGraphInstance* animGraphInstance) const  { MCORE_UNUSED(animGraphInstance); MCORE_ASSERT(false); return nullptr; }
 
-        virtual void RecursiveCollectActiveNodes(AnimGraphInstance* animGraphInstance, AZStd::vector<AnimGraphNode*>* outNodes, const AZ::TypeId& nodeType = AZ::TypeId::CreateNull()) const;
-        virtual void RecursiveCollectActiveNetTimeSyncNodes(AnimGraphInstance* animGraphInstance, AZStd::vector<AnimGraphNode*>* outNodes) const;
+        EMFX_API virtual void RecursiveCollectActiveNodes(AnimGraphInstance* animGraphInstance, AZStd::vector<AnimGraphNode*>* outNodes, const AZ::TypeId& nodeType = AZ::TypeId::CreateNull()) const;
+        EMFX_API virtual void RecursiveCollectActiveNetTimeSyncNodes(AnimGraphInstance* animGraphInstance, AZStd::vector<AnimGraphNode*>* outNodes) const;
 
-        virtual bool RecursiveDetectCycles(AZStd::unordered_set<const AnimGraphNode*>& nodes) const;
+        EMFX_API virtual bool RecursiveDetectCycles(AZStd::unordered_set<const AnimGraphNode*>& nodes) const;
 
         void CollectChildNodesOfType(const AZ::TypeId& nodeType, AZStd::vector<AnimGraphNode*>* outNodes) const; // note: outNodes is NOT cleared internally, nodes are added to the array
 
@@ -283,9 +283,9 @@ namespace EMotionFX
         void RecursiveCollectNodesOfType(const AZ::TypeId& nodeType, AZStd::vector<AnimGraphNode*>* outNodes) const; // note: outNodes is NOT cleared internally, nodes are added to the array
         void RecursiveCollectTransitionConditionsOfType(const AZ::TypeId& conditionType, AZStd::vector<AnimGraphTransitionCondition*>* outConditions) const; // note: outNodes is NOT cleared internally, nodes are added to the array
 
-        virtual void RecursiveCollectObjectsOfType(const AZ::TypeId& objectType, AZStd::vector<AnimGraphObject*>& outObjects) const;
+        EMFX_API virtual void RecursiveCollectObjectsOfType(const AZ::TypeId& objectType, AZStd::vector<AnimGraphObject*>& outObjects) const;
 
-        virtual void RecursiveCollectObjectsAffectedBy(AnimGraph* animGraph, AZStd::vector<AnimGraphObject*>& outObjects) const;
+        EMFX_API virtual void RecursiveCollectObjectsAffectedBy(AnimGraph* animGraph, AZStd::vector<AnimGraphObject*>& outObjects) const;
 
         virtual void OnStateEntering(AnimGraphInstance* animGraphInstance, AnimGraphNode* previousState, AnimGraphStateTransition* usedTransition)
         {
@@ -295,7 +295,7 @@ namespace EMotionFX
             //MCore::LogInfo("OnStateEntering '%s', with transition 0x%x, prev state='%s'", GetName(), usedTransition, (previousState!=nullptr) ? previousState->GetName() : "");
         }
 
-        virtual void OnStateEnter(AnimGraphInstance* animGraphInstance, AnimGraphNode* previousState, AnimGraphStateTransition* usedTransition);
+        EMFX_API virtual void OnStateEnter(AnimGraphInstance* animGraphInstance, AnimGraphNode* previousState, AnimGraphStateTransition* usedTransition);
 
         virtual void OnStateExit(AnimGraphInstance* animGraphInstance, AnimGraphNode* targetState, AnimGraphStateTransition* usedTransition)
         {
@@ -305,13 +305,13 @@ namespace EMotionFX
             //MCore::LogInfo("OnStateExit '%s', with transition 0x%x, target state='%s'", GetName(), usedTransition, (targetState!=nullptr) ? targetState->GetName() : "");
         }
 
-        virtual void OnStateEnd(AnimGraphInstance* animGraphInstance, AnimGraphNode* newState, AnimGraphStateTransition* usedTransition);
+        EMFX_API virtual void OnStateEnd(AnimGraphInstance* animGraphInstance, AnimGraphNode* newState, AnimGraphStateTransition* usedTransition);
 
-        void RecursiveOnChangeMotionSet(AnimGraphInstance* animGraphInstance, MotionSet* newMotionSet) override;
+        EMFX_API void RecursiveOnChangeMotionSet(AnimGraphInstance* animGraphInstance, MotionSet* newMotionSet) override;
 
-        const char* GetName() const;
-        const AZStd::string& GetNameString() const;
-        void SetName(const char* name);
+        EMFX_API const char* GetName() const;
+        EMFX_API const AZStd::string& GetNameString() const;
+        EMFX_API void SetName(const char* name);
 
         MCORE_INLINE AnimGraphNodeId GetId() const                          { return m_id; }
         void SetId(AnimGraphNodeId id) { m_id = id; }
@@ -322,19 +322,19 @@ namespace EMotionFX
         size_t FindOutputPortByID(uint32 portID) const;
 
         Port* FindInputPortByName(const AZStd::string& portName);
-        Port* FindOutputPortByName(const AZStd::string& portName);
+        EMFX_API Port* FindOutputPortByName(const AZStd::string& portName);
 
         // this is about incoming connections
         bool ValidateConnections() const;
-        BlendTreeConnection* AddConnection(AnimGraphNode* sourceNode, uint16 sourcePort, uint16 targetPort);
+        EMFX_API BlendTreeConnection* AddConnection(AnimGraphNode* sourceNode, uint16 sourcePort, uint16 targetPort);
 
         // The AddConnection method requires the sourceNode to be initialized (to have its output ports ready). This method
         // will add the connection in this node in an unitiliazed way. When this node is initialized, it will initialize
         // the connections as well.
-        BlendTreeConnection* AddUnitializedConnection(AnimGraphNode* sourceNode, uint16 sourcePort, uint16 targetPort);
+        EMFX_API BlendTreeConnection* AddUnitializedConnection(AnimGraphNode* sourceNode, uint16 sourcePort, uint16 targetPort);
 
-        void RemoveConnection(BlendTreeConnection* connection, bool delFromMem = true);
-        void RemoveConnection(AnimGraphNode* sourceNode, uint16 sourcePort, uint16 targetPort);
+        EMFX_API void RemoveConnection(BlendTreeConnection* connection, bool delFromMem = true);
+        EMFX_API void RemoveConnection(AnimGraphNode* sourceNode, uint16 sourcePort, uint16 targetPort);
         bool RemoveConnectionById(AnimGraphConnectionId connectionId, bool delFromMem = true);
         void RemoveAllConnections();
 
@@ -351,7 +351,7 @@ namespace EMotionFX
          *             node of the outgoing connection. The BlendTreeConnection itself contains the pointer to the source node. The
          *             vector will be cleared upfront.
          */
-        void CollectOutgoingConnections(AZStd::vector<AZStd::pair<BlendTreeConnection*, AnimGraphNode*>>& outConnections) const;
+        EMFX_API void CollectOutgoingConnections(AZStd::vector<AZStd::pair<BlendTreeConnection*, AnimGraphNode*>>& outConnections) const;
 
         /**
          * Collect outgoing connections that are connected to port `portIndex`.
@@ -361,7 +361,7 @@ namespace EMotionFX
          *             node of the outgoing connection. The BlendTreeConnection itself contains the pointer to the source node. The
          *             vector will be cleared upfront.
          */
-        void CollectOutgoingConnections(AZStd::vector<AZStd::pair<BlendTreeConnection*, AnimGraphNode*>>& outConnections, const size_t portIndex) const;
+        EMFX_API void CollectOutgoingConnections(AZStd::vector<AZStd::pair<BlendTreeConnection*, AnimGraphNode*>>& outConnections, const size_t portIndex) const;
 
         MCORE_INLINE bool GetInputNumberAsBool(AnimGraphInstance* animGraphInstance, size_t inputPortNr) const
         {
@@ -761,20 +761,20 @@ namespace EMotionFX
 
         void SetupInputPortAsNumber(const char* name, size_t inputPortNr, uint32 portID);
         void SetupInputPortAsBool(const char* name, size_t inputPortNr, uint32 portID);
-        void SetupInputPort(const char* name, size_t inputPortNr, uint32 attributeTypeID, uint32 portID);
+        EMFX_API void SetupInputPort(const char* name, size_t inputPortNr, uint32 attributeTypeID, uint32 portID);
 
         void SetupInputPortAsVector3(const char* name, size_t inputPortNr, uint32 portID);
         void SetupInputPortAsVector2(const char* name, size_t inputPortNr, uint32 portID);
         void SetupInputPortAsVector4(const char* name, size_t inputPortNr, uint32 portID);
-        void SetupInputPort(const char* name, size_t inputPortNr, const AZStd::vector<uint32>& attributeTypeIDs, uint32 portID);
+        EMFX_API void SetupInputPort(const char* name, size_t inputPortNr, const AZStd::vector<uint32>& attributeTypeIDs, uint32 portID);
 
         void SetupOutputPort(const char* name, size_t portIndex, uint32 attributeTypeID, uint32 portID);
-        void SetupOutputPortAsPose(const char* name, size_t outputPortNr, uint32 portID);
+        EMFX_API void SetupOutputPortAsPose(const char* name, size_t outputPortNr, uint32 portID);
         void SetupOutputPortAsMotionInstance(const char* name, size_t outputPortNr, uint32 portID);
 
         bool GetHasConnection(AnimGraphNode* sourceNode, uint16 sourcePort, uint16 targetPort) const;
-        BlendTreeConnection* FindConnection(const AnimGraphNode* sourceNode, uint16 sourcePort, uint16 targetPort) const;
-        bool HasConnectionAtInputPort(AZ::u32 inputPortNr) const;
+        EMFX_API BlendTreeConnection* FindConnection(const AnimGraphNode* sourceNode, uint16 sourcePort, uint16 targetPort) const;
+        EMFX_API bool HasConnectionAtInputPort(AZ::u32 inputPortNr) const;
 
         /**
          * Find the connection at the given port.
@@ -782,31 +782,31 @@ namespace EMotionFX
          * @param[in] port The port inside this node of connection to search for.
          * @result A pointer to the connection at the given port, nullptr in case there is nothing connected to that port.
          */
-        BlendTreeConnection* FindConnection(uint16 port) const;
-        BlendTreeConnection* FindConnectionById(AnimGraphConnectionId connectionId) const;
+        EMFX_API BlendTreeConnection* FindConnection(uint16 port) const;
+        EMFX_API BlendTreeConnection* FindConnectionById(AnimGraphConnectionId connectionId) const;
 
         /**
          * Check if a connection is connected to the given input port.
          * @param[in] inputPort The input port id to check.
          * @result True in case there is a connection plugged into the given input port, false if not.
          */
-        bool CheckIfIsInputPortConnected(uint16 inputPort) const;
+        EMFX_API bool CheckIfIsInputPortConnected(uint16 inputPort) const;
 
         AnimGraphNode* RecursiveFindNodeByName(const char* nodeName) const;
         bool RecursiveIsNodeNameUnique(const AZStd::string& newNameCandidate, const AnimGraphNode* forNode) const;
-        AnimGraphNode* RecursiveFindNodeById(AnimGraphNodeId nodeId) const;
+        EMFX_API AnimGraphNode* RecursiveFindNodeById(AnimGraphNodeId nodeId) const;
 
-        virtual void RecursiveResetFlags(AnimGraphInstance* animGraphInstance, uint32 flagsToReset = 0xffffffff);
+        EMFX_API virtual void RecursiveResetFlags(AnimGraphInstance* animGraphInstance, uint32 flagsToReset = 0xffffffff);
 
         const AZStd::vector<AnimGraphNode::Port>& GetInputPorts() const { return m_inputPorts; }
         const AZStd::vector<AnimGraphNode::Port>& GetOutputPorts() const { return m_outputPorts; }
         void SetInputPorts(const AZStd::vector<AnimGraphNode::Port>& inputPorts) { m_inputPorts = inputPorts; }
         void SetOutputPorts(const AZStd::vector<AnimGraphNode::Port>& outputPorts) { m_outputPorts = outputPorts; }
-        void InitInputPorts(size_t numPorts);
-        void InitOutputPorts(size_t numPorts);
+        EMFX_API void InitInputPorts(size_t numPorts);
+        EMFX_API void InitOutputPorts(size_t numPorts);
         void SetInputPortName(size_t portIndex, const char* name);
         void SetOutputPortName(size_t portIndex, const char* name);
-        size_t FindOutputPortIndex(const AZStd::string& name) const;
+        EMFX_API size_t FindOutputPortIndex(const AZStd::string& name) const;
         size_t FindInputPortIndex(const AZStd::string& name) const;
         size_t AddOutputPort();
         size_t AddInputPort();
@@ -830,7 +830,7 @@ namespace EMotionFX
          * @param[in] node The parent node we try to search.
          * @result True in case the given node is the parent or the parent of the parent etc. of the node, false in case the given node wasn't found in any of the parents.
          */
-        virtual bool RecursiveIsParentNode(const AnimGraphNode* node) const;
+        EMFX_API virtual bool RecursiveIsParentNode(const AnimGraphNode* node) const;
 
         /**
          * Check if the given node is a child or a child of a child etc. of the node.
@@ -844,14 +844,14 @@ namespace EMotionFX
          * @param[in] name The name of the node to search.
          * @return A pointer to the child node with the given name in case of success, in the other case a nullptr pointer will be returned.
          */
-        AnimGraphNode* FindChildNode(const char* name) const;
+        EMFX_API AnimGraphNode* FindChildNode(const char* name) const;
 
         /**
          * Find child node by id. This will only iterate through the child nodes and isn't a recursive process.
          * @param[in] childId The id of the node to search.
          * @return A pointer to the child node with the given id in case of success, in the other case a nullptr pointer will be returned.
          */
-        AnimGraphNode* FindChildNodeById(AnimGraphNodeId childId) const;
+        EMFX_API AnimGraphNode* FindChildNodeById(AnimGraphNodeId childId) const;
 
         /**
          * Find child node index by name. This will only iterate through the child nodes and isn't a recursive process.
@@ -876,7 +876,7 @@ namespace EMotionFX
          */
         bool HasChildNodeOfType(const AZ::TypeId& nodeType) const;
 
-        size_t RecursiveCalcNumNodes() const;
+        EMFX_API size_t RecursiveCalcNumNodes() const;
         size_t RecursiveCalcNumNodeConnections() const;
 
         void CopyBaseNodeTo(AnimGraphNode* node) const;
@@ -886,39 +886,39 @@ namespace EMotionFX
         const AZStd::vector<AnimGraphNode*>& GetChildNodes() const         { return m_childNodes; }
 
         void SetNodeInfo(const AZStd::string& info);
-        const AZStd::string& GetNodeInfo() const;
+        EMFX_API const AZStd::string& GetNodeInfo() const;
 
-        void AddChildNode(AnimGraphNode* node);
+        EMFX_API void AddChildNode(AnimGraphNode* node);
         void ReserveChildNodes(size_t numChildNodes);
 
         void RemoveChildNode(size_t index, bool delFromMem = true);
         void RemoveChildNodeByPointer(AnimGraphNode* node, bool delFromMem = true);
         void RemoveAllChildNodes(bool delFromMem = true);
-        bool CheckIfHasChildOfType(const AZ::TypeId& nodeType) const;    // non-recursive
+        EMFX_API bool CheckIfHasChildOfType(const AZ::TypeId& nodeType) const;    // non-recursive
 
         void MarkConnectionVisited(AnimGraphNode* sourceNode);
-        void OutputIncomingNode(AnimGraphInstance* animGraphInstance, AnimGraphNode* nodeToOutput);
+        EMFX_API void OutputIncomingNode(AnimGraphInstance* animGraphInstance, AnimGraphNode* nodeToOutput);
 
         MCORE_INLINE AnimGraphNodeData* FindOrCreateUniqueNodeData(AnimGraphInstance* animGraphInstance) const { return animGraphInstance->FindOrCreateUniqueNodeData(this); }
 
-        bool GetIsEnabled() const;
-        void SetIsEnabled(bool enabled);
-        bool GetIsCollapsed() const;
-        void SetIsCollapsed(bool collapsed);
-        void SetVisualizeColor(const AZ::Color& color);
-        const AZ::Color& GetVisualizeColor() const;
-        void SetVisualPos(int32 x, int32 y);
-        int32 GetVisualPosX() const;
-        int32 GetVisualPosY() const;
-        bool GetIsVisualizationEnabled() const;
-        void SetVisualization(bool enabled);
+        EMFX_API bool GetIsEnabled() const;
+        EMFX_API void SetIsEnabled(bool enabled);
+        EMFX_API bool GetIsCollapsed() const;
+        EMFX_API void SetIsCollapsed(bool collapsed);
+        EMFX_API void SetVisualizeColor(const AZ::Color& color);
+        EMFX_API const AZ::Color& GetVisualizeColor() const;
+        EMFX_API void SetVisualPos(int32 x, int32 y);
+        EMFX_API int32 GetVisualPosX() const;
+        EMFX_API int32 GetVisualPosY() const;
+        EMFX_API bool GetIsVisualizationEnabled() const;
+        EMFX_API void SetVisualization(bool enabled);
 
-        bool HierarchicalHasError(AnimGraphObjectData* uniqueData, bool onlyCheckChildNodes = false) const;
-        void SetHasError(AnimGraphObjectData* uniqueData, bool hasError);
+        EMFX_API bool HierarchicalHasError(AnimGraphObjectData* uniqueData, bool onlyCheckChildNodes = false) const;
+        EMFX_API void SetHasError(AnimGraphObjectData* uniqueData, bool hasError);
 
         // collect internal objects
-        void RecursiveCollectObjects(AZStd::vector<AnimGraphObject*>& outObjects) const override;
-        virtual void RecursiveSetUniqueDataFlag(AnimGraphInstance* animGraphInstance, uint32 flag, bool enabled);
+        EMFX_API void RecursiveCollectObjects(AZStd::vector<AnimGraphObject*>& outObjects) const override;
+        EMFX_API virtual void RecursiveSetUniqueDataFlag(AnimGraphInstance* animGraphInstance, uint32 flag, bool enabled);
 
         void FilterEvents(AnimGraphInstance* animGraphInstance, EEventMode eventMode, AnimGraphNode* nodeA, AnimGraphNode* nodeB, float localWeight, AnimGraphRefCountedData* refData);
         void FilterEvents(AnimGraphInstance* animGraphInstance, EEventMode eventMode, AnimGraphRefCountedData* refDataNodeA, AnimGraphNode* nodeB, float localWeight, AnimGraphRefCountedData* refData);
@@ -940,7 +940,7 @@ namespace EMotionFX
 
         // Returns an attribute string (MCore::CommandLine formatted) if this condition is affected by a convertion of
         // node ids. The method will return the attribute string that will be used to patch this condition on a command
-        virtual void GetAttributeStringForAffectedNodeIds(const AZStd::unordered_map<AZ::u64, AZ::u64>& convertedIds, AZStd::string& attributesString) const;
+        EMFX_API virtual void GetAttributeStringForAffectedNodeIds(const AZStd::unordered_map<AZ::u64, AZ::u64>& convertedIds, AZStd::string& attributesString) const;
 
         static void Reflect(AZ::ReflectContext* context);
 
@@ -957,9 +957,9 @@ namespace EMotionFX
         virtual void SetProfileMode(AZ::u8 profileMode) { m_profileMode = profileMode; };
         virtual AZ::u8 GetProfileMode() const { return m_profileMode; };
 
-        void ClearProfileTimers(AnimGraphInstance* animGraphInstance);
-        AZStd::chrono::microseconds GetTotalUpdateTime(AnimGraphInstance* animGraphInstance) const;
-        AZStd::chrono::microseconds GetUpdateTime(AnimGraphInstance* animGraphInstance) const;
+        EMFX_API void ClearProfileTimers(AnimGraphInstance* animGraphInstance);
+        EMFX_API AZStd::chrono::microseconds GetTotalUpdateTime(AnimGraphInstance* animGraphInstance) const;
+        EMFX_API AZStd::chrono::microseconds GetUpdateTime(AnimGraphInstance* animGraphInstance) const;
 
         struct ProfileSection
         {
@@ -1002,10 +1002,10 @@ namespace EMotionFX
         bool                                        m_visEnabled;
         bool                                        m_isCollapsed;
 
-        virtual void Output(AnimGraphInstance* animGraphInstance);
-        virtual void TopDownUpdate(AnimGraphInstance* animGraphInstance, float timePassedInSeconds);
-        virtual void PostUpdate(AnimGraphInstance* animGraphInstance, float timePassedInSeconds);
-        void Update(AnimGraphInstance* animGraphInstance, float timePassedInSeconds) override;
+        EMFX_API virtual void Output(AnimGraphInstance* animGraphInstance);
+        EMFX_API virtual void TopDownUpdate(AnimGraphInstance* animGraphInstance, float timePassedInSeconds);
+        EMFX_API virtual void PostUpdate(AnimGraphInstance* animGraphInstance, float timePassedInSeconds);
+        EMFX_API void Update(AnimGraphInstance* animGraphInstance, float timePassedInSeconds) override;
 
         void RecursiveCountChildNodes(size_t& numNodes) const;
         void RecursiveCountNodeConnections(size_t& numConnections) const;

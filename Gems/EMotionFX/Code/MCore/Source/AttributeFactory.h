@@ -19,7 +19,7 @@ namespace MCore
     /**
      * The attribute factory, which is used to create attribute objects.
      */
-    class MCORE_API AttributeFactory
+    class AttributeFactory
     {
     public:
         AttributeFactory();

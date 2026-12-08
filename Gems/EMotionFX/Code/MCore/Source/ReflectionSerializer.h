@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include <MCore/Source/Config.h>
+#include <EMotionFX/Source/EMotionFXConfig.h>
 
 #include <AzCore/Outcome/Outcome.h>
 #include <AzCore/RTTI/RTTI.h>
@@ -21,7 +21,7 @@
 
 namespace MCore
 {
-    class MCORE_API ReflectionSerializer
+    class ReflectionSerializer
     {
     public:
         template <typename TClass>
@@ -119,31 +119,31 @@ namespace MCore
             return false;
         }
 
-        static void Reflect(AZ::ReflectContext* context);
+        EMFX_API static void Reflect(AZ::ReflectContext* context);
 
     private:
         static AZ::Outcome<AZStd::string> SerializeMember(const AZ::TypeId& classTypeId, const void* classPtr, const char* memberName);
 
-        static AZ::Outcome<AZStd::string> SerializeMembersExcept(const AZ::TypeId& classTypeId, const void* classPtr, const AZStd::vector<AZStd::string>& excludeMembers);
+        EMFX_API static AZ::Outcome<AZStd::string> SerializeMembersExcept(const AZ::TypeId& classTypeId, const void* classPtr, const AZStd::vector<AZStd::string>& excludeMembers);
 
-        static bool DeserializeIntoMember(const AZ::TypeId& classTypeId, void* classPtr, const char* memberName, const AZStd::string& value);
+        EMFX_API static bool DeserializeIntoMember(const AZ::TypeId& classTypeId, void* classPtr, const char* memberName, const AZStd::string& value);
 
-        static AZ::Outcome<AZStd::string> Serialize(const AZ::TypeId& classTypeId, const void* classPtr);
+        EMFX_API static AZ::Outcome<AZStd::string> Serialize(const AZ::TypeId& classTypeId, const void* classPtr);
 
-        static bool Deserialize(const AZ::TypeId& classTypeId, void* classPtr, const AZStd::string& sourceBuffer);
+        EMFX_API static bool Deserialize(const AZ::TypeId& classTypeId, void* classPtr, const AZStd::string& sourceBuffer);
 
-        static AZ::Outcome<AZStd::unordered_map<AZStd::string, AZStd::string>> SerializeIntoMap(const AZ::TypeId& classTypeId, const void* classPtr);
+        EMFX_API static AZ::Outcome<AZStd::unordered_map<AZStd::string, AZStd::string>> SerializeIntoMap(const AZ::TypeId& classTypeId, const void* classPtr);
 
         static AZ::Outcome<AZStd::string> SerializeIntoCommandLine(const AZ::TypeId& classTypeId, const void* classPtr);
 
-        static AZ::Outcome<AZStd::string> SerializeValue(const AZ::TypeId& classTypeId, const void* classPtr);
+        EMFX_API static AZ::Outcome<AZStd::string> SerializeValue(const AZ::TypeId& classTypeId, const void* classPtr);
 
-        static bool Deserialize(const AZ::TypeId& classTypeId, void* classPtr, const MCore::CommandLine& sourceCommandLine);
+        EMFX_API static bool Deserialize(const AZ::TypeId& classTypeId, void* classPtr, const MCore::CommandLine& sourceCommandLine);
 
         static bool DeserializeMembers(const AZ::TypeId& classTypeId, void* classPtr, const AZStd::string& memberValuesMap);
 
-        static void* Clone(const AZ::TypeId& classTypeId, const void* classPtr);
-        static void CloneInplace(void* dest, const void* src, const AZ::Uuid& classId);
+        EMFX_API static void* Clone(const AZ::TypeId& classTypeId, const void* classPtr);
+        EMFX_API static void CloneInplace(void* dest, const void* src, const AZ::Uuid& classId);
 
         static void* GetPointerToMember(AZ::SerializeContext* context, const AZ::TypeId& classTypeId, void* classPtr, const char* memberName);
     };

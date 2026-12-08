@@ -14,12 +14,12 @@
 
 namespace EMotionFX
 {
-    class EMFX_API AnimGraphEntryNode
+    class AnimGraphEntryNode
         : public AnimGraphNode
     {
     public:
         AZ_RTTI(AnimGraphEntryNode, "{3F02348C-07CC-4303-B1C9-D4585CE04529}", AnimGraphNode)
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(EMFX_API)
 
         enum
         {
@@ -31,7 +31,7 @@ namespace EMotionFX
             PORTID_OUTPUT_POSE = 0
         };
 
-        AnimGraphEntryNode();
+        EMFX_API AnimGraphEntryNode();
         ~AnimGraphEntryNode();
 
         bool InitAfterLoading(AnimGraph* animGraph) override;
