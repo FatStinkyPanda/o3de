@@ -70,7 +70,7 @@ namespace EMotionFX
             bool m_isDone = false;
         };
 
-        class StateFilterLocal final
+        class EMFX_API StateFilterLocal final
         {
         public:
             AZ_RTTI(AnimGraphStateTransition::StateFilterLocal, "{591DDCDE-F85D-4F35-957F-F2428ADE8579}")

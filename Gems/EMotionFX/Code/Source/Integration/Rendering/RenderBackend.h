@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <AzCore/Memory/Memory.h>
 #include <AzCore/RTTI/RTTI.h>
 
@@ -20,7 +22,7 @@ namespace EMotionFX
     {
         class RenderActor;
 
-        class RenderBackend
+        class EMFX_API RenderBackend
         {
         public:
             AZ_RTTI(EMotionFX::Integration::RenderBackend, "{999AC1A7-0FBA-4F36-81B8-939FC80F1042}")

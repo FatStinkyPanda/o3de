@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <AzCore/Outcome/Outcome.h>
 #include <AzFramework/Physics/AnimationConfiguration.h>
 #include <AzFramework/Physics/Character.h>
@@ -25,7 +27,7 @@ namespace EMotionFX
     class Node;
     class Skeleton;
 
-    class PhysicsSetup
+    class EMFX_API PhysicsSetup
     {
     public:
         AZ_RTTI(PhysicsSetup, "{4749DFCB-5CBE-434D-9551-34F4C0CCA428}")
@@ -78,5 +80,5 @@ namespace EMotionFX
 
     //! Computes an estimate of the direction of the bone, based on a weighted average of the bone's children,
     //! or pointing away from the parent in the case where there are no children.
-    AZ::Vector3 GetBoneDirection(const Skeleton* skeleton, const Node* node);
+    EMFX_API AZ::Vector3 GetBoneDirection(const Skeleton* skeleton, const Node* node);
 } // namespace EMotionFX

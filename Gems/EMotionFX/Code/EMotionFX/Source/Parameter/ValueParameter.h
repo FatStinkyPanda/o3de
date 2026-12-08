@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include "Parameter.h"
 #include <MCore/Source/Config.h>
 
@@ -21,7 +23,7 @@ namespace EMotionFX
     /**
      * ValueParameter inherits from Parameter and is the base type for all the parameters that contain a value (i.e. nOot groups)
      */
-    class ValueParameter
+    class EMFX_API ValueParameter
         : public Parameter
     {
     public:

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include "RangedValueParameter.h"
 #include <AzCore/Math/Color.h>
 
@@ -16,7 +18,7 @@ namespace EMotionFX
     class ColorParameter;
     AZ_TYPE_INFO_SPECIALIZE(ColorParameter, "{F6F59F14-0A81-4BA0-BEB5-E5DFEE6787A0}");
 
-    class ColorParameter
+    class EMFX_API ColorParameter
         : public RangedValueParameter<AZ::Color, ColorParameter>
     {
         using BaseType = RangedValueParameter<AZ::Color, ColorParameter>;

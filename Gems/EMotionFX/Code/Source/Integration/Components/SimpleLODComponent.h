@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
 #include <AzCore/Component/TickBus.h>
@@ -23,7 +25,7 @@ namespace EMotionFX
 {
     namespace Integration
     {
-        class SimpleLODComponent
+        class EMFX_API SimpleLODComponent
             : public AZ::Component
             , private AZ::TickBus::Handler
             , private ActorComponentNotificationBus::Handler
@@ -37,7 +39,7 @@ namespace EMotionFX
             /**
             * Configuration struct for procedural configuration of SimpleLODComponents.
             */
-            struct Configuration
+            struct EMFX_API Configuration
             {
                 AZ_TYPE_INFO(Configuration, "{262470E5-57D8-4C45-8BB4-88EDFBC54D7E}");
                 Configuration() = default;

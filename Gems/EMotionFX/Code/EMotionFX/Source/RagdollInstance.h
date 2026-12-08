@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <AzFramework/Physics/Ragdoll.h>
 #include <EMotionFX/Source/Pose.h>
 #include <EMotionFX/Source/RagdollVelocityEvaluators.h>
@@ -19,7 +21,7 @@ namespace EMotionFX
     class Node;
     class PoseDataRagdoll;
 
-    class RagdollInstance
+    class EMFX_API RagdollInstance
     {
     public:
         AZ_RTTI(RagdollInstance, "{B11169A1-2090-41A3-BA42-6B2E8E6AD191}")

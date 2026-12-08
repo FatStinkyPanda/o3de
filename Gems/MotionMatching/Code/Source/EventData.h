@@ -17,7 +17,7 @@ namespace AZ
 
 namespace EMotionFX::MotionMatching
 {
-    class EMFX_API DiscardFrameEventData
+    class DiscardFrameEventData
         : public EventData
     {
     public:
@@ -35,7 +35,7 @@ namespace EMotionFX::MotionMatching
         AZStd::string m_tag;
     };
 
-    class EMFX_API TagEventData
+    class TagEventData
         : public EventData
     {
     public:

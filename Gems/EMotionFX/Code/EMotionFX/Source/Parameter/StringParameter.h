@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include "DefaultValueParameter.h"
 
 namespace EMotionFX
@@ -15,7 +17,7 @@ namespace EMotionFX
     class StringParameter;
     AZ_TYPE_INFO_SPECIALIZE(StringParameter, "{2ADFD165-B5F9-4C6F-977C-2879610B2445}");
 
-    class StringParameter
+    class EMFX_API StringParameter
         : public DefaultValueParameter<AZStd::string, StringParameter>
     {
         using BaseType = DefaultValueParameter<AZStd::string, StringParameter>;

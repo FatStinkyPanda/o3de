@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <MCore/Source/Config.h>
+
 #include <AzCore/std/functional.h>
 #include <AzCore/Math/MathStringConversions.h>
 #include <AzCore/std/string/string.h>
@@ -15,10 +17,10 @@
 
 namespace MCore
 {
-    AZStd::string GenerateUniqueString(const char* prefix, const AZStd::function<bool(const AZStd::string& value)>& validationFunction);
-    AZStd::string ConstructStringSeparatedBySemicolons(const AZStd::vector<AZStd::string>& stringVec);
+    MCORE_API AZStd::string GenerateUniqueString(const char* prefix, const AZStd::function<bool(const AZStd::string& value)>& validationFunction);
+    MCORE_API AZStd::string ConstructStringSeparatedBySemicolons(const AZStd::vector<AZStd::string>& stringVec);
 
-    class CharacterConstants
+    class MCORE_API CharacterConstants
     {
     public:
         static const char space = ' ';

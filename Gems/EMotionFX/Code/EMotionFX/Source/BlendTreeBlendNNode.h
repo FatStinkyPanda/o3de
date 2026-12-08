@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include "EMotionFXConfig.h"
 #include "AnimGraphNode.h"
 #include <AzCore/std/containers/vector.h>
@@ -23,7 +25,7 @@ namespace EMotionFX
     // forward declarations
     class ActorInstance;
 
-    class BlendNParamWeight
+    class EMFX_API BlendNParamWeight
     {
     public:
         AZ_RTTI(BlendNParamWeight, "{072E5508-B119-41DD-9915-717E750A984B}")

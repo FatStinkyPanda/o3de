@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <AzCore/std/smart_ptr/unique_ptr.h>
 #include <AzFramework/Asset/SimpleAsset.h>
 
@@ -31,7 +33,7 @@ namespace EMotionFX
          * and materials are created, since it's technically no longer necessary. At this stage it's worth keeping
          * around for testing.
          */
-        class ActorAsset
+        class EMFX_API ActorAsset
             : public EMotionFXAsset
         {
         public:
@@ -62,7 +64,7 @@ namespace EMotionFX
          * The OnInitAsset stage constructs Open 3D Engine render meshes and materials by extracting
          * said data from the EMotionFX actor.
          */
-        class ActorAssetHandler
+        class EMFX_API ActorAssetHandler
             : public EMotionFXAssetHandler<ActorAsset>
         {
         public:

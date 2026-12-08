@@ -19,15 +19,15 @@
 
 namespace CommandSystem
 {
-    void AddTransitionAction(const EMotionFX::AnimGraphStateTransition* transition, const AZ::TypeId& actionType,
+    COMMANDSYSTEM_API void AddTransitionAction(const EMotionFX::AnimGraphStateTransition* transition, const AZ::TypeId& actionType,
         const AZStd::optional<AZStd::string>& contents = AZStd::nullopt, const AZStd::optional<size_t>& insertAt = AZStd::nullopt,
         MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
 
-    void AddTransitionAction(AZ::u32 animGraphId, const char* transitionIdString, const AZ::TypeId& actionType,
+    COMMANDSYSTEM_API void AddTransitionAction(AZ::u32 animGraphId, const char* transitionIdString, const AZ::TypeId& actionType,
         const AZStd::optional<AZStd::string>& contents = AZStd::nullopt, const AZStd::optional<size_t>& insertAt = AZStd::nullopt,
         MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
 
-    class CommandAnimGraphAddTransitionAction
+    class COMMANDSYSTEM_API CommandAnimGraphAddTransitionAction
         : public MCore::Command
         , public EMotionFX::ParameterMixinTransitionId
     {
@@ -56,10 +56,10 @@ namespace CommandSystem
     };
 
 
-    void RemoveTransitionAction(const EMotionFX::AnimGraphStateTransition* transition, const size_t actionIndex,
+    COMMANDSYSTEM_API void RemoveTransitionAction(const EMotionFX::AnimGraphStateTransition* transition, const size_t actionIndex,
         MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
 
-    class CommandAnimGraphRemoveTransitionAction
+    class COMMANDSYSTEM_API CommandAnimGraphRemoveTransitionAction
         : public MCore::Command
         , public EMotionFX::ParameterMixinTransitionId
     {
@@ -89,11 +89,11 @@ namespace CommandSystem
     };
 
 
-    void AddStateAction(const EMotionFX::AnimGraphNode* state, const AZ::TypeId& actionType,
+    COMMANDSYSTEM_API void AddStateAction(const EMotionFX::AnimGraphNode* state, const AZ::TypeId& actionType,
         const AZStd::optional<AZStd::string>& contents = AZStd::nullopt, const AZStd::optional<size_t>& insertAt = AZStd::nullopt,
         MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
 
-    class CommandAnimGraphAddStateAction
+    class COMMANDSYSTEM_API CommandAnimGraphAddStateAction
         : public MCore::Command
         , public EMotionFX::ParameterMixinAnimGraphId
         , public EMotionFX::ParameterMixinAnimGraphNodeId
@@ -123,10 +123,10 @@ namespace CommandSystem
     };
 
 
-    void RemoveStateAction(const EMotionFX::AnimGraphNode* state, const size_t actionIndex,
+    COMMANDSYSTEM_API void RemoveStateAction(const EMotionFX::AnimGraphNode* state, const size_t actionIndex,
         MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
 
-    class CommandAnimGraphRemoveStateAction
+    class COMMANDSYSTEM_API CommandAnimGraphRemoveStateAction
         : public MCore::Command
         , public EMotionFX::ParameterMixinAnimGraphId
         , public EMotionFX::ParameterMixinAnimGraphNodeId

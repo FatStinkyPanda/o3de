@@ -24,7 +24,7 @@
 
 namespace EMotionFX::MotionMatching
 {
-    class EMFX_API ImGuiMonitor
+    class ImGuiMonitor
         : public ImGui::ImGuiUpdateListenerBus::Handler
         , public ImGuiMonitorRequestBus::Handler
     {

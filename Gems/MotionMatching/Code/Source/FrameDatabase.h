@@ -40,7 +40,7 @@ namespace EMotionFX::MotionMatching
     //! This can be handy in order to calculate joint velocities or trajectory samples.
     //! When importing animations, frames that are within the range of a discard frame motion event are ignored and won't be added to the motion database. Discard motion events can be
     //! used to cut out sections of the imported animations that are unwanted like a stretching part between two dance cards. 
-    class EMFX_API FrameDatabase
+    class FrameDatabase
     {
     public:
         AZ_RTTI(FrameDatabase, "{3E5ED4F9-8975-41F2-B665-0086368F0DDA}")
@@ -48,7 +48,7 @@ namespace EMotionFX::MotionMatching
 
         //! The settings used when importing motions into the frame database.
         //! Used in combination with ImportFrames().
-        struct EMFX_API FrameImportSettings
+        struct FrameImportSettings
         {
             size_t m_sampleRate = 30; //< Sample at 30 frames per second on default.
             bool m_autoShrink = true; //< Automatically shrink the internal frame arrays to their minimum size afterwards.

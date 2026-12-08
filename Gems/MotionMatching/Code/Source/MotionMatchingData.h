@@ -32,7 +32,7 @@ namespace EMotionFX
 
 namespace EMotionFX::MotionMatching
 {
-    class EMFX_API MotionMatchingData
+    class MotionMatchingData
     {
     public:
         AZ_RTTI(MotionMatchingData, "{7BC3DFF5-8864-4518-B6F0-0553ADFAB5C1}")
@@ -47,7 +47,7 @@ namespace EMotionFX::MotionMatching
             MinMaxScalerType = 1
         };
 
-        struct EMFX_API InitSettings
+        struct InitSettings
         {
             ActorInstance* m_actorInstance = nullptr;
             AZStd::vector<Motion*> m_motionList;

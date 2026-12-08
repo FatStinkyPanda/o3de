@@ -13,6 +13,13 @@
 // when we use DLL files, setup the COMMANDSYSTEM_API macro
 #if defined(COMMANDSYSTEM_DLL_EXPORT)
     #define COMMANDSYSTEM_API           MCORE_EXPORT
+
+    // MCore/Source/Command.h gives DEFINECOMMAND_API an empty default when it is not defined yet (same guard as the
+    // import branch below).
+    #ifdef DEFINECOMMAND_API
+        #undef DEFINECOMMAND_API
+    #endif
+
     #define DEFINECOMMAND_API           MCORE_EXPORT
 #else
     #if defined(COMMANDSYSTEM_DLL)

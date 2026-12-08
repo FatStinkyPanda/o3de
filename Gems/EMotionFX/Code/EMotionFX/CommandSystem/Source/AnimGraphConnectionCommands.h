@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/CommandSystem/Source/CommandSystemConfig.h>
+
 #include <AzCore/Outcome/Outcome.h>
 #include <AzCore/std/optional.h>
 #include <EMotionFX/Source/AnimGraph.h>
@@ -89,7 +91,7 @@ namespace CommandSystem
 
 
     // adjust transition
-    void AdjustTransition(const EMotionFX::AnimGraphStateTransition* transition,
+    COMMANDSYSTEM_API void AdjustTransition(const EMotionFX::AnimGraphStateTransition* transition,
         const AZStd::optional<bool>& isDisabled = AZStd::nullopt,
         const AZStd::optional<AZStd::string>& sourceNode = AZStd::nullopt, const AZStd::optional<AZStd::string>& targetNode = AZStd::nullopt,
         const AZStd::optional<AZ::s32>& startOffsetX = AZStd::nullopt, const AZStd::optional<AZ::s32>& startOffsetY = AZStd::nullopt,
@@ -97,7 +99,7 @@ namespace CommandSystem
         const AZStd::optional<AZStd::string>& attributesString = AZStd::nullopt, const AZStd::optional<AZStd::string>& serializedMembers = AZStd::nullopt,
         MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
 
-    class CommandAnimGraphAdjustTransition
+    class COMMANDSYSTEM_API CommandAnimGraphAdjustTransition
         : public MCore::Command
         , public EMotionFX::ParameterMixinTransitionId
         , public EMotionFX::ParameterMixinAttributesString

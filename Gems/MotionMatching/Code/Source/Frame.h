@@ -22,7 +22,7 @@ namespace EMotionFX
     {
         //! A motion matching frame.
         //! This holds information required in order to extract a given pose in a given motion.
-        class EMFX_API Frame
+        class Frame
         {
         public:
             AZ_RTTI(Frame, "{985BD732-D80E-4898-AB6C-CAB22D88AACD}")

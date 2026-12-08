@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include "RangedValueParameter.h"
 
 namespace EMotionFX
@@ -15,7 +17,7 @@ namespace EMotionFX
     class FloatParameter;
     AZ_TYPE_INFO_SPECIALIZE(FloatParameter, "{0F0B8531-0B07-4D9B-A8AC-3A32D15E8762}");
 
-    class FloatParameter 
+    class EMFX_API FloatParameter 
         : public RangedValueParameter<float, FloatParameter>
     {
         using BaseType = RangedValueParameter<float, FloatParameter>;

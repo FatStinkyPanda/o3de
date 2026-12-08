@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <AzCore/std/containers/vector.h>
 #include <EMotionFX/Source/Allocators.h>
 #include "AnimGraphObject.h"
@@ -22,7 +24,7 @@ namespace EMotionFX
     class AnimGraphInstance;
     class AnimGraphTriggerAction;
 
-    class TriggerActionSetup
+    class EMFX_API TriggerActionSetup
     {
     public:
         AZ_RTTI(TriggerActionSetup, "{7B4E270C-2C7F-41C4-BFA5-FE6104B789BF}")

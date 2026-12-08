@@ -27,7 +27,7 @@ namespace EMotionFX::MotionMatching
 {
     class FrameDatabase;
 
-    class EMFX_API FeatureAngularVelocity : public Feature
+    class FeatureAngularVelocity : public Feature
     {
     public:
         AZ_RTTI(FeatureAngularVelocity, "{7C346537-E860-4DBE-9A32-492612FD0DFD}", Feature)

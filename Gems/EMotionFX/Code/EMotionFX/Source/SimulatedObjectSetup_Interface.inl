@@ -23,7 +23,7 @@ namespace EMotionFX
         virtual ~SimulatedCommon() = default;
     };
 
-    class SimulatedJoint
+    class EMFX_API SimulatedJoint
         : public SimulatedCommon
     {
     public:
@@ -105,7 +105,7 @@ namespace EMotionFX
         AutoExcludeMode m_autoExcludeMode = AutoExcludeMode::Self; /**< The auto exclusion mode for collider self-collision prevention. */
     };
 
-    class SimulatedObject
+    class EMFX_API SimulatedObject
         : public SimulatedCommon
     {
     public:
@@ -171,7 +171,7 @@ namespace EMotionFX
         float m_dampingFactor = 1.0f;
     };
 
-    class SimulatedObjectSetup
+    class EMFX_API SimulatedObjectSetup
     {
     public:
         AZ_CLASS_ALLOCATOR_DECL

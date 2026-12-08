@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include "RangedValueParameter.h"
 
 namespace EMotionFX
@@ -15,7 +17,7 @@ namespace EMotionFX
     class IntParameter;
     AZ_TYPE_INFO_SPECIALIZE(IntParameter , "{8F1C1579-E6B7-4CD0-8ABB-0250A131CF6C}");
 
-    class IntParameter 
+    class EMFX_API IntParameter 
         : public RangedValueParameter<int, IntParameter>
     {
         using BaseType = RangedValueParameter<int, IntParameter>;

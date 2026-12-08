@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/CommandSystem/Source/CommandSystemConfig.h>
+
 #include <AzCore/RTTI/TypeInfo.h>
 #include <AzCore/std/optional.h>
 #include <EMotionFX/Source/AnimGraphStateTransition.h>
@@ -18,7 +20,7 @@
 
 namespace CommandSystem
 {
-    class CommandAddTransitionCondition
+    class COMMANDSYSTEM_API CommandAddTransitionCondition
         : public MCore::Command
         , public EMotionFX::ParameterMixinTransitionId
         , public EMotionFX::ParameterMixinSerializedContents
@@ -61,7 +63,7 @@ namespace CommandSystem
         AZStd::optional<AZStd::string> m_oldContents;
     };
 
-    class CommandRemoveTransitionCondition
+    class COMMANDSYSTEM_API CommandRemoveTransitionCondition
         : public MCore::Command
         , public EMotionFX::ParameterMixinConditionIndex
     {
@@ -92,7 +94,7 @@ namespace CommandSystem
          AZStd::optional<bool> m_oldDirtyFlag;
     };
     
-    class CommandAdjustTransitionCondition
+    class COMMANDSYSTEM_API CommandAdjustTransitionCondition
         : public MCore::Command
         , public EMotionFX::ParameterMixinConditionIndex
         , public EMotionFX::ParameterMixinAttributesString

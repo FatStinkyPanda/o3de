@@ -16,7 +16,7 @@ namespace EMotionFX
     class AnimGraphStateTransition;
     class AnimGraphTransitionCondition;
 
-    class ParameterMixinActorId
+    class EMFX_API ParameterMixinActorId
     {
     public:
         AZ_RTTI(ParameterMixinActorId, "{EE5FAA4B-FC04-4323-820F-FFE46EFC8038}")
@@ -62,7 +62,7 @@ namespace EMotionFX
         AZStd::string m_jointName;
     };
 
-    class ParameterMixinAnimGraphId
+    class EMFX_API ParameterMixinAnimGraphId
     {
     public:
         AZ_RTTI(ParameterMixinAnimGraphId, "{3F48199E-6566-471F-A7EA-ADF67CAC4DCD}")
@@ -87,7 +87,7 @@ namespace EMotionFX
         AZ::u32 m_animGraphId = MCORE_INVALIDINDEX32;
     };
 
-    class ParameterMixinTransitionId
+    class EMFX_API ParameterMixinTransitionId
         : public ParameterMixinAnimGraphId
     {
     public:
@@ -137,7 +137,7 @@ namespace EMotionFX
         AZStd::optional<size_t> m_conditionIndex;
     };
 
-    class ParameterMixinAnimGraphNodeId
+    class EMFX_API ParameterMixinAnimGraphNodeId
     {
     public:
         AZ_RTTI(ParameterMixinAnimGraphNodeId, "{D5329E34-B20C-43D2-A169-A0E446CC244E}")

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/CommandSystem/Source/CommandSystemConfig.h>
+
 #include "CommandSystemConfig.h"
 #include <MCore/Source/Command.h>
 #include <MCore/Source/CommandGroup.h>
@@ -18,7 +20,7 @@
 namespace CommandSystem
 {
     // adjust a node group
-    class CommandAnimGraphAdjustNodeGroup
+    class COMMANDSYSTEM_API CommandAnimGraphAdjustNodeGroup
         : public MCore::Command
         , public EMotionFX::ParameterMixinAnimGraphId
     {

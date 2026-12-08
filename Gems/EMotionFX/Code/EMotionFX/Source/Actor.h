@@ -800,6 +800,15 @@ namespace EMotionFX
         // a lod level
         struct EMFX_API LODLevel
         {
+            // NodeLODInfo is move-only, so a LODLevel cannot be copied. Stated explicitly so that exporting the
+            // class (EMFX_API in shared builds) does not try to generate the copy operations.
+            LODLevel() = default;
+            LODLevel(const LODLevel&) = delete;
+            LODLevel& operator=(const LODLevel&) = delete;
+            LODLevel(LODLevel&&) = default;
+            LODLevel& operator=(LODLevel&&) = default;
+            ~LODLevel() = default;
+
             AZStd::vector<NodeLODInfo> m_nodeInfos;
         };
 

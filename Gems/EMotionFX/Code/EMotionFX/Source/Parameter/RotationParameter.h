@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include "RangedValueParameter.h"
 #include <AzCore/Math/Quaternion.h>
 
@@ -16,7 +18,7 @@ namespace EMotionFX
     class RotationParameter;
     AZ_TYPE_INFO_SPECIALIZE(RotationParameter, "{D84302D2-2977-43DD-B953-F038222E65BF}");
 
-    class RotationParameter
+    class EMFX_API RotationParameter
         : public RangedValueParameter<AZ::Quaternion, RotationParameter>
     {
         using BaseType = RangedValueParameter<AZ::Quaternion, RotationParameter>;

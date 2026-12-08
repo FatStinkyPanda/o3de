@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
 #include <AzCore/Component/TickBus.h>
@@ -26,7 +28,7 @@ namespace EMotionFX
 {
     namespace Integration
     {
-        class AnimGraphComponent
+        class EMFX_API AnimGraphComponent
             : public AZ::Component
             , private AZ::Data::AssetBus::MultiHandler
             , private ActorComponentNotificationBus::Handler
@@ -44,7 +46,7 @@ namespace EMotionFX
              * Structure containing data-driven properties extracted from the anim graph,
              * to allow override control per-entity via the component inspector UI.
              */
-            struct ParameterDefaults
+            struct EMFX_API ParameterDefaults
             {
                 AZ_TYPE_INFO(ParameterDefaults, "{E6826EB9-C79B-43F3-A03F-3298DD3C724E}")
 

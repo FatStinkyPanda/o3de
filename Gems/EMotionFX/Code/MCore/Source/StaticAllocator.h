@@ -8,11 +8,13 @@
 
 #pragma once
 
+#include <MCore/Source/Config.h>
+
 #include <AzCore/std/allocator.h>
 
 namespace MCore
 {
-    class StaticAllocator
+    class MCORE_API StaticAllocator
         : public AZStd::allocator
     {
     public:

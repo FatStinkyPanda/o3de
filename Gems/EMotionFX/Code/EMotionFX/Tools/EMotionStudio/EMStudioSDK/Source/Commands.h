@@ -36,6 +36,10 @@ namespace EMStudio
         bool m_fileExistsBeforehand = false;
     };
 
+// Commands defined by EMStudio itself carry EMStudio's linkage, not CommandSystem's.
+#pragma push_macro("DEFINECOMMAND_API")
+#undef DEFINECOMMAND_API
+#define DEFINECOMMAND_API EMSTUDIO_API
     MCORE_DEFINECOMMAND_START(CommandSaveActorAssetInfo, "Save actor assetinfo", false)
     MCORE_DEFINECOMMAND_END
 
@@ -68,4 +72,5 @@ namespace EMStudio
 
     MCORE_DEFINECOMMAND_START(CommandSaveWorkspace, "Save Workspace", false)
     MCORE_DEFINECOMMAND_END
+#pragma pop_macro("DEFINECOMMAND_API")
 } // namespace EMStudio

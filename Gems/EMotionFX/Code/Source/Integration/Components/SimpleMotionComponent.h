@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
 #include <AzCore/Component/TickBus.h>
@@ -24,7 +26,7 @@ namespace EMotionFX
 {
     namespace Integration
     {
-        class SimpleMotionComponent
+        class EMFX_API SimpleMotionComponent
             : public AZ::Component
             , private AZ::Data::AssetBus::MultiHandler
             , private ActorComponentNotificationBus::Handler
@@ -39,7 +41,7 @@ namespace EMotionFX
             /**
             * Configuration struct for procedural configuration of SimpleMotionComponents.
             */
-            struct Configuration
+            struct EMFX_API Configuration
             {
                 AZ_TYPE_INFO(Configuration, "{DA661C5F-E79E-41C3-B055-5F5A4E353F84}")
                 Configuration();

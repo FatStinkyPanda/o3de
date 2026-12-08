@@ -14,7 +14,7 @@ namespace EMotionFX
     class SimulatedObject;
     class SimulatedJoint;
 
-    class CommandSimulatedObjectHelpers
+    class EMFX_API CommandSimulatedObjectHelpers
     {
     public:
         static bool AddSimulatedObject(AZ::u32 actorId, AZStd::optional<AZStd::string> name = AZStd::nullopt, MCore::CommandGroup* commandGroup = nullptr, bool executeInsideCommand = false);
@@ -31,7 +31,7 @@ namespace EMotionFX
         static bool ReplaceTag(const AZStd::string& oldTag, const AZStd::string& newTag, AZStd::vector<AZStd::string>& outTags);
     };
 
-    class CommandAddSimulatedObject
+    class EMFX_API CommandAddSimulatedObject
         : public MCore::Command
         , public ParameterMixinActorId
     {
@@ -69,7 +69,7 @@ namespace EMotionFX
         bool                m_oldDirtyFlag = false;
     };
 
-    class CommandRemoveSimulatedObject
+    class EMFX_API CommandRemoveSimulatedObject
         : public MCore::Command
         , public ParameterMixinActorId
     {
@@ -103,7 +103,7 @@ namespace EMotionFX
         bool               m_oldDirtyFlag = false;
     };
 
-    class CommandAdjustSimulatedObject
+    class EMFX_API CommandAdjustSimulatedObject
         : public MCore::Command
         , public ParameterMixinActorId
     {
@@ -165,7 +165,7 @@ namespace EMotionFX
         AZStd::optional<AZStd::vector<AZStd::string>> m_oldColliderTags;
     };
 
-    class CommandAddSimulatedJoints
+    class EMFX_API CommandAddSimulatedJoints
         : public MCore::Command
         , public ParameterMixinActorId
     {
@@ -207,7 +207,7 @@ namespace EMotionFX
         bool                                    m_oldDirtyFlag = false;
     };
 
-    class CommandRemoveSimulatedJoints
+    class EMFX_API CommandRemoveSimulatedJoints
         : public MCore::Command
         , public ParameterMixinActorId
     {
@@ -246,7 +246,7 @@ namespace EMotionFX
         bool                                    m_oldDirtyFlag = false;
     };
 
-    class CommandAdjustSimulatedJoint
+    class EMFX_API CommandAdjustSimulatedJoint
         : public MCore::Command
         , public ParameterMixinActorId
     {

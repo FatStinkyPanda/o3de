@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <AzCore/std/optional.h>
 #include <AzCore/Memory/Memory.h>
 #include <AzCore/std/string/string.h>
@@ -29,7 +31,7 @@ namespace EMotionFX
 {
     class Actor;
 
-    class CommandColliderHelpers
+    class EMFX_API CommandColliderHelpers
     {
     public:
         static Physics::CharacterColliderNodeConfiguration* GetNodeConfig(const Actor* actor, const AZStd::string& jointName, const Physics::CharacterColliderConfiguration& colliderConfig, AZStd::string& outResult);
@@ -60,7 +62,7 @@ namespace EMotionFX
             MCore::CommandGroup* commandGroup = nullptr);
     };
 
-    class CommandAddCollider
+    class EMFX_API CommandAddCollider
         : public MCore::Command
         , public ParameterMixinActorId
         , public ParameterMixinJointName
@@ -100,7 +102,7 @@ namespace EMotionFX
         AZStd::optional<size_t> m_oldColliderIndex;
     };
 
-    class CommandAdjustCollider
+    class EMFX_API CommandAdjustCollider
         : public MCore::Command
         , public ParameterMixinActorId
         , public ParameterMixinJointName
@@ -189,7 +191,7 @@ namespace EMotionFX
         bool m_oldIsDirty;
     };
 
-    class CommandRemoveCollider
+    class EMFX_API CommandRemoveCollider
         : public MCore::Command
         , public ParameterMixinActorId
         , public ParameterMixinJointName

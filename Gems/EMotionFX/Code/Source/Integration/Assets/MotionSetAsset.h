@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 
 #include <Integration/System/SystemCommon.h>
@@ -34,7 +36,7 @@ namespace EMotionFX
         /**
          * Represents a shared motion set asset in-memory, and is registered with the AZ::Data::AssetDatabase.
          */
-        class MotionSetAsset
+        class EMFX_API MotionSetAsset
             : public EMotionFXAsset
             , public AZ::Data::AssetBus::MultiHandler
         {
@@ -60,7 +62,7 @@ namespace EMotionFX
         /**
          * Handler responsible for creating, loading, and initializing shared motion set assets.
          */
-        class MotionSetAssetHandler : public EMotionFXAssetHandler<MotionSetAsset>
+        class EMFX_API MotionSetAssetHandler : public EMotionFXAssetHandler<MotionSetAsset>
         {
         public:
             AZ_CLASS_ALLOCATOR_DECL
@@ -72,7 +74,7 @@ namespace EMotionFX
             const char* GetBrowserIcon() const override;
         };
 
-        class MotionSetAssetBuilderHandler : public MotionSetAssetHandler
+        class EMFX_API MotionSetAssetBuilderHandler : public MotionSetAssetHandler
         {
         public:
             void InitAsset(const AZ::Data::Asset<AZ::Data::AssetData>& asset, bool loadStageSucceeded, bool isReload) override;

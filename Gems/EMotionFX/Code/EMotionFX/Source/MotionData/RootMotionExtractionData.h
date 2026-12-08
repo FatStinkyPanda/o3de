@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <AzCore/Memory/SystemAllocator.h>
 
 namespace EMotionFX
@@ -15,7 +17,7 @@ namespace EMotionFX
     class Actor;
 
     // Root motion extraction data is a collection of export settings used to extract hip/pelvis animation to root bone.
-    class RootMotionExtractionData
+    class EMFX_API RootMotionExtractionData
     {
     public:
         enum class SmoothingMethod : AZ::u8

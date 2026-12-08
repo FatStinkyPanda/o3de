@@ -8,7 +8,7 @@
 
 namespace EMotionFX
 {
-    class EMFX_API BlendTreeParameterNode
+    class BlendTreeParameterNode
         : public AnimGraphNode
         , public ObjectAffectedByParameterChanges
     {

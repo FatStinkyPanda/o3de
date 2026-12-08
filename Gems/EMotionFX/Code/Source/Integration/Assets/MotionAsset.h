@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <Integration/Assets/AssetCommon.h>
 
 
@@ -19,19 +21,21 @@ namespace EMotionFX
 
     namespace Integration
     {
-        class MotionAsset : public EMotionFXAsset
+        class EMFX_API MotionAsset : public EMotionFXAsset
         {
         public:
             AZ_RTTI(MotionAsset, "{00494B8E-7578-4BA2-8B28-272E90680787}", EMotionFXAsset)
             AZ_CLASS_ALLOCATOR_DECL
 
             MotionAsset(AZ::Data::AssetId id = AZ::Data::AssetId());
+            // Defined in MotionAsset.cpp, where EMotionFX::Motion is a complete type (m_emfxMotion releases it).
+            ~MotionAsset();
 
             void SetData(EMotionFX::Motion* motion);  // Only Used for testing
             EMotionFXPtr<EMotionFX::Motion> m_emfxMotion;
         };
 
-        class MotionAssetHandler : public EMotionFXAssetHandler<MotionAsset>
+        class EMFX_API MotionAssetHandler : public EMotionFXAssetHandler<MotionAsset>
         {
         public:
             AZ_CLASS_ALLOCATOR_DECL

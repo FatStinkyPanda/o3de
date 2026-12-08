@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <EMotionFX/Source/EventData.h>
 
 #include <AzCore/RTTI/RTTI.h>
@@ -55,7 +57,7 @@ namespace EMotionFX
      * The default implementation for HashForSyncing returns the hash of the
      * typeid of the type, and ignores the isMirror parameter.
      */
-    class EventDataSyncable : public EventData
+    class EMFX_API EventDataSyncable : public EventData
     {
     public:
         AZ_RTTI(EventDataSyncable, "{18A0050C-D05A-424C-B645-8E3B31120CBA}", EventData);

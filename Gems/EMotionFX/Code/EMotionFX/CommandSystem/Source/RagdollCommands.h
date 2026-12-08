@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <AzCore/std/optional.h>
 #include <AzCore/Memory/Memory.h>
 #include <AzCore/std/string/string.h>
@@ -31,7 +33,7 @@ namespace EMotionFX
     class CommandAddRagdollJoint;
     class CommandRemoveRagdollJoint;
 
-    class CommandRagdollHelpers
+    class EMFX_API CommandRagdollHelpers
     {
     public:
         static const Physics::RagdollNodeConfiguration* GetNodeConfig(const Actor* actor, const AZStd::string& jointName,
@@ -61,7 +63,7 @@ namespace EMotionFX
         friend class CommandRemoveRagdollJoint;
     };
 
-    class CommandAddRagdollJoint
+    class EMFX_API CommandAddRagdollJoint
         : public MCore::Command
         , public ParameterMixinActorId
         , public ParameterMixinJointName
@@ -99,7 +101,7 @@ namespace EMotionFX
         bool m_oldIsDirty;
     };
 
-    class CommandRemoveRagdollJoint
+    class EMFX_API CommandRemoveRagdollJoint
         : public MCore::Command
         , public ParameterMixinActorId
         , public ParameterMixinJointName
@@ -130,7 +132,7 @@ namespace EMotionFX
         bool m_oldIsDirty;
     };
 
-    class CommandAdjustRagdollJoint
+    class EMFX_API CommandAdjustRagdollJoint
         : public MCore::Command
         , public ParameterMixinActorId
         , public ParameterMixinJointName

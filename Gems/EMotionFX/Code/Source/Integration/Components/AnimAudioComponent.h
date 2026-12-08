@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <AzCore/Component/Entity.h>
 #include <AzCore/Component/TickBus.h>
 #include <AzCore/Component/TransformBus.h>
@@ -42,7 +44,7 @@ namespace EMotionFX
             AZStd::string m_jointName;
         };
 
-        class AnimAudioComponent
+        class EMFX_API AnimAudioComponent
             : public AZ::Component
             , protected AZ::TickBus::Handler
             , protected AZ::TransformNotificationBus::Handler

@@ -187,6 +187,15 @@ namespace EMotionFX
 
         struct EMFX_API AnimGraphAnimFrame
         {
+            // m_parameterValues holds unique_ptr, so a frame cannot be copied. Stated explicitly so that exporting the
+            // class (EMFX_API in shared builds) does not try to generate the copy operations.
+            AnimGraphAnimFrame() = default;
+            AnimGraphAnimFrame(const AnimGraphAnimFrame&) = delete;
+            AnimGraphAnimFrame& operator=(const AnimGraphAnimFrame&) = delete;
+            AnimGraphAnimFrame(AnimGraphAnimFrame&&) = default;
+            AnimGraphAnimFrame& operator=(AnimGraphAnimFrame&&) = default;
+            ~AnimGraphAnimFrame() = default;
+
             float                                       m_timeValue = 0.0f;
             size_t                                      m_byteOffset = 0;
             size_t                                      m_numBytes = 0;

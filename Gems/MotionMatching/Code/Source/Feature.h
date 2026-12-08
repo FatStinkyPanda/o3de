@@ -47,7 +47,7 @@ namespace EMotionFX::MotionMatching
     //! @Note: Features are extracted and stored relative to a given joint, in most cases the motion extraction or root joint, and thus are in model-space.
     //! This makes the search algorithm invariant to the character location and orientation and the extracted features, like e.g. a joint position or velocity,
     //! translate and rotate along with the character.
-    class EMFX_API Feature
+    class Feature
     {
     public:
         AZ_RTTI(Feature, "{DE9CBC48-9176-4DF1-8306-4B1E621F0E76}")
@@ -58,7 +58,7 @@ namespace EMotionFX::MotionMatching
 
         ////////////////////////////////////////////////////////////////////////
         // Initialization
-        struct EMFX_API InitSettings
+        struct InitSettings
         {
             ActorInstance* m_actorInstance = nullptr;
             FeatureMatrix::Index m_featureColumnStartOffset = 0;
@@ -67,7 +67,7 @@ namespace EMotionFX::MotionMatching
 
         ////////////////////////////////////////////////////////////////////////
         // Feature extraction
-        struct EMFX_API ExtractFeatureContext
+        struct ExtractFeatureContext
         {
             ExtractFeatureContext(FeatureMatrix& featureMatrix, AnimGraphPosePool& posePool);
 
@@ -84,7 +84,7 @@ namespace EMotionFX::MotionMatching
 
         ////////////////////////////////////////////////////////////////////////
         // Fill query vector
-        struct EMFX_API QueryVectorContext
+        struct QueryVectorContext
         {
             QueryVectorContext(const Pose& currentPose, const TrajectoryQuery& trajectoryQuery);
 
@@ -97,7 +97,7 @@ namespace EMotionFX::MotionMatching
 
         ////////////////////////////////////////////////////////////////////////
         // Feature cost
-        struct EMFX_API FrameCostContext
+        struct FrameCostContext
         {
             FrameCostContext(const QueryVector& queryVector, const FeatureMatrix& featureMatrix);
 

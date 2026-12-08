@@ -23,7 +23,7 @@ namespace EMotionFX::MotionMatching
     class QueryVector;
 
     //! Base class providing some helpers for saving data to CSV files
-    class EMFX_API CsvWriterBase
+    class CsvWriterBase
     {
     public:
         virtual ~CsvWriterBase();
@@ -50,7 +50,7 @@ namespace EMotionFX::MotionMatching
     //! is converted to a rotation matrix and the XY-axes of it are stored as 6x components/columns.
     //! To reconstruct the rotation quaternion, we first need the cross-product of the X and Y axes to
     //! get the Z axis, create a rotation matrix from that and then convert it back to a quaternion.
-    class EMFX_API PoseWriterCsv
+    class PoseWriterCsv
         : public CsvWriterBase
     {
     public:
@@ -78,7 +78,7 @@ namespace EMotionFX::MotionMatching
     //! The first row contains the names of the features in the very vector
     //! based on the currently used feature schema
     //! Each following row represents a query vector
-    class EMFX_API QueryVectorWriterCsv
+    class QueryVectorWriterCsv
         : public CsvWriterBase
     {
     public:
@@ -91,7 +91,7 @@ namespace EMotionFX::MotionMatching
     //! Store a list of best matching frames in a table
     //! The first row contains the column name
     //! Each following row represents a best matching frame
-    class EMFX_API BestMatchingFrameWriterCsv
+    class BestMatchingFrameWriterCsv
         : public CsvWriterBase
     {
     public:
@@ -103,7 +103,7 @@ namespace EMotionFX::MotionMatching
 
     //! The counter-part to PoseWriterCsv which loads a CSV file containing poses and can apply
     //! them onto an actor instance.
-    class EMFX_API PoseReaderCsv
+    class PoseReaderCsv
     {
     public:
         ~PoseReaderCsv();

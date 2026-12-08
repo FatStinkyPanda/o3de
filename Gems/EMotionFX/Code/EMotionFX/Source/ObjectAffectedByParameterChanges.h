@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <AzCore/RTTI/RTTI.h>
 #include <AzCore/Outcome/Outcome.h>
 #include <AzCore/std/containers/vector.h>
@@ -22,7 +24,7 @@ namespace EMotionFX
     // Interface class to be used for anim graph objects that get affected by changes in parameters. This interface
     // can deal with both: changes of parameters in a mask and addition/removal/reordering of parameters in the AnimGraph.
     //
-    class ObjectAffectedByParameterChanges
+    class EMFX_API ObjectAffectedByParameterChanges
     {
     public:
         AZ_RTTI(ObjectAffectedByParameterChanges, "{5B0BC730-F5FF-490F-93E6-706080058D08}")

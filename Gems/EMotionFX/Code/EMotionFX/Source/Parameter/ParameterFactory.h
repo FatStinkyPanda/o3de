@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <AzCore/RTTI/TypeInfo.h>
 #include <AzCore/std/containers/vector.h>
 
@@ -21,7 +23,7 @@ namespace EMotionFX
 {
     class Parameter;
 
-    class ParameterFactory
+    class EMFX_API ParameterFactory
     {
     public:
         static void ReflectParameterTypes(AZ::ReflectContext* context);

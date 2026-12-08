@@ -8,11 +8,13 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include "BoolParameter.h"
 
 namespace EMotionFX
 {
-    class TagParameter 
+    class EMFX_API TagParameter 
         : public BoolParameter
     {
     public:

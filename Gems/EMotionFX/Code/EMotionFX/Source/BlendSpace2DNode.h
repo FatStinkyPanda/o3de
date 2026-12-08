@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <EMotionFX/Source/BlendSpaceNode.h>
 #include <EMotionFX/Source/BlendSpaceParamEvaluator.h>
 #include <AzCore/std/containers/vector.h>
@@ -41,7 +43,7 @@ namespace EMotionFX
             PORTID_OUTPUT_POSE = 0
         };
 
-        struct Triangle
+        struct EMFX_API Triangle
         {
             Triangle(uint16_t indexA, uint16_t indexB, uint16_t indexC);
             bool operator==(const Triangle& other) const;

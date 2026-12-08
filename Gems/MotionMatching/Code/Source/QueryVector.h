@@ -22,7 +22,7 @@ namespace EMotionFX
         //! The input query vector for the motion matching search.
         //! It contains the feature values based on the feature schema for the current character pose.
         //! The number of values should be equal to the number of columns in the feature matrix.
-        class EMFX_API QueryVector
+        class QueryVector
         {
         public:
             AZ_RTTI(QueryVector, "{1C30F00B-7ACA-460D-96F4-A8C98436623B}")

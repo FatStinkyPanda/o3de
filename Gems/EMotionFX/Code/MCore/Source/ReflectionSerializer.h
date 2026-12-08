@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <MCore/Source/Config.h>
+
 #include <AzCore/Outcome/Outcome.h>
 #include <AzCore/RTTI/RTTI.h>
 #include <AzCore/std/containers/vector.h>
@@ -19,7 +21,7 @@
 
 namespace MCore
 {
-    class ReflectionSerializer
+    class MCORE_API ReflectionSerializer
     {
     public:
         template <typename TClass>

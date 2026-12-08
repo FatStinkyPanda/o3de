@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/CommandSystem/Source/CommandSystemConfig.h>
+
 #include "CommandSystemConfig.h"
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/std/containers/span.h>
@@ -27,7 +29,7 @@ namespace EMotionFX
 
 namespace CommandSystem
 {
-    class MotionIdCommandMixin
+    class COMMANDSYSTEM_API MotionIdCommandMixin
     {
     public:
         AZ_RTTI(CommandSystem::MotionIdCommandMixin, "{968E9513-3159-4469-B5FA-97D0920456E3}")

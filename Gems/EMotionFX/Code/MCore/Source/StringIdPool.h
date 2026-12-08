@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <MCore/Source/Config.h>
+
 #include "StandardHeaders.h"
 #include <AzCore/RTTI/TypeInfoSimple.h>
 #include <AzCore/std/containers/unordered_map.h>
@@ -80,7 +82,7 @@ namespace MCore
      * type will serialize to a string, and deserialize to a AZ::u32, while
      * allowing the StringIdPool to deduplicate the strings.
      */
-    struct StringIdPoolIndex
+    struct MCORE_API StringIdPoolIndex
     {
         AZ::u32 m_index{};
 

@@ -19,7 +19,7 @@ namespace EMotionFX::MotionMatching
 {
     //! The set of features involved in the motion matching search.
     //! The schema represents the order of the features as well as their settings while the feature matrix stores the actual feature data.
-    class EMFX_API FeatureSchema
+    class FeatureSchema
     {
     public:
         AZ_RTTI(FeatureSchema, "{E34F6BFE-73DB-4DED-AAB9-09FBC5113236}")

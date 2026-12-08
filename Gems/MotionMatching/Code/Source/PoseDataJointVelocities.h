@@ -17,7 +17,7 @@
 namespace EMotionFX::MotionMatching
 {
     //! Extends a given pose with joint-relative linear and angular velocities.
-    class EMFX_API PoseDataJointVelocities
+    class PoseDataJointVelocities
         : public PoseData
     {
     public:

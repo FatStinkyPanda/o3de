@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <Integration/Assets/AssetCommon.h>
 
 namespace EMotionFX
@@ -22,7 +24,7 @@ namespace EMotionFX
     {
         class ActorAsset;
 
-        class AnimGraphAsset 
+        class EMFX_API AnimGraphAsset 
             : public EMotionFXAsset
         {
         public:
@@ -33,6 +35,8 @@ namespace EMotionFX
             AZ_RTTI(AnimGraphAsset, "{28003359-4A29-41AE-8198-0AEFE9FF5263}", EMotionFXAsset);
 
             AnimGraphAsset(AZ::Data::AssetId id = AZ::Data::AssetId());
+            // Defined in AnimGraphAsset.cpp, where EMotionFX::AnimGraph is a complete type (m_emfxAnimGraph deletes it).
+            ~AnimGraphAsset();
 
             typedef EMotionFXPtr<EMotionFX::AnimGraphInstance> AnimGraphInstancePtr;
             AnimGraphInstancePtr CreateInstance(
@@ -50,7 +54,7 @@ namespace EMotionFX
             AZStd::unique_ptr<EMotionFX::AnimGraph> m_emfxAnimGraph;
         };
 
-        class AnimGraphAssetHandler : public EMotionFXAssetHandler<AnimGraphAsset>
+        class EMFX_API AnimGraphAssetHandler : public EMotionFXAssetHandler<AnimGraphAsset>
         {
         public:
             AZ_CLASS_ALLOCATOR_DECL
@@ -64,7 +68,7 @@ namespace EMotionFX
             const char* GetBrowserIcon() const override;
         };
 
-        class AnimGraphAssetBuilderHandler : public AnimGraphAssetHandler
+        class EMFX_API AnimGraphAssetBuilderHandler : public AnimGraphAssetHandler
         {
         public:
             void InitAsset(const AZ::Data::Asset<AZ::Data::AssetData>& asset, bool loadStageSucceeded, bool isReload) override;

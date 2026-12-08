@@ -37,7 +37,7 @@ namespace EMotionFX::MotionMatching
     //! The instance is where everything comes together. It stores the trajectory history, the trajectory query along with the query vector, knows about the
     //! last lowest cost frame frame index and stores the time of the animation that the instance is currently playing. It is responsible for motion extraction,
     //! blending towards a new frame in the motion capture database in case the algorithm found a better matching frame and executes the actual search.
-    class EMFX_API MotionMatchingInstance
+    class MotionMatchingInstance
         : public DebugDrawRequestBus::Handler
     {
     public:
@@ -47,7 +47,7 @@ namespace EMotionFX::MotionMatching
         MotionMatchingInstance() = default;
         virtual ~MotionMatchingInstance();
 
-        struct EMFX_API InitSettings
+        struct InitSettings
         {
             ActorInstance* m_actorInstance = nullptr;
             MotionMatchingData* m_data = nullptr;

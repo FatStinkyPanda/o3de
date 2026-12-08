@@ -18,7 +18,7 @@
 
 namespace EMotionFX::MotionMatching
 {
-    struct EMFX_API Sample
+    struct Sample
     {
         AZ_TYPE_INFO(Sample, "{6B67C064-08AF-431A-B236-82D3565D46A2}");
         AZ::Vector3 m_position = AZ::Vector3::CreateZero();
@@ -28,7 +28,7 @@ namespace EMotionFX::MotionMatching
     //! Used to store the trajectory history for the root motion (motion extraction node).
     //! The trajectory history is independent of the trajectory feature and captures a sample with every engine tick.
     //! The recorded history needs to record and track at least the time the trajectory feature/query requires.
-    class EMFX_API TrajectoryHistory
+    class TrajectoryHistory
     {
     public:
         void Init(const Pose& pose, size_t jointIndex, const AZ::Vector3& facingAxisDir, float numSecondsToTrack);

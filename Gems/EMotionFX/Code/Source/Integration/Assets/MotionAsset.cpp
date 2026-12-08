@@ -22,6 +22,8 @@ namespace EMotionFX
             : EMotionFXAsset(id)
         {}
 
+        MotionAsset::~MotionAsset() = default;
+
         //////////////////////////////////////////////////////////////////////////
         void MotionAsset::SetData(EMotionFX::Motion* motion)
         {

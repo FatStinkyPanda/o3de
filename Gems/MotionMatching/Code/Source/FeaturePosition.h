@@ -26,7 +26,7 @@ namespace EMotionFX::MotionMatching
 {
     class FrameDatabase;
 
-    class EMFX_API FeaturePosition
+    class FeaturePosition
         : public Feature
     {
     public:

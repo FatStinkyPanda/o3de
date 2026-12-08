@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <AzCore/std/optional.h>
 #include <AzCore/Memory/Memory.h>
 #include <AzCore/std/string/string.h>
@@ -44,7 +46,7 @@ namespace EMotionFX
     };
 
     //! Provides support for undoing and redoing modifications to joint limit configurations, and recording them in the Action History.
-    class CommandAdjustJointLimit
+    class EMFX_API CommandAdjustJointLimit
         : public MCore::Command
         , public ParameterMixinActorIdJointName
         , public ParameterMixinSerializedContents

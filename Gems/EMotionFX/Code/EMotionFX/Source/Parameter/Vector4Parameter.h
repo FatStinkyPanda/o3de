@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include "RangedValueParameter.h"
 #include <AzCore/Math/Vector4.h>
 
@@ -16,7 +18,7 @@ namespace EMotionFX
     class Vector4Parameter;
     AZ_TYPE_INFO_SPECIALIZE(Vector4Parameter, "{63D0D19F-DC97-4F56-9FE8-A5A4225E0850}");
 
-    class Vector4Parameter
+    class EMFX_API Vector4Parameter
         : public RangedValueParameter<AZ::Vector4, Vector4Parameter>
     {
         using BaseType = RangedValueParameter<AZ::Vector4, Vector4Parameter>;

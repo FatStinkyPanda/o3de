@@ -8,11 +8,13 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include "IntParameter.h"
 
 namespace EMotionFX
 {
-    class IntSliderParameter 
+    class EMFX_API IntSliderParameter 
         : public IntParameter
     {
     public:

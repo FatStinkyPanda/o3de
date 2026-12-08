@@ -27,6 +27,8 @@ namespace EMotionFX
             : EMotionFXAsset(id)
         {}
 
+        AnimGraphAsset::~AnimGraphAsset() = default;
+
         AnimGraphAsset::AnimGraphInstancePtr AnimGraphAsset::CreateInstance(
             EMotionFX::ActorInstance* actorInstance,
             EMotionFX::MotionSet* motionSet)

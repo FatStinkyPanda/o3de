@@ -106,8 +106,26 @@ namespace AnimGraphParameterCommandsTests
 #include <Tests/Mocks/CommandSystemCommandManager.h>
 #include <Tests/Mocks/BlendTreeParameterNode.h>
 
+// These sources are compiled into this test's own namespace against mocks: keep the copies test-local
+// (no dllimport/dllexport), exactly as in a static build.
+#pragma push_macro("EMFX_API")
+#undef EMFX_API
+#define EMFX_API
+#pragma push_macro("MCORE_API")
+#undef MCORE_API
+#define MCORE_API
+#pragma push_macro("COMMANDSYSTEM_API")
+#undef COMMANDSYSTEM_API
+#define COMMANDSYSTEM_API
+#pragma push_macro("DEFINECOMMAND_API")
+#undef DEFINECOMMAND_API
+#define DEFINECOMMAND_API
 #include <EMotionFX/CommandSystem/Source/AnimGraphParameterCommands_Interface.inl>
 #include <EMotionFX/CommandSystem/Source/AnimGraphParameterCommands_Impl.inl>
+#pragma pop_macro("DEFINECOMMAND_API")
+#pragma pop_macro("COMMANDSYSTEM_API")
+#pragma pop_macro("MCORE_API")
+#pragma pop_macro("EMFX_API")
 
     class TestParameter
         : public EMotionFX::ValueParameter

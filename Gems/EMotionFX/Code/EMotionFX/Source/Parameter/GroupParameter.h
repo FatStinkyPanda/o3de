@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/std/string/string.h>
 #include <AzCore/Outcome/Outcome.h>
@@ -23,7 +25,7 @@ namespace EMotionFX
     /**
     * GroupParameter inherits from Parameter and is the type that allows to nest parameters.
     */
-    class GroupParameter
+    class EMFX_API GroupParameter
         : public Parameter
     {
     public:

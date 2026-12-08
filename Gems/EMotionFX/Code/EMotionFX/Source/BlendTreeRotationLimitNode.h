@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <AzCore/Math/Vector3.h>
 #include "EMotionFXConfig.h"
 #include "AnimGraphNode.h"
@@ -26,7 +28,7 @@ namespace EMotionFX
         AZ_RTTI(BlendTreeRotationLimitNode, "{FFDFEDA2-1FFB-449A-B749-F4C8F7401D2D}", AnimGraphNode)
         AZ_CLASS_ALLOCATOR_DECL
 
-        class RotationLimit
+        class EMFX_API RotationLimit
         {
         public:
             AZ_RTTI(BlendTreeRotationLimitNode::RotationLimit, "{C1B00477-DC27-4E9B-8822-B8241378B2F4}")

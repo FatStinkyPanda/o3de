@@ -18,7 +18,7 @@
 
 namespace EMotionFX::MotionMatching
 {
-    class EMFX_API BlendTreeMotionMatchNode
+    class BlendTreeMotionMatchNode
         : public AnimGraphNode
     {
     public:
@@ -41,7 +41,7 @@ namespace EMotionFX::MotionMatching
             PORTID_OUTPUT_POSE = 0
         };
 
-        class EMFX_API UniqueData
+        class UniqueData
             : public AnimGraphNodeData
         {
             EMFX_ANIMGRAPHOBJECTDATA_IMPLEMENT_LOADSAVE

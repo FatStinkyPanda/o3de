@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include "EMotionFXConfig.h"
 #include "AnimGraphObject.h"
 
@@ -18,7 +20,7 @@ namespace EMotionFX
     class AnimGraphStateTransition;
     class AnimGraphInstance;
 
-    class AnimGraphTransitionCondition
+    class EMFX_API AnimGraphTransitionCondition
         : public AnimGraphObject
     {
     public:

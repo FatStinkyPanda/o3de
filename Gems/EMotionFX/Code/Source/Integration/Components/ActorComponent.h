@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
@@ -33,7 +35,7 @@ namespace EMotionFX
 {
     namespace Integration
     {
-        class ActorComponent
+        class EMFX_API ActorComponent
             : public AZ::Component
             , private AZ::Data::AssetBus::Handler
             , private AZ::TransformNotificationBus::MultiHandler
@@ -49,7 +51,7 @@ namespace EMotionFX
             AZ_COMPONENT(ActorComponent, "{BDC97E7F-A054-448B-A26F-EA2B5D78E377}");
             friend class EditorActorComponent;
 
-            class BoundingBoxConfiguration
+            class EMFX_API BoundingBoxConfiguration
             {
             public:
                 AZ_TYPE_INFO(BoundingBoxConfiguration, "{EBCFF975-00A5-4578-85C7-59909F52067C}");

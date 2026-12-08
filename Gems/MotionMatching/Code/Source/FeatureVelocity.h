@@ -27,7 +27,7 @@ namespace EMotionFX::MotionMatching
 {
     class FrameDatabase;
 
-    class EMFX_API FeatureVelocity
+    class FeatureVelocity
         : public Feature
     {
     public:

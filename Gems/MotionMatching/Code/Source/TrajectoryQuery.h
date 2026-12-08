@@ -24,7 +24,7 @@ namespace EMotionFX::MotionMatching
     //! Builds the input trajectory query data for the motion matching algorithm.
     //! Reads the number of past and future samples and the time ranges from the trajectory feature,
     //! constructs the future trajectory based on the target and the past trajectory based on the trajectory history.
-    class EMFX_API TrajectoryQuery
+    class TrajectoryQuery
     {
     public:
         struct ControlPoint

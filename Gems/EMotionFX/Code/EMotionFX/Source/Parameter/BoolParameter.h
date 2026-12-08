@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include "DefaultValueParameter.h"
 
 namespace EMotionFX
@@ -15,7 +17,7 @@ namespace EMotionFX
     class BoolParameter;
     AZ_TYPE_INFO_SPECIALIZE(BoolParameter, "{1057BEFA-09A8-4B13-93CD-614BACF18106}");
 
-    class BoolParameter 
+    class EMFX_API BoolParameter 
         : public DefaultValueParameter<bool, BoolParameter>
     {
         using BaseType = DefaultValueParameter<bool, BoolParameter>;

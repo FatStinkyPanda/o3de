@@ -8,11 +8,13 @@
 
 #pragma once
 
+#include <EMotionFX/Source/EMotionFXConfig.h>
+
 #include "FloatParameter.h"
 
 namespace EMotionFX
 {
-    class FloatSliderParameter
+    class EMFX_API FloatSliderParameter
         : public FloatParameter
     {
     public:
