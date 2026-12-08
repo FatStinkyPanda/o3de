@@ -294,13 +294,15 @@ namespace AZ
 
     //! Declares the functions needed to make the component work with the Component Descriptor system
     //! Does not provide any definitions, nor added AZ_CLASS_ALLOCATOR for the type
-    #define AZ_COMPONENT_BASE_DECL() \
+    #define AZ_COMPONENT_BASE_DECL_API(_Api) \
     template<class Comp, class Void> friend class AZ::HasComponentReflect; \
     template<class Comp, class Void> friend class AZ::HasComponentProvidedServices; \
     template<class Comp, class Void> friend class AZ::HasComponentDependentServices; \
     template<class Comp, class Void> friend class AZ::HasComponentRequiredServices; \
     template<class Comp, class Void> friend class AZ::HasComponentIncompatibleServices; \
-    static AZ::ComponentDescriptor* CreateDescriptor();
+    _Api static AZ::ComponentDescriptor* CreateDescriptor();
+
+    #define AZ_COMPONENT_BASE_DECL() AZ_COMPONENT_BASE_DECL_API()
 
     #define AZ_COMPONENT_BASE_IMPL_0(_ComponentClass, _Inline, _TemplateParamsParen) \
     AZ_TYPE_INFO_SIMPLE_TEMPLATE_ID _TemplateParamsParen \
@@ -397,10 +399,10 @@ namespace AZ
 
     #define AZ_COMPONENT_DECL_API(_Api, _ComponentClass) \
     AZ_TYPE_INFO_WITH_NAME_DECL_API(_Api, _ComponentClass) \
-    AZ_RTTI_NO_TYPE_INFO_DECL() \
+    AZ_RTTI_NO_TYPE_INFO_DECL_API(_Api) \
     AZ_COMPONENT_INTRUSIVE_DESCRIPTOR_TYPE(AZ_USE_FIRST_ARG(AZ_UNWRAP(_ComponentClass))) \
-    AZ_COMPONENT_BASE_DECL() \
-    AZ_CLASS_ALLOCATOR_DECL
+    AZ_COMPONENT_BASE_DECL_API(_Api) \
+    AZ_CLASS_ALLOCATOR_DECL_API(_Api)
 
     // Helper macro for allowing expansion of macro parameters
     // in the second pass over the AZ_COMPONENT_IMPL when making a call
