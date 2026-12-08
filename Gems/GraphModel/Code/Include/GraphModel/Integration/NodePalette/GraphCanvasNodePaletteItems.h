@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GraphModel/GraphModelAPI.h>
+
 
 // Graph Canvas
 #include <GraphCanvas/Components/GridBus.h>
@@ -144,5 +146,5 @@ namespace GraphModelIntegration
     };
 
     /// Add common utilities to a specific Node Palette tree.
-    void AddCommonNodePaletteUtilities(GraphCanvas::GraphCanvasTreeItem* rootItem, const GraphCanvas::EditorId& editorId);
+    GRAPHMODEL_API void AddCommonNodePaletteUtilities(GraphCanvas::GraphCanvasTreeItem* rootItem, const GraphCanvas::EditorId& editorId);
 }

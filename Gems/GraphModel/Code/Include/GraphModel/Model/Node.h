@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphModel/GraphModelAPI.h>
+
 // AZ
 #include <AzCore/Math/Crc.h>
 #include <AzCore/std/containers/map.h>
@@ -91,33 +93,33 @@ namespace GraphModel
         
         //! Constructor
         //! \param graph  The Graph that will own this Node (though constructing the Node doesn't actually add it to this graph yet).
-        explicit Node(GraphPtr graph);
+        GRAPHMODEL_API explicit Node(GraphPtr graph);
 
         //! Initializion after the Node has been serialized in.
         //! This must be called whenever the default constructor is used.
         //! Sets the m_graph pointer and caches pointers to other GraphElements.
         //! It also ensures the loaded Slot data aligns with the defined SlotDefinitions.
-        virtual void PostLoadSetup(GraphPtr graph, NodeId id);
+        GRAPHMODEL_API virtual void PostLoadSetup(GraphPtr graph, NodeId id);
 
         //! An alternative to the above PostLoadSetup when the
         //! nodeId isn't already known (e.g. a deserialized node that has been copy/pasted)
-        virtual void PostLoadSetup();
+        GRAPHMODEL_API virtual void PostLoadSetup();
 
         //! Returns the name that will be displayed as the title of the Node in the UI
         virtual const char* GetTitle() const = 0;
 
         //! Returns the name that will be displayed as the sub-title of the Node in the UI
-        virtual const char* GetSubTitle() const;
+        GRAPHMODEL_API virtual const char* GetSubTitle() const;
 
         //! Returns node type (general by default) which can be overriden for
         //! other types, such as wrapper nodes
-        virtual NodeType GetNodeType() const;
+        GRAPHMODEL_API virtual NodeType GetNodeType() const;
 
         //! Return the unique ID for this node in the containing graph
-        NodeId GetId() const;
+        GRAPHMODEL_API NodeId GetId() const;
 
         //! Return the greatest distance, number of connected nodes, between this node and other root nodes.
-        uint32_t GetMaxInputDepth() const;
+        GRAPHMODEL_API uint32_t GetMaxInputDepth() const;
 
         //! Return the greatest distance, number of connected nodes, between this node and other leaf nodes.
         uint32_t GetMaxOutputDepth() const;
@@ -126,10 +128,10 @@ namespace GraphModel
         bool HasSlots() const;
 
         //! Return true if this node contains any input slots.
-        bool HasInputSlots() const;
+        GRAPHMODEL_API bool HasInputSlots() const;
 
         //! Return true if this node contains any output slots.
-        bool HasOutputSlots() const;
+        GRAPHMODEL_API bool HasOutputSlots() const;
 
         //! Returns true if the graph contains any connections referencing this node.
         bool HasConnections() const;
@@ -141,7 +143,7 @@ namespace GraphModel
         bool HasOutputConnections() const;
 
         //! Returns true if any of the input slots on this node have direct or indirect connections to output slots on the specified node.
-        bool HasInputConnectionFromNode(ConstNodePtr node) const;
+        GRAPHMODEL_API bool HasInputConnectionFromNode(ConstNodePtr node) const;
 
         //! Returns true if any of the output slots on this node have direct or indirect connections to input slots on the specified node.
         bool HasOutputConnectionToNode(ConstNodePtr node) const;
@@ -150,35 +152,35 @@ namespace GraphModel
         bool Contains(ConstSlotPtr slot) const;
 
         //! Returns SlotDefinitions for all available Slots
-        const SlotDefinitionList& GetSlotDefinitions() const;
+        GRAPHMODEL_API const SlotDefinitionList& GetSlotDefinitions() const;
 
         //! Returns the map of all available Slots.
         //! For the generic case, there will be one Slot for every SlotDefinition in GetSlotDefinitions().
         //! Additionally, for extendable slots there could be 0 or more Slots per SlotDefinition
-        const SlotMap& GetSlots();
-        ConstSlotMap GetSlots() const;
+        GRAPHMODEL_API const SlotMap& GetSlots();
+        GRAPHMODEL_API ConstSlotMap GetSlots() const;
 
         //! Returns the slot with the given slotId, or nullptr if it doesn't exist
-        SlotPtr GetSlot(const SlotId& slotId);
-        ConstSlotPtr GetSlot(const SlotId& slotId) const;
+        GRAPHMODEL_API SlotPtr GetSlot(const SlotId& slotId);
+        GRAPHMODEL_API ConstSlotPtr GetSlot(const SlotId& slotId) const;
 
         //! Returns the slot with the given SlotName, or nullptr if it doesn't exist.
         //! This is a simplified version for normal (non-extendable) slots. It is equivalent to calling GetSlot
         //! with the given SlotName and a subId of 0. If the slot is actually extendable, it
         //! will return the first indexed slot if it exists.
-        SlotPtr GetSlot(const SlotName& name);
-        ConstSlotPtr GetSlot(const SlotName& name) const;
+        GRAPHMODEL_API SlotPtr GetSlot(const SlotName& name);
+        GRAPHMODEL_API ConstSlotPtr GetSlot(const SlotName& name) const;
 
         //! Returns an ordered set of the extendable slots for a given SlotName, or an empty set if there are none
-        const ExtendableSlotSet& GetExtendableSlots(const SlotName& name);
+        GRAPHMODEL_API const ExtendableSlotSet& GetExtendableSlots(const SlotName& name);
 
         //! Returns the number of extendable slots for a given SlotName.
         //! Will return -1 if the specified slot is not extendable.
-        int GetExtendableSlotCount(const SlotName& name) const;
+        GRAPHMODEL_API int GetExtendableSlotCount(const SlotName& name) const;
 
         //! Delete the specified slot, which is only allowed on extendable slots.
         //! This method does nothing if the slot is not extendable.
-        void DeleteSlot(SlotPtr slot);
+        GRAPHMODEL_API void DeleteSlot(SlotPtr slot);
 
         //! Check if the specified slot can be deleted, which is restricted by
         //!  - The slot must be extendable
@@ -186,7 +188,7 @@ namespace GraphModel
         //!    number of allowed slots for this definition
         //! This method is also virtual so the client can impose any custom limitations as needed.
         //! This method does nothing if the slot is not extendable.
-        virtual bool CanDeleteSlot(ConstSlotPtr slot) const;
+        GRAPHMODEL_API virtual bool CanDeleteSlot(ConstSlotPtr slot) const;
 
         //! Append a new slot to an extendable slot list.
         //! This is restricted such that
@@ -194,7 +196,7 @@ namespace GraphModel
         //!   - Creating a new slot can't increase the number of extendable slots above the configured maximum
         //!    number of allowed slots for this definition
         //! This method does nothing if the slot is not extendable.
-        virtual SlotPtr AddExtendedSlot(const SlotName& slotName);
+        GRAPHMODEL_API virtual SlotPtr AddExtendedSlot(const SlotName& slotName);
 
         //! Clear any data that was cached for this node
         void ClearCachedData();
@@ -204,11 +206,11 @@ namespace GraphModel
         //! Default implementation will prevent slots from being extended past the
         //! maximum allowed configuration, but the client could override this to impose
         //! additional restrictions
-        virtual bool CanExtendSlot(SlotDefinitionPtr slotDefinition) const;
+        GRAPHMODEL_API virtual bool CanExtendSlot(SlotDefinitionPtr slotDefinition) const;
 
         //! Subclasses should call this function during construction to define its slots.
         //! The slot's name must be unique among all slots in this node.
-        void RegisterSlot(SlotDefinitionPtr slotDefinition);
+        GRAPHMODEL_API void RegisterSlot(SlotDefinitionPtr slotDefinition);
 
         //! Overridden by specific nodes to register their necessary slots
         //! This is called automatically by this Node base class when PostLoadSetup is called,
@@ -221,15 +223,15 @@ namespace GraphModel
         //! instantiate all the slot data. This should only be done when creating a new 
         //! Node, not when loading a Node from serialize data (in that case Slot creation 
         //! will be handled automatically by PostLoadSetup()).
-        void CreateSlotData();
+        GRAPHMODEL_API void CreateSlotData();
 
     private:
 
         //! Common implementation for RegisterSlot() to a specific SlotDefinitionList
-        void RegisterSlot(SlotDefinitionPtr slotDefinition, SlotDefinitionList& slotDefinitionList);
+        GRAPHMODEL_API void RegisterSlot(SlotDefinitionPtr slotDefinition, SlotDefinitionList& slotDefinitionList);
 
         //! Common implementation for CreateSlotData() to a specific SlotMap
-        void CreateSlotData(SlotMap& slotMap, const SlotDefinitionList& slotDefinitionList);
+        GRAPHMODEL_API void CreateSlotData(SlotMap& slotMap, const SlotDefinitionList& slotDefinitionList);
 
         //! Specific implementation for creating slot data for extendable slots
         void CreateExtendableSlotData();

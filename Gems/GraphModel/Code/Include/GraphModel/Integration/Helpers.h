@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GraphModel/GraphModelAPI.h>
+
 #include <AzCore/RTTI/TypeInfoSimple.h>
 #include <AzCore/std/string/string.h>
 
@@ -23,7 +25,7 @@ namespace GraphModelIntegration
     public:
         //! Helper method to retrieve the TitlePaletteOverride attribute (if exists) set on
         //! a given AZ type class, that will also check any base class that it is derived from
-        static AZStd::string GetTitlePaletteOverride(void* nodePtr, const AZ::TypeId& typeId);
+        GRAPHMODEL_API static AZStd::string GetTitlePaletteOverride(void* nodePtr, const AZ::TypeId& typeId);
 
     private:
         //! Callback method needed for IRttiHelper::EnumHierarchy that gets invoked at every level

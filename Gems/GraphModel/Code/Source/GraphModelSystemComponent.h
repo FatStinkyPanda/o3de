@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GraphModel/GraphModelAPI.h>
+
 #include <AzCore/Component/Component.h>
 
 // Graph Model
@@ -20,19 +22,19 @@ namespace GraphModel
     public:
         AZ_COMPONENT(GraphModelSystemComponent, "{58CE2D43-2DDC-4CEB-BB9F-61B77C50C35D}");
 
-        static void Reflect(AZ::ReflectContext* context);
+        GRAPHMODEL_API static void Reflect(AZ::ReflectContext* context);
 
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-        static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+        GRAPHMODEL_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        GRAPHMODEL_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        GRAPHMODEL_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        GRAPHMODEL_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
 
     protected:
         ////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Init() override;
-        void Activate() override;
-        void Deactivate() override;
+        GRAPHMODEL_API void Init() override;
+        GRAPHMODEL_API void Activate() override;
+        GRAPHMODEL_API void Deactivate() override;
         ////////////////////////////////////////////////////////////////////////
 
     private:

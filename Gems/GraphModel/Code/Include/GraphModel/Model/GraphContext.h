@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GraphModel/GraphModelAPI.h>
+
 // AZ
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/std/smart_ptr/enable_shared_from_this.h>
@@ -32,7 +34,7 @@ namespace GraphModel
         static void Reflect(AZ::ReflectContext* context);
 
         GraphContext() = default;
-        GraphContext(const AZStd::string& systemName, const AZStd::string& moduleExtension, const DataTypeList& dataTypes);
+        GRAPHMODEL_API GraphContext(const AZStd::string& systemName, const AZStd::string& moduleExtension, const DataTypeList& dataTypes);
         virtual ~GraphContext() = default;
 
         //! Returns the name of the system that is using the GraphModel framework, mostly for debug messages.
@@ -43,7 +45,7 @@ namespace GraphModel
 
         //! Creates the module graph manager used by all module nodes in this context.
         //! This is done after construction because it is optional and the module graph manager needs a reference to the graph context
-        void CreateModuleGraphManager();
+        GRAPHMODEL_API void CreateModuleGraphManager();
 
         //! Returns a ModuleGraphManager to support creating ModuleNodes. Subclasses can just return nullptr if this isn't needed.
         ModuleGraphManagerPtr GetModuleGraphManager() const;
@@ -52,13 +54,13 @@ namespace GraphModel
         const DataTypeList& GetAllDataTypes() const;
 
         //! Returns a DataType object representing the given TypeId, or Invalid if it doesn't exist.
-        DataTypePtr GetDataType(DataType::Enum typeEnum) const;
+        GRAPHMODEL_API DataTypePtr GetDataType(DataType::Enum typeEnum) const;
 
         //! Returns a DataType object representing the given cpp or display name, or Invalid if it doesn't exist.
-        DataTypePtr GetDataType(const AZStd::string& name) const;
+        GRAPHMODEL_API DataTypePtr GetDataType(const AZStd::string& name) const;
 
         //! Returns a DataType object representing the given TypeId, or Invalid if it doesn't exist.
-        DataTypePtr GetDataType(const AZ::Uuid& typeId) const;
+        GRAPHMODEL_API DataTypePtr GetDataType(const AZ::Uuid& typeId) const;
 
         //! Utility function to returns a DataType object representing the given template type T, or Invalid if it doesn't exist.
         template<typename T>
@@ -71,7 +73,7 @@ namespace GraphModel
         //! This data type method has a different name because if the GraphContext implementation doesn't override
         //! this, there will be a compile error for a hidden function because of subclasses implementing
         //! the templated version below
-        DataTypePtr GetDataTypeForValue(const AZStd::any& value) const;
+        GRAPHMODEL_API DataTypePtr GetDataTypeForValue(const AZStd::any& value) const;
 
     protected:
         AZStd::string m_systemName;

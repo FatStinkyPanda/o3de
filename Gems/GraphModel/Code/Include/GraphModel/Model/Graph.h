@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphModel/GraphModelAPI.h>
+
 // AZ
 #include <AzCore/std/containers/unordered_map.h>
 #include <AzCore/std/containers/vector.h>
@@ -76,7 +78,7 @@ namespace GraphModel
 
         //! Constructor
         //! \param  graphContext  interface to client system specific data and functionality
-        explicit Graph(GraphContextPtr graphContext);
+        GRAPHMODEL_API explicit Graph(GraphContextPtr graphContext);
 
         virtual ~Graph() = default;
 
@@ -86,22 +88,22 @@ namespace GraphModel
         //! and perform any other precedural setup that isn't stored in the 
         //! serialized data.
         //! \param  graphContext  interface to client system specific data and functionality
-        void PostLoadSetup(GraphContextPtr graphContext);
+        GRAPHMODEL_API void PostLoadSetup(GraphContextPtr graphContext);
 
         //! Add a node that has been deserialized to the graph
         //! This should only be necessary for cases like copy/paste where we
         //! need to load a deserialized node, but don't actually know the nodeId before-hand
-        NodeId PostLoadSetup(NodePtr node);
+        GRAPHMODEL_API NodeId PostLoadSetup(NodePtr node);
 
         //! Returns the interface to client system specific data and functionality
         GraphContextPtr GetContext() const;
 
         //! This name is used for debug messages in GraphModel classes, to provide appropriate context for the user.
         //! It's a convenience function for GetContext()->GetSystemName()
-        const char* GetSystemName() const;
+        GRAPHMODEL_API const char* GetSystemName() const;
         
         //! Adds a Node to the graph and gives it a unique ID
-        NodeId AddNode(NodePtr node);
+        GRAPHMODEL_API NodeId AddNode(NodePtr node);
 
         //! Removes a Node and all connections between it and other Nodes in the graph
         bool RemoveNode(ConstNodePtr node);
@@ -123,13 +125,13 @@ namespace GraphModel
         NodePtr GetNode(NodeId nodeId);
 
         //! Return a map of all nodes in the graph
-        const NodeMap& GetNodes();
+        GRAPHMODEL_API const NodeMap& GetNodes();
 
         //! Return a map of all nodes in the graph
-        ConstNodeMap GetNodes() const;
+        GRAPHMODEL_API ConstNodeMap GetNodes() const;
 
         //! Return the number of nodes in the graph
-        size_t GetNodeCount() const;
+        GRAPHMODEL_API size_t GetNodeCount() const;
 
         //! Adds a new connection between sourceSlot and targetSlot and returns the
         //! new Connection, or returns the existing Connection if one already exists.

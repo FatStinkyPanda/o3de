@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GraphModel/GraphModelAPI.h>
+
 // Graph Canvas
 #include <GraphCanvas/Components/NodePropertyDisplay/ReadOnlyDataInterface.h>
 
@@ -22,7 +24,7 @@ namespace GraphModelIntegration
     public:
         AZ_CLASS_ALLOCATOR(ReadOnlyDataInterface, AZ::SystemAllocator);
 
-        ReadOnlyDataInterface(GraphModel::SlotPtr slot);
+        GRAPHMODEL_API ReadOnlyDataInterface(GraphModel::SlotPtr slot);
         ~ReadOnlyDataInterface() = default;
 
         // GraphCanvas::ReadOnlyDataInterface overrides ...

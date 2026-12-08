@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphModel/GraphModelAPI.h>
+
 // Graph Model
 #include <GraphModel/Model/Common.h>
 #include <GraphModel/Model/GraphElement.h>
@@ -38,11 +40,11 @@ namespace GraphModel
         //! Sets the m_graph pointer and caches pointers to other GraphElements.
         void PostLoadSetup(GraphPtr graph);
 
-        NodePtr GetSourceNode() const;
-        NodePtr GetTargetNode() const;
+        GRAPHMODEL_API NodePtr GetSourceNode() const;
+        GRAPHMODEL_API NodePtr GetTargetNode() const;
 
-        SlotPtr GetSourceSlot() const;
-        SlotPtr GetTargetSlot() const;
+        GRAPHMODEL_API SlotPtr GetSourceSlot() const;
+        GRAPHMODEL_API SlotPtr GetTargetSlot() const;
 
         const Endpoint& GetSourceEndpoint() const;
         const Endpoint& GetTargetEndpoint() const;

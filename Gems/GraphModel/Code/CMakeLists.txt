@@ -8,13 +8,14 @@
 
 if(PAL_TRAIT_BUILD_HOST_TOOLS)
     ly_add_target(
-        NAME ${gem_name}.Editor.Static STATIC
+        NAME ${gem_name}.Editor.Static ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
         NAMESPACE Gem
         FILES_CMAKE
             graphmodel_editor_static_files.cmake
         COMPILE_DEFINITIONS
             PRIVATE
                 GRAPHMODEL_EDITOR
+                GRAPHMODEL_EXPORTS
         INCLUDE_DIRECTORIES
             PRIVATE
                 Source

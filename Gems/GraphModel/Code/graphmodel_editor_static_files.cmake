@@ -7,6 +7,7 @@
 #
 
 set(FILES
+    Include/GraphModel/GraphModelAPI.h
     Include/GraphModel/GraphModelBus.h
     Include/GraphModel/Model/Common.h
     Include/GraphModel/Model/Connection.h

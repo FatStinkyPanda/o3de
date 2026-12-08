@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GraphModel/GraphModelAPI.h>
+
 // AZ
 #include <AzCore/RTTI/RTTI.h>
 
@@ -28,12 +30,12 @@ namespace GraphModelIntegration
     public:
         AZ_RTTI(ThumbnailItem, "{4248ADDE-4DFF-4A02-A8FD-B992E3CFF94B}");
 
-        ThumbnailItem(QGraphicsItem* parent = nullptr);
+        GRAPHMODEL_API ThumbnailItem(QGraphicsItem* parent = nullptr);
 
         //! Override from QGraphicsLayoutItem
-        void setGeometry(const QRectF &geom) override;
+        GRAPHMODEL_API void setGeometry(const QRectF &geom) override;
 
         //! Override from QGraphicsItem
-        QRectF boundingRect() const override;
+        GRAPHMODEL_API QRectF boundingRect() const override;
     };
 }

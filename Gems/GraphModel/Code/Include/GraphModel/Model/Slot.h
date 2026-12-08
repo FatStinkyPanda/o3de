@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphModel/GraphModelAPI.h>
+
 // AZ
 #include <AzCore/Serialization/Json/BaseJsonSerializer.h>
 #include <AzCore/std/any.h>
@@ -54,11 +56,11 @@ namespace GraphModel
         static void Reflect(AZ::ReflectContext* context);
 
         SlotId() = default;
-        SlotId(const SlotName& name);
-        SlotId(const SlotName& name, SlotSubId subId);
+        GRAPHMODEL_API SlotId(const SlotName& name);
+        GRAPHMODEL_API SlotId(const SlotName& name, SlotSubId subId);
         ~SlotId() = default;
 
-        bool IsValid() const;
+        GRAPHMODEL_API bool IsValid() const;
 
         bool operator==(const SlotId& rhs) const;
         bool operator!=(const SlotId& rhs) const;
@@ -95,7 +97,7 @@ namespace GraphModel
         SlotDefinition() = default;
         virtual ~SlotDefinition() = default;
 
-        SlotDefinition(
+        GRAPHMODEL_API SlotDefinition(
             SlotDirection slotDirection,
             SlotType slotType,
             const AZStd::string& name,
@@ -124,7 +126,7 @@ namespace GraphModel
         bool SupportsConnections() const;
 
         //! Returns whether or not this slot is configured to be extendable
-        bool SupportsExtendability() const;
+        GRAPHMODEL_API bool SupportsExtendability() const;
 
         //! Return true if this slot is configured to appear on node UI, otherwise false
         bool IsVisibleOnNode() const;
@@ -133,12 +135,12 @@ namespace GraphModel
         bool IsEditableOnNode() const;
 
         //! Returns whether this slot matches the given configuration
-        bool Is(SlotDirection slotDirection, SlotType slotType) const;
+        GRAPHMODEL_API bool Is(SlotDirection slotDirection, SlotType slotType) const;
 
-        const SlotName& GetName() const;                    //!< Valid for all slot configurations
+        GRAPHMODEL_API const SlotName& GetName() const;                    //!< Valid for all slot configurations
         const AZStd::string& GetDisplayName() const;        //!< Valid for all slot configurations
         const AZStd::string& GetDescription() const;        //!< Valid for all slot configurations
-        const DataTypeList& GetSupportedDataTypes() const;  //!< Valid for Data and Property slots. Otherwise returns an empty DataTypeList.
+        GRAPHMODEL_API const DataTypeList& GetSupportedDataTypes() const;  //!< Valid for Data and Property slots. Otherwise returns an empty DataTypeList.
         AZStd::any GetDefaultValue() const;                 //!< Valid for Input Data and Property slots. Otherwise returns an empty AZStd::any.
 
         const AZStd::vector<AZStd::string>& GetEnumValues() const; //!< Options exposed if this slot type is an enumeration with multiple values
@@ -204,44 +206,44 @@ namespace GraphModel
         SlotDefinitionPtr GetDefinition() const; 
 
         //! Convenience functions that wrap SlotDefinition accessors
-        bool Is(SlotDirection slotDirection, SlotType slotType) const;
-        SlotDirection GetSlotDirection() const;
+        GRAPHMODEL_API bool Is(SlotDirection slotDirection, SlotType slotType) const;
+        GRAPHMODEL_API SlotDirection GetSlotDirection() const;
         SlotType GetSlotType() const;
-        bool SupportsValues() const;
+        GRAPHMODEL_API bool SupportsValues() const;
         bool SupportsDataTypes() const;
         bool SupportsConnections() const;
-        bool SupportsExtendability() const;
+        GRAPHMODEL_API bool SupportsExtendability() const;
         bool IsVisibleOnNode() const;
         bool IsEditableOnNode() const;
-        const SlotName& GetName() const;
-        const AZStd::string& GetDisplayName() const;
-        const AZStd::string& GetDescription() const;
-        const AZStd::vector<AZStd::string>& GetEnumValues() const;
-        DataTypePtr GetDataType() const; //!< Valid for Data and Property slots. Otherwise returns null.
+        GRAPHMODEL_API const SlotName& GetName() const;
+        GRAPHMODEL_API const AZStd::string& GetDisplayName() const;
+        GRAPHMODEL_API const AZStd::string& GetDescription() const;
+        GRAPHMODEL_API const AZStd::vector<AZStd::string>& GetEnumValues() const;
+        GRAPHMODEL_API DataTypePtr GetDataType() const; //!< Valid for Data and Property slots. Otherwise returns null.
         DataTypePtr GetDefaultDataType() const; //!< Valid for Data and Property slots. Otherwise returns null.
-        AZStd::any GetDefaultValue() const; //!< Valid for Data and Property slots. Otherwise returns an empty AZStd::any.
+        GRAPHMODEL_API AZStd::any GetDefaultValue() const; //!< Valid for Data and Property slots. Otherwise returns an empty AZStd::any.
 
         //! Valid for Data and Property slots. Otherwise returns an empty DataTypeList.
         //! If valid, this will return the full list of all data types this slot could support.
-        const DataTypeList& GetSupportedDataTypes() const;
+        GRAPHMODEL_API const DataTypeList& GetSupportedDataTypes() const;
 
         //! Return true if the input data type is supported by this slot.
-        bool IsSupportedDataType(DataTypePtr dataType) const;
+        GRAPHMODEL_API bool IsSupportedDataType(DataTypePtr dataType) const;
 
         //! Convenience functions that wrap SlotDefinition accessors (specific to definitions that support extendable slots)
         const int GetMinimumSlots() const;
         const int GetMaximumSlots() const;
         SlotId GetSlotId() const;
-        SlotSubId GetSlotSubId() const;
+        GRAPHMODEL_API SlotSubId GetSlotSubId() const;
 
         //! Get the Node that contains this Slot. 
         //! This function cannot be called until this Slot is added to a Node and
         //! that Node is added to the Graph.
-        NodePtr GetParentNode() const;
+        GRAPHMODEL_API NodePtr GetParentNode() const;
 
         //! Return the slot's value, which will be used if there are no input connections.
         //! Valid for Input Data and Property slots.
-        AZStd::any GetValue() const;
+        GRAPHMODEL_API AZStd::any GetValue() const;
 
         //! Return the slot's value, which will be used if there are no input connections. Returns 0 if the type doesn't match.
         //! Type template type T must match the slot's data type.
@@ -258,20 +260,20 @@ namespace GraphModel
         //! Sets the slot's value, which will be used if there are no input connections.
         //! AZStd::any type must match the slot's data type.
         //! Valid for Input Data and Property slots.
-        void SetValue(const AZStd::any& value);
+        GRAPHMODEL_API void SetValue(const AZStd::any& value);
 
         //! Returns the list of connections to this Slot.
         //! (Property slots will never have connections)
-        const ConnectionList& GetConnections() const;
+        GRAPHMODEL_API const ConnectionList& GetConnections() const;
 
         //! Reset any data that was cached for this slot
         void ClearCachedData();
 
     private:
 #if defined(AZ_ENABLE_TRACING)
-        void AssertWithTypeInfo(bool expression, DataTypePtr dataTypeRequested, const char* message) const;
+        GRAPHMODEL_API void AssertWithTypeInfo(bool expression, DataTypePtr dataTypeRequested, const char* message) const;
 #endif
-        DataTypePtr GetDataTypeForTypeId(const AZ::Uuid& typeId) const;
+        GRAPHMODEL_API DataTypePtr GetDataTypeForTypeId(const AZ::Uuid& typeId) const;
         DataTypePtr GetDataTypeForValue(const AZStd::any& value) const;
 
         // Pointer to the SlotDefinition in the parent Node, that defines this slot.

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GraphModel/GraphModelAPI.h>
+
 // AZ
 #include <AzCore/Memory/SystemAllocator.h>
 
@@ -33,10 +35,10 @@ namespace GraphModel
         GraphElement(GraphPtr graph);
 
         //! Returns the Graph that owns this GraphElement
-        GraphPtr GetGraph() const;
+        GRAPHMODEL_API GraphPtr GetGraph() const;
 
         //! Returns the GraphContext for this GraphElement
-        GraphContextPtr GetGraphContext() const;
+        GRAPHMODEL_API GraphContextPtr GetGraphContext() const;
 
     protected:
         // Every GraphElement will at least need a pointer to the Graph, so it can convert IDs into actual element pointers.

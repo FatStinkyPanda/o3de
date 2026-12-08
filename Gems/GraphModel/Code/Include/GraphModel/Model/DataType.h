@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphModel/GraphModelAPI.h>
+
 // AZ
 #include <AzCore/Memory/SystemAllocator.h>
 #include <AzCore/std/any.h>
@@ -49,7 +51,7 @@ namespace GraphModel
         //! @param typeDisplayName - Used for tooltips or other UI elements as well as debug messages.This should be unique, and similar to typeEnum.
         //! @param cppTypeName - The name of the c++ class that the DataType maps to.This is only used for debug messages.
         //! @param valueValidator - An optional function used to check for specific values compatible with this data type.
-        DataType(
+        GRAPHMODEL_API DataType(
             Enum typeEnum,
             const AZ::Uuid& typeUuid,
             const AZStd::any& defaultValue,
@@ -57,13 +59,28 @@ namespace GraphModel
             AZStd::string_view cppTypeName,
             const AZStd::function<bool(const AZStd::any&)>& valueValidator = {});
 
+        // These constructors initialise the members directly rather than delegating to the constructor above: an
+        // inline delegating constructor makes MSVC reference DataType's vftable from the calling module without
+        // emitting it there, which a shared GraphModel module cannot provide.
         template<typename T>
         DataType(Enum typeEnum, const T& defaultValue, AZStd::string_view typeDisplayName)
-            : DataType(typeEnum, AZ::AzTypeInfo<T>::Uuid(), AZStd::any(defaultValue), typeDisplayName, AZ::AzTypeInfo<T>::Name()){};
+            : m_typeEnum(typeEnum)
+            , m_typeUuid(AZ::AzTypeInfo<T>::Uuid())
+            , m_defaultValue(defaultValue)
+            , m_cppName(AZ::AzTypeInfo<T>::Name())
+            , m_displayName(typeDisplayName)
+        {
+        }
 
         template<typename T>
         DataType(Enum typeEnum, const T& defaultValue)
-            : DataType(typeEnum, AZ::AzTypeInfo<T>::Uuid(), AZStd::any(defaultValue), AZ::AzTypeInfo<T>::Name(), AZ::AzTypeInfo<T>::Name()){};
+            : m_typeEnum(typeEnum)
+            , m_typeUuid(AZ::AzTypeInfo<T>::Uuid())
+            , m_defaultValue(defaultValue)
+            , m_cppName(AZ::AzTypeInfo<T>::Name())
+            , m_displayName(AZ::AzTypeInfo<T>::Name())
+        {
+        }
 
         virtual ~DataType() = default;
 
@@ -73,29 +90,29 @@ namespace GraphModel
         bool IsValid() const;
 
         //! Return the enum value that identifies this DataType
-        Enum GetTypeEnum() const;
+        GRAPHMODEL_API Enum GetTypeEnum() const;
 
         //! Return the type Uuid that corresponds to this DataType
-        const AZ::Uuid& GetTypeUuid() const;
+        GRAPHMODEL_API const AZ::Uuid& GetTypeUuid() const;
 
         //! Returns GetTypeUuid() as a string (for convenience)
         AZStd::string GetTypeUuidString() const;
 
         //! Returns a default value for data of this type
-        const AZStd::any& GetDefaultValue() const;
+        GRAPHMODEL_API const AZStd::any& GetDefaultValue() const;
 
         //! Returns a user friently type name, for UI display
-        const AZStd::string& GetDisplayName() const;
+        GRAPHMODEL_API const AZStd::string& GetDisplayName() const;
 
         //! Returns the C++ type name
-        const AZStd::string& GetCppName() const;
+        GRAPHMODEL_API const AZStd::string& GetCppName() const;
 
         // Return true if the input type id matches the storage type ID or the type ID of the default value.
         // This supports special cases where the same underlying type is registered with multiple type IDs. 
         bool IsSupportedType(const AZ::Uuid& typeUuid) const;
 
         // Return true if the input value is of a supported type or is accepted by the value validator callback.
-        bool IsSupportedValue(const AZStd::any& value) const;
+        GRAPHMODEL_API bool IsSupportedValue(const AZStd::any& value) const;
 
     private:
         Enum m_typeEnum = ENUM_INVALID;

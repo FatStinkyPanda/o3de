@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GraphModel/GraphModelAPI.h>
+
 // AZ ...
 #include <AzCore/std/containers/unordered_map.h>
 
@@ -29,8 +31,8 @@ namespace GraphModelIntegration
     {
     public:
         AZ_CLASS_ALLOCATOR(EditorMainWindow, AZ::SystemAllocator)
-        explicit EditorMainWindow(GraphCanvas::AssetEditorWindowConfig* config, QWidget* parent = nullptr);
-        ~EditorMainWindow() override;
+        GRAPHMODEL_API explicit EditorMainWindow(GraphCanvas::AssetEditorWindowConfig* config, QWidget* parent = nullptr);
+        GRAPHMODEL_API ~EditorMainWindow() override;
 
     protected:
         /// Subclasses must implement this method so that this class can
@@ -38,15 +40,15 @@ namespace GraphModelIntegration
         virtual GraphModel::GraphContextPtr GetGraphContext() const = 0;
 
         /// Helper method for retrieving the graph associated with a graphId.
-        GraphModel::GraphPtr GetGraphById(GraphCanvas::GraphId graphId) const;
+        GRAPHMODEL_API GraphModel::GraphPtr GetGraphById(GraphCanvas::GraphId graphId) const;
 
         /// Helper method for retrieving the graphId associated with a graph.
-        GraphCanvas::GraphId GetGraphId(GraphModel::GraphPtr graph) const;
+        GRAPHMODEL_API GraphCanvas::GraphId GetGraphId(GraphModel::GraphPtr graph) const;
 
         // GraphCanvas::AssetEditorMainWindow overrides ...
         void OnEditorOpened(GraphCanvas::EditorDockWidget* dockWidget) override;
-        void OnEditorClosing(GraphCanvas::EditorDockWidget* dockWidget) override;
-        void OnWrapperNodeActionWidgetClicked(const AZ::EntityId& wrapperNode, const QRect& actionWidgetBoundingRect, const QPointF& scenePoint, const QPoint& screenPoint) override;
+        GRAPHMODEL_API void OnEditorClosing(GraphCanvas::EditorDockWidget* dockWidget) override;
+        GRAPHMODEL_API void OnWrapperNodeActionWidgetClicked(const AZ::EntityId& wrapperNode, const QRect& actionWidgetBoundingRect, const QPointF& scenePoint, const QPoint& screenPoint) override;
 
         /// Client can override this to handle click events on a wrapper node's action widget
         /// using a GraphModel::NodePtr instead of the lower-level GraphCanvas::NodeId
