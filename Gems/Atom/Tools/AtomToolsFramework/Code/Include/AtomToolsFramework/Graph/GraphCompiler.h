@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AzCore/Math/Crc.h>
 #include <AzCore/RTTI/RTTI.h>
 #include <AzCore/std/functional.h>
@@ -29,11 +31,11 @@ namespace AtomToolsFramework
         static void Reflect(AZ::ReflectContext* context);
 
         GraphCompiler() = default;
-        GraphCompiler(const AZ::Crc32& toolId);
+        ATOMTOOLSFRAMEWORK_API GraphCompiler(const AZ::Crc32& toolId);
         virtual ~GraphCompiler() = default;
 
         //! Returns the value of a registry setting that enables or disables verbose logging for the compilation process.
-        static bool IsCompileLoggingEnabled();
+        ATOMTOOLSFRAMEWORK_API static bool IsCompileLoggingEnabled();
 
         //! Values representing the state of compiler as it processes the graph data
         enum class State : uint32_t
@@ -48,46 +50,46 @@ namespace AtomToolsFramework
         };
 
         //! Reserves an idle compiler, or requests cancellation if a compile is already active.
-        virtual bool Reset();
+        ATOMTOOLSFRAMEWORK_API virtual bool Reset();
 
         //! Requests cancellation without reserving an idle compiler.
-        void RequestCancel();
+        ATOMTOOLSFRAMEWORK_API void RequestCancel();
 
         //! Assign a callback invoked after each state change.
         using StateChangeHandler = AZStd::function<void(const GraphCompiler*)>;
-        virtual void SetStateChangeHandler(StateChangeHandler handler);
+        ATOMTOOLSFRAMEWORK_API virtual void SetStateChangeHandler(StateChangeHandler handler);
 
         //! Assign the current graph compiler state.
-        virtual void SetState(State state);
+        ATOMTOOLSFRAMEWORK_API virtual void SetState(State state);
 
         //! Get the current graph compiler state.
-        virtual State GetState() const;
+        ATOMTOOLSFRAMEWORK_API virtual State GetState() const;
 
         //! Returns the path passed to CompileGraph unless overridden. Generated files
         //! will be saved to the same folder as this path.
-        virtual AZStd::string GetGraphPath() const;
+        ATOMTOOLSFRAMEWORK_API virtual AZStd::string GetGraphPath() const;
 
         //! Returns a list of all the files generated during the last compile.
-        virtual const AZStd::vector<AZStd::string>& GetGeneratedFilePaths() const;
+        ATOMTOOLSFRAMEWORK_API virtual const AZStd::vector<AZStd::string>& GetGeneratedFilePaths() const;
 
         //! Returns the generated files modified during the last compile.
-        virtual const AZStd::vector<AZStd::string>& GetModifiedGeneratedFilePaths() const;
+        ATOMTOOLSFRAMEWORK_API virtual const AZStd::vector<AZStd::string>& GetModifiedGeneratedFilePaths() const;
 
         //! Returns true if the compiler can accept a new graph.
-        virtual bool CanCompileGraph() const;
+        ATOMTOOLSFRAMEWORK_API virtual bool CanCompileGraph() const;
 
         //! Initiates and executes the graph compile, changing states accordingly.
-        virtual bool CompileGraph(GraphModel::GraphPtr graph, const AZStd::string& graphName, const AZStd::string& graphPath);
+        ATOMTOOLSFRAMEWORK_API virtual bool CompileGraph(GraphModel::GraphPtr graph, const AZStd::string& graphName, const AZStd::string& graphPath);
 
     protected:
         // Helper function to log and report status messages.
         void ReportStatus(const AZStd::string& statusMessage);
 
         //! Returns true after another graph edit has requested that the active compilation stop.
-        bool IsCancelRequested() const;
+        ATOMTOOLSFRAMEWORK_API bool IsCancelRequested() const;
 
         //! Publishes one terminal state and releases the compiler reservation. Cancellation takes precedence over finalState.
-        bool FinishCompile(State finalState);
+        ATOMTOOLSFRAMEWORK_API bool FinishCompile(State finalState);
 
         void PublishState(State state);
 

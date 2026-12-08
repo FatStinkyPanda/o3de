@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AzCore/Asset/AssetManager.h>
 #include <AzCore/IO/Path/Path.h>
 #include <AzCore/PlatformDef.h>
@@ -84,29 +86,29 @@ namespace AtomToolsFramework
     //! @param values Container of strings to be searched.
     //! @param defaultValue Value returned if no valid string was found.
     //! @returns The first nonempty string or the default value
-    AZStd::string GetFirstNonEmptyString(const AZStd::vector<AZStd::string>& values, const AZStd::string& defaultValue = {});
+    ATOMTOOLSFRAMEWORK_API AZStd::string GetFirstNonEmptyString(const AZStd::vector<AZStd::string>& values, const AZStd::string& defaultValue = {});
 
     // Find and replace a whole word or symbol using regular expressions.
-    void ReplaceSymbolsInContainer(
+    ATOMTOOLSFRAMEWORK_API void ReplaceSymbolsInContainer(
         const AZStd::string& findText, const AZStd::string& replaceText, AZStd::vector<AZStd::string>& container);
 
-    void ReplaceSymbolsInContainer(
+    ATOMTOOLSFRAMEWORK_API void ReplaceSymbolsInContainer(
         const AZStd::vector<AZStd::pair<AZStd::string, AZStd::string>>& substitutionSymbols, AZStd::vector<AZStd::string>& container);
 
     //! Converts input text into a code-friendly symbol name, removing special characters and replacing whitespace with underscores.
     //! @param text Input text that will be converted into a symbol name
     //! @returns the symbol name generated from the text
-    AZStd::string GetSymbolNameFromText(const AZStd::string& text);
+    ATOMTOOLSFRAMEWORK_API AZStd::string GetSymbolNameFromText(const AZStd::string& text);
 
     //! Converts input text into a user-friendly display name, splitting words at camelcase and non-word character boundaries.
     //! @param text Input text that will be converted into a display name
     //! @returns the display name generated from the text
-    AZStd::string GetDisplayNameFromText(const AZStd::string& text);
+    ATOMTOOLSFRAMEWORK_API AZStd::string GetDisplayNameFromText(const AZStd::string& text);
 
     //! Returns a sanitized display name by removing the path, extension, and replacing special characters in a filename
     //! @param path File path that will be converted into a display name
     //! @returns the display name generated from the file path
-    AZStd::string GetDisplayNameFromPath(const AZStd::string& path);
+    ATOMTOOLSFRAMEWORK_API AZStd::string GetDisplayNameFromPath(const AZStd::string& path);
 
     //! Prompts the user to select one more strings from a dialog with a list widget.
     //! @param selectedStrings Input for the currently selected set of strings. Output for the newly selected strings.
@@ -142,7 +144,7 @@ namespace AtomToolsFramework
     //! @param supportedExtensions Table of descriptions and extensions use to configure file filters.
     //! @param title Description of the filetype being opened that's displayed at the top of the dialog
     //! @returns Absolute path of the selected file, or an empty string if nothing was selected
-    AZStd::string GetSaveFilePathFromDialog(
+    ATOMTOOLSFRAMEWORK_API AZStd::string GetSaveFilePathFromDialog(
         const AZStd::string& initialPath,
         const AZStd::vector<AZStd::pair<AZStd::string, AZStd::string>>& supportedExtensions,
         const AZStd::string& title);
@@ -162,7 +164,7 @@ namespace AtomToolsFramework
     //! Converts an input file path to a unique file path by appending a unique number
     //! @param initialPath The starting path that will be compared to other existing files and modified until it is unique
     //! @returns A unique file path based on the initial file path
-    AZStd::string GetUniqueFilePath(const AZStd::string& initialPath);
+    ATOMTOOLSFRAMEWORK_API AZStd::string GetUniqueFilePath(const AZStd::string& initialPath);
 
     //! Generates a unique, untitled file path in the project asset folder
     //! @param Extension Extension of the file path to be generated
@@ -172,32 +174,32 @@ namespace AtomToolsFramework
     //! Verifies that an input file path is not empty, is not relative, can be normalized, and is a valid source file path accessible by the project
     //! @param path File path to be validated and normalized
     //! @returns true if the path is valid, otherwise false
-    bool ValidateDocumentPath(AZStd::string& path);
+    ATOMTOOLSFRAMEWORK_API bool ValidateDocumentPath(AZStd::string& path);
 
     //! Determines if a file path exists in a valid asset folder for the project or one of its gems
     //! @param path File path to be validated
     //! @returns true if the path is valid, otherwise false
-    bool IsDocumentPathInSupportedFolder(const AZStd::string& path);
+    ATOMTOOLSFRAMEWORK_API bool IsDocumentPathInSupportedFolder(const AZStd::string& path);
 
     //! Compares the specified source asset path to registry settings to determine if it can be opened or edited in a tool
     //! @param path Absolute path of the file to be tested
     //! @returns true if the file can be opened or edited, otherwise false
-    bool IsDocumentPathEditable(const AZStd::string& path);
+    ATOMTOOLSFRAMEWORK_API bool IsDocumentPathEditable(const AZStd::string& path);
 
     //! Compares the specified source asset path to registry settings to determine if it can be used to display thumbnail images
     //! @param path Absolute path of the file to be tested
     //! @returns true if the file can be previewed, otherwise false
-    bool IsDocumentPathPreviewable(const AZStd::string& path);
+    ATOMTOOLSFRAMEWORK_API bool IsDocumentPathPreviewable(const AZStd::string& path);
 
     //! Launches an O3DE application in a detached process
     //! @param baseName Base filename of the application executable that must be in the bin folder
     //! @returns true if the process was launched, otherwise false
-    bool LaunchTool(const QString& baseName, const QStringList& arguments);
+    ATOMTOOLSFRAMEWORK_API bool LaunchTool(const QString& baseName, const QStringList& arguments);
 
     //! Generate a file path that is relative to either the source asset root or the export path
     //! @param exportPath absolute path of the file being saved
     //! @param referencePath absolute path of a file that will be treated as an external reference
-    AZStd::string GetPathToExteralReference(const AZStd::string& exportPath, const AZStd::string& referencePath);
+    ATOMTOOLSFRAMEWORK_API AZStd::string GetPathToExteralReference(const AZStd::string& exportPath, const AZStd::string& referencePath);
 
     //! Traverse up the instance data hierarchy to find a node containing the corresponding type
     template<typename T>
@@ -273,7 +275,7 @@ namespace AtomToolsFramework
     bool SaveSettingsToFile(const AZ::IO::FixedMaxPath& savePath, const AZStd::vector<AZStd::string>& filters);
 
     //! Helper function to convert a path containing an alias into a full path
-    AZStd::string GetPathWithoutAlias(const AZStd::string& path);
+    ATOMTOOLSFRAMEWORK_API AZStd::string GetPathWithoutAlias(const AZStd::string& path);
 
     //! Helper function to convert a full path into one containing an alias
     AZStd::string GetPathWithAlias(const AZStd::string& path);
@@ -298,7 +300,7 @@ namespace AtomToolsFramework
     //! @return Container of absolute paths to dependent source files
     AZStd::vector<AZStd::string> GetPathsForAssetSourceDependents(const AZ::Data::AssetInfo& sourceInfo);
     AZStd::vector<AZStd::string> GetPathsForAssetSourceDependentsById(const AZ::Data::AssetId& assetId);
-    AZStd::vector<AZStd::string> GetPathsForAssetSourceDependentsByPath(const AZStd::string& sourcePath);
+    ATOMTOOLSFRAMEWORK_API AZStd::vector<AZStd::string> GetPathsForAssetSourceDependentsByPath(const AZStd::string& sourcePath);
 
     //! Invokes a visitor function on every file contained in the initial folder, optionally recursing through subfolders and visiting those files as well.
     void VisitFilesInFolder(const AZStd::string& folder, const AZStd::function<bool(const AZStd::string&)> visitorFn, bool recurse);
@@ -322,7 +324,7 @@ namespace AtomToolsFramework
     //! @param menu The menu where the actions will be inserted
     //! @param registryKey The path to the registry setting where script categories are registered
     //! @param arguments The list of arguments passed into the script when executed
-    void AddRegisteredScriptToMenu(QMenu* menu, const AZStd::string& registryKey, const AZStd::vector<AZStd::string>& arguments);
+    ATOMTOOLSFRAMEWORK_API void AddRegisteredScriptToMenu(QMenu* menu, const AZStd::string& registryKey, const AZStd::vector<AZStd::string>& arguments);
 
     //! Reflect utility functions to behavior context
     void ReflectUtilFunctions(AZ::ReflectContext* context);

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/Document/AtomToolsDocumentNotificationBus.h>
 #include <AtomToolsFramework/Inspector/InspectorWidget.h>
 #include <AzCore/std/containers/unordered_set.h>
@@ -18,7 +20,7 @@ namespace AtomToolsFramework
     //! This is a specialized inspector widget that populates itself by inspecting reflected document object info.
     //! Each element of an AtomToolsDocument object info vector will be displayed in a collapsible RPE group in the inspector.
     //! Property changes emitted from each RPE will be tracked and used to signal undo/redo events in the document.
-    class AtomToolsDocumentInspector
+    class ATOMTOOLSFRAMEWORK_API AtomToolsDocumentInspector
         : public InspectorWidget
         , public AtomToolsDocumentNotificationBus::Handler
         , public AzToolsFramework::IPropertyEditorNotify

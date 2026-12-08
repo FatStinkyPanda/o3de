@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <ACES/Aces.h>
 #include <Atom/Feature/Utils/LightingPreset.h>
 #include <Atom/Feature/Utils/ModelPreset.h>
@@ -33,8 +35,8 @@ namespace AtomToolsFramework
         static void Reflect(AZ::ReflectContext* context);
 
         EntityPreviewViewportSettingsSystem() = default;
-        EntityPreviewViewportSettingsSystem(const AZ::Crc32& toolId);
-        ~EntityPreviewViewportSettingsSystem();
+        ATOMTOOLSFRAMEWORK_API EntityPreviewViewportSettingsSystem(const AZ::Crc32& toolId);
+        ATOMTOOLSFRAMEWORK_API ~EntityPreviewViewportSettingsSystem();
 
         void ClearContent();
 

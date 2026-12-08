@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/Graph/DynamicNode/DynamicNodeConfig.h>
 #include <GraphModel/Model/Common.h>
 #include <GraphModel/Model/Node.h>
@@ -35,7 +37,7 @@ namespace AtomToolsFramework
 
         // Get the dynamic node config used to create this node. This will be necessary to look up any application or context specific data
         // contained in the config.
-        const DynamicNodeConfig& GetConfig() const;
+        ATOMTOOLSFRAMEWORK_API const DynamicNodeConfig& GetConfig() const;
 
         // Get the name of the title palette for node UI
         AZStd::string GetTitlePaletteName() const;

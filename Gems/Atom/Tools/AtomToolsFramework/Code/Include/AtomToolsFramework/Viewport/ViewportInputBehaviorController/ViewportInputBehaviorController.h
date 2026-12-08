@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/Viewport/ViewportInputBehaviorController/ViewportInputBehavior.h>
 #include <AtomToolsFramework/Viewport/ViewportInputBehaviorController/ViewportInputBehaviorControllerInterface.h>
 #include <AzFramework/Input/Events/InputChannelEventListener.h>
@@ -47,7 +49,7 @@ namespace AtomToolsFramework
             const AZ::EntityId& cameraEntityId,
             const AZ::EntityId& objectEntityId,
             const AZ::EntityId& environmentEntityId);
-        virtual ~ViewportInputBehaviorController();
+        ATOMTOOLSFRAMEWORK_API virtual ~ViewportInputBehaviorController();
 
         void AddBehavior(KeyMask mask, AZStd::shared_ptr<ViewportInputBehavior> behavior);
 

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/Graph/GraphTemplateFileDataCacheRequestBus.h>
 #include <AzCore/Memory/SystemAllocator.h>
 #include <AzCore/RTTI/RTTI.h>
@@ -25,7 +27,7 @@ namespace AtomToolsFramework
         AZ_CLASS_ALLOCATOR(GraphTemplateFileDataCache, AZ::SystemAllocator);
         AZ_DISABLE_COPY_MOVE(GraphTemplateFileDataCache);
 
-        GraphTemplateFileDataCache(const AZ::Crc32& toolId);
+        ATOMTOOLSFRAMEWORK_API GraphTemplateFileDataCache(const AZ::Crc32& toolId);
         virtual ~GraphTemplateFileDataCache();
 
         // GraphTemplateFileDataCacheRequestBus::Handler overrides...

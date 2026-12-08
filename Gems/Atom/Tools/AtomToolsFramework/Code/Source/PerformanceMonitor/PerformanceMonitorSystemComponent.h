@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <Atom/RPI.Public/Pass/Pass.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TickBus.h>
@@ -25,24 +27,24 @@ namespace AtomToolsFramework
     public:
         AZ_COMPONENT(PerformanceMonitorSystemComponent, "{C2F54D1B-A106-4922-82BE-ACB7A168D4AF}");
 
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void Reflect(AZ::ReflectContext* context);
+        ATOMTOOLSFRAMEWORK_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        ATOMTOOLSFRAMEWORK_API static void Reflect(AZ::ReflectContext* context);
 
         PerformanceMonitorSystemComponent() = default;
         ~PerformanceMonitorSystemComponent() = default;
 
     private:
         // AZ::Component overrides...
-        void Init() override;
-        void Activate() override;
-        void Deactivate() override;
+        ATOMTOOLSFRAMEWORK_API void Init() override;
+        ATOMTOOLSFRAMEWORK_API void Activate() override;
+        ATOMTOOLSFRAMEWORK_API void Deactivate() override;
 
         // AZ::TickBus::Handler overrides...
-        void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
+        ATOMTOOLSFRAMEWORK_API void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
 
         // PerformanceMonitorRequestBus::Handler overrides...
-        void SetProfilerEnabled(bool enabled) override;
-        const PerformanceMetrics& GetMetrics() override;
+        ATOMTOOLSFRAMEWORK_API void SetProfilerEnabled(bool enabled) override;
+        ATOMTOOLSFRAMEWORK_API const PerformanceMetrics& GetMetrics() override;
 
         void UpdateMetrics();
         void ResetStats();

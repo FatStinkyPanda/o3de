@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/Inspector/InspectorRequestBus.h>
 #include <AzCore/Memory/SystemAllocator.h>
 #include <AzCore/RTTI/RTTI.h>
@@ -31,7 +33,7 @@ namespace AtomToolsFramework
 
     //! Provides controls for viewing and editing object settings.
     //! The settings can be divided into groups, with each one showing a subset of properties.
-    class InspectorWidget
+    class ATOMTOOLSFRAMEWORK_API InspectorWidget
         : public QWidget
         , public InspectorRequestBus::Handler
     {

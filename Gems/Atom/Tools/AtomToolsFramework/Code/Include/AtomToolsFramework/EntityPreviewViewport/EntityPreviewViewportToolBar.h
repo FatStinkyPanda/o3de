@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/AssetSelection/AssetSelectionComboBox.h>
 #include <AtomToolsFramework/EntityPreviewViewport/EntityPreviewViewportSettingsNotificationBus.h>
 
@@ -17,7 +19,7 @@
 namespace AtomToolsFramework
 {
     //! EntityPreviewViewportToolBar contains common, easily accessible controls for manipulating viewport settings
-    class EntityPreviewViewportToolBar final
+    class ATOMTOOLSFRAMEWORK_API EntityPreviewViewportToolBar final
         : public QToolBar
         , public EntityPreviewViewportSettingsNotificationBus::Handler
     {

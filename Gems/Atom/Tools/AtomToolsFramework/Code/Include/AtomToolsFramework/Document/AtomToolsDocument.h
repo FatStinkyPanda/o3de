@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/Document/AtomToolsDocumentRequestBus.h>
 #include <AzCore/IO/Path/Path.h>
 #include <AzCore/RTTI/RTTI.h>
@@ -37,45 +39,45 @@ namespace AtomToolsFramework
         static void Reflect(AZ::ReflectContext* context);
 
         AtomToolsDocument() = default;
-        AtomToolsDocument(const AZ::Crc32& toolId, const DocumentTypeInfo& documentTypeInfo);
-        virtual ~AtomToolsDocument();
+        ATOMTOOLSFRAMEWORK_API AtomToolsDocument(const AZ::Crc32& toolId, const DocumentTypeInfo& documentTypeInfo);
+        ATOMTOOLSFRAMEWORK_API virtual ~AtomToolsDocument();
 
         // AtomToolsDocumentRequestBus::Handler overrides...
-        const DocumentTypeInfo& GetDocumentTypeInfo() const override;
-        DocumentObjectInfoVector GetObjectInfo() const override;
-        const AZ::Uuid& GetId() const override;
-        const AZStd::string& GetAbsolutePath() const override;
-        bool Open(const AZStd::string& loadPath) override;
-        bool Reopen() override;
-        bool Save() override;
-        bool SaveAsCopy(const AZStd::string& savePath) override;
-        bool SaveAsChild(const AZStd::string& savePath) override;
-        bool Close() override;
-        void Clear() override;
-        bool IsOpen() const override;
-        bool IsModified() const override;
-        bool CanSaveAsChild() const override;
-        bool CanUndo() const override;
-        bool CanRedo() const override;
-        bool Undo() override;
-        bool Redo() override;
-        bool BeginEdit() override;
-        bool EndEdit() override;
+        ATOMTOOLSFRAMEWORK_API const DocumentTypeInfo& GetDocumentTypeInfo() const override;
+        ATOMTOOLSFRAMEWORK_API DocumentObjectInfoVector GetObjectInfo() const override;
+        ATOMTOOLSFRAMEWORK_API const AZ::Uuid& GetId() const override;
+        ATOMTOOLSFRAMEWORK_API const AZStd::string& GetAbsolutePath() const override;
+        ATOMTOOLSFRAMEWORK_API bool Open(const AZStd::string& loadPath) override;
+        ATOMTOOLSFRAMEWORK_API bool Reopen() override;
+        ATOMTOOLSFRAMEWORK_API bool Save() override;
+        ATOMTOOLSFRAMEWORK_API bool SaveAsCopy(const AZStd::string& savePath) override;
+        ATOMTOOLSFRAMEWORK_API bool SaveAsChild(const AZStd::string& savePath) override;
+        ATOMTOOLSFRAMEWORK_API bool Close() override;
+        ATOMTOOLSFRAMEWORK_API void Clear() override;
+        ATOMTOOLSFRAMEWORK_API bool IsOpen() const override;
+        ATOMTOOLSFRAMEWORK_API bool IsModified() const override;
+        ATOMTOOLSFRAMEWORK_API bool CanSaveAsChild() const override;
+        ATOMTOOLSFRAMEWORK_API bool CanUndo() const override;
+        ATOMTOOLSFRAMEWORK_API bool CanRedo() const override;
+        ATOMTOOLSFRAMEWORK_API bool Undo() override;
+        ATOMTOOLSFRAMEWORK_API bool Redo() override;
+        ATOMTOOLSFRAMEWORK_API bool BeginEdit() override;
+        ATOMTOOLSFRAMEWORK_API bool EndEdit() override;
 
     protected:
-        virtual bool OpenSucceeded();
-        virtual bool OpenFailed();
+        ATOMTOOLSFRAMEWORK_API virtual bool OpenSucceeded();
+        ATOMTOOLSFRAMEWORK_API virtual bool OpenFailed();
 
-        virtual bool SaveSucceeded();
-        virtual bool SaveFailed();
+        ATOMTOOLSFRAMEWORK_API virtual bool SaveSucceeded();
+        ATOMTOOLSFRAMEWORK_API virtual bool SaveFailed();
 
         //! Record state that needs to be restored after a document is reopened.
         //! This can be overridden to record additional data.
-        virtual bool ReopenRecordState();
+        ATOMTOOLSFRAMEWORK_API virtual bool ReopenRecordState();
 
         //! Restore state that was recorded prior to document being reloaded.
         //! This can be overridden to restore additional data.
-        virtual bool ReopenRestoreState();
+        ATOMTOOLSFRAMEWORK_API virtual bool ReopenRestoreState();
 
         const AZ::Crc32 m_toolId = {};
 
@@ -117,9 +119,9 @@ namespace AtomToolsFramework
         int m_undoHistoryIndexBeforeReopen = {};
 
         //! Add new undo redo command functions at the current position in the undo history.
-        void AddUndoRedoHistory(const UndoRedoFunction& undoCommand, const UndoRedoFunction& redoCommand);
+        ATOMTOOLSFRAMEWORK_API void AddUndoRedoHistory(const UndoRedoFunction& undoCommand, const UndoRedoFunction& redoCommand);
 
         // AzToolsFramework::AssetSystemBus::Handler overrides...
-        void SourceFileChanged(AZStd::string relativePath, AZStd::string scanFolder, AZ::Uuid sourceUUID) override;
+        ATOMTOOLSFRAMEWORK_API void SourceFileChanged(AZStd::string relativePath, AZStd::string scanFolder, AZ::Uuid sourceUUID) override;
     };
 } // namespace AtomToolsFramework

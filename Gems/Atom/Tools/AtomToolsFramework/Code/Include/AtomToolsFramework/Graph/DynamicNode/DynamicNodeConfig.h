@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/Graph/DynamicNode/DynamicNodeSlotConfig.h>
 #include <AzCore/Serialization/EditContext.h>
 
@@ -34,7 +36,7 @@ namespace AtomToolsFramework
         //! Save all the configuration settings to a JSON file at the specified path
         //! @param path Absolute or aliased path where the configuration will be saved
         //! @returns True if the operation succeeded, otherwise false
-        bool Save(const AZStd::string& path) const;
+        ATOMTOOLSFRAMEWORK_API bool Save(const AZStd::string& path) const;
 
         //! Load all of the configuration settings from JSON file at the specified path
         //! @param path Absolute or aliased path from where the configuration will be loaded

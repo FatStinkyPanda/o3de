@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AzCore/std/containers/unordered_map.h>
 #include <AzCore/std/sort.h>
 #include <AzCore/std/tuple.h>
@@ -18,7 +20,7 @@
 namespace AtomToolsFramework
 {
     //! Get the value from a slot as a string
-    AZStd::string GetStringValueFromSlot(GraphModel::ConstSlotPtr slot, const AZStd::string& defaultValue = {});
+    ATOMTOOLSFRAMEWORK_API AZStd::string GetStringValueFromSlot(GraphModel::ConstSlotPtr slot, const AZStd::string& defaultValue = {});
 
     // Sort a container of nodes by depth, considering the number and state of input and output slots and connections, for consistent
     // display and execution order. The function is templatized to account for different container types and constness. 

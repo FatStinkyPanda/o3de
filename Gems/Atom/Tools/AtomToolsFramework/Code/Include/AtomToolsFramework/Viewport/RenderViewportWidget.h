@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <QWidget>
 #include <QElapsedTimer>
 #include <Atom/RPI.Public/Base.h>
@@ -42,45 +44,45 @@ namespace AtomToolsFramework
         //! Requires the Atom RPI to be initialized in order
         //! to internally construct an AZ::RPI::ViewportContext.
         //! If initializeViewportContext is set to false, nothing will be displayed on-screen until InitiliazeViewportContext is called.
-        explicit RenderViewportWidget(QWidget* parent = nullptr, bool shouldInitializeViewportContext = true);
-        ~RenderViewportWidget();
+        ATOMTOOLSFRAMEWORK_API explicit RenderViewportWidget(QWidget* parent = nullptr, bool shouldInitializeViewportContext = true);
+        ATOMTOOLSFRAMEWORK_API ~RenderViewportWidget();
 
         //! Initializes the underlying ViewportContext, if it hasn't already been.
         //! If id is specified, the target ViewportContext will be overridden.
         //! NOTE: ViewportContext IDs must be unique.
         //! Returns true if the ViewportContext is available
         //! (i.e. GetViewportContext will return a valid pointer).
-        bool InitializeViewportContext(AzFramework::ViewportId id = AzFramework::InvalidViewportId);
+        ATOMTOOLSFRAMEWORK_API bool InitializeViewportContext(AzFramework::ViewportId id = AzFramework::InvalidViewportId);
         //! Gets the name associated with this viewport's ViewportContext.
         //! This context name can be used to adjust the current Camera
         //! independently of the underlying viewport.
-        AZ::Name GetCurrentContextName() const;
+        ATOMTOOLSFRAMEWORK_API AZ::Name GetCurrentContextName() const;
         //! Sets the name associated with this viewport's ViewportContext.
         //! The viewport may inherit a new Camera from the new context name.
         void SetCurrentContextName(const AZ::Name& contextName);
         //! Gets this Viewport's unique idenitifer.
         //! @see AzFramework::ViewportRequestBus
-        AzFramework::ViewportId GetId() const;
+        ATOMTOOLSFRAMEWORK_API AzFramework::ViewportId GetId() const;
         //! Gets the controller list responsible for handling this viewport's input.
         //! ViewportControllerLists may be shared between viewports, so long as none
         //! of the lists contain SingleViewportControllers.
-        AzFramework::ViewportControllerListPtr GetControllerList();
-        AzFramework::ConstViewportControllerListPtr GetControllerList() const;
+        ATOMTOOLSFRAMEWORK_API AzFramework::ViewportControllerListPtr GetControllerList();
+        ATOMTOOLSFRAMEWORK_API AzFramework::ConstViewportControllerListPtr GetControllerList() const;
         //! Sets the controller list responsible for handling this viewport's input.
         //! ViewportControllerLists may be shared between viewports, so long as none
         //! of the lists contain SingleViewportControllers.
         void SetControllerList(AzFramework::ViewportControllerListPtr controllerList);
         //! Locks the target render resolution of this viewport to a given resolution.
         //! This can be used to ensure a uniform resolution for testing.
-        void LockRenderTargetSize(uint32_t width, uint32_t height);
+        ATOMTOOLSFRAMEWORK_API void LockRenderTargetSize(uint32_t width, uint32_t height);
         //! Allows this viewport to be freely resized.
-        void UnlockRenderTargetSize();
+        ATOMTOOLSFRAMEWORK_API void UnlockRenderTargetSize();
         //! Gets the underlying ViewportContext associated with this RenderViewportWidget.
-        AZ::RPI::ViewportContextPtr GetViewportContext();
-        AZ::RPI::ConstViewportContextPtr GetViewportContext() const;
+        ATOMTOOLSFRAMEWORK_API AZ::RPI::ViewportContextPtr GetViewportContext();
+        ATOMTOOLSFRAMEWORK_API AZ::RPI::ConstViewportContextPtr GetViewportContext() const;
         //! Creates an AZ::RPI::ScenePtr for the given scene and assigns it to the current ViewportContext.
         //! If useDefaultRenderPipeline is specified, this will initialize the scene with a rendering pipeline.
-        void SetScene(const AZStd::shared_ptr<AzFramework::Scene>& scene, bool useDefaultRenderPipeline = true);
+        ATOMTOOLSFRAMEWORK_API void SetScene(const AZStd::shared_ptr<AzFramework::Scene>& scene, bool useDefaultRenderPipeline = true);
         //! Gets the default camera that's been automatically registered to our ViewportContext.
         AZ::RPI::ViewPtr GetDefaultCamera();
         AZ::RPI::ConstViewPtr GetDefaultCamera() const;
@@ -89,53 +91,53 @@ namespace AtomToolsFramework
         //! due to internal viewport input mapping via QtEventToAzInputMapper, so it may be desirable to disable
         //! camera controller input processing wholesale to avoid competing input messages.
         //! Input processing is enabled by default.
-        void SetInputProcessingEnabled(bool enabled);
+        ATOMTOOLSFRAMEWORK_API void SetInputProcessingEnabled(bool enabled);
 
         // ViewportInteractionRequests overrides ...
-        AzFramework::CameraState GetCameraState() override;
-        AzFramework::ScreenPoint ViewportWorldToScreen(const AZ::Vector3& worldPosition) override;
-        AZ::Vector3 ViewportScreenToWorld(const AzFramework::ScreenPoint& screenPosition) override;
-        AzToolsFramework::ViewportInteraction::ProjectedViewportRay ViewportScreenToWorldRay(
+        ATOMTOOLSFRAMEWORK_API AzFramework::CameraState GetCameraState() override;
+        ATOMTOOLSFRAMEWORK_API AzFramework::ScreenPoint ViewportWorldToScreen(const AZ::Vector3& worldPosition) override;
+        ATOMTOOLSFRAMEWORK_API AZ::Vector3 ViewportScreenToWorld(const AzFramework::ScreenPoint& screenPosition) override;
+        ATOMTOOLSFRAMEWORK_API AzToolsFramework::ViewportInteraction::ProjectedViewportRay ViewportScreenToWorldRay(
             const AzFramework::ScreenPoint& screenPosition) override;
-        float DeviceScalingFactor() override;
+        ATOMTOOLSFRAMEWORK_API float DeviceScalingFactor() override;
 
         // AzToolsFramework::ViewportInteraction::ViewportMouseCursorRequestBus::Handler overrides ...
-        void BeginCursorCapture() override;
-        void EndCursorCapture() override;
-        void SetCursorMode(AzToolsFramework::CursorInputMode mode) override;
-        bool IsMouseOver() const override;
-        void SetOverrideCursor(AzToolsFramework::ViewportInteraction::CursorStyleOverride cursorStyleOverride) override;
-        void ClearOverrideCursor() override;
-        AZStd::optional<AzFramework::ScreenPoint> MousePosition() const override;
+        ATOMTOOLSFRAMEWORK_API void BeginCursorCapture() override;
+        ATOMTOOLSFRAMEWORK_API void EndCursorCapture() override;
+        ATOMTOOLSFRAMEWORK_API void SetCursorMode(AzToolsFramework::CursorInputMode mode) override;
+        ATOMTOOLSFRAMEWORK_API bool IsMouseOver() const override;
+        ATOMTOOLSFRAMEWORK_API void SetOverrideCursor(AzToolsFramework::ViewportInteraction::CursorStyleOverride cursorStyleOverride) override;
+        ATOMTOOLSFRAMEWORK_API void ClearOverrideCursor() override;
+        ATOMTOOLSFRAMEWORK_API AZStd::optional<AzFramework::ScreenPoint> MousePosition() const override;
 
         // AzFramework::WindowRequestBus::Handler overrides ...
-        void SetWindowTitle(const AZStd::string& title) override;
-        AzFramework::WindowSize GetClientAreaSize() const override;
-        void ResizeClientArea(AzFramework::WindowSize clientAreaSize, const AzFramework::WindowPosOptions& options) override;
-        bool SupportsClientAreaResize() const override;
-        bool GetFullScreenState() const override;
-        void SetFullScreenState(bool fullScreenState) override;
-        bool CanToggleFullScreenState() const override;
-        void ToggleFullScreenState() override;
-        AzFramework::WindowSize GetRenderResolution() const override;
-        void SetRenderResolution(AzFramework::WindowSize resolution) override;
-        float GetDpiScaleFactor() const override;
-        uint32_t GetSyncInterval() const override;
-        bool SetSyncInterval(uint32_t newSyncInterval) override;
-        uint32_t GetDisplayRefreshRate() const override;
+        ATOMTOOLSFRAMEWORK_API void SetWindowTitle(const AZStd::string& title) override;
+        ATOMTOOLSFRAMEWORK_API AzFramework::WindowSize GetClientAreaSize() const override;
+        ATOMTOOLSFRAMEWORK_API void ResizeClientArea(AzFramework::WindowSize clientAreaSize, const AzFramework::WindowPosOptions& options) override;
+        ATOMTOOLSFRAMEWORK_API bool SupportsClientAreaResize() const override;
+        ATOMTOOLSFRAMEWORK_API bool GetFullScreenState() const override;
+        ATOMTOOLSFRAMEWORK_API void SetFullScreenState(bool fullScreenState) override;
+        ATOMTOOLSFRAMEWORK_API bool CanToggleFullScreenState() const override;
+        ATOMTOOLSFRAMEWORK_API void ToggleFullScreenState() override;
+        ATOMTOOLSFRAMEWORK_API AzFramework::WindowSize GetRenderResolution() const override;
+        ATOMTOOLSFRAMEWORK_API void SetRenderResolution(AzFramework::WindowSize resolution) override;
+        ATOMTOOLSFRAMEWORK_API float GetDpiScaleFactor() const override;
+        ATOMTOOLSFRAMEWORK_API uint32_t GetSyncInterval() const override;
+        ATOMTOOLSFRAMEWORK_API bool SetSyncInterval(uint32_t newSyncInterval) override;
+        ATOMTOOLSFRAMEWORK_API uint32_t GetDisplayRefreshRate() const override;
 
     protected:
         // AzFramework::InputChannelEventListener overrides ...
-        bool OnInputChannelEventFiltered(const AzFramework::InputChannel& inputChannel) override;
+        ATOMTOOLSFRAMEWORK_API bool OnInputChannelEventFiltered(const AzFramework::InputChannel& inputChannel) override;
 
         // AZ::TickBus::Handler overrides ...
-        void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
+        ATOMTOOLSFRAMEWORK_API void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
 
         // QWidget overrides ...
-        bool event(QEvent* event) override;
-        void enterEvent(QEnterEvent* event) override;
-        void leaveEvent(QEvent* event) override;
-        void mouseMoveEvent(QMouseEvent* mouseEvent) override;
+        ATOMTOOLSFRAMEWORK_API bool event(QEvent* event) override;
+        ATOMTOOLSFRAMEWORK_API void enterEvent(QEnterEvent* event) override;
+        ATOMTOOLSFRAMEWORK_API void leaveEvent(QEvent* event) override;
+        ATOMTOOLSFRAMEWORK_API void mouseMoveEvent(QMouseEvent* mouseEvent) override;
 
     private:
         void SendWindowResizeEvent();

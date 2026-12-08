@@ -45,6 +45,7 @@ AZ_PUSH_DISABLE_WARNING(4251 4800, "-Wunknown-warning-option")
 #include <QImage>
 #include <QObject>
 #include <QPixmap>
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
 #include <QProcessEnvironment>
 AZ_POP_DISABLE_WARNING
 
@@ -54,7 +55,7 @@ constexpr AZStd::string_view MaterialEditorActionIdentifier = "o3de.action.tools
 void InitMaterialEditorResources()
 {
     //Must register qt resources from other modules
-    Q_INIT_RESOURCE(InspectorWidget);
+    AtomToolsFramework::InitInspectorWidgetResources();
 }
 
 namespace AZ

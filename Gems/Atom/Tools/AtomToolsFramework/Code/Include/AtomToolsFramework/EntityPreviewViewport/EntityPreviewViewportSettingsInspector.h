@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <ACES/Aces.h>
 #include <Atom/Feature/Utils/LightingPreset.h>
 #include <Atom/Feature/Utils/ModelPreset.h>
@@ -20,7 +22,7 @@
 namespace AtomToolsFramework
 {
     //! EntityPreviewViewportSettingsInspector provides controls for viewing and editing presets and other common viewport settings.
-    class EntityPreviewViewportSettingsInspector
+    class ATOMTOOLSFRAMEWORK_API EntityPreviewViewportSettingsInspector
         : public InspectorWidget
         , private AzToolsFramework::IPropertyEditorNotify
         , private EntityPreviewViewportSettingsNotificationBus::Handler

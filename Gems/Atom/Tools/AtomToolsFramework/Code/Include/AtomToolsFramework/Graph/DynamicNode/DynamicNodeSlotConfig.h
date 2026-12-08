@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AzCore/Memory/SystemAllocator.h>
 #include <AzCore/RTTI/RTTI.h>
 #include <AzCore/RTTI/ReflectContext.h>
@@ -30,7 +32,7 @@ namespace AtomToolsFramework
         AZ_RTTI(DynamicNodeSlotConfig, "{F2C95A99-41FD-4077-B9A7-B0BF8F76C2CE}");
         static void Reflect(AZ::ReflectContext* context);
 
-        DynamicNodeSlotConfig(
+        ATOMTOOLSFRAMEWORK_API DynamicNodeSlotConfig(
             const AZStd::string& name,
             const AZStd::string& displayName,
             const AZStd::string& description,

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/Graph/DynamicNode/DynamicNodeConfig.h>
 #include <AzCore/Serialization/EditContext.h>
 #include <AzCore/std/containers/set.h>
@@ -17,32 +19,32 @@
 namespace AtomToolsFramework
 {
     // Visit the dynamic node and all of its slot configurations calling the visitor function.
-    void VisitDynamicNodeSlotConfigs(
+    ATOMTOOLSFRAMEWORK_API void VisitDynamicNodeSlotConfigs(
         DynamicNodeConfig& nodeConfig, const AZStd::function<void(DynamicNodeSlotConfig&)>& visitorFn);
 
     // Visit the dynamic node and all of its slot configurations calling the visitor function.
-    void VisitDynamicNodeSlotConfigs(
+    ATOMTOOLSFRAMEWORK_API void VisitDynamicNodeSlotConfigs(
         const DynamicNodeConfig& nodeConfig, const AZStd::function<void(const DynamicNodeSlotConfig&)>& visitorFn);
 
     // Visit the dynamic node and all of its slot configurations calling the visitor function for their settings maps.
-    void VisitDynamicNodeSettings(
+    ATOMTOOLSFRAMEWORK_API void VisitDynamicNodeSettings(
         DynamicNodeConfig& nodeConfig, const AZStd::function<void(DynamicNodeSettingsMap&)>& visitorFn);
 
     // Visit the dynamic node and all of its slot configurations calling the visitor function for their settings maps.
-    void VisitDynamicNodeSettings(
+    ATOMTOOLSFRAMEWORK_API void VisitDynamicNodeSettings(
         const DynamicNodeConfig& nodeConfig, const AZStd::function<void(const DynamicNodeSettingsMap&)>& visitorFn);
 
     // Build a unique set of settings found on a node or slot configuration.
-    void CollectDynamicNodeSettings(
+    ATOMTOOLSFRAMEWORK_API void CollectDynamicNodeSettings(
         const DynamicNodeSettingsMap& settings, const AZStd::string& settingName, AZStd::set<AZStd::string>& container);
 
     // Build an accumulated list of settings found on a node or slot configuration.
-    void CollectDynamicNodeSettings(
+    ATOMTOOLSFRAMEWORK_API void CollectDynamicNodeSettings(
         const DynamicNodeSettingsMap& settings, const AZStd::string& settingName, AZStd::vector<AZStd::string>& container);
 
     // Search for a settings group with the specified name. If the group is found and not empty, return the first value. Otherwise return
     // the default value.
-    AZStd::string GetSettingValueByName(
+    ATOMTOOLSFRAMEWORK_API AZStd::string GetSettingValueByName(
         const DynamicNodeSettingsMap& settings, const AZStd::string& settingName, const AZStd::string& defaultValue = {});
 
     // Search for a settings group with the specified name. If the group is found, return true if it contains a value with the same name as

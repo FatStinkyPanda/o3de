@@ -7,6 +7,8 @@
 #
 
 set(FILES
+    Include/AtomToolsFramework/AtomToolsFrameworkAPI.h
+    Source/AtomToolsFrameworkResources.cpp
     Source/AtomToolsFrameworkSystemComponent.cpp
     Source/AtomToolsFrameworkSystemComponent.h
 

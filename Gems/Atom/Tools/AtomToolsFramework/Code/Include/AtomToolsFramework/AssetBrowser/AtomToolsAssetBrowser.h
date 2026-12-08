@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AzCore/Component/TickBus.h>
 #include <AzCore/Settings/SettingsRegistry.h>
 #include <AzCore/std/containers/map.h>
@@ -37,7 +39,7 @@ namespace Ui
 namespace AtomToolsFramework
 {
     //! Extends the standard asset browser with custom filters and multiselect behavior
-    class AtomToolsAssetBrowser
+    class ATOMTOOLSFRAMEWORK_API AtomToolsAssetBrowser
         : public QWidget
         , protected AZ::SystemTickBus::Handler
     {

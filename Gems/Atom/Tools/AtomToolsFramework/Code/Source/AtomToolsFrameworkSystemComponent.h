@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/AtomToolsFrameworkSystemRequestBus.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Settings/SettingsRegistry.h>
@@ -21,23 +23,23 @@ namespace AtomToolsFramework
     public:
         AZ_COMPONENT(AtomToolsFrameworkSystemComponent, "{4E0307A7-5EF4-4E00-BFF1-9B77F2401D2E}");
 
-        static void Reflect(AZ::ReflectContext* context);
+        ATOMTOOLSFRAMEWORK_API static void Reflect(AZ::ReflectContext* context);
 
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-        static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+        ATOMTOOLSFRAMEWORK_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        ATOMTOOLSFRAMEWORK_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        ATOMTOOLSFRAMEWORK_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        ATOMTOOLSFRAMEWORK_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
 
     protected:
         // AZ::Component interface overrides...
-        void Init() override;
-        void Activate() override;
-        void Deactivate() override;
+        ATOMTOOLSFRAMEWORK_API void Init() override;
+        ATOMTOOLSFRAMEWORK_API void Activate() override;
+        ATOMTOOLSFRAMEWORK_API void Deactivate() override;
 
         // AtomToolsFrameworkSystemRequestBus::Handler overrides...
-        bool IsPathIgnored(const AZStd::string& path) const override;
-        bool IsPathEditable(const AZStd::string& path) const override;
-        bool IsPathPreviewable(const AZStd::string& path) const override;
+        ATOMTOOLSFRAMEWORK_API bool IsPathIgnored(const AZStd::string& path) const override;
+        ATOMTOOLSFRAMEWORK_API bool IsPathEditable(const AZStd::string& path) const override;
+        ATOMTOOLSFRAMEWORK_API bool IsPathPreviewable(const AZStd::string& path) const override;
 
     private:
         void ReadSettings();

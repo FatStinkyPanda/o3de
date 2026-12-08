@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/EntityPreviewViewport/EntityPreviewViewportContent.h>
 #include <AtomToolsFramework/Viewport/ViewportInputBehaviorController/ViewportInputBehaviorController.h>
 
@@ -19,7 +21,7 @@ namespace AtomToolsFramework
     {
     public:
         AZ_CLASS_ALLOCATOR(EntityPreviewViewportInputController, AZ::SystemAllocator)
-        EntityPreviewViewportInputController(
+        ATOMTOOLSFRAMEWORK_API EntityPreviewViewportInputController(
             const AZ::Crc32& toolId, QWidget* widget, AZStd::shared_ptr<EntityPreviewViewportContent> viewportContent);
         ~EntityPreviewViewportInputController() = default;
 

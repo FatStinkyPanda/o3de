@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/Document/AtomToolsDocumentNotificationBus.h>
 #include <AtomToolsFramework/Window/AtomToolsMainWindow.h>
 #include <AzCore/Memory/SystemAllocator.h>
@@ -23,7 +25,7 @@ namespace AtomToolsFramework
     //! AtomToolsDocumentMainWindow is a bridge between the base main window class and the document system. It has actions and menus for
     //! operations like creating, opening, saving, and closing documents. Additionally, it automatically manages tabs and views for each
     //! open document.
-    class AtomToolsDocumentMainWindow
+    class ATOMTOOLSFRAMEWORK_API AtomToolsDocumentMainWindow
         : public AtomToolsMainWindow
         , private AtomToolsDocumentNotificationBus::Handler
     {

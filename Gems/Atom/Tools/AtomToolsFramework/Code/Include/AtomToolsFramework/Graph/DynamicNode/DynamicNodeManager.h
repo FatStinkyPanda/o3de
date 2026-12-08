@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/Graph/DynamicNode/DynamicNodeManagerRequestBus.h>
 #include <AzCore/Math/Uuid.h>
 #include <AzCore/Memory/SystemAllocator.h>
@@ -26,7 +28,7 @@ namespace AtomToolsFramework
         static void Reflect(AZ::ReflectContext* context);
 
         DynamicNodeManager() = default;
-        DynamicNodeManager(const AZ::Crc32& toolId);
+        ATOMTOOLSFRAMEWORK_API DynamicNodeManager(const AZ::Crc32& toolId);
         virtual ~DynamicNodeManager();
 
         //! DynamicNodeManagerRequestBus::Handler overrides...

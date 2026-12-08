@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <Atom/Feature/Utils/FrameCaptureBus.h>
 #include <Atom/RPI.Public/Base.h>
 #include <Atom/RPI.Public/Pass/AttachmentReadback.h>
@@ -32,7 +34,7 @@ namespace AtomToolsFramework
         AZ_RTTI(PreviewRenderer, "{60FCB7AB-2A94-417A-8C5E-5B588D17F5D1}", PreviewRendererInterface);
 
         PreviewRenderer(const AZStd::string& sceneName, const AZStd::string& pipelineName);
-        ~PreviewRenderer() override;
+        ATOMTOOLSFRAMEWORK_API ~PreviewRenderer() override;
 
         void AddCaptureRequest(const PreviewRendererCaptureRequest& captureRequest) override;
 

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/AssetSelection/AssetSelectionComboBox.h>
 #include <AtomToolsFramework/Document/AtomToolsDocumentTypeInfo.h>
 #include <AzQtComponents/Components/Widgets/BrowseEdit.h>
@@ -20,7 +22,7 @@ namespace AtomToolsFramework
 {
     //! CreateDocumentDialog allows the user to select from a filtered set of template documents to create a derived/child document at the
     //! path selected in the file picker.
-    class CreateDocumentDialog : public QDialog
+    class ATOMTOOLSFRAMEWORK_API CreateDocumentDialog : public QDialog
     {
         Q_OBJECT
     public:

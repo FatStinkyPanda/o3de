@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/Application/AtomToolsApplication.h>
 #include <AtomToolsFramework/Document/AtomToolsDocumentSystem.h>
 
@@ -26,13 +28,13 @@ namespace AtomToolsFramework
 
         using Base = AtomToolsApplication;
 
-        AtomToolsDocumentApplication(const char* targetName, int* argc, char*** argv);
+        ATOMTOOLSFRAMEWORK_API AtomToolsDocumentApplication(const char* targetName, int* argc, char*** argv);
 
     protected:
         // AtomToolsApplication overrides...
-        void StartCommon(AZ::Entity* systemEntity) override;
-        void Destroy() override;
-        void ProcessCommandLine(const AZ::CommandLine& commandLine) override;
+        ATOMTOOLSFRAMEWORK_API void StartCommon(AZ::Entity* systemEntity) override;
+        ATOMTOOLSFRAMEWORK_API void Destroy() override;
+        ATOMTOOLSFRAMEWORK_API void ProcessCommandLine(const AZ::CommandLine& commandLine) override;
 
         AZStd::unique_ptr<AtomToolsDocumentSystem> m_documentSystem; 
     };

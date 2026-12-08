@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/Graph/AssetStatusReporter.h>
 #include <AtomToolsFramework/Graph/AssetStatusReporterSystemRequestBus.h>
 #include <AzCore/Memory/SystemAllocator.h>
@@ -27,14 +29,14 @@ namespace AtomToolsFramework
         AZ_CLASS_ALLOCATOR(AssetStatusReporterSystem, AZ::SystemAllocator);
         AZ_DISABLE_COPY_MOVE(AssetStatusReporterSystem);
 
-        AssetStatusReporterSystem(const AZ::Crc32& toolId);
-        ~AssetStatusReporterSystem();
+        ATOMTOOLSFRAMEWORK_API AssetStatusReporterSystem(const AZ::Crc32& toolId);
+        ATOMTOOLSFRAMEWORK_API ~AssetStatusReporterSystem();
 
         // AssetStatusReporterSystemRequestBus::Handler overrides...
-        void StartReporting(const AZ::Uuid& requestId, const AZStd::vector<AZStd::string>& sourcePaths) override;
+        ATOMTOOLSFRAMEWORK_API void StartReporting(const AZ::Uuid& requestId, const AZStd::vector<AZStd::string>& sourcePaths) override;
         void StopReporting(const AZ::Uuid& requestId) override;
         void StopReportingAll() override;
-        AssetStatusReporterState GetStatus(const AZ::Uuid& requestId) const override;
+        ATOMTOOLSFRAMEWORK_API AssetStatusReporterState GetStatus(const AZ::Uuid& requestId) const override;
 
     private:
         void Update();

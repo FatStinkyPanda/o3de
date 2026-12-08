@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AzCore/Component/Component.h>
 
 namespace AtomToolsFramework
@@ -19,18 +21,18 @@ namespace AtomToolsFramework
     public:
         AZ_COMPONENT(AtomToolsMainWindowSystemComponent, "{6E42380B-4ECD-47CF-B904-E16AB4E87D0D}");
 
-        static void Reflect(AZ::ReflectContext* context);
+        ATOMTOOLSFRAMEWORK_API static void Reflect(AZ::ReflectContext* context);
 
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        ATOMTOOLSFRAMEWORK_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        ATOMTOOLSFRAMEWORK_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
 
     private:
 
         ////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Init() override;
-        void Activate() override;
-        void Deactivate() override;
+        ATOMTOOLSFRAMEWORK_API void Init() override;
+        ATOMTOOLSFRAMEWORK_API void Activate() override;
+        ATOMTOOLSFRAMEWORK_API void Deactivate() override;
         ////////////////////////////////////////////////////////////////////////
     };
 }

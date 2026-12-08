@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <Atom/RPI.Public/ViewportContext.h>
 #include <AtomToolsFramework/Viewport/ModularViewportCameraControllerRequestBus.h>
 #include <AzCore/std/smart_ptr/shared_ptr.h>
@@ -40,7 +42,7 @@ namespace AtomToolsFramework
 
     //! The default behavior for what priority the camera controller should respond to events at.
     //! @note This can change based on the state of the camera controller/system.
-    AzFramework::ViewportControllerPriority DefaultCameraControllerPriority(const AzFramework::CameraSystem& cameraSystem);
+    ATOMTOOLSFRAMEWORK_API AzFramework::ViewportControllerPriority DefaultCameraControllerPriority(const AzFramework::CameraSystem& cameraSystem);
 
     //! Builder class to create and configure a ModularViewportCameraControllerInstance.
     class ModularViewportCameraController
@@ -57,15 +59,15 @@ namespace AtomToolsFramework
         using CameraViewportContextBuilder = AZStd::function<void(AZStd::unique_ptr<ModularCameraViewportContext>&)>;
 
         //! Sets the camera list builder callback used to populate new ModularViewportCameraControllerInstances.
-        void SetCameraListBuilderCallback(const CameraListBuilder& builder);
+        ATOMTOOLSFRAMEWORK_API void SetCameraListBuilderCallback(const CameraListBuilder& builder);
         //! Sets the camera props builder callback used to populate new ModularViewportCameraControllerInstances.
-        void SetCameraPropsBuilderCallback(const CameraPropsBuilder& builder);
+        ATOMTOOLSFRAMEWORK_API void SetCameraPropsBuilderCallback(const CameraPropsBuilder& builder);
         //! Sets the camera controller priority builder callback used to populate new ModularViewportCameraControllerInstances.
-        void SetCameraPriorityBuilderCallback(const CameraPriorityBuilder& builder);
+        ATOMTOOLSFRAMEWORK_API void SetCameraPriorityBuilderCallback(const CameraPriorityBuilder& builder);
         //! Sets the camera controller viewport context builder callback to populate new ModularViewportCameraControllerInstances.
-        void SetCameraViewportContextBuilderCallback(const CameraViewportContextBuilder& builder);
+        ATOMTOOLSFRAMEWORK_API void SetCameraViewportContextBuilderCallback(const CameraViewportContextBuilder& builder);
         //! Optionally constrain camera movement after smoothing. Set before registering viewport instances.
-        void SetCameraMovementConstraint(const CameraMovementConstraint& constraint);
+        ATOMTOOLSFRAMEWORK_API void SetCameraMovementConstraint(const CameraMovementConstraint& constraint);
 
     private:
         //! Sets up a camera list based on this controller's CameraListBuilderCallback.
@@ -93,7 +95,7 @@ namespace AtomToolsFramework
     class ModularCameraViewportContextImpl : public ModularCameraViewportContext
     {
     public:
-        explicit ModularCameraViewportContextImpl(AzFramework::ViewportId viewportId);
+        ATOMTOOLSFRAMEWORK_API explicit ModularCameraViewportContextImpl(AzFramework::ViewportId viewportId);
 
         // ModularCameraViewportContext overrides ...
         AZ::Transform GetCameraTransform() const override;
@@ -112,12 +114,12 @@ namespace AtomToolsFramework
         , public AzToolsFramework::ViewportInteraction::ViewportInteractionNotificationBus::Handler
     {
     public:
-        explicit ModularViewportCameraControllerInstance(AzFramework::ViewportId viewportId, ModularViewportCameraController* controller);
-        ~ModularViewportCameraControllerInstance() override;
+        ATOMTOOLSFRAMEWORK_API explicit ModularViewportCameraControllerInstance(AzFramework::ViewportId viewportId, ModularViewportCameraController* controller);
+        ATOMTOOLSFRAMEWORK_API ~ModularViewportCameraControllerInstance() override;
 
         // MultiViewportControllerInstanceInterface overrides ...
-        bool HandleInputChannelEvent(const AzFramework::ViewportControllerInputEvent& event) override;
-        void UpdateViewport(const AzFramework::ViewportControllerUpdateEvent& event) override;
+        ATOMTOOLSFRAMEWORK_API bool HandleInputChannelEvent(const AzFramework::ViewportControllerInputEvent& event) override;
+        ATOMTOOLSFRAMEWORK_API void UpdateViewport(const AzFramework::ViewportControllerUpdateEvent& event) override;
 
         // ModularViewportCameraControllerRequestBus overrides ...
         bool InterpolateToTransform(const AZ::Transform& worldFromLocal, float duration) override;
@@ -191,9 +193,9 @@ namespace AtomToolsFramework
     class PlaceholderModularCameraViewportContextImpl : public AtomToolsFramework::ModularCameraViewportContext
     {
     public:
-        AZ::Transform GetCameraTransform() const override;
-        void SetCameraTransform(const AZ::Transform& transform) override;
-        void ConnectViewMatrixChangedHandler(AZ::RPI::MatrixChangedEvent::Handler& handler) override;
+        ATOMTOOLSFRAMEWORK_API AZ::Transform GetCameraTransform() const override;
+        ATOMTOOLSFRAMEWORK_API void SetCameraTransform(const AZ::Transform& transform) override;
+        ATOMTOOLSFRAMEWORK_API void ConnectViewMatrixChangedHandler(AZ::RPI::MatrixChangedEvent::Handler& handler) override;
 
     private:
         AZ::Transform m_cameraTransform = AZ::Transform::CreateIdentity();

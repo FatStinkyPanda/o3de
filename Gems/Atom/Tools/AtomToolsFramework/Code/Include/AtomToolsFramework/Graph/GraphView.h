@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/Graph/GraphViewSettings.h>
 #include <AtomToolsFramework/Window/AtomToolsMainWindowRequestBus.h>
 #include <AzCore/Component/EntityId.h>
@@ -49,7 +51,7 @@ namespace AtomToolsFramework
     //! AtomToolsFramework application, main window, and document system. This class focuses on a single graph that might typically be
     //! represented or wrapped by a document class. It might be possible to reimplement AssetEditorMainWindow in terms of this to
     //! consolidate code and features.
-    class GraphView
+    class ATOMTOOLSFRAMEWORK_API GraphView
         : public QWidget
         , private AtomToolsFramework::AtomToolsMainMenuRequestBus::Handler
         , private GraphCanvas::SceneNotificationBus::Handler

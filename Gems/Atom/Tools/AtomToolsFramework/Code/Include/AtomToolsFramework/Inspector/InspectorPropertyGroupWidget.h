@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AzCore/Memory/SystemAllocator.h>
 #include <AzToolsFramework/UI/PropertyEditor/ReflectedPropertyEditor.hxx>
 #include <AtomToolsFramework/Inspector/InspectorGroupWidget.h>
@@ -25,7 +27,7 @@ namespace AzToolsFramework
 
 namespace AtomToolsFramework
 {
-    class InspectorPropertyGroupWidget
+    class ATOMTOOLSFRAMEWORK_API InspectorPropertyGroupWidget
         : public InspectorGroupWidget
     {
         Q_OBJECT

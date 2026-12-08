@@ -13,7 +13,7 @@ endif()
 o3de_pal_dir(pal_source_dir ${CMAKE_CURRENT_LIST_DIR}/Source/Platform/${PAL_PLATFORM_NAME} "${gem_restricted_path}" "${gem_path}" "${gem_parent_relative_path}")
 
 ly_add_target(
-    NAME ${gem_name}.Static STATIC
+    NAME ${gem_name}.Static ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
     NAMESPACE Gem
     AUTOMOC
     AUTOUIC
@@ -48,6 +48,9 @@ ly_add_target(
             Gem::GraphCanvasWidgets
             Gem::GraphModel.Editor.Static
             Gem::ImageProcessingAtom.Headers
+    COMPILE_DEFINITIONS
+        PRIVATE
+            ATOMTOOLSFRAMEWORK_EXPORTS
 )
 
 ly_add_target(

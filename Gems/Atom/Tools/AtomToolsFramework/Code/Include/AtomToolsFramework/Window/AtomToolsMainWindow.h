@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/AssetBrowser/AtomToolsAssetBrowser.h>
 #include <AtomToolsFramework/DynamicProperty/DynamicPropertyGroup.h>
 #include <AtomToolsFramework/SettingsDialog/SettingsDialog.h>
@@ -33,37 +35,37 @@ namespace AtomToolsFramework
         using Base = AzQtComponents::DockMainWindow;
 
         AtomToolsMainWindow(const AZ::Crc32& toolId, const QString& objectName, QWidget* parent = nullptr);
-        ~AtomToolsMainWindow();
+        ATOMTOOLSFRAMEWORK_API ~AtomToolsMainWindow();
 
         // AtomToolsMainWindowRequestBus::Handler overrides...
-        void ActivateWindow() override;
-        bool AddDockWidget(const AZStd::string& name, QWidget* widget, uint32_t area) override;
-        void RemoveDockWidget(const AZStd::string& name) override;
-        void SetDockWidgetVisible(const AZStd::string& name, bool visible) override;
-        bool IsDockWidgetVisible(const AZStd::string& name) const override;
-        AZStd::vector<AZStd::string> GetDockWidgetNames() const override;
-        void QueueUpdateMenus(bool rebuildMenus) override;
+        ATOMTOOLSFRAMEWORK_API void ActivateWindow() override;
+        ATOMTOOLSFRAMEWORK_API bool AddDockWidget(const AZStd::string& name, QWidget* widget, uint32_t area) override;
+        ATOMTOOLSFRAMEWORK_API void RemoveDockWidget(const AZStd::string& name) override;
+        ATOMTOOLSFRAMEWORK_API void SetDockWidgetVisible(const AZStd::string& name, bool visible) override;
+        ATOMTOOLSFRAMEWORK_API bool IsDockWidgetVisible(const AZStd::string& name) const override;
+        ATOMTOOLSFRAMEWORK_API AZStd::vector<AZStd::string> GetDockWidgetNames() const override;
+        ATOMTOOLSFRAMEWORK_API void QueueUpdateMenus(bool rebuildMenus) override;
 
-        void SetStatusMessage(const AZStd::string& message) override;
-        void SetStatusWarning(const AZStd::string& message) override;
-        void SetStatusError(const AZStd::string& message) override;
+        ATOMTOOLSFRAMEWORK_API void SetStatusMessage(const AZStd::string& message) override;
+        ATOMTOOLSFRAMEWORK_API void SetStatusWarning(const AZStd::string& message) override;
+        ATOMTOOLSFRAMEWORK_API void SetStatusError(const AZStd::string& message) override;
 
         // AtomToolsMainMenuRequestBus::Handler overrides...
-        void CreateMenus(QMenuBar* menuBar) override;
-        void UpdateMenus(QMenuBar* menuBar) override;
+        ATOMTOOLSFRAMEWORK_API void CreateMenus(QMenuBar* menuBar) override;
+        ATOMTOOLSFRAMEWORK_API void UpdateMenus(QMenuBar* menuBar) override;
 
-        virtual void PopulateSettingsInspector(InspectorWidget* inspector) const;
-        virtual void OpenSettingsDialog();
-        virtual void OnSettingsDialogClosed();
+        ATOMTOOLSFRAMEWORK_API virtual void PopulateSettingsInspector(InspectorWidget* inspector) const;
+        ATOMTOOLSFRAMEWORK_API virtual void OpenSettingsDialog();
+        ATOMTOOLSFRAMEWORK_API virtual void OnSettingsDialogClosed();
 
-        virtual AZStd::string GetHelpUrl() const;
-        virtual void OpenHelpUrl();
+        ATOMTOOLSFRAMEWORK_API virtual AZStd::string GetHelpUrl() const;
+        ATOMTOOLSFRAMEWORK_API virtual void OpenHelpUrl();
 
-        virtual void OpenAboutDialog();
+        ATOMTOOLSFRAMEWORK_API virtual void OpenAboutDialog();
 
     protected:
-        void showEvent(QShowEvent* showEvent) override;
-        void closeEvent(QCloseEvent* closeEvent) override;
+        ATOMTOOLSFRAMEWORK_API void showEvent(QShowEvent* showEvent) override;
+        ATOMTOOLSFRAMEWORK_API void closeEvent(QCloseEvent* closeEvent) override;
 
         void BuildDockingMenu();
         void BuildLayoutsMenu();
@@ -76,9 +78,9 @@ namespace AtomToolsFramework
         void RestoreDefaultLayout();
         void RestoreSavedLayout();
 
-        virtual void SetupMetrics();
-        virtual void UpdateMetrics();
-        virtual void UpdateWindowTitle();
+        ATOMTOOLSFRAMEWORK_API virtual void SetupMetrics();
+        ATOMTOOLSFRAMEWORK_API virtual void UpdateMetrics();
+        ATOMTOOLSFRAMEWORK_API virtual void UpdateWindowTitle();
 
         const AZ::Crc32 m_toolId = {};
 

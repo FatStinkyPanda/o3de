@@ -26,14 +26,15 @@
 
 #if defined(EXTERNAL_CRASH_REPORTING)
 #include <ToolsCrashHandler.h>
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
 #endif
 
 void InitShaderManagementConsoleResources()
 {
     // Must register qt resources from other modules
     Q_INIT_RESOURCE(ShaderManagementConsole);
-    Q_INIT_RESOURCE(InspectorWidget);
-    Q_INIT_RESOURCE(AtomToolsAssetBrowser);
+    AtomToolsFramework::InitInspectorWidgetResources();
+    AtomToolsFramework::InitAtomToolsAssetBrowserResources();
 }
 
 namespace ShaderManagementConsole

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <Atom/RPI.Public/Base.h>
 #include <AtomToolsFramework/EntityPreviewViewport/EntityPreviewViewportContent.h>
 #include <AtomToolsFramework/EntityPreviewViewport/EntityPreviewViewportInputController.h>
@@ -28,12 +30,12 @@ namespace AtomToolsFramework
         , public EntityPreviewViewportSettingsNotificationBus::Handler
     {
     public:
-        EntityPreviewViewportWidget(const AZ::Crc32& toolId, QWidget* parent = nullptr);
+        ATOMTOOLSFRAMEWORK_API EntityPreviewViewportWidget(const AZ::Crc32& toolId, QWidget* parent = nullptr);
         ~EntityPreviewViewportWidget();
 
         //! Initializes the input controller and other content after the render widget has been created. This is not done on construction
         //! because multiple objects require the widget to be allocated beforehand.
-        void Init(
+        ATOMTOOLSFRAMEWORK_API void Init(
             AZStd::shared_ptr<AzFramework::EntityContext> entityContext,
             AZStd::shared_ptr<EntityPreviewViewportScene> viewportScene,
             AZStd::shared_ptr<EntityPreviewViewportContent> viewportContent,

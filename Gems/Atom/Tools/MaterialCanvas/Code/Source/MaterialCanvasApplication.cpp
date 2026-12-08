@@ -32,15 +32,16 @@
 
 #if defined(EXTERNAL_CRASH_REPORTING)
 #include <ToolsCrashHandler.h>
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
 #endif
 
 void InitMaterialCanvasResources()
 {
     // Must register qt resources from other modules
     Q_INIT_RESOURCE(MaterialCanvas);
-    Q_INIT_RESOURCE(InspectorWidget);
-    Q_INIT_RESOURCE(AtomToolsAssetBrowser);
-    Q_INIT_RESOURCE(GraphView);
+    AtomToolsFramework::InitInspectorWidgetResources();
+    AtomToolsFramework::InitAtomToolsAssetBrowserResources();
+    AtomToolsFramework::InitGraphViewResources();
 }
 
 namespace MaterialCanvas

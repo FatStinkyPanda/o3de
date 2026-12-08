@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/DynamicProperty/DynamicPropertyGroup.h>
 #include <AtomToolsFramework/Inspector/InspectorPropertyGroupWidget.h>
 #include <AtomToolsFramework/Inspector/InspectorWidget.h>
@@ -31,22 +33,22 @@ namespace AtomToolsFramework
     };
 
     // Create a basic dynamic property group with display name and description configured
-    AZStd::shared_ptr<DynamicPropertyGroup> CreateSettingsPropertyGroup(
+    ATOMTOOLSFRAMEWORK_API AZStd::shared_ptr<DynamicPropertyGroup> CreateSettingsPropertyGroup(
         const AZStd::string& displayName,
         const AZStd::string& description,
         AZStd::vector<DynamicProperty> properties,
         AZStd::vector<AZStd::shared_ptr<DynamicPropertyGroup>> groups = {});
 
     // Helper function to create and bind a string registry setting to a dynamic property
-    DynamicProperty CreateSettingsPropertyValue(
+    ATOMTOOLSFRAMEWORK_API DynamicProperty CreateSettingsPropertyValue(
         const AZStd::string& id, const AZStd::string& displayName, const AZStd::string& description, const AZStd::string& defaultValue);
 
     // Helper function to create and bind a bool registry setting to a dynamic property
-    DynamicProperty CreateSettingsPropertyValue(
+    ATOMTOOLSFRAMEWORK_API DynamicProperty CreateSettingsPropertyValue(
         const AZStd::string& id, const AZStd::string& displayName, const AZStd::string& description, const bool& defaultValue);
 
     // Helper function to create and bind a numeric registry setting to a dynamic property
-    DynamicProperty CreateSettingsPropertyValue(
+    ATOMTOOLSFRAMEWORK_API DynamicProperty CreateSettingsPropertyValue(
         const AZStd::string& id,
         const AZStd::string& displayName,
         const AZStd::string& description,
@@ -55,7 +57,7 @@ namespace AtomToolsFramework
         const double& maxValue = AZStd::numeric_limits<double>::max());
 
     // Helper function to create and bind a numeric registry setting to a dynamic property
-    DynamicProperty CreateSettingsPropertyValue(
+    ATOMTOOLSFRAMEWORK_API DynamicProperty CreateSettingsPropertyValue(
         const AZStd::string& id,
         const AZStd::string& displayName,
         const AZStd::string& description,
@@ -64,7 +66,7 @@ namespace AtomToolsFramework
         const AZ::u64& maxValue = AZStd::numeric_limits<AZ::u64>::max());
 
     // Helper function to create and bind a numeric registry setting to a dynamic property
-    DynamicProperty CreateSettingsPropertyValue(
+    ATOMTOOLSFRAMEWORK_API DynamicProperty CreateSettingsPropertyValue(
         const AZStd::string& id,
         const AZStd::string& displayName,
         const AZStd::string& description,

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <Atom/RPI.Public/Base.h>
 #include <Atom/RPI.Public/Pass/Specific/SwapChainPass.h>
 #include <AzFramework/Entity/GameEntityContextComponent.h>
@@ -20,13 +22,13 @@ namespace AtomToolsFramework
     class EntityPreviewViewportScene final
     {
     public:
-        EntityPreviewViewportScene(
+        ATOMTOOLSFRAMEWORK_API EntityPreviewViewportScene(
             const AZ::Crc32& toolId,
             RenderViewportWidget* widget,
             AZStd::shared_ptr<AzFramework::EntityContext> entityContext,
             const AZStd::string& sceneName = "EntityPreviewViewportScene",
             const AZStd::string& defaultRenderPipelineAssetPath = "passes/mainrenderpipeline.azasset");
-        ~EntityPreviewViewportScene();
+        ATOMTOOLSFRAMEWORK_API ~EntityPreviewViewportScene();
 
         bool ActivateRenderPipeline(const AZStd::string& pipelineAssetPath);
         bool ActivateRenderPipeline(const AZ::Data::AssetId& pipelineAssetId);

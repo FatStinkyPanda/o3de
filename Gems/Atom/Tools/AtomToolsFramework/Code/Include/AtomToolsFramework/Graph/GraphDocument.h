@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/Document/AtomToolsDocument.h>
 #include <AtomToolsFramework/DynamicProperty/DynamicPropertyGroup.h>
 #include <AtomToolsFramework/Graph/GraphCompiler.h>
@@ -47,7 +49,7 @@ namespace AtomToolsFramework
         virtual ~GraphDocument();
 
         // AtomToolsDocument overrides...
-        static DocumentTypeInfo BuildDocumentTypeInfo(
+        ATOMTOOLSFRAMEWORK_API static DocumentTypeInfo BuildDocumentTypeInfo(
             const AZStd::string& documentTypeName,
             const AZStd::vector<AZStd::string>& documentTypeExtensions,
             const AZStd::vector<AZStd::string>& documentTypeTemplateExtensions,

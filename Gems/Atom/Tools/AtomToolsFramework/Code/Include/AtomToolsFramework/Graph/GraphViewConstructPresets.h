@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <GraphCanvas/Types/ConstructPresets.h>
 
 #include <AzCore/Memory/Memory.h>
@@ -28,7 +30,7 @@ namespace AtomToolsFramework
         GraphViewConstructPresets() = default;
         ~GraphViewConstructPresets() override = default;
         void SetDefaultGroupPresets(const AZStd::map<AZStd::string, AZ::Color>& defaultGroupPresets);
-        void InitializeConstructType(GraphCanvas::ConstructType constructType) override;
+        ATOMTOOLSFRAMEWORK_API void InitializeConstructType(GraphCanvas::ConstructType constructType) override;
 
     private:
         // Default names and colors for node group presets

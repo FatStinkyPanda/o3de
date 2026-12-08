@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/Graph/AssetStatusReporterState.h>
 #include <AzCore/Memory/SystemAllocator.h>
 #include <AzCore/RTTI/RTTI.h>
@@ -25,10 +27,10 @@ namespace AtomToolsFramework
         AZ_CLASS_ALLOCATOR(AssetStatusReporter, AZ::SystemAllocator);
         AZ_DISABLE_COPY_MOVE(AssetStatusReporter);
 
-        AssetStatusReporter(const AZStd::vector<AZStd::string>& sourcePaths);
+        ATOMTOOLSFRAMEWORK_API AssetStatusReporter(const AZStd::vector<AZStd::string>& sourcePaths);
         virtual ~AssetStatusReporter() = default;
 
-        AssetStatusReporterState Update();
+        ATOMTOOLSFRAMEWORK_API AssetStatusReporterState Update();
         AssetStatusReporterState GetCurrentState() const;
         AZStd::string GetCurrentStateName() const;
         AZStd::string GetCurrentStatusMessage() const;

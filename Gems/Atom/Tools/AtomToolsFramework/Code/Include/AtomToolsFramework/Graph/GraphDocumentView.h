@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/Document/AtomToolsDocumentNotificationBus.h>
 #include <AtomToolsFramework/Graph/GraphView.h>
 #include <AzCore/Settings/SettingsRegistry.h>
@@ -15,7 +17,7 @@
 namespace AtomToolsFramework
 {
     //! GraphDocumentView bridges document system managed graph model graphs with a single graph view per document 
-    class GraphDocumentView
+    class ATOMTOOLSFRAMEWORK_API GraphDocumentView
         : public GraphView
         , private AtomToolsDocumentNotificationBus::Handler
     {

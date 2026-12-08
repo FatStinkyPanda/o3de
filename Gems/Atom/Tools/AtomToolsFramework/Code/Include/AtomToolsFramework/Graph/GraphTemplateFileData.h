@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AzCore/Memory/SystemAllocator.h>
 #include <AzCore/RTTI/RTTI.h>
 #include <AzCore/std/containers/vector.h>
@@ -27,23 +29,23 @@ namespace AtomToolsFramework
         virtual ~GraphTemplateFileData(){};
 
         //! Loads and tokenizes template data from a text file at the specified, absolute path.
-        bool Load(const AZStd::string& path);
+        ATOMTOOLSFRAMEWORK_API bool Load(const AZStd::string& path);
 
         //! Concatenates and writes the template lines to the specified absolute path.
         //! @param wroteFile Set to true if the file was written, or false if identical content was already on disk.
-        bool Save(const AZStd::string& path, bool* wroteFile = nullptr) const;
+        ATOMTOOLSFRAMEWORK_API bool Save(const AZStd::string& path, bool* wroteFile = nullptr) const;
 
         //! Return true if the file has been modified since the last time it was loaded.
         bool IsReloadRequired() const;
 
         //! Returns true if the file was loaded and not empty.
-        bool IsLoaded() const;
+        ATOMTOOLSFRAMEWORK_API bool IsLoaded() const;
 
         //! Returns true if settings are enabled for logging template file status and modifications.
         bool IsLoggingEnabled() const;
 
         //! Returns the last loaded file path.
-        const AZStd::string& GetPath() const;
+        ATOMTOOLSFRAMEWORK_API const AZStd::string& GetPath() const;
 
         //! Returns a container of all of the template data lines.
         const AZStd::vector<AZStd::string>& GetLines() const;
@@ -51,10 +53,10 @@ namespace AtomToolsFramework
         using LineGenerationFn = AZStd::function<AZStd::vector<AZStd::string>(const AZStd::string&)>;
 
         //! Find and replace text using regular expressions.
-        void ReplaceSymbol(const AZStd::string& findText, const AZStd::string& replaceText);
+        ATOMTOOLSFRAMEWORK_API void ReplaceSymbol(const AZStd::string& findText, const AZStd::string& replaceText);
 
         //! Search for marked up blocks of text from a template and replace lines between them with lines provided by a function.
-        void ReplaceLinesInBlock(
+        ATOMTOOLSFRAMEWORK_API void ReplaceLinesInBlock(
             const AZStd::string& blockBeginToken, const AZStd::string& blockEndToken, const LineGenerationFn& lineGenerationFn);
 
     private:

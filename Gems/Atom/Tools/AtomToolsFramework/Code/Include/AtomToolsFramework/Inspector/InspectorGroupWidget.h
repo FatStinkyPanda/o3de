@@ -8,13 +8,15 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AzCore/Memory/SystemAllocator.h>
 
 #include <QWidget>
 
 namespace AtomToolsFramework
 {
-    class InspectorGroupWidget
+    class ATOMTOOLSFRAMEWORK_API InspectorGroupWidget
         : public QWidget
     {
         Q_OBJECT

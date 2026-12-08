@@ -7,6 +7,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/Communication/LocalServer.h>
 #include <AtomToolsFramework/Communication/LocalSocket.h>
 #include <AtomToolsFramework/AssetBrowser/AtomToolsAssetBrowserInteractions.h>
@@ -46,45 +48,45 @@ namespace AtomToolsFramework
 
         AtomToolsApplication(const char* targetName, int* argc, char*** argv);
         AtomToolsApplication(const char* targetName, int* argc, char*** argv, AZ::ComponentApplicationSettings componentAppSettings);
-        ~AtomToolsApplication();
+        ATOMTOOLSFRAMEWORK_API ~AtomToolsApplication();
 
-        virtual bool LaunchLocalServer();
+        ATOMTOOLSFRAMEWORK_API virtual bool LaunchLocalServer();
 
         // AzFramework::Application overrides...
-        void CreateReflectionManager() override;
-        void Reflect(AZ::ReflectContext* context) override;
-        void RegisterCoreComponents() override;
-        AZ::ComponentTypeList GetRequiredSystemComponents() const override;
-        void CreateStaticModules(AZStd::vector<AZ::Module*>& outModules) override;
+        ATOMTOOLSFRAMEWORK_API void CreateReflectionManager() override;
+        ATOMTOOLSFRAMEWORK_API void Reflect(AZ::ReflectContext* context) override;
+        ATOMTOOLSFRAMEWORK_API void RegisterCoreComponents() override;
+        ATOMTOOLSFRAMEWORK_API AZ::ComponentTypeList GetRequiredSystemComponents() const override;
+        ATOMTOOLSFRAMEWORK_API void CreateStaticModules(AZStd::vector<AZ::Module*>& outModules) override;
         const char* GetCurrentConfigurationName() const override;
         void StartCommon(AZ::Entity* systemEntity) override;
         void Destroy() override;
-        void RunMainLoop() override;
+        ATOMTOOLSFRAMEWORK_API void RunMainLoop() override;
 
     protected:
         void OnIdle();
 
         // AssetDatabaseRequestsBus::Handler overrides...
-        bool GetAssetDatabaseLocation(AZStd::string& result) override;
+        ATOMTOOLSFRAMEWORK_API bool GetAssetDatabaseLocation(AZStd::string& result) override;
 
         // AZ::ComponentApplication overrides...
-        void QueryApplicationType(AZ::ApplicationTypeQuery& appType) const override;
+        ATOMTOOLSFRAMEWORK_API void QueryApplicationType(AZ::ApplicationTypeQuery& appType) const override;
 
         // AZ::UserSettingsOwnerRequestBus::Handler overrides...
-        void SaveSettings() override;
+        ATOMTOOLSFRAMEWORK_API void SaveSettings() override;
 
         // EditorPythonConsoleNotificationBus::Handler overrides...
-        void OnTraceMessage(AZStd::string_view message) override;
-        void OnErrorMessage(AZStd::string_view message) override;
-        void OnExceptionMessage(AZStd::string_view message) override;
+        ATOMTOOLSFRAMEWORK_API void OnTraceMessage(AZStd::string_view message) override;
+        ATOMTOOLSFRAMEWORK_API void OnErrorMessage(AZStd::string_view message) override;
+        ATOMTOOLSFRAMEWORK_API void OnExceptionMessage(AZStd::string_view message) override;
 
         //! List of filters for assets that need to be pre-built to run the application
         virtual AZStd::vector<AZStd::string> GetCriticalAssetFilters() const;
 
-        virtual void LoadSettings();
-        virtual void UnloadSettings();
-        virtual void ConnectToAssetProcessor();
-        virtual void CompileCriticalAssets();
+        ATOMTOOLSFRAMEWORK_API virtual void LoadSettings();
+        ATOMTOOLSFRAMEWORK_API virtual void UnloadSettings();
+        ATOMTOOLSFRAMEWORK_API virtual void ConnectToAssetProcessor();
+        ATOMTOOLSFRAMEWORK_API virtual void CompileCriticalAssets();
         virtual void ProcessCommandLine(const AZ::CommandLine& commandLine);
 
         void PrintAlways(const AZStd::string& output);

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <Atom/RPI.Public/Base.h>
 #include <Atom/RPI.Public/View.h>
 #include <Atom/RPI.Public/ViewportContextBus.h>
@@ -23,10 +25,10 @@ namespace AtomToolsFramework
         , private AZ::RPI::ViewportContextIdNotificationBus::Handler
     {
     public:
-        explicit ViewportInteractionImpl(AZ::RPI::ViewPtr viewPtr);
+        ATOMTOOLSFRAMEWORK_API explicit ViewportInteractionImpl(AZ::RPI::ViewPtr viewPtr);
 
-        void Connect(AzFramework::ViewportId viewportId);
-        void Disconnect();
+        ATOMTOOLSFRAMEWORK_API void Connect(AzFramework::ViewportId viewportId);
+        ATOMTOOLSFRAMEWORK_API void Disconnect();
 
         // ViewportInteractionRequestBus overrides ...
         AzFramework::CameraState GetCameraState() override;

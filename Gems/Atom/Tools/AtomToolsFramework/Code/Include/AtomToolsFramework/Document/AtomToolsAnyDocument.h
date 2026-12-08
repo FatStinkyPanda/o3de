@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/Document/AtomToolsAnyDocumentRequestBus.h>
 #include <AtomToolsFramework/Document/AtomToolsDocument.h>
 #include <AzCore/Asset/AssetCommon.h>
@@ -45,7 +47,7 @@ namespace AtomToolsFramework
         // @contentTypeIdIfNotEmbedded The explicit type ID that should be used for documents that do not have the type info
         // embedded in the JSON file. If this value is not null, then the document class will use an alternate path for loading and saving
         // the JSON data that assumes no type info exists in the file.
-        static DocumentTypeInfo BuildDocumentTypeInfo(
+        ATOMTOOLSFRAMEWORK_API static DocumentTypeInfo BuildDocumentTypeInfo(
             const AZStd::string& documentTypeName,
             const AZStd::vector<AZStd::string>& documentTypeExtensions,
             const AZStd::vector<AZStd::string>& documentTypeTemplateExtensions,

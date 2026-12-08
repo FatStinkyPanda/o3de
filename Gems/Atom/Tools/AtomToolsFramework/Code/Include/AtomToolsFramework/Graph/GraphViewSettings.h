@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AtomToolsFramework/Graph/GraphViewConstructPresets.h>
 #include <GraphCanvas/Editor/AssetEditorBus.h>
 #include <GraphCanvas/Widgets/NodePalette/TreeItems/NodePaletteTreeItem.h>
@@ -24,47 +26,47 @@ namespace AtomToolsFramework
         static void Reflect(AZ::ReflectContext* context);
 
         GraphViewSettings() = default;
-        ~GraphViewSettings();
+        ATOMTOOLSFRAMEWORK_API ~GraphViewSettings();
 
-        void Initialize(const AZ::Crc32& toolId, const AZStd::map<AZStd::string, AZ::Color>& defaultGroupPresets);
+        ATOMTOOLSFRAMEWORK_API void Initialize(const AZ::Crc32& toolId, const AZStd::map<AZStd::string, AZ::Color>& defaultGroupPresets);
 
         // GraphCanvas::AssetEditorSettingsRequestBus::Handler overrides...
-        double GetSnapDistance() const override;
+        ATOMTOOLSFRAMEWORK_API double GetSnapDistance() const override;
 
-        bool IsGroupDoubleClickCollapseEnabled() const override;
-        bool IsBookmarkViewportControlEnabled() const override;
+        ATOMTOOLSFRAMEWORK_API bool IsGroupDoubleClickCollapseEnabled() const override;
+        ATOMTOOLSFRAMEWORK_API bool IsBookmarkViewportControlEnabled() const override;
 
-        bool IsDragNodeCouplingEnabled() const override;
-        AZStd::chrono::milliseconds GetDragCouplingTime() const override;
-        bool IsDragConnectionSpliceEnabled() const override;
-        AZStd::chrono::milliseconds GetDragConnectionSpliceTime() const override;
-        bool IsDropConnectionSpliceEnabled() const override;
-        AZStd::chrono::milliseconds GetDropConnectionSpliceTime() const override;
+        ATOMTOOLSFRAMEWORK_API bool IsDragNodeCouplingEnabled() const override;
+        ATOMTOOLSFRAMEWORK_API AZStd::chrono::milliseconds GetDragCouplingTime() const override;
+        ATOMTOOLSFRAMEWORK_API bool IsDragConnectionSpliceEnabled() const override;
+        ATOMTOOLSFRAMEWORK_API AZStd::chrono::milliseconds GetDragConnectionSpliceTime() const override;
+        ATOMTOOLSFRAMEWORK_API bool IsDropConnectionSpliceEnabled() const override;
+        ATOMTOOLSFRAMEWORK_API AZStd::chrono::milliseconds GetDropConnectionSpliceTime() const override;
 
-        bool IsSplicedNodeNudgingEnabled() const;
-        bool IsNodeNudgingEnabled() const override;
+        ATOMTOOLSFRAMEWORK_API bool IsSplicedNodeNudgingEnabled() const;
+        ATOMTOOLSFRAMEWORK_API bool IsNodeNudgingEnabled() const override;
 
-        bool IsShakeToDespliceEnabled() const override;
-        int GetShakesToDesplice() const override;
-        float GetMinimumShakePercent() const override;
-        float GetShakeDeadZonePercent() const override;
-        float GetShakeStraightnessPercent() const override;
+        ATOMTOOLSFRAMEWORK_API bool IsShakeToDespliceEnabled() const override;
+        ATOMTOOLSFRAMEWORK_API int GetShakesToDesplice() const override;
+        ATOMTOOLSFRAMEWORK_API float GetMinimumShakePercent() const override;
+        ATOMTOOLSFRAMEWORK_API float GetShakeDeadZonePercent() const override;
+        ATOMTOOLSFRAMEWORK_API float GetShakeStraightnessPercent() const override;
 
-        AZStd::chrono::milliseconds GetMaximumShakeDuration() const override;
-        AZStd::chrono::milliseconds GetAlignmentTime() const override;
-        float GetMaxZoom() const override;
+        ATOMTOOLSFRAMEWORK_API AZStd::chrono::milliseconds GetMaximumShakeDuration() const override;
+        ATOMTOOLSFRAMEWORK_API AZStd::chrono::milliseconds GetAlignmentTime() const override;
+        ATOMTOOLSFRAMEWORK_API float GetMaxZoom() const override;
 
-        float GetEdgePanningPercentage() const override;
-        float GetEdgePanningScrollSpeed() const override;
+        ATOMTOOLSFRAMEWORK_API float GetEdgePanningPercentage() const override;
+        ATOMTOOLSFRAMEWORK_API float GetEdgePanningScrollSpeed() const override;
 
-        GraphCanvas::EditorConstructPresets* GetConstructPresets() const override;
-        const GraphCanvas::ConstructTypePresetBucket* GetConstructTypePresetBucket(GraphCanvas::ConstructType constructType) const override;
+        ATOMTOOLSFRAMEWORK_API GraphCanvas::EditorConstructPresets* GetConstructPresets() const override;
+        ATOMTOOLSFRAMEWORK_API const GraphCanvas::ConstructTypePresetBucket* GetConstructTypePresetBucket(GraphCanvas::ConstructType constructType) const override;
 
-        GraphCanvas::Styling::ConnectionCurveType GetConnectionCurveType() const override;
-        GraphCanvas::Styling::ConnectionCurveType GetDataConnectionCurveType() const override;
+        ATOMTOOLSFRAMEWORK_API GraphCanvas::Styling::ConnectionCurveType GetConnectionCurveType() const override;
+        ATOMTOOLSFRAMEWORK_API GraphCanvas::Styling::ConnectionCurveType GetDataConnectionCurveType() const override;
 
-        bool AllowNodeDisabling() const override;
-        bool AllowDataReferenceSlots() const override;
+        ATOMTOOLSFRAMEWORK_API bool AllowNodeDisabling() const override;
+        ATOMTOOLSFRAMEWORK_API bool AllowDataReferenceSlots() const override;
 
         AZ::Crc32 m_toolId = {};
         // Full path to the graph canvas style manager settings

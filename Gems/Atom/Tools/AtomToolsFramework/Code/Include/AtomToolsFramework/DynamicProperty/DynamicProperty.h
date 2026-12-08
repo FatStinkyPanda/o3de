@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomToolsFramework/AtomToolsFrameworkAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Name/Name.h>
 #include <AzCore/RTTI/RTTI.h>
@@ -59,19 +61,19 @@ namespace AtomToolsFramework
         static const AZ::Edit::ElementData* GetPropertyEditData(const void* handlerPtr, const void* elementPtr, const AZ::Uuid& elementType);
 
         DynamicProperty() = default;
-        DynamicProperty(const DynamicPropertyConfig& config);
+        ATOMTOOLSFRAMEWORK_API DynamicProperty(const DynamicPropertyConfig& config);
 
         //! Set property value.
-        void SetValue(const AZStd::any& value);
+        ATOMTOOLSFRAMEWORK_API void SetValue(const AZStd::any& value);
 
         //! Returns the current property value.
-        const AZStd::any& GetValue() const;
+        ATOMTOOLSFRAMEWORK_API const AZStd::any& GetValue() const;
 
         //! Set property config.
-        void SetConfig(const DynamicPropertyConfig& config);
+        ATOMTOOLSFRAMEWORK_API void SetConfig(const DynamicPropertyConfig& config);
 
         //! Returns the current property value.
-        const DynamicPropertyConfig& GetConfig() const;
+        ATOMTOOLSFRAMEWORK_API const DynamicPropertyConfig& GetConfig() const;
 
         //! Rebuilds the dynamic edit data.
         void UpdateEditData();
@@ -80,7 +82,7 @@ namespace AtomToolsFramework
         bool IsValid() const;
 
         //! Returns the ID of the property.
-        const AZ::Name GetId() const;
+        ATOMTOOLSFRAMEWORK_API const AZ::Name GetId() const;
 
         //! Returns the current property visibility.
         AZ::Crc32 GetVisibility() const;
