@@ -62,7 +62,7 @@ namespace AssetBuilderSDK
      * Indicates a product asset that depends on another product based on the path
      * Should only be used by legacy systems.  Prefer ProductDependencies whenever possible
      */
-    struct ASSETBUILDERSDK_API ProductPathDependency
+    struct ProductPathDependency
     {
         AZ_CLASS_ALLOCATOR(ProductPathDependency, AZ::SystemAllocator);
         AZ_TYPE_INFO(ProductPathDependency, "{2632bfae-7490-476f-9214-a6d1f02e6085}");
@@ -78,9 +78,9 @@ namespace AssetBuilderSDK
         ProductPathDependencyType m_dependencyType = ProductPathDependencyType::ProductFile;
 
         ProductPathDependency() = default;
-        ProductPathDependency(AZStd::string_view dependencyPath, ProductPathDependencyType dependencyType);
+        ASSETBUILDERSDK_API ProductPathDependency(AZStd::string_view dependencyPath, ProductPathDependencyType dependencyType);
 
-        bool operator==(const ProductPathDependency& rhs) const;
+        ASSETBUILDERSDK_API bool operator==(const ProductPathDependency& rhs) const;
 
         static void Reflect(AZ::ReflectContext* context);
     };
@@ -183,7 +183,7 @@ namespace AssetBuilderSDK
     typedef AZStd::function<void(const ProcessJobRequest& request, ProcessJobResponse& response)> ProcessJobFunction;
 
     //! Structure defining the type of pattern to use to apply
-    struct ASSETBUILDERSDK_API AssetBuilderPattern
+    struct AssetBuilderPattern
     {
         AZ_CLASS_ALLOCATOR(AssetBuilderPattern, AZ::SystemAllocator);
         AZ_TYPE_INFO(AssetBuilderPattern, "{A8818121-D106-495E-9776-11F59E897BAD}");
@@ -201,34 +201,34 @@ namespace AssetBuilderSDK
 
         AssetBuilderPattern() = default;
         AssetBuilderPattern(const AssetBuilderPattern& src) = default;
-        AssetBuilderPattern(const AZStd::string& pattern, PatternType type);
+        ASSETBUILDERSDK_API AssetBuilderPattern(const AZStd::string& pattern, PatternType type);
 
-        AZStd::string ToString() const;
+        ASSETBUILDERSDK_API AZStd::string ToString() const;
 
         static void Reflect(AZ::ReflectContext* context);
     };
 
     //! This class represents a matching pattern that is based on AssetBuilderSDK::AssetBuilderPattern::PatternType, which can either be a regex
     //! pattern or a wildcard (glob) pattern
-    class ASSETBUILDERSDK_API FilePatternMatcher
+    class FilePatternMatcher
     {
     public:
         AZ_CLASS_ALLOCATOR(FilePatternMatcher, AZ::SystemAllocator);
         AZ_TYPE_INFO(FilePatternMatcher, "{3649C0D9-D9D5-4878-B14B-C7E1E1137894}");
 
         FilePatternMatcher() = default;
-        explicit FilePatternMatcher(const AssetBuilderSDK::AssetBuilderPattern& pattern);
-        FilePatternMatcher(const AZStd::string& pattern, AssetBuilderSDK::AssetBuilderPattern::PatternType type);
-        FilePatternMatcher(const FilePatternMatcher& copy);
+        ASSETBUILDERSDK_API explicit FilePatternMatcher(const AssetBuilderSDK::AssetBuilderPattern& pattern);
+        ASSETBUILDERSDK_API FilePatternMatcher(const AZStd::string& pattern, AssetBuilderSDK::AssetBuilderPattern::PatternType type);
+        ASSETBUILDERSDK_API FilePatternMatcher(const FilePatternMatcher& copy);
 
         typedef AZStd::regex RegexType;
 
-        FilePatternMatcher& operator=(const FilePatternMatcher& copy);
+        ASSETBUILDERSDK_API FilePatternMatcher& operator=(const FilePatternMatcher& copy);
 
-        bool MatchesPath(const AZStd::string& assetPath) const;
-        bool IsValid() const;
+        ASSETBUILDERSDK_API bool MatchesPath(const AZStd::string& assetPath) const;
+        ASSETBUILDERSDK_API bool IsValid() const;
         AZStd::string GetErrorString() const;
-        const AssetBuilderSDK::AssetBuilderPattern& GetBuilderPattern() const;
+        ASSETBUILDERSDK_API const AssetBuilderSDK::AssetBuilderPattern& GetBuilderPattern() const;
 
     protected:
         static bool ValidatePatternRegex(const AZStd::string& pattern);
@@ -241,7 +241,7 @@ namespace AssetBuilderSDK
     };
 
     //!Information that builders will send to the Asset Processor
-    struct ASSETBUILDERSDK_API AssetBuilderDesc
+    struct AssetBuilderDesc
     {
         AZ_CLASS_ALLOCATOR(AssetBuilderDesc, AZ::SystemAllocator);
         AZ_TYPE_INFO(AssetBuilderDesc, "{7778EB3D-7B3B-4231-80C0-94C4226309AF}");
@@ -301,11 +301,11 @@ namespace AssetBuilderSDK
         // use this set to keep specific products in the job, if necessary
         AZStd::unordered_map<AZStd::string, AZStd::unordered_set<AZ::u32>> m_productsToKeepOnFailure;
 
-        void AddFlags(AZ::u8 flag, const AZStd::string& jobKey);
+        ASSETBUILDERSDK_API void AddFlags(AZ::u8 flag, const AZStd::string& jobKey);
 
-        bool HasFlag(AZ::u8 flag, const AZStd::string& jobKey) const;
+        ASSETBUILDERSDK_API bool HasFlag(AZ::u8 flag, const AZStd::string& jobKey) const;
 
-        bool IsExternalBuilder() const;
+        ASSETBUILDERSDK_API bool IsExternalBuilder() const;
 
         // Note that we don't serialize the function pointer fields as part of the registration since they should not be
         // sent over the wire.
@@ -315,7 +315,7 @@ namespace AssetBuilderSDK
     //! Source file dependency information that the builder will send to the Asset Processor
     //! It is important to note that the builder do not need to provide both the sourceFileDependencyUUID or sourceFileDependencyPath info to the Asset Processor,
     //! any one of them should be sufficient
-    struct ASSETBUILDERSDK_API SourceFileDependency
+    struct SourceFileDependency
     {
         AZ_CLASS_ALLOCATOR(SourceFileDependency, AZ::SystemAllocator);
         AZ_TYPE_INFO(SourceFileDependency, "{d3c055d8-b5e8-44ab-a6ce-1ecb0da091ec}");
@@ -361,7 +361,7 @@ namespace AssetBuilderSDK
 
         bool operator==(const SourceFileDependency& other) const;
 
-        AZStd::string ToString() const;
+        ASSETBUILDERSDK_API AZStd::string ToString() const;
 
         static void Reflect(AZ::ReflectContext* context);
     };
@@ -384,7 +384,7 @@ namespace AssetBuilderSDK
     };
 
     //! Job dependency information that the builder will send to the Asset Processor.
-    struct ASSETBUILDERSDK_API JobDependency
+    struct JobDependency
     {
         AZ_CLASS_ALLOCATOR(JobDependency, AZ::SystemAllocator);
         AZ_TYPE_INFO(JobDependency, "{93A9D915-8C9E-4588-8D86-578C01EEA388}");
@@ -407,16 +407,16 @@ namespace AssetBuilderSDK
         AZStd::vector<AZ::u32> m_productSubIds;
 
         JobDependency() = default;
-        JobDependency(const AZStd::string& jobKey, const AZStd::string& platformIdentifier, const JobDependencyType& type, const SourceFileDependency& sourceFile);
+        ASSETBUILDERSDK_API JobDependency(const AZStd::string& jobKey, const AZStd::string& platformIdentifier, const JobDependencyType& type, const SourceFileDependency& sourceFile);
 
-        AZStd::string ConcatenateSubIds() const;
-        bool operator==(const JobDependency& other) const;
+        ASSETBUILDERSDK_API AZStd::string ConcatenateSubIds() const;
+        ASSETBUILDERSDK_API bool operator==(const JobDependency& other) const;
 
         static void Reflect(AZ::ReflectContext* context);
     };
 
     //! JobDescriptor is used by the builder to store job related information
-    struct ASSETBUILDERSDK_API JobDescriptor
+    struct JobDescriptor
     {
         AZ_CLASS_ALLOCATOR(JobDescriptor, AZ::SystemAllocator);
         AZ_TYPE_INFO(JobDescriptor, "{bd0472a4-7634-41f3-97ef-00f3b239bae2}");
@@ -465,7 +465,7 @@ namespace AssetBuilderSDK
         /**
         * construct using a platformIdentifier from your CreateJobsRequest.  it is the m_identifier member of the PlatformInfo.
         */
-        JobDescriptor(const AZStd::string& additionalFingerprintInfo, AZStd::string jobKey, const char* platformIdentifier);
+        ASSETBUILDERSDK_API JobDescriptor(const AZStd::string& additionalFingerprintInfo, AZStd::string jobKey, const char* platformIdentifier);
 
 #if defined(ENABLE_LEGACY_PLATFORMFLAGS_SUPPORT)
         /**
@@ -473,7 +473,7 @@ namespace AssetBuilderSDK
         * This is retained for backward compatiblity only
         * Construct a JobDescriptor using the platform index from the Platform enum.
         */
-        JobDescriptor(AZStd::string additionalFingerprintInfo, int platform, const AZStd::string& jobKey);
+        ASSETBUILDERSDK_API JobDescriptor(AZStd::string additionalFingerprintInfo, int platform, const AZStd::string& jobKey);
 #endif // defined(ENABLE_LEGACY_PLATFORMFLAGS_SUPPORT)
 
         JobDescriptor() = default;
@@ -483,8 +483,8 @@ namespace AssetBuilderSDK
         /** Use this to set the platform identifier.  it knows when it needs to retroactively compute
         * the old m_platform flag when that code is enabled. Use CommonPlatformName for platform-agnostic jobs.
         */
-        void SetPlatformIdentifier(const char* platformIdentifier);
-        const AZStd::string& GetPlatformIdentifier() const;
+        ASSETBUILDERSDK_API void SetPlatformIdentifier(const char* platformIdentifier);
+        ASSETBUILDERSDK_API const AZStd::string& GetPlatformIdentifier() const;
 
     protected:
         /**
@@ -497,7 +497,7 @@ namespace AssetBuilderSDK
     /**
     *  This tells you about a platform in your CreateJobsRequest or your ProcessJobRequest
     */
-    struct ASSETBUILDERSDK_API PlatformInfo
+    struct PlatformInfo
     {
         AZ_CLASS_ALLOCATOR(PlatformInfo, AZ::SystemAllocator);
         AZ_TYPE_INFO(PlatformInfo, "{F7DA39A5-C319-4552-954B-3479E2454D3F}");
@@ -506,18 +506,18 @@ namespace AssetBuilderSDK
         AZStd::unordered_set<AZStd::string> m_tags; ///< The tags like "console" or "tools" on that platform
 
         PlatformInfo() = default;
-        PlatformInfo(AZStd::string identifier, const AZStd::unordered_set<AZStd::string>& tags);
-        bool operator==(const PlatformInfo& other);
+        ASSETBUILDERSDK_API PlatformInfo(AZStd::string identifier, const AZStd::unordered_set<AZStd::string>& tags);
+        ASSETBUILDERSDK_API bool operator==(const PlatformInfo& other);
 
         ///! utility function.  It just searches the set for you:
-        bool HasTag(const char* tag) const;
+        ASSETBUILDERSDK_API bool HasTag(const char* tag) const;
 
         static void Reflect(AZ::ReflectContext* context);
-        static AZStd::string PlatformVectorAsString(const AZStd::vector<PlatformInfo>& platforms);
+        ASSETBUILDERSDK_API static AZStd::string PlatformVectorAsString(const AZStd::vector<PlatformInfo>& platforms);
     };
 
     //! CreateJobsRequest contains input job data that will be send by the Asset Processor to the builder for creating jobs
-    struct ASSETBUILDERSDK_API CreateJobsRequest
+    struct CreateJobsRequest
     {
         AZ_CLASS_ALLOCATOR(CreateJobsRequest, AZ::SystemAllocator);
         AZ_TYPE_INFO(CreateJobsRequest, "{02d470fb-4cb6-4cd7-876f-f0652910ff75}");
@@ -539,45 +539,45 @@ namespace AssetBuilderSDK
         //! You can emit any number of jobs to produce some or all of the assets for each of these platforms.
         AZStd::vector<PlatformInfo> m_enabledPlatforms;
 
-        CreateJobsRequest();
+        ASSETBUILDERSDK_API CreateJobsRequest();
 
-        CreateJobsRequest(AZ::Uuid builderid, AZStd::string sourceFile, AZStd::string watchFolder, const AZStd::vector<PlatformInfo>& enabledPlatforms, const AZ::Uuid& sourceFileUuid);
+        ASSETBUILDERSDK_API CreateJobsRequest(AZ::Uuid builderid, AZStd::string sourceFile, AZStd::string watchFolder, const AZStd::vector<PlatformInfo>& enabledPlatforms, const AZ::Uuid& sourceFileUuid);
 
         /**
         * New Data-driven platform API - will return true if the m_enabledPlatforms contains
         * a platform with that identifier
         */
-        bool HasPlatform(const char* platformIdentifier) const;
+        ASSETBUILDERSDK_API bool HasPlatform(const char* platformIdentifier) const;
         /**
         * New Data-driven platform API - will return true if the m_enabledPlatforms contains
         * a platform which itself contains that tag.  Note that multiple platforms may match this tag.
         */
-        bool HasPlatformWithTag(const char* platformTag) const;
+        ASSETBUILDERSDK_API bool HasPlatformWithTag(const char* platformTag) const;
 
 #if defined(ENABLE_LEGACY_PLATFORMFLAGS_SUPPORT)
         /**
         * Legacy - DEPRECATED - use m_enabledPlatforms instead.
         * returns the number of platforms that are enabled for the source file
         */
-        size_t GetEnabledPlatformsCount() const;
+        ASSETBUILDERSDK_API size_t GetEnabledPlatformsCount() const;
 
         /***
         * Legacy - DEPRECATED - use m_enabledPlatforms instead.
         * returns the enabled platform by index, if no platform is found then we will return  Platform_NONE.
         */
-        AssetBuilderSDK::Platform GetEnabledPlatformAt(size_t index) const;
+        ASSETBUILDERSDK_API AssetBuilderSDK::Platform GetEnabledPlatformAt(size_t index) const;
 
         /***
         * Legacy - DEPRECATED - use m_enabledPlatforms instead.
         * determine whether the platform is enabled or not, returns true if enabled  otherwise false
         */
-        bool IsPlatformEnabled(AZ::u32 platform) const;
+        ASSETBUILDERSDK_API bool IsPlatformEnabled(AZ::u32 platform) const;
 
         /***
         * Legacy - DEPRECATED - use m_enabledPlatforms instead.
         * determine whether the inputted platform is valid or not, returns true if valid otherwise false
         */
-        bool IsPlatformValid(AZ::u32 platform) const;
+        ASSETBUILDERSDK_API bool IsPlatformValid(AZ::u32 platform) const;
         /**
         * Legacy - deprecated!  Only here for backward compatibility.  Will not support new platforms - please use the m_enabledPlatform APIs going forward
         * Platform flags informs the builder which platforms the Asset Processor is interested in.  Its the platforms enum as bitmasks
@@ -603,7 +603,7 @@ namespace AssetBuilderSDK
     };
 
     //! CreateJobsResponse contains job data that will be send by the builder to the Asset Processor in response to CreateJobsRequest
-    struct ASSETBUILDERSDK_API CreateJobsResponse
+    struct CreateJobsResponse
     {
         AZ_CLASS_ALLOCATOR(CreateJobsResponse, AZ::SystemAllocator);
         AZ_TYPE_INFO(CreateJobsResponse, "{32a27d68-25bc-4425-a12b-bab961d6afcd}");
@@ -613,14 +613,14 @@ namespace AssetBuilderSDK
         AZStd::vector<SourceFileDependency> m_sourceFileDependencyList; // This is required for source files that want to declare dependencies on other source files.
         AZStd::vector<JobDescriptor> m_createJobOutputs;
 
-        bool Succeeded() const;
+        ASSETBUILDERSDK_API bool Succeeded() const;
 
         static void Reflect(AZ::ReflectContext* context);
     };
 
     //! Product dependency information that the builder will send to the Asset Processor
     //! Indicates a product asset that depends on another product asset
-    struct ASSETBUILDERSDK_API ProductDependency
+    struct ProductDependency
     {
         AZ_CLASS_ALLOCATOR(ProductDependency, AZ::SystemAllocator);
         AZ_TYPE_INFO(ProductDependency, "{54338921-b437-4f39-a0da-b1d0d1ee7b57}");
@@ -640,7 +640,7 @@ namespace AssetBuilderSDK
         {
         }
 
-        ProductDependency(AZ::Data::AssetId dependencyId, const AZStd::bitset<64>& flags);
+        ASSETBUILDERSDK_API ProductDependency(AZ::Data::AssetId dependencyId, const AZStd::bitset<64>& flags);
 
         static void Reflect(AZ::ReflectContext* context);
     };
@@ -662,7 +662,7 @@ namespace AssetBuilderSDK
     using ProductPathDependencySet = AZStd::unordered_set<AssetBuilderSDK::ProductPathDependency>;
 
     //! JobProduct is used by the builder to store job product information
-    struct ASSETBUILDERSDK_API JobProduct
+    struct JobProduct
     {
         AZ_CLASS_ALLOCATOR(JobProduct, AZ::SystemAllocator);
         AZ_TYPE_INFO(JobProduct, "{d1d35d2c-3e4a-45c6-a13a-e20056344516}");
@@ -721,18 +721,18 @@ namespace AssetBuilderSDK
         AZStd::string m_outputPathOverride;
 
         JobProduct() = default;
-        JobProduct(const AZStd::string& productName, AZ::Data::AssetType productAssetType = AZ::Data::AssetType::CreateNull(), AZ::u32 productSubID = 0);
-        JobProduct(AZStd::string&& productName, AZ::Data::AssetType productAssetType = AZ::Data::AssetType::CreateNull(), AZ::u32 productSubID = 0);
+        ASSETBUILDERSDK_API JobProduct(const AZStd::string& productName, AZ::Data::AssetType productAssetType = AZ::Data::AssetType::CreateNull(), AZ::u32 productSubID = 0);
+        ASSETBUILDERSDK_API JobProduct(AZStd::string&& productName, AZ::Data::AssetType productAssetType = AZ::Data::AssetType::CreateNull(), AZ::u32 productSubID = 0);
         //////////////////////////////////////////////////////////////////////////
         // Legacy compatibility
         // when builders output asset type, but don't specify what type they actually are, we guess by file extension and other
         // markers.  This is not ideal.  If you're writing a new builder, endeavor to actually select a product asset type and a subId
         // that matches your needs.
-        static AZ::Data::AssetType InferAssetTypeByProductFileName(const char* productFile);
-        static AZ::u32 InferSubIDFromProductFileName(const AZ::Data::AssetType& assetType, const char* productFile);
+        ASSETBUILDERSDK_API static AZ::Data::AssetType InferAssetTypeByProductFileName(const char* productFile);
+        ASSETBUILDERSDK_API static AZ::u32 InferSubIDFromProductFileName(const AZ::Data::AssetType& assetType, const char* productFile);
         //////////////////////////////////////////////////////////////////////////
 
-        static void Reflect(AZ::ReflectContext* context);
+        ASSETBUILDERSDK_API static void Reflect(AZ::ReflectContext* context);
     };
 
     //! ProcessJobRequest contains input job data that will be send by the Asset Processor to the builder for processing jobs
@@ -766,7 +766,7 @@ namespace AssetBuilderSDK
     };
 
     //! ProcessJobResponse contains job data that will be send by the builder to the Asset Processor in response to ProcessJobRequest
-    struct ASSETBUILDERSDK_API ProcessJobResponse
+    struct ProcessJobResponse
     {
         AZ_CLASS_ALLOCATOR(ProcessJobResponse, AZ::SystemAllocator);
         AZ_TYPE_INFO(ProcessJobResponse, "{6b48ada5-0d52-43be-ad57-0bf8aeaef04b}");
@@ -789,12 +789,12 @@ namespace AssetBuilderSDK
         //! To reprocess these sources, make sure to update fingerprints in CreateJobs of those builders which process them, like changing source dependencies.
         AZStd::vector<AZStd::string> m_sourcesToReprocess;
 
-        bool Succeeded() const;
+        ASSETBUILDERSDK_API bool Succeeded() const;
 
         //! Detects if any products ids created by the builder collide. Call this once the builder has completed processing. Any colliding ids will be logged.
-        bool ReportProductCollisions() const;
+        ASSETBUILDERSDK_API bool ReportProductCollisions() const;
 
-        static void Reflect(AZ::ReflectContext* context);
+        ASSETBUILDERSDK_API static void Reflect(AZ::ReflectContext* context);
     };
 
 
@@ -803,11 +803,11 @@ namespace AssetBuilderSDK
 
     //! JobCancelListener can be used by builders in their processJob method to listen for job cancellation request.
     //! The address of this listener is the jobid which can be found in the process job request.
-    class ASSETBUILDERSDK_API JobCancelListener : public JobCommandBus::Handler
+    class JobCancelListener : public JobCommandBus::Handler
     {
     public:
-        explicit JobCancelListener(AZ::u64 jobId);
-        ~JobCancelListener() override;
+        ASSETBUILDERSDK_API explicit JobCancelListener(AZ::u64 jobId);
+        ASSETBUILDERSDK_API ~JobCancelListener() override;
         JobCancelListener(const JobCancelListener&) = delete;
         //////////////////////////////////////////////////////////////////////////
         //!JobCommandBus::Handler overrides
@@ -816,7 +816,7 @@ namespace AssetBuilderSDK
         void Cancel() override;
         ///////////////////////////////////////////////////////////////////////
 
-        bool IsCancelled() const;
+        ASSETBUILDERSDK_API bool IsCancelled() const;
 
     private:
         AZStd::atomic_bool m_cancelled;
@@ -840,18 +840,18 @@ namespace AssetBuilderSDK
 
     //! Trace hook for asserts/errors.
     //! This allows us to detect any errors that occur during a job so we can fail it.
-    class ASSETBUILDERSDK_API AssertAndErrorAbsorber
+    class AssertAndErrorAbsorber
         : public AZ::Debug::TraceMessageBus::Handler
     {
     public:
 
-        explicit AssertAndErrorAbsorber(bool errorsWillFailJob);
-        ~AssertAndErrorAbsorber() override;
+        ASSETBUILDERSDK_API explicit AssertAndErrorAbsorber(bool errorsWillFailJob);
+        ASSETBUILDERSDK_API ~AssertAndErrorAbsorber() override;
 
         bool OnAssert(const char* message) override;
         bool OnError(const char* window, const char* message) override;
 
-        size_t GetErrorCount() const;
+        ASSETBUILDERSDK_API size_t GetErrorCount() const;
 
     private:
 
