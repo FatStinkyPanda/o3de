@@ -195,27 +195,27 @@
 // If you want to avoid including the memory manager class in the header file use the _DECL (declaration) and _IMPL (implementations/definition) macros
 #if __cpp_aligned_new
 // Declares the C++17 aligned_new operator new/operator delete overloads
-#define _AZ_CLASS_ALLOCATOR_DECL_ALIGNED_NEW                                                                                                                 \
+#define _AZ_CLASS_ALLOCATOR_DECL_ALIGNED_NEW(_API)                                                                                                                 \
     /* class-specific allocation functions */                                                                                                                \
-    [[nodiscard]] void* operator new(std::size_t size, std::align_val_t align);                                                                              \
-    [[nodiscard]] void* operator new(std::size_t size, std::align_val_t align, const std::nothrow_t&) noexcept;                                              \
-    [[nodiscard]] void* operator new[](std::size_t, std::align_val_t);                                                                                       \
-    [[nodiscard]] void* operator new[](std::size_t size, std::align_val_t align, const std::nothrow_t&) noexcept;                                            \
-    void operator delete(void* p, std::size_t size, std::align_val_t align) noexcept;                                                                        \
-    void operator delete[](void* p, std::size_t size, std::align_val_t align) noexcept;
+    [[nodiscard]] _API void* operator new(std::size_t size, std::align_val_t align);                                                                              \
+    [[nodiscard]] _API void* operator new(std::size_t size, std::align_val_t align, const std::nothrow_t&) noexcept;                                              \
+    [[nodiscard]] _API void* operator new[](std::size_t, std::align_val_t);                                                                                       \
+    [[nodiscard]] _API void* operator new[](std::size_t size, std::align_val_t align, const std::nothrow_t&) noexcept;                                            \
+    _API void operator delete(void* p, std::size_t size, std::align_val_t align) noexcept;                                                                        \
+    _API void operator delete[](void* p, std::size_t size, std::align_val_t align) noexcept;
 #else
-#define _AZ_CLASS_ALLOCATOR_DECL_ALIGNED_NEW
+#define _AZ_CLASS_ALLOCATOR_DECL_ALIGNED_NEW(_API)
 #endif
 
-#define AZ_CLASS_ALLOCATOR_DECL                                                                                                                           \
+#define AZ_CLASS_ALLOCATOR_DECL_API(_API)                                                                                                                           \
     /* ========== placement operators (default) ========== */                                                                                             \
     AZ_FORCE_INLINE void* operator new(std::size_t, void* p)    { return p; }                                                                             \
     AZ_FORCE_INLINE void* operator new[](std::size_t, void* p)  { return p; }                                                                             \
     AZ_FORCE_INLINE void operator delete(void*, void*)          { }                                                                                       \
     AZ_FORCE_INLINE void operator delete[](void*, void*)        { }                                                                                       \
     /* ========== standard operator new/delete ========== */                                                                                              \
-    void* operator new(std::size_t size);                                                                                                                 \
-    void  operator delete(void* p, std::size_t size);                                                                                                     \
+    _API void* operator new(std::size_t size);                                                                                                                 \
+    _API void  operator delete(void* p, std::size_t size);                                                                                                     \
     /* ========== Unsupported operators ========== */                                                                                                     \
     AZ_FORCE_INLINE void* operator new[](std::size_t) {                                                                                                   \
         AZ_Assert(false, "We DO NOT support array operators, because it's really hard/impossible to handle alignment without proper tracking!\n"          \
@@ -229,9 +229,12 @@
                         "Use AZStd::vector,AZStd::array,AZStd::fixed_vector or placement new and it's your responsibility!");                             \
     }                                                                                                                                                     \
     /* ========== AZ_CLASS_ALLOCATOR API ========== */                                                                                                    \
-    static void* AZ_CLASS_ALLOCATOR_Allocate();                                                                                                           \
-    static void  AZ_CLASS_ALLOCATOR_DeAllocate(void* object);                                                                                             \
-    _AZ_CLASS_ALLOCATOR_DECL_ALIGNED_NEW
+    _API static void* AZ_CLASS_ALLOCATOR_Allocate();                                                                                                           \
+    _API static void  AZ_CLASS_ALLOCATOR_DeAllocate(void* object);                                                                                             \
+    _AZ_CLASS_ALLOCATOR_DECL_ALIGNED_NEW(_API)
+
+// Export-aware form for classes exported member by member: _API (e.g. MYLIB_API) goes on the out-of-line members.
+#define AZ_CLASS_ALLOCATOR_DECL AZ_CLASS_ALLOCATOR_DECL_API()
 
 #if __cpp_aligned_new
 // Defines the C++17 aligned_new operator new/operator delete overloads

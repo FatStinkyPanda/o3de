@@ -126,19 +126,20 @@ namespace AZ
 // The virtual functions are forward declared and the static functions are defined inline
 // Even the constexpr functions are only defined at the implementation location
 // Due to this, the Base Classes do not need to be specifed to the this macro
-#define AZ_RTTI_NO_TYPE_INFO_DECL_() \
+#define AZ_RTTI_NO_TYPE_INFO_DECL_API_(_API) \
 AZ_PUSH_DISABLE_WARNING(26433, "-Winconsistent-missing-override") \
-    virtual AZ::TypeId RTTI_GetType() const; \
-    virtual const char* RTTI_GetTypeName() const; \
-    virtual bool RTTI_IsTypeOf(const AZ::TypeId & typeId) const; \
-    virtual void RTTI_EnumTypes(AZ::RTTI_EnumCallback cb, void* userData); \
-    virtual const void* RTTI_AddressOf(const AZ::TypeId& id) const;\
-    virtual void* RTTI_AddressOf(const AZ::TypeId& id);\
+    _API virtual AZ::TypeId RTTI_GetType() const; \
+    _API virtual const char* RTTI_GetTypeName() const; \
+    _API virtual bool RTTI_IsTypeOf(const AZ::TypeId & typeId) const; \
+    _API virtual void RTTI_EnumTypes(AZ::RTTI_EnumCallback cb, void* userData); \
+    _API virtual const void* RTTI_AddressOf(const AZ::TypeId& id) const;\
+    _API virtual void* RTTI_AddressOf(const AZ::TypeId& id);\
 AZ_POP_DISABLE_WARNING \
-    static bool RTTI_IsContainType(const AZ::TypeId& id); \
-    static void RTTI_EnumHierarchy(AZ::RTTI_EnumCallback cb, void* userData); \
-    static AZ::TypeId RTTI_Type(); \
-    static const char* RTTI_TypeName();
+    _API static bool RTTI_IsContainType(const AZ::TypeId& id); \
+    _API static void RTTI_EnumHierarchy(AZ::RTTI_EnumCallback cb, void* userData); \
+    _API static AZ::TypeId RTTI_Type(); \
+    _API static const char* RTTI_TypeName();
+#define AZ_RTTI_NO_TYPE_INFO_DECL_() AZ_RTTI_NO_TYPE_INFO_DECL_API_()
 
 #define AZ_RTTI_NO_TYPE_INFO_TEMPLATE_INLINE_(_Template, _Type, _Base) \
 AZ_PUSH_DISABLE_WARNING(26433, "-Winconsistent-missing-override") \
@@ -706,6 +707,8 @@ AZ_POP_DISABLE_WARNING
  * as part of CRTP
  */
 #define AZ_RTTI_NO_TYPE_INFO_DECL() AZ_RTTI_NO_TYPE_INFO_DECL_()
+//! Export-aware form for classes exported member by member: _API (e.g. MYLIB_API) on the out-of-line RTTI members.
+#define AZ_RTTI_NO_TYPE_INFO_DECL_API(_API) AZ_RTTI_NO_TYPE_INFO_DECL_API_(_API)
 
 /*
  * Macro which adds the inline implementations of the virtual functions required for RTTI to
