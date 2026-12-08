@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <LyShine/Bus/UiRenderControlBus.h>
 #include <LyShine/Bus/UiMaskBus.h>
 #include <LyShine/Bus/UiInteractionMaskBus.h>
@@ -30,7 +32,7 @@ public: // member functions
 
     AZ_COMPONENT(UiMaskComponent, LyShine::UiMaskComponentUuid, AZ::Component);
 
-    UiMaskComponent();
+    LYSHINE_API UiMaskComponent();
     ~UiMaskComponent() override;
 
     // UiRenderControlInterface
@@ -82,7 +84,7 @@ public:  // static member functions
         required.push_back(AZ_CRC_CE("UiTransformService"));
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 protected: // member functions
 

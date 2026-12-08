@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include "UiInteractableComponent.h"
 #include <AzCore/Math/Vector2.h>
 #include <LyShine/Bus/UiScrollBarBus.h>
@@ -29,7 +31,7 @@ public: // member functions
 
     AZ_COMPONENT(UiScrollBarComponent, LyShine::UiScrollBarComponentUuid, AZ::Component);
 
-    UiScrollBarComponent();
+    LYSHINE_API UiScrollBarComponent();
     ~UiScrollBarComponent() override;
 
     //UiInteractableComponent
@@ -127,7 +129,7 @@ protected: // member functions
         required.push_back(AZ_CRC_CE("UiTransformService"));
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 private: // types
     enum class LocRelativeToHandle

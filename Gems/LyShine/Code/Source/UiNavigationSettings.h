@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <LyShine/Bus/UiNavigationBus.h>
 #include <LyShine/UiBase.h>
 
@@ -46,7 +48,7 @@ public: // member functions
 
 public: // static member functions
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 protected: // member functions
 

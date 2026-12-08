@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <Atom/RPI.Public/FeatureProcessor.h>
 #include <Atom/RPI.Reflect/System/AnyAsset.h>
 #include <AzCore/Asset/AssetCommon.h>
@@ -24,7 +26,7 @@ namespace LyShine
         AZ_DISABLE_COPY_MOVE(LyShineFeatureProcessor);
         AZ_FEATURE_PROCESSOR(LyShineFeatureProcessor);
 
-        static void Reflect(AZ::ReflectContext* context);
+        LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
         LyShineFeatureProcessor() = default;
         ~LyShineFeatureProcessor() = default;

@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include "UiInteractableComponent.h"
 #include <LyShine/Bus/UiScrollBoxBus.h>
 #include <LyShine/Bus/UiScrollableBus.h>
@@ -39,7 +41,7 @@ public: // member functions
 
     AZ_COMPONENT(UiScrollBoxComponent, LyShine::UiScrollBoxComponentUuid, AZ::Component);
 
-    UiScrollBoxComponent();
+    LYSHINE_API UiScrollBoxComponent();
     ~UiScrollBoxComponent() override;
 
     // UiScrollBoxInterface
@@ -162,7 +164,7 @@ protected: // member functions
         required.push_back(AZ_CRC_CE("UiTransformService"));
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 private: // types
 

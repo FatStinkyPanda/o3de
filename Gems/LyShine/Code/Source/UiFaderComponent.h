@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <LyShine/Bus/UiCanvasUpdateNotificationBus.h>
 #include <LyShine/Bus/UiRenderControlBus.h>
 #include <LyShine/Bus/UiFaderBus.h>
@@ -34,7 +36,7 @@ public: // member functions
 
     AZ_COMPONENT(UiFaderComponent, LyShine::UiFaderComponentUuid, AZ::Component);
 
-    UiFaderComponent();
+    LYSHINE_API UiFaderComponent();
     ~UiFaderComponent() override;
 
     // UiCanvasUpdateNotification
@@ -89,7 +91,7 @@ public:  // static member functions
         required.push_back(AZ_CRC_CE("UiTransformService"));
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 protected: // member functions
 

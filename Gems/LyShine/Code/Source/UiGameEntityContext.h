@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <LyShine/UiEntityContext.h>
 #include <LyShine/Bus/UiGameEntityContextBus.h>
 #include <AzFramework/Entity/SliceEntityOwnershipService.h>
@@ -21,7 +23,7 @@ class UiGameEntityContext
 {
 public: // member functions
 
-    UiGameEntityContext(AZ::EntityId canvasEntityId = AZ::EntityId());
+    LYSHINE_API UiGameEntityContext(AZ::EntityId canvasEntityId = AZ::EntityId());
     ~UiGameEntityContext() override;
 
     bool HandleLoadedRootSliceEntity(AZ::Entity* rootEntity, bool remapIds,

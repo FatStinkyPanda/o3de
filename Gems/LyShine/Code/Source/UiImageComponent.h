@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include "EditorPropertyTypes.h"
 
 #include <LyShine/Bus/UiVisualBus.h>
@@ -49,7 +51,7 @@ public: // member functions
 
     AZ_COMPONENT(UiImageComponent, LyShine::UiImageComponentUuid, AZ::Component);
 
-    UiImageComponent();
+    LYSHINE_API UiImageComponent();
     ~UiImageComponent() override;
 
     // UiVisualInterface
@@ -152,7 +154,7 @@ public:  // static member functions
         required.push_back(AZ_CRC_CE("UiTransformService"));
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 protected: // member functions
 

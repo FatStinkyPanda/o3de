@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <LyShine/Bus/UiTooltipDisplayBus.h>
 #include <LyShine/Bus/UiInitializationBus.h>
 #include <LyShine/Bus/UiTransformBus.h>
@@ -40,7 +42,7 @@ public: // member functions
 
     AZ_COMPONENT(UiTooltipDisplayComponent, LyShine::UiTooltipDisplayComponentUuid, AZ::Component);
 
-    UiTooltipDisplayComponent();
+    LYSHINE_API UiTooltipDisplayComponent();
     ~UiTooltipDisplayComponent() override;
 
     // UiTooltipDisplayInterface
@@ -73,7 +75,7 @@ public: // member functions
     void OnUiAnimationEvent(EUiAnimationEvent uiAnimationEvent, IUiAnimSequence* pAnimSequence) override;
     // ~IUiAnimationListener
 
-    State GetState();
+    LYSHINE_API State GetState();
 
 public:  // static member functions
 
@@ -94,7 +96,7 @@ public:  // static member functions
         required.push_back(AZ_CRC_CE("UiTransformService"));
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 protected: // member functions
 

@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include "AnimNode.h"
 
 class CUiAnimEventNode
@@ -18,8 +20,8 @@ public:
     AZ_CLASS_ALLOCATOR(CUiAnimEventNode, AZ::SystemAllocator);
     AZ_RTTI(CUiAnimEventNode, "{51C82937-293D-4E20-8966-5288D1580615}", CUiAnimNode);
 
-    CUiAnimEventNode();
-    CUiAnimEventNode(const int id);
+    LYSHINE_API CUiAnimEventNode();
+    LYSHINE_API CUiAnimEventNode(const int id);
 
     //////////////////////////////////////////////////////////////////////////
     // Overrides from CUiAnimNode

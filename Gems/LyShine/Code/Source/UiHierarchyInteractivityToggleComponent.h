@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <LyShine/Bus/UiHierarchyInteractivityToggleBus.h>
 
 #include <AzCore/Component/Component.h>
@@ -18,7 +20,7 @@ class UiHierarchyInteractivityToggleComponent
     , public UiHierarchyInteractivityToggleBus::Handler
 {
     public:
-        AZ_COMPONENT_DECL(UiHierarchyInteractivityToggleComponent);
+        AZ_COMPONENT_DECL_API(LYSHINE_API, UiHierarchyInteractivityToggleComponent);
         
         static void Reflect(AZ::ReflectContext* context);
         static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);

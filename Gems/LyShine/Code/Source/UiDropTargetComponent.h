@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <LyShine/Bus/UiDropTargetBus.h>
 #include <LyShine/UiComponentTypes.h>
 
@@ -30,7 +32,7 @@ public: // member functions
 
     AZ_COMPONENT(UiDropTargetComponent, LyShine::UiDropTargetComponentUuid, AZ::Component);
 
-    UiDropTargetComponent();
+    LYSHINE_API UiDropTargetComponent();
     ~UiDropTargetComponent() override;
 
     // UiDropTargetInterface
@@ -76,7 +78,7 @@ protected: // static member functions
         required.push_back(AZ_CRC_CE("UiTransformService"));
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 private: // member functions
 

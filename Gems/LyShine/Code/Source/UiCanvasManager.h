@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <AzCore/RTTI/TypeInfo.h>
 #include <LyShine/Bus/UiCanvasManagerBus.h>
 #include <LyShine/Bus/UiCanvasBus.h>
@@ -37,8 +39,8 @@ class UiCanvasManager
 public: // member functions
 
     //! Constructor, constructed by the LyShine class
-    UiCanvasManager();
-    ~UiCanvasManager() override;
+    LYSHINE_API UiCanvasManager();
+    LYSHINE_API ~UiCanvasManager() override;
 
 public: // member functions
 
@@ -46,7 +48,7 @@ public: // member functions
     AZ::EntityId CreateCanvas() override;
     AZ::EntityId LoadCanvas(const AZStd::string& canvasPathname) override;
     void UnloadCanvas(AZ::EntityId canvasEntityId) override;
-    AZ::EntityId FindLoadedCanvasByPathName(const AZStd::string& canvasPathname, bool loadIfNotFound = false) override;
+    LYSHINE_API AZ::EntityId FindLoadedCanvasByPathName(const AZStd::string& canvasPathname, bool loadIfNotFound = false) override;
     CanvasEntityList GetLoadedCanvases() override;
     void SetLocalUserIdInputFilterForAllCanvases(AzFramework::LocalUserId localUserId) override;
     // ~UiCanvasManagerBus

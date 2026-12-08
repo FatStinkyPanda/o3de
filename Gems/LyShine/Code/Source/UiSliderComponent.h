@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include "UiInteractableComponent.h"
 #include <LyShine/Bus/UiSliderBus.h>
 #include <LyShine/Bus/UiInitializationBus.h>
@@ -28,7 +30,7 @@ public: // member functions
 
     AZ_COMPONENT(UiSliderComponent, LyShine::UiSliderComponentUuid, AZ::Component);
 
-    UiSliderComponent();
+    LYSHINE_API UiSliderComponent();
     ~UiSliderComponent() override;
 
     // UiSliderInterface
@@ -105,7 +107,7 @@ protected: // member functions
         required.push_back(AZ_CRC_CE("UiTransformService"));
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 private: // member functions
 

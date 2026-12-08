@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include "UiInteractableComponent.h"
 
 #include <LyShine/Bus/UiRadioButtonGroupBus.h>
@@ -29,7 +31,7 @@ public: // member functions
 
     AZ_COMPONENT(UiRadioButtonGroupComponent, LyShine::UiRadioButtonGroupComponentUuid, AZ::Component);
 
-    UiRadioButtonGroupComponent();
+    LYSHINE_API UiRadioButtonGroupComponent();
     ~UiRadioButtonGroupComponent() override;
 
     // UiRadioButtonInterface
@@ -72,7 +74,7 @@ protected: // member functions
         required.push_back(AZ_CRC_CE("UiElementService"));
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 private: // member functions
 

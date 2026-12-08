@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <LyShine/IDraw2d.h>
 
 #include <AzFramework/Font/FontInterface.h>
@@ -28,7 +30,7 @@ public: // types
 public: // member functions
 
     //! Constructor, constructed by the LyShine class
-    CDraw2d(AZ::RPI::ViewportContextPtr viewportContext = nullptr);
+    LYSHINE_API CDraw2d(AZ::RPI::ViewportContextPtr viewportContext = nullptr);
 
     // IDraw2d
 

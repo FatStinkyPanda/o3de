@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <LyShine/ISprite.h>
 #include <platform.h>
 #include <StlUtils.h>
@@ -87,9 +89,9 @@ public: // static member functions
     //! 1. image source/product path (will use pathname to look for an existing .sprite sidecar file)
     //! 2. .sprite source/product path (will use pathname to look for an existing image file with a supported extension)
     //! 3. legacy .dds product path (will use pathname to look for an existing texture file with a supported extension)
-    static bool FixUpSourceImagePathFromUserDefinedPath(const AZStd::string& userDefinedPath, AZStd::string& sourceImagePath);
+    LYSHINE_API static bool FixUpSourceImagePathFromUserDefinedPath(const AZStd::string& userDefinedPath, AZStd::string& sourceImagePath);
 
-    static AZStd::string GetImageSourcePathFromProductPath(const AZStd::string& productPathname);
+    LYSHINE_API static AZStd::string GetImageSourcePathFromProductPath(const AZStd::string& productPathname);
 
 private:
     static bool LoadImage(const AZStd::string& nameTex, AZ::Data::Instance<AZ::RPI::Image>& image);

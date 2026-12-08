@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include "EditorPropertyTypes.h"
 
 #include <LyShine/Bus/UiVisualBus.h>
@@ -52,7 +54,7 @@ public: // member functions
 
     AZ_COMPONENT(UiImageSequenceComponent, LyShine::UiImageSequenceComponentUuid, AZ::Component);
 
-    UiImageSequenceComponent();
+    LYSHINE_API UiImageSequenceComponent();
     ~UiImageSequenceComponent() override;
 
     // UiEditorRefreshDirectoryNotificationInterface
@@ -95,7 +97,7 @@ public: // member functions
 
 public: // static member functions
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
     static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
     {

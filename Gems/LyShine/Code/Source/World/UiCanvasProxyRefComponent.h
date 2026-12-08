@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <LyShine/Bus/World/UiCanvasRefBus.h>
 #include <LyShine/UiAssetTypes.h>
@@ -22,7 +24,7 @@ public: // member functions
 
     AZ_COMPONENT(UiCanvasProxyRefComponent, "{D89FD4F1-77C6-4977-A292-6DBA783F1A9A}");
 
-    UiCanvasProxyRefComponent();
+    LYSHINE_API UiCanvasProxyRefComponent();
 
     // UiCanvasRefInterface
     AZ::EntityId GetCanvas() override;
@@ -52,7 +54,7 @@ public: // static member functions
     {
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 protected: // member functions
 

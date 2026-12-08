@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <LoadScreenBus.h>
 
 #if AZ_LOADSCREENCOMPONENT_ENABLED
@@ -24,30 +26,30 @@ namespace LyShine
     public:
         AZ_COMPONENT(LyShineLoadScreenComponent, "{AE8DA868-1069-48FF-8ED7-AC28829366BB}");
 
-        static void Reflect(AZ::ReflectContext* context);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        LYSHINE_API static void Reflect(AZ::ReflectContext* context);
+        LYSHINE_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        LYSHINE_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
 
     public:
         LyShineLoadScreenComponent() = default;
         ~LyShineLoadScreenComponent() = default;
 
         // AZ::Component
-        void Init() override;
-        void Activate() override;
-        void Deactivate() override;
+        LYSHINE_API void Init() override;
+        LYSHINE_API void Activate() override;
+        LYSHINE_API void Deactivate() override;
         // ~AZ::Component
 
         // LoadScreenNotificationBus::Handler
-        bool NotifyGameLoadStart(bool usingLoadingThread) override;
-        bool NotifyLevelLoadStart(bool usingLoadingThread) override;
-        void NotifyLoadEnd() override;
+        LYSHINE_API bool NotifyGameLoadStart(bool usingLoadingThread) override;
+        LYSHINE_API bool NotifyLevelLoadStart(bool usingLoadingThread) override;
+        LYSHINE_API void NotifyLoadEnd() override;
         // ~LoadScreenNotificationBus::Handler
 
         // LoadScreenUpdateNotificationBus::Handler
-        void UpdateAndRender(float deltaTimeInSeconds) override;
-        void LoadThreadUpdate(float deltaTimeInSeconds) override;
-        void LoadThreadRender() override;
+        LYSHINE_API void UpdateAndRender(float deltaTimeInSeconds) override;
+        LYSHINE_API void LoadThreadUpdate(float deltaTimeInSeconds) override;
+        LYSHINE_API void LoadThreadRender() override;
         // ~LoadScreenUpdateNotificationBus::Handler
 
     protected:

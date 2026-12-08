@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <LyShine/Bus/UiInteractableBus.h>
 #include <LyShine/Bus/UiButtonBus.h>
 #include <LyShine/UiComponentTypes.h>
@@ -26,7 +28,7 @@ public: // member functions
 
     AZ_COMPONENT(UiButtonComponent, LyShine::UiButtonComponentUuid, UiInteractableComponent);
 
-    UiButtonComponent();
+    LYSHINE_API UiButtonComponent();
     ~UiButtonComponent() override;
 
     // UiInteractableInterface
@@ -71,7 +73,7 @@ protected: // static member functions
         required.push_back(AZ_CRC_CE("UiTransformService"));
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 private: // member functions
 

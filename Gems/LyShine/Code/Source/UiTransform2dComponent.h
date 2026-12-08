@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <LyShine/Bus/UiAnimateEntityBus.h>
 #include <LyShine/Bus/UiTransformBus.h>
 #include <LyShine/Bus/UiTransform2dBus.h>
@@ -33,7 +35,7 @@ public: // member functions
 
     AZ_COMPONENT(UiTransform2dComponent, LyShine::UiTransform2dComponentUuid, AZ::Component);
 
-    UiTransform2dComponent();
+    LYSHINE_API UiTransform2dComponent();
     ~UiTransform2dComponent() override;
 
     // UiTransformInterface
@@ -141,7 +143,7 @@ public:  // static member functions
     {
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 protected: // member functions
 

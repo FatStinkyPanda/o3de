@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <LyShine/Bus/UiInteractableBus.h>
 #include <LyShine/Bus/UiTextInputBus.h>
 #include <LyShine/Bus/UiInitializationBus.h>
@@ -32,7 +34,7 @@ public: // member functions
 
     AZ_COMPONENT(UiTextInputComponent, LyShine::UiTextInputComponentUuid, AZ::Component);
 
-    UiTextInputComponent();
+    LYSHINE_API UiTextInputComponent();
     ~UiTextInputComponent() override;
 
     // UiInteractableInterface
@@ -147,7 +149,7 @@ protected:  // static member functions
         required.push_back(AZ_CRC_CE("UiTransformService"));
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 private: // member functions
 

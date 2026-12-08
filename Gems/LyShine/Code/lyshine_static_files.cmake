@@ -7,6 +7,7 @@
 #
 
 set(FILES
+    Include/LyShine/LyShineAPI.h
     Include/LyShine/IDraw2d.h
     Include/LyShine/IRenderGraph.h
     Include/LyShine/ISprite.h

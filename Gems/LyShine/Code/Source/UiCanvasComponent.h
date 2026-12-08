@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/EntityBus.h>
 #include <AzCore/RTTI/TypeInfo.h>
@@ -63,7 +65,7 @@ public: // member functions
     AZ_COMPONENT(UiCanvasComponent, LyShine::UiCanvasComponentUuid, AZ::Component);
 
     //! Constructor, constructed by the LyShine class
-    UiCanvasComponent();
+    LYSHINE_API UiCanvasComponent();
     ~UiCanvasComponent() override;
 
     // UiCanvasInterface
@@ -264,7 +266,7 @@ public: // member functions
 
     bool IsRenderGraphDirty() { return m_renderGraph.GetDirtyFlag(); }
 
-    void GetRenderTargets(LyShine::AttachmentImagesAndDependencies& attachmentImagesAndDependencies);
+    LYSHINE_API void GetRenderTargets(LyShine::AttachmentImagesAndDependencies& attachmentImagesAndDependencies);
 
 #ifndef _RELEASE
     struct DebugInfoNumElements
@@ -308,14 +310,14 @@ public: // static member functions
     {
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
     // TODO: Move these static functions into a CanvasManager class
 
     static void Initialize();
     static void Shutdown();
 
-    static UiCanvasComponent* CreateCanvasInternal(UiEntityContext* entityContext, bool forEditor);
+    LYSHINE_API static UiCanvasComponent* CreateCanvasInternal(UiEntityContext* entityContext, bool forEditor);
     static UiCanvasComponent* LoadCanvasInternal(const AZStd::string& pathToOpen, bool forEditor, const AZStd::string& assetIdPathname, UiEntityContext* entityContext,
         const AZ::SliceComponent::EntityIdToEntityIdMap* previousRemapTable = nullptr, AZ::EntityId previousCanvasId = AZ::EntityId());
     static UiCanvasComponent* FixupReloadedCanvasForEditorInternal(AZ::Entity* newCanvasEntity,

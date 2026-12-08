@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <LyShine/Bus/UiDynamicScrollBoxBus.h>
 #include <LyShine/Bus/UiScrollBoxBus.h>
 #include <LyShine/Bus/UiInitializationBus.h>
@@ -49,7 +51,7 @@ public: // member functions
 
     AZ_COMPONENT(UiDynamicScrollBoxComponent, LyShine::UiDynamicScrollBoxComponentUuid, AZ::Component);
 
-    UiDynamicScrollBoxComponent();
+    LYSHINE_API UiDynamicScrollBoxComponent();
     ~UiDynamicScrollBoxComponent() override;
 
     // UiDynamicScrollBoxInterface
@@ -122,7 +124,7 @@ public:  // static member functions
         required.push_back(AZ_CRC_CE("UiScrollBoxService"));
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 protected: //types
 

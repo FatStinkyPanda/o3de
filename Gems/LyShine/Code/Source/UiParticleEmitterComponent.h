@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <LyShine/Bus/UiCanvasBus.h>
 #include <LyShine/Bus/UiParticleEmitterBus.h>
 #include <LyShine/Bus/UiInitializationBus.h>
@@ -42,7 +44,7 @@ public: // member functions
 
     AZ_COMPONENT(UiParticleEmitterComponent, LyShine::UiParticleEmitterComponentUuid, AZ::Component);
 
-    UiParticleEmitterComponent();
+    LYSHINE_API UiParticleEmitterComponent();
     ~UiParticleEmitterComponent() override;
 
     // UiCanvasSizeNotificationInterface
@@ -207,7 +209,7 @@ public:  // static member functions
         incompatible.push_back(AZ_CRC_CE("UiVisualService"));
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 protected: // member functions
 

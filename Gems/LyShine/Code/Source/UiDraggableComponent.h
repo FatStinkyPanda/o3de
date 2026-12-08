@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <LyShine/Bus/UiDraggableBus.h>
 #include <LyShine/UiComponentTypes.h>
 
@@ -31,7 +33,7 @@ public: // member functions
 
     AZ_COMPONENT(UiDraggableComponent, LyShine::UiDraggableComponentUuid, UiInteractableComponent);
 
-    UiDraggableComponent();
+    LYSHINE_API UiDraggableComponent();
     ~UiDraggableComponent() override;
 
     // UiInteractableInterface
@@ -97,7 +99,7 @@ protected: // static member functions
         required.push_back(AZ_CRC_CE("UiTransformService"));
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 private: // member functions
 

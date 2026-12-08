@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <LyShine/Bus/UiLayoutCellBus.h>
 #include <LyShine/UiComponentTypes.h>
 
@@ -22,7 +24,7 @@ public: // member functions
 
     AZ_COMPONENT(UiLayoutCellComponent, LyShine::UiLayoutCellComponentUuid, AZ::Component);
 
-    UiLayoutCellComponent();
+    LYSHINE_API UiLayoutCellComponent();
     ~UiLayoutCellComponent() override;
 
     // UiLayoutCellInterface
@@ -62,7 +64,7 @@ public:  // static member functions
         required.push_back(AZ_CRC_CE("UiTransformService"));
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 protected: // member functions
 

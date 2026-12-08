@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include "UiInteractableComponent.h"
 
 #include <LyShine/Bus/UiDropdownOptionBus.h>
@@ -25,7 +27,7 @@ public: // member functions
 
     AZ_COMPONENT(UiDropdownOptionComponent, LyShine::UiDropdownOptionComponentUuid, AZ::Component);
 
-    UiDropdownOptionComponent();
+    LYSHINE_API UiDropdownOptionComponent();
     ~UiDropdownOptionComponent() override;
 
     // UiDropdownOptionInterface
@@ -69,7 +71,7 @@ protected: // member functions
         required.push_back(AZ_CRC_CE("UiInteractableService"));
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 private: // member functions
 

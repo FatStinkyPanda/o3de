@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <LyShine/ILyShine.h>
 #include <LyShine/Bus/UiCursorBus.h>
 #include <AzCore/Math/Vector2.h>
@@ -48,7 +50,7 @@ class CLyShine
 public:
 
     //! Create the LyShine object, the given system pointer is stored internally
-    CLyShine();
+    LYSHINE_API CLyShine();
 
     // ILyShine
 
@@ -125,7 +127,7 @@ public:
 
     // Get/set the UIRenderer for the Editor (which is owned by CLyShine). This is not exposed outside the gem.
     UiRenderer* GetUiRendererForEditor();
-    void SetUiRendererForEditor(AZStd::shared_ptr<UiRenderer> uiRenderer);
+    LYSHINE_API void SetUiRendererForEditor(AZStd::shared_ptr<UiRenderer> uiRenderer);
 
 public: // static member functions
 

@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <LyShine/Bus/UiElementBus.h>
 #include <LyShine/Bus/UiEditorBus.h>
 
@@ -46,7 +48,7 @@ public: // member functions
     AZ_COMPONENT(UiElementComponent, LyShine::UiElementComponentUuid, AZ::Component, AZ::SliceEntityHierarchyInterface);
 
     //! Construct an uninitialized element component
-    UiElementComponent();
+    LYSHINE_API UiElementComponent();
     ~UiElementComponent() override;
 
     // UiElementInterface
@@ -125,8 +127,8 @@ public: // member functions
     // ~EntityEvents
 
     void AddChild(AZ::Entity* child, AZ::Entity* insertBefore = nullptr);
-    void RemoveChild(AZ::Entity* child);
-    void RemoveChild(AZ::EntityId child);
+    LYSHINE_API void RemoveChild(AZ::Entity* child);
+    LYSHINE_API void RemoveChild(AZ::EntityId child);
 
     //! Only to be used by UiCanvasComponent when creating the root element
     void SetCanvas(UiCanvasComponent* canvas, LyShine::ElementId elementId);
@@ -173,7 +175,7 @@ public: // static member functions
     {
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
     static void Initialize();
 

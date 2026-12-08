@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <Atom/RPI.Public/DynamicDraw/DynamicDrawContext.h>
 #include <Atom/RPI.Public/WindowContext.h>
 #include <Atom/RPI.Public/ViewportContext.h>
@@ -71,11 +73,11 @@ public: // types
 public: // member functions
 
     //! Constructor, constructed by the LyShine class
-    UiRenderer(AZ::RPI::ViewportContextPtr viewportContext = nullptr);
+    LYSHINE_API UiRenderer(AZ::RPI::ViewportContextPtr viewportContext = nullptr);
     ~UiRenderer();
 
     //! Returns whether RPI has loaded all its assets and is ready to render
-    bool IsReady();
+    LYSHINE_API bool IsReady();
 
     //! Start the rendering of the frame for LyShine
     void BeginUiFrameRender();

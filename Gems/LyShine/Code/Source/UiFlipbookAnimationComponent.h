@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Math/Transform.h>
 #include <AzCore/Slice/SliceAsset.h>
@@ -57,32 +59,32 @@ public: // functions
 
     //////////////////////////////////////////////////////////////////////////
     // AZ::Component
-    void Activate() override;
-    void Deactivate() override;
+    LYSHINE_API void Activate() override;
+    LYSHINE_API void Deactivate() override;
 
     //////////////////////////////////////////////////////////////////////////
     // UiCanvasUpdateNotificationBus::Handler
-    void Update(float deltaTime) override;
+    LYSHINE_API void Update(float deltaTime) override;
 
     //////////////////////////////////////////////////////////////////////////
     // UiInitializationBus::Handler
-    void InGamePostActivate() override;
+    LYSHINE_API void InGamePostActivate() override;
 
     //////////////////////////////////////////////////////////////////////////
     // UiFlipbookAnimationBus::Handler
-    void Start() override;
-    void Stop() override;
+    LYSHINE_API void Start() override;
+    LYSHINE_API void Stop() override;
     bool IsPlaying() override { return m_isPlaying; }
     AZ::u32 GetStartFrame() override { return m_startFrame; }
-    void SetStartFrame(AZ::u32 startFrame) override;
+    LYSHINE_API void SetStartFrame(AZ::u32 startFrame) override;
     AZ::u32 GetEndFrame() override { return m_endFrame; }
-    void SetEndFrame(AZ::u32 endFrame) override;
+    LYSHINE_API void SetEndFrame(AZ::u32 endFrame) override;
     AZ::u32 GetCurrentFrame() override { return m_currentFrame; }
-    void SetCurrentFrame(AZ::u32 currentFrame) override;
+    LYSHINE_API void SetCurrentFrame(AZ::u32 currentFrame) override;
     AZ::u32 GetLoopStartFrame() override { return m_loopStartFrame; }
-    void SetLoopStartFrame(AZ::u32 loopStartFrame) override;
+    LYSHINE_API void SetLoopStartFrame(AZ::u32 loopStartFrame) override;
     UiFlipbookAnimationInterface::LoopType GetLoopType() override { return m_loopType; }
-    void SetLoopType(UiFlipbookAnimationInterface::LoopType loopType) override;
+    LYSHINE_API void SetLoopType(UiFlipbookAnimationInterface::LoopType loopType) override;
     float GetFramerate() override { return m_framerate; }
     void SetFramerate(float framerate) override { m_framerate = AZ::GetMax<float>(0.0f, framerate); }
     FramerateUnits GetFramerateUnit() override { return m_framerateUnit; }
@@ -98,13 +100,13 @@ public: // functions
 
     //////////////////////////////////////////////////////////////////////////
     // UiSpriteSourceNotificationBus::Handler
-    void OnSpriteSourceChanged() override;
+    LYSHINE_API void OnSpriteSourceChanged() override;
 
 protected: // static functions
 
     //////////////////////////////////////////////////////////////////////////
     // Component descriptor
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
     //////////////////////////////////////////////////////////////////////////
 
 protected: // functions

@@ -6,6 +6,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <Atom/RPI.Public/Pass/ParentPass.h>
 #include <Atom/RPI.Public/Pass/RasterPass.h>
 #include <AzCore/std/containers/span.h>
@@ -30,7 +32,7 @@ namespace LyShine
         AZ_RTTI(LyShinePass, "C3B812ED-3771-42F4-A96F-EBD94B4D54CA", Base);
 
         virtual ~LyShinePass();
-        static AZ::RPI::Ptr<LyShinePass> Create(const AZ::RPI::PassDescriptor& descriptor);
+        LYSHINE_API static AZ::RPI::Ptr<LyShinePass> Create(const AZ::RPI::PassDescriptor& descriptor);
 
     protected:
         // Pass behavior overrides
@@ -74,7 +76,7 @@ namespace LyShine
         virtual ~LyShineChildPass();
 
         //! Creates a LyShineChildPass
-        static AZ::RPI::Ptr<LyShineChildPass> Create(const AZ::RPI::PassDescriptor& descriptor);
+        LYSHINE_API static AZ::RPI::Ptr<LyShineChildPass> Create(const AZ::RPI::PassDescriptor& descriptor);
 
     protected:
         LyShineChildPass(const AZ::RPI::PassDescriptor& descriptor);
@@ -99,7 +101,7 @@ namespace LyShine
         virtual ~RttChildPass();
 
         //! Creates a RttChildPass
-        static AZ::RPI::Ptr<RttChildPass> Create(const AZ::RPI::PassDescriptor& descriptor);
+        LYSHINE_API static AZ::RPI::Ptr<RttChildPass> Create(const AZ::RPI::PassDescriptor& descriptor);
 
     protected:
         RttChildPass(const AZ::RPI::PassDescriptor& descriptor);

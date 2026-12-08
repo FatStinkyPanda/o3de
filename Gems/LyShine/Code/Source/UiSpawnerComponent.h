@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Math/Transform.h>
 #include <AzCore/Slice/SliceAsset.h>
@@ -28,7 +30,7 @@ class UiSpawnerComponent
 public:
     AZ_COMPONENT(UiSpawnerComponent, "{5AF19874-04A4-4540-82FC-5F29EC854E31}");
 
-    UiSpawnerComponent();
+    LYSHINE_API UiSpawnerComponent();
     ~UiSpawnerComponent() override = default;
 
     //////////////////////////////////////////////////////////////////////////
@@ -58,9 +60,9 @@ private:
 
     //////////////////////////////////////////////////////////////////////////
     // Component descriptor
-    static void Reflect(AZ::ReflectContext* context);
-    static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
-    static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+    LYSHINE_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
     //////////////////////////////////////////////////////////////////////////
 
     //////////////////////////////////////////////////////////////////////////

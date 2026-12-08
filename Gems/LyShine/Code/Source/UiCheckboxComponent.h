@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include "UiInteractableComponent.h"
 #include <LyShine/Bus/UiCheckboxBus.h>
 #include <LyShine/Bus/UiInitializationBus.h>
@@ -27,7 +29,7 @@ public: // member functions
 
     AZ_COMPONENT(UiCheckboxComponent, LyShine::UiCheckboxComponentUuid, AZ::Component);
 
-    UiCheckboxComponent();
+    LYSHINE_API UiCheckboxComponent();
     ~UiCheckboxComponent() override;
 
     // UiCheckboxInterface
@@ -84,7 +86,7 @@ protected: // member functions
         required.push_back(AZ_CRC_CE("UiTransformService"));
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 private: // member functions
 

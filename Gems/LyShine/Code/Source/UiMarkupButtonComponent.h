@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <LyShine/Bus/UiMarkupButtonBus.h>
 #include <LyShine/Bus/UiInteractableBus.h>
 #include <LyShine/Bus/UiTextBus.h>
@@ -29,7 +31,7 @@ public: // member functions
 
     AZ_COMPONENT(UiMarkupButtonComponent, LyShine::UiMarkupButtonComponentUuid, UiInteractableComponent);
 
-    UiMarkupButtonComponent();
+    LYSHINE_API UiMarkupButtonComponent();
     ~UiMarkupButtonComponent() override;
 
     // UiMarkupButtonBus
@@ -102,7 +104,7 @@ protected: // static member functions
         required.push_back(AZ_CRC_CE("UiTextService"));
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 private: // member functions
 

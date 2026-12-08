@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <string>
 #include <LyShine/IDraw2d.h>
 #include <LyShine/UiBase.h>
@@ -223,7 +225,7 @@ public: // member functions
 
     AZ_COMPONENT(UiTextComponent, LyShine::UiTextComponentUuid, AZ::Component);
 
-    UiTextComponent();
+    LYSHINE_API UiTextComponent();
     ~UiTextComponent() override;
 
     // UiVisualInterface
@@ -359,7 +361,7 @@ public:  // static member functions
         required.push_back(AZ_CRC_CE("UiTransformService"));
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 protected: // member functions
 

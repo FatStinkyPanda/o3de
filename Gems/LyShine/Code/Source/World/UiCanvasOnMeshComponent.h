@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <LyShine/Bus/World/UiCanvasRefBus.h>
 #include <LyShine/Bus/World/UiCanvasOnMeshBus.h>
@@ -35,7 +37,7 @@ public: // member functions
 
     AZ_COMPONENT(UiCanvasOnMeshComponent, "{0C1B2542-6813-451A-BD11-42F92DD48E36}");
 
-    UiCanvasOnMeshComponent();
+    LYSHINE_API UiCanvasOnMeshComponent();
 
     // UiCanvasOnMeshInterface
     bool ProcessHitInputEvent(
@@ -70,7 +72,7 @@ public: // static member functions
         required.push_back(AZ_CRC_CE("UiCanvasRefService"));
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 private: // static member functions
 

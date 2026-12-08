@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LyShine/LyShineAPI.h>
+
 #include <LyShine/Bus/UiCanvasUpdateNotificationBus.h>
 #include <LyShine/Bus/UiInteractableBus.h>
 #include <LyShine/Bus/UiCanvasBus.h>
@@ -30,7 +32,7 @@ public: // member functions
 
     AZ_COMPONENT(UiTooltipComponent, LyShine::UiTooltipComponentUuid, AZ::Component);
 
-    UiTooltipComponent();
+    LYSHINE_API UiTooltipComponent();
     ~UiTooltipComponent() override;
 
     // UiCanvasUpdateNotification
@@ -82,7 +84,7 @@ public:  // static member functions
         required.push_back(AZ_CRC_CE("UiInteractableService"));
     }
 
-    static void Reflect(AZ::ReflectContext* context);
+    LYSHINE_API static void Reflect(AZ::ReflectContext* context);
 
 protected: // member functions
 
