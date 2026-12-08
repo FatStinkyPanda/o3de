@@ -8,4 +8,4 @@
 
 #include <GraphCanvas/GraphicsItems/GraphicsEffectBus.h>
 
-DECLARE_EBUS_INSTANTIATION(GraphCanvas::GraphicsEffectRequests);
+AZ_INSTANTIATE_EBUS_MULTI_ADDRESS(GRAPHCANVASWIDGETS_API, GraphCanvas::GraphicsEffectRequests);

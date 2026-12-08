@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <GraphCanvas/Widgets/EditorContextMenu/EditorContextMenu.h>
 #include <GraphCanvas/Widgets/EditorContextMenu/ContextMenuActions/ConstructMenuActions/ConstructPresetMenuActions.h>
 
@@ -18,13 +20,13 @@ namespace GraphCanvas
         AZ_CLASS_ALLOCATOR(GraphCanvasConstructActionsMenuGroup, AZ::SystemAllocator);
         
         GraphCanvasConstructActionsMenuGroup();
-        ~GraphCanvasConstructActionsMenuGroup();
+        GRAPHCANVASWIDGETS_API ~GraphCanvasConstructActionsMenuGroup();
 
         void PopulateMenu(EditorContextMenu* contextMenu);
         void RefreshGroup();
 
-        void SetAddBookmarkEnabled(bool enabled);
-        void SetCommentsEnabled(bool enabled);
+        GRAPHCANVASWIDGETS_API void SetAddBookmarkEnabled(bool enabled);
+        GRAPHCANVASWIDGETS_API void SetCommentsEnabled(bool enabled);
         
     private:
     

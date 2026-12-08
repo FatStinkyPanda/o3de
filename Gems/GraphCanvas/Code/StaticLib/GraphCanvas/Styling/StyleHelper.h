@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <QColor>
 #include <QFont>
 #include <QFontInfo>
@@ -43,49 +45,49 @@ namespace GraphCanvas
             AZ_CLASS_ALLOCATOR(StyleHelper, AZ::SystemAllocator);
 
             StyleHelper() = default;
-            StyleHelper(const AZ::EntityId& styledEntity);
-            StyleHelper(const AZ::EntityId& realStyledEntity, const AZStd::string& virtualChildElement);
-            virtual ~StyleHelper();
+            GRAPHCANVASWIDGETS_API StyleHelper(const AZ::EntityId& styledEntity);
+            GRAPHCANVASWIDGETS_API StyleHelper(const AZ::EntityId& realStyledEntity, const AZStd::string& virtualChildElement);
+            GRAPHCANVASWIDGETS_API virtual ~StyleHelper();
 
             // StyleManagerNotificationBus
-            void OnStylesUnloaded() override;
+            GRAPHCANVASWIDGETS_API void OnStylesUnloaded() override;
             ////
 
             void SetEditorId(const EditorId& editorId);
-            void SetScene(const AZ::EntityId& sceneId);
+            GRAPHCANVASWIDGETS_API void SetScene(const AZ::EntityId& sceneId);
 
-            void SetStyle(const AZStd::string& style);
-            void SetStyle(const AZ::EntityId& styledEntity);
-            void SetStyle(const AZ::EntityId& parentStyledEntity, const AZStd::string& virtualChildElement);
+            GRAPHCANVASWIDGETS_API void SetStyle(const AZStd::string& style);
+            GRAPHCANVASWIDGETS_API void SetStyle(const AZ::EntityId& styledEntity);
+            GRAPHCANVASWIDGETS_API void SetStyle(const AZ::EntityId& parentStyledEntity, const AZStd::string& virtualChildElement);
 
-            bool HasAttribute(Styling::Attribute attribute) const;
-            void RemoveAttributeOverride(Styling::Attribute attribute);
+            GRAPHCANVASWIDGETS_API bool HasAttribute(Styling::Attribute attribute) const;
+            GRAPHCANVASWIDGETS_API void RemoveAttributeOverride(Styling::Attribute attribute);
 
-            QColor GetColor(Styling::Attribute color, QColor defaultValue = QColor()) const;
-            QFont GetFont() const;
+            GRAPHCANVASWIDGETS_API QColor GetColor(Styling::Attribute color, QColor defaultValue = QColor()) const;
+            GRAPHCANVASWIDGETS_API QFont GetFont() const;
 
             //! Helper method which constructs a stylesheet based on the calculated font style.
             //! We need this too pass along to certain Qt widgets because we use our own custom style parsing system.
-            QString GetFontStyleSheet() const;
+            GRAPHCANVASWIDGETS_API QString GetFontStyleSheet() const;
 
-            QPen GetPen(Styling::Attribute width, Styling::Attribute style, Styling::Attribute color, Styling::Attribute cap, bool cosmetic = false) const;
-            QPen GetBorder() const;
-            QBrush GetBrush(Styling::Attribute color, QBrush defaultValue = QBrush()) const;
-            QSizeF GetSize(QSizeF defaultSize) const;
-            QSizeF GetMinimumSize(QSizeF defaultSize = QSizeF(0,0)) const;
-            QSizeF GetMaximumSize(QSizeF defaultSize = QSizeF(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX)) const;
+            GRAPHCANVASWIDGETS_API QPen GetPen(Styling::Attribute width, Styling::Attribute style, Styling::Attribute color, Styling::Attribute cap, bool cosmetic = false) const;
+            GRAPHCANVASWIDGETS_API QPen GetBorder() const;
+            GRAPHCANVASWIDGETS_API QBrush GetBrush(Styling::Attribute color, QBrush defaultValue = QBrush()) const;
+            GRAPHCANVASWIDGETS_API QSizeF GetSize(QSizeF defaultSize) const;
+            GRAPHCANVASWIDGETS_API QSizeF GetMinimumSize(QSizeF defaultSize = QSizeF(0,0)) const;
+            GRAPHCANVASWIDGETS_API QSizeF GetMaximumSize(QSizeF defaultSize = QSizeF(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX)) const;
             QMarginsF GetMargins(QMarginsF defaultMargins = QMarginsF()) const;
 
-            bool HasTextAlignment() const;
-            Qt::Alignment GetTextAlignment(Qt::Alignment defaultAlignment) const;
+            GRAPHCANVASWIDGETS_API bool HasTextAlignment() const;
+            GRAPHCANVASWIDGETS_API Qt::Alignment GetTextAlignment(Qt::Alignment defaultAlignment) const;
 
-            void AddSelector(const AZStd::string_view& selector);
-            void RemoveSelector(const AZStd::string_view& selector);
+            GRAPHCANVASWIDGETS_API void AddSelector(const AZStd::string_view& selector);
+            GRAPHCANVASWIDGETS_API void RemoveSelector(const AZStd::string_view& selector);
 
             CandyStripeConfiguration GetCandyStripeConfiguration() const;
             PatternedFillGenerator GetPatternedFillGenerator() const;
             PatternFillConfiguration GetPatternFillConfiguration() const;
-            void PopulatePaletteConfiguration(PaletteIconConfiguration& configuration) const;
+            GRAPHCANVASWIDGETS_API void PopulatePaletteConfiguration(PaletteIconConfiguration& configuration) const;
 
             template<typename Value>
             void AddAttributeOverride(Styling::Attribute attribute, const Value& defaultValue = Value())

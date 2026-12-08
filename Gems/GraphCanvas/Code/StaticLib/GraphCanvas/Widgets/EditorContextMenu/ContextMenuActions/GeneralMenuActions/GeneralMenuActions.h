@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/Memory/SystemAllocator.h>
 
 #include <GraphCanvas/Types/Endpoint.h>
@@ -21,10 +23,10 @@ namespace GraphCanvas
     public:
         AZ_CLASS_ALLOCATOR(EndpointSelectionAction, AZ::SystemAllocator);
 
-        EndpointSelectionAction(const Endpoint& endpoint);
+        GRAPHCANVASWIDGETS_API EndpointSelectionAction(const Endpoint& endpoint);
         ~EndpointSelectionAction() = default;
 
-        const Endpoint& GetEndpoint() const;
+        GRAPHCANVASWIDGETS_API const Endpoint& GetEndpoint() const;
 
     private:
         Endpoint m_endpoint;

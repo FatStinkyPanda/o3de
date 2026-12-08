@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/Component/EntityId.h>
 
 #include <AzQtComponents/Buses/ShortcutDispatch.h>
@@ -58,41 +60,41 @@ namespace GraphCanvas
             return AZStd::string::format("%sPropertyDisplayLabel", type.data());
         }
 
-        NodePropertyDisplay(DataInterface* dataInterface);
-        virtual ~NodePropertyDisplay();
+        GRAPHCANVASWIDGETS_API NodePropertyDisplay(DataInterface* dataInterface);
+        GRAPHCANVASWIDGETS_API virtual ~NodePropertyDisplay();
         
         AZ_DEPRECATED(void SetId(const AZ::EntityId& id), "Function deprecated. Use SetSlotId instead")
         {
             SetSlotId(id);
         }
 
-        void SetSlotId(const SlotId& slotId);
+        GRAPHCANVASWIDGETS_API void SetSlotId(const SlotId& slotId);
 
         AZ_DEPRECATED(const AZ::EntityId& GetId() const, "Function deprecated. Use GetSlotId instead.") { return GetSlotId(); }
         const SlotId& GetSlotId() const { return m_slotId; }
         
-        void SetNodeId(const AZ::EntityId& nodeId);        
-        const AZ::EntityId& GetNodeId() const;
+        GRAPHCANVASWIDGETS_API void SetNodeId(const AZ::EntityId& nodeId);        
+        GRAPHCANVASWIDGETS_API const AZ::EntityId& GetNodeId() const;
 
-        AZ::EntityId GetSceneId() const;
+        GRAPHCANVASWIDGETS_API AZ::EntityId GetSceneId() const;
 
-        void TryAndSelectNode() const;
+        GRAPHCANVASWIDGETS_API void TryAndSelectNode() const;
 
-        bool EnableDropHandling() const;
+        GRAPHCANVASWIDGETS_API bool EnableDropHandling() const;
 
         // DataSlotDragDropInterface
-        AZ::Outcome<DragDropState> OnDragEnterEvent(QGraphicsSceneDragDropEvent* dragDropEvent) override;
-        void OnDragLeaveEvent(QGraphicsSceneDragDropEvent* dragDropEvent) override;
-        void OnDropEvent(QGraphicsSceneDragDropEvent* dragDropEvent) override;
-        void OnDropCancelled() override;
+        GRAPHCANVASWIDGETS_API AZ::Outcome<DragDropState> OnDragEnterEvent(QGraphicsSceneDragDropEvent* dragDropEvent) override;
+        GRAPHCANVASWIDGETS_API void OnDragLeaveEvent(QGraphicsSceneDragDropEvent* dragDropEvent) override;
+        GRAPHCANVASWIDGETS_API void OnDropEvent(QGraphicsSceneDragDropEvent* dragDropEvent) override;
+        GRAPHCANVASWIDGETS_API void OnDropCancelled() override;
         ////
 
         // DataSlotNotifications
         void OnDragDropStateStateChanged(const DragDropState& dragDropState) override { AZ_UNUSED(dragDropState); }
         ////
 
-        void RegisterShortcutDispatcher(QWidget* widget);
-        void UnregisterShortcutDispatcher(QWidget* widget);
+        GRAPHCANVASWIDGETS_API void RegisterShortcutDispatcher(QWidget* widget);
+        GRAPHCANVASWIDGETS_API void UnregisterShortcutDispatcher(QWidget* widget);
 
         virtual void RefreshStyle() = 0;
         virtual void UpdateDisplay() = 0;
@@ -112,10 +114,10 @@ namespace GraphCanvas
         virtual void OnSlotIdSet() { OnIdSet(); }
 
         // AzQtComponents::ShortcutDispatchBus::Handler
-        QWidget* GetShortcutDispatchScopeRoot(QWidget*) override;
+        GRAPHCANVASWIDGETS_API QWidget* GetShortcutDispatchScopeRoot(QWidget*) override;
         ////
 
-        void UpdateStyleForDragDrop(const DragDropState& dragDropState, Styling::StyleHelper& styleHelper);
+        GRAPHCANVASWIDGETS_API void UpdateStyleForDragDrop(const DragDropState& dragDropState, Styling::StyleHelper& styleHelper);
 
     private:
 

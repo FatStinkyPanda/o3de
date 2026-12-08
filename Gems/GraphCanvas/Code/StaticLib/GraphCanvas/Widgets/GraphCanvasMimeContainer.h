@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <QString>
 
 #include <AzCore/std/containers/vector.h>
@@ -25,11 +27,11 @@ namespace GraphCanvas
         static void Reflect(AZ::ReflectContext* serializeContext);
         
         GraphCanvasMimeContainer() = default;
-        virtual ~GraphCanvasMimeContainer();
+        GRAPHCANVASWIDGETS_API virtual ~GraphCanvasMimeContainer();
         
-        bool ToBuffer(AZStd::vector<char>& buffer);        
-        bool FromBuffer(const char* data, AZStd::size_t size);
-        bool FromBuffer(const AZStd::vector<char>& buffer);
+        GRAPHCANVASWIDGETS_API bool ToBuffer(AZStd::vector<char>& buffer);        
+        GRAPHCANVASWIDGETS_API bool FromBuffer(const char* data, AZStd::size_t size);
+        GRAPHCANVASWIDGETS_API bool FromBuffer(const AZStd::vector<char>& buffer);
 
         AZStd::vector< GraphCanvasMimeEvent* > m_mimeEvents;
     };

@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/PlatformDef.h>
 // qbrush.h(118): warning C4251: 'QBrush::d': class 'QScopedPointer<QBrushData,QBrushDataPointerDeleter>' needs to have dll-interface to be used by clients of class 'QBrush'
 AZ_PUSH_DISABLE_WARNING(4251, "-Wunknown-warning-option")
@@ -67,8 +69,8 @@ namespace GraphCanvas
     public:
         AZ_CLASS_ALLOCATOR(GlowOutlineGraphicsItem, AZ::SystemAllocator);
 
-        GlowOutlineGraphicsItem(const FixedGlowOutlineConfiguration& configuration);
-        GlowOutlineGraphicsItem(const SceneMemberGlowOutlineConfiguration& configuration);
+        GRAPHCANVASWIDGETS_API GlowOutlineGraphicsItem(const FixedGlowOutlineConfiguration& configuration);
+        GRAPHCANVASWIDGETS_API GlowOutlineGraphicsItem(const SceneMemberGlowOutlineConfiguration& configuration);
 
         ~GlowOutlineGraphicsItem() override;
 

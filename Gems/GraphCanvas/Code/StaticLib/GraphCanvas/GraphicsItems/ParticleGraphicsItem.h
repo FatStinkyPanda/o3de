@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/PlatformDef.h>
 
 // qbrush.h(118): warning C4251: 'QBrush::d': class 'QScopedPointer<QBrushData,QBrushDataPointerDeleter>' needs to have dll-interface to be used by clients of class 'QBrush'
@@ -72,7 +74,7 @@ namespace GraphCanvas
     public:
         AZ_CLASS_ALLOCATOR(ParticleGraphicsItem, AZ::SystemAllocator);
 
-        ParticleGraphicsItem(const ParticleConfiguration& particleConfiguration);
+        GRAPHCANVASWIDGETS_API ParticleGraphicsItem(const ParticleConfiguration& particleConfiguration);
         ~ParticleGraphicsItem();
 
         // TickBus

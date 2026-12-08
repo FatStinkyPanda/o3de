@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/PlatformDef.h>
 
 AZ_PUSH_DISABLE_WARNING(4251 4800 4244, "-Wunknown-warning-option")
@@ -30,7 +32,7 @@ namespace GraphCanvas
             AZ_RTTI(NullSelector, "{25C8D8CB-98B3-4A15-8A49-7668A587C613}", SelectorImplementation);
             AZ_CLASS_ALLOCATOR(NullSelector, AZ::SystemAllocator);
 
-            static void Reflect(AZ::ReflectContext* context);
+            GRAPHCANVASWIDGETS_API static void Reflect(AZ::ReflectContext* context);
 
             int GetComplexity() const override
             {
@@ -60,7 +62,7 @@ namespace GraphCanvas
             AZ_RTTI(BasicSelector, "{4DB9CEB8-F996-4106-A6C9-15034651F494}", SelectorImplementation);
             AZ_CLASS_ALLOCATOR(BasicSelector, AZ::SystemAllocator);
 
-            static void Reflect(AZ::ReflectContext* context);
+            GRAPHCANVASWIDGETS_API static void Reflect(AZ::ReflectContext* context);
 
             BasicSelector(const AZStd::string& value = AZStd::string());
             virtual ~BasicSelector() = default;
@@ -91,7 +93,7 @@ namespace GraphCanvas
             AZ_RTTI(DefaultSelector, "{71234315-6975-4A03-8EDF-F5C7E5639781}", SelectorImplementation);
             AZ_CLASS_ALLOCATOR(DefaultSelector, AZ::SystemAllocator);
 
-            static void Reflect(AZ::ReflectContext* context);
+            GRAPHCANVASWIDGETS_API static void Reflect(AZ::ReflectContext* context);
 
             DefaultSelector() = default;
             DefaultSelector(SelectorImplementation* value);
@@ -126,7 +128,7 @@ namespace GraphCanvas
             AZ_RTTI(CompoundSelector, "{09063F80-E4FB-4A43-AF09-DA55D2E6B261}", SelectorImplementation);
             AZ_CLASS_ALLOCATOR(CompoundSelector, AZ::SystemAllocator);
 
-            static void Reflect(AZ::ReflectContext* context);
+            GRAPHCANVASWIDGETS_API static void Reflect(AZ::ReflectContext* context);
 
             CompoundSelector() = default;
             CompoundSelector(const CompoundSelector& other) = default;
@@ -159,7 +161,7 @@ namespace GraphCanvas
             AZ_RTTI(NestedSelector, "{5D728275-A59C-4A22-9B28-FCECF169EF31}", SelectorImplementation);
             AZ_CLASS_ALLOCATOR(NestedSelector, AZ::SystemAllocator);
 
-            static void Reflect(AZ::ReflectContext* context);
+            GRAPHCANVASWIDGETS_API static void Reflect(AZ::ReflectContext* context);
 
             NestedSelector() = default;
             NestedSelector(const NestedSelector& other) = default;

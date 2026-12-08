@@ -32,7 +32,7 @@ ly_add_source_properties(
             O3DE_GEM_VERSION=${gem_version})
 
 ly_add_target(
-    NAME ${gem_name}Widgets STATIC
+    NAME ${gem_name}Widgets ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
     NAMESPACE Gem
     AUTOMOC
     AUTOUIC
@@ -47,6 +47,8 @@ ly_add_target(
     COMPILE_DEFINITIONS
         PUBLIC
             GRAPH_CANVAS_ENABLE_DETAILED_PROFILING=0
+        PRIVATE
+            GRAPHCANVASWIDGETS_EXPORTS
     BUILD_DEPENDENCIES
         PRIVATE
             AZ::AzCore

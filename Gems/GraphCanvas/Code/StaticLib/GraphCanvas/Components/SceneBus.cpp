@@ -8,7 +8,7 @@
 
 #include <GraphCanvas/Components/SceneBus.h>
 
-DECLARE_EBUS_INSTANTIATION(GraphCanvas::SceneRequests);
+AZ_INSTANTIATE_EBUS_MULTI_ADDRESS(GRAPHCANVASWIDGETS_API, GraphCanvas::SceneRequests);
 
 namespace GraphCanvas
 {

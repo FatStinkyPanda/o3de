@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <GraphCanvas/Widgets/EditorContextMenu/EditorContextMenu.h>
 
 #include <GraphCanvas/Widgets/EditorContextMenu/ContextMenuActions/AlignmentMenuActions/AlignmentActionsMenuGroup.h>
@@ -21,11 +23,11 @@ namespace GraphCanvas
     {
     public:
         AZ_CLASS_ALLOCATOR(NodeContextMenu, AZ::SystemAllocator)
-        NodeContextMenu(EditorId editorId, QWidget* parent = nullptr);
+        GRAPHCANVASWIDGETS_API NodeContextMenu(EditorId editorId, QWidget* parent = nullptr);
         ~NodeContextMenu() override = default;
 
     protected:
-        void OnRefreshActions(const GraphId& graphId, const AZ::EntityId& targetMemberId) override;
+        GRAPHCANVASWIDGETS_API void OnRefreshActions(const GraphId& graphId, const AZ::EntityId& targetMemberId) override;
 
         EditActionsMenuGroup m_editActionGroup;
         NodeGroupActionsMenuGroup m_nodeGroupActionGroup;

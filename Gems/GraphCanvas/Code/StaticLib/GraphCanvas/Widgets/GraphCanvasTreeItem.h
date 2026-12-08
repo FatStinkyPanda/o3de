@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/PlatformDef.h>
 // qvariant.h(457) : error C2220 : warning treated as error - no 'object' file generated
 AZ_PUSH_DISABLE_WARNING(4251, "-Wunknown-warning-option")
@@ -42,26 +44,26 @@ namespace GraphCanvas
         AZ_CLASS_ALLOCATOR(GraphCanvasTreeItem, AZ::SystemAllocator);
         AZ_RTTI(GraphCanvasTreeItem, "{BB2B829D-64B5-4D33-9390-85056AA0F3AA}");
 
-        virtual ~GraphCanvasTreeItem();
+        GRAPHCANVASWIDGETS_API virtual ~GraphCanvasTreeItem();
 
         // Categorizer Specific Methods
-        void SetAllowPruneOnEmpty(bool allowsEmpty);
+        GRAPHCANVASWIDGETS_API void SetAllowPruneOnEmpty(bool allowsEmpty);
         bool AllowPruneOnEmpty() const;
         ////
 
-        void DetachItem();
-        int GetChildCount() const;
+        GRAPHCANVASWIDGETS_API void DetachItem();
+        GRAPHCANVASWIDGETS_API int GetChildCount() const;
 
-        void ClearChildren();
+        GRAPHCANVASWIDGETS_API void ClearChildren();
 
-        GraphCanvasTreeItem* FindChildByRow(int row) const;
+        GRAPHCANVASWIDGETS_API GraphCanvasTreeItem* FindChildByRow(int row) const;
         int FindRowUnderParent() const;
 
-        GraphCanvasTreeItem* GetParent() const;
+        GRAPHCANVASWIDGETS_API GraphCanvasTreeItem* GetParent() const;
 
         void RegisterModel(GraphCanvasTreeModel* itemModel);
 
-        QModelIndex GetIndexFromModel();
+        GRAPHCANVASWIDGETS_API QModelIndex GetIndexFromModel();
         
         // Fields that can be customized to manipulate how the tree view behaves.
         virtual int GetColumnCount() const = 0;
@@ -89,24 +91,24 @@ namespace GraphCanvas
 
     protected:
 
-        GraphCanvasTreeItem();
+        GRAPHCANVASWIDGETS_API GraphCanvasTreeItem();
 
         int FindRowForChild(const GraphCanvasTreeItem* item) const;
         
         void RemoveParent(GraphCanvasTreeItem* item);
 
-        void AddChild(GraphCanvasTreeItem* item, bool signalAdd = true);
-        void RemoveChild(GraphCanvasTreeItem* item, bool deleteObject = true);
+        GRAPHCANVASWIDGETS_API void AddChild(GraphCanvasTreeItem* item, bool signalAdd = true);
+        GRAPHCANVASWIDGETS_API void RemoveChild(GraphCanvasTreeItem* item, bool deleteObject = true);
 
-        void SignalLayoutAboutToBeChanged();
-        void SignalLayoutChanged();
-        void SignalDataChanged();
+        GRAPHCANVASWIDGETS_API void SignalLayoutAboutToBeChanged();
+        GRAPHCANVASWIDGETS_API void SignalLayoutChanged();
+        GRAPHCANVASWIDGETS_API void SignalDataChanged();
         
         // Overrides for various internal bits of operation
-        virtual bool LessThan(const GraphCanvasTreeItem* graphItem) const;
-        virtual void PreOnChildAdded(GraphCanvasTreeItem* item);
-        virtual void OnChildAdded(GraphCanvasTreeItem* item);
-        virtual void OnChildDataChanged(GraphCanvasTreeItem* item);
+        GRAPHCANVASWIDGETS_API virtual bool LessThan(const GraphCanvasTreeItem* graphItem) const;
+        GRAPHCANVASWIDGETS_API virtual void PreOnChildAdded(GraphCanvasTreeItem* item);
+        GRAPHCANVASWIDGETS_API virtual void OnChildAdded(GraphCanvasTreeItem* item);
+        GRAPHCANVASWIDGETS_API virtual void OnChildDataChanged(GraphCanvasTreeItem* item);
         
     private:
 

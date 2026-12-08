@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/RTTI/RTTI.h>
 
 #include <GraphCanvas/Widgets/NodePalette/TreeItems/IconDecoratedNodePaletteTreeItem.h>
@@ -20,10 +22,10 @@ namespace GraphCanvas
         AZ_CLASS_ALLOCATOR(DraggableNodePaletteTreeItem, AZ::SystemAllocator);
         AZ_RTTI(DraggableNodePaletteTreeItem, "{40D29F3E-17F5-42B5-B771-FFAD7DB3CB96}", IconDecoratedNodePaletteTreeItem);
 
-        DraggableNodePaletteTreeItem(AZStd::string_view name, EditorId editorId);
+        GRAPHCANVASWIDGETS_API DraggableNodePaletteTreeItem(AZStd::string_view name, EditorId editorId);
         ~DraggableNodePaletteTreeItem() override = default;
             
     protected:
-        Qt::ItemFlags OnFlags() const override;
+        GRAPHCANVASWIDGETS_API Qt::ItemFlags OnFlags() const override;
     };
 }

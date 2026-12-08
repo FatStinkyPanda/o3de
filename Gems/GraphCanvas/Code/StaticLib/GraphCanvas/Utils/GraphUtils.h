@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <QPoint>
 #include <QRect>
 
@@ -27,11 +29,11 @@ namespace GraphCanvas
         // Helper Functions
         struct Comparator
         {
-            bool operator()(const EndpointOrderingStruct& lhs, const EndpointOrderingStruct& rhs);
+            GRAPHCANVASWIDGETS_API bool operator()(const EndpointOrderingStruct& lhs, const EndpointOrderingStruct& rhs);
         };
 
-        static EndpointOrderingStruct ConstructOrderingInformation(const Endpoint& endpoint);
-        static EndpointOrderingStruct ConstructOrderingInformation(const SlotId& slotId);
+        GRAPHCANVASWIDGETS_API static EndpointOrderingStruct ConstructOrderingInformation(const Endpoint& endpoint);
+        GRAPHCANVASWIDGETS_API static EndpointOrderingStruct ConstructOrderingInformation(const SlotId& slotId);
         ////
 
         Endpoint m_endpoint;
@@ -48,8 +50,8 @@ namespace GraphCanvas
     class ScopedGraphUndoBlocker
     {
     public:
-        ScopedGraphUndoBlocker(const GraphId& graphId);
-        ~ScopedGraphUndoBlocker();
+        GRAPHCANVASWIDGETS_API ScopedGraphUndoBlocker(const GraphId& graphId);
+        GRAPHCANVASWIDGETS_API ~ScopedGraphUndoBlocker();
 
     private:
         GraphId m_graphId;
@@ -58,8 +60,8 @@ namespace GraphCanvas
     class ScopedGraphUndoBatch
     {
     public:
-        ScopedGraphUndoBatch(const GraphId& graphId);
-        ~ScopedGraphUndoBatch();
+        GRAPHCANVASWIDGETS_API ScopedGraphUndoBatch(const GraphId& graphId);
+        GRAPHCANVASWIDGETS_API ~ScopedGraphUndoBatch();
 
     private:
         GraphId m_graphId;
@@ -72,10 +74,10 @@ namespace GraphCanvas
     {
     public:
         GraphSubGraph() = default;
-        GraphSubGraph(bool isNonConnectable);
-        GraphSubGraph(const NodeId& sourceNode, AZStd::unordered_set< NodeId >& searchableSceneMembers);
+        GRAPHCANVASWIDGETS_API GraphSubGraph(bool isNonConnectable);
+        GRAPHCANVASWIDGETS_API GraphSubGraph(const NodeId& sourceNode, AZStd::unordered_set< NodeId >& searchableSceneMembers);
 
-        void Clear();
+        GRAPHCANVASWIDGETS_API void Clear();
 
         bool IsNonConnectableSubGraph() const;
 
@@ -230,84 +232,84 @@ namespace GraphCanvas
         };
 
     public:
-        static bool IsConnectableNode(const NodeId& entityId);
+        GRAPHCANVASWIDGETS_API static bool IsConnectableNode(const NodeId& entityId);
         static bool IsNodeOrWrapperSelected(const NodeId& nodeId);
-        static bool IsSpliceableConnection(const ConnectionId& connectionId);
+        GRAPHCANVASWIDGETS_API static bool IsSpliceableConnection(const ConnectionId& connectionId);
 
-        static bool IsConnection(const AZ::EntityId& graphMemberId);
-        static bool IsNode(const AZ::EntityId& graphMemberId);
-        static bool IsNodeWrapped(const NodeId& nodeId);
+        GRAPHCANVASWIDGETS_API static bool IsConnection(const AZ::EntityId& graphMemberId);
+        GRAPHCANVASWIDGETS_API static bool IsNode(const AZ::EntityId& graphMemberId);
+        GRAPHCANVASWIDGETS_API static bool IsNodeWrapped(const NodeId& nodeId);
 
-        static bool IsWrapperNode(const AZ::EntityId& graphMemberId);
-        static bool IsSlot(const AZ::EntityId& graphMemberId);
-        static bool IsSlotVisible(const SlotId& slotId);
-        static bool IsSlotHideable(const SlotId& slotId);
+        GRAPHCANVASWIDGETS_API static bool IsWrapperNode(const AZ::EntityId& graphMemberId);
+        GRAPHCANVASWIDGETS_API static bool IsSlot(const AZ::EntityId& graphMemberId);
+        GRAPHCANVASWIDGETS_API static bool IsSlotVisible(const SlotId& slotId);
+        GRAPHCANVASWIDGETS_API static bool IsSlotHideable(const SlotId& slotId);
         static bool IsSlotConnectionType(const SlotId& slotId, ConnectionType connectionType);
         static bool IsSlotType(const SlotId& slotId, SlotType slotType);
-        static bool IsSlot(const SlotId& slotId, SlotType slotType, ConnectionType connectionType);
-        static bool IsGroupableElement(const AZ::EntityId& graphMemberId);
+        GRAPHCANVASWIDGETS_API static bool IsSlot(const SlotId& slotId, SlotType slotType, ConnectionType connectionType);
+        GRAPHCANVASWIDGETS_API static bool IsGroupableElement(const AZ::EntityId& graphMemberId);
 
-        static bool IsNodeGroup(const AZ::EntityId& graphMemberId);
-        static bool IsCollapsedNodeGroup(const AZ::EntityId& graphMemberId);
+        GRAPHCANVASWIDGETS_API static bool IsNodeGroup(const AZ::EntityId& graphMemberId);
+        GRAPHCANVASWIDGETS_API static bool IsCollapsedNodeGroup(const AZ::EntityId& graphMemberId);
 
-        static bool IsComment(const AZ::EntityId& graphMemberId);
-        static bool IsBookmarkAnchor(const AZ::EntityId& graphMemberId);
+        GRAPHCANVASWIDGETS_API static bool IsComment(const AZ::EntityId& graphMemberId);
+        GRAPHCANVASWIDGETS_API static bool IsBookmarkAnchor(const AZ::EntityId& graphMemberId);
 
-        static AZ::EntityId CreateGroupForElements(const AZ::EntityId& graphId, const AZStd::vector<AZ::EntityId>& memberIds, AZ::Vector2 startingPoint = AZ::Vector2(0,0));
+        GRAPHCANVASWIDGETS_API static AZ::EntityId CreateGroupForElements(const AZ::EntityId& graphId, const AZStd::vector<AZ::EntityId>& memberIds, AZ::Vector2 startingPoint = AZ::Vector2(0,0));
         static void ResizeGroupToElements(const AZ::EntityId& groupId, const AZStd::vector<AZ::EntityId>& memberIds);
 
-        static AZ::Vector2 FindMinorStep(const AZ::EntityId& graphId);
+        GRAPHCANVASWIDGETS_API static AZ::Vector2 FindMinorStep(const AZ::EntityId& graphId);
         static AZ::Vector2 FindMajorStep(const AZ::EntityId& graphId);
 
-        static NodeId FindOutermostNode(const AZ::EntityId& graphMemberId);
-        static void DeleteOutermostNode(const GraphId& graphId, const AZ::EntityId& graphMemberId);
+        GRAPHCANVASWIDGETS_API static NodeId FindOutermostNode(const AZ::EntityId& graphMemberId);
+        GRAPHCANVASWIDGETS_API static void DeleteOutermostNode(const GraphId& graphId, const AZ::EntityId& graphMemberId);
 
-        static AZStd::unordered_set< Endpoint > RemapEndpointForModel(const Endpoint& endpoint);
+        GRAPHCANVASWIDGETS_API static AZStd::unordered_set< Endpoint > RemapEndpointForModel(const Endpoint& endpoint);
         
-        static void ParseMembersForSerialization(GraphSerialization& graphData, const AZStd::unordered_set< AZ::EntityId >& memberIds);
+        GRAPHCANVASWIDGETS_API static void ParseMembersForSerialization(GraphSerialization& graphData, const AZStd::unordered_set< AZ::EntityId >& memberIds);
         
-        static SubGraphParsingResult ParseSceneMembersIntoSubGraphs(const AZStd::vector< NodeId >& sourceSceneMembers, const SubGraphParsingConfig& subGraphParsingConfig);
+        GRAPHCANVASWIDGETS_API static SubGraphParsingResult ParseSceneMembersIntoSubGraphs(const AZStd::vector< NodeId >& sourceSceneMembers, const SubGraphParsingConfig& subGraphParsingConfig);
 
-        static bool IsValidModelConnection(const GraphId& graphId, const Endpoint& sourceEndpoint, const Endpoint& targetEndpoint);
-        static ConnectionValidationTooltip GetModelConnnectionValidityToolTip(const GraphId& graphId, const Endpoint& sourceEndpoint, const Endpoint& targetEndpoint);
+        GRAPHCANVASWIDGETS_API static bool IsValidModelConnection(const GraphId& graphId, const Endpoint& sourceEndpoint, const Endpoint& targetEndpoint);
+        GRAPHCANVASWIDGETS_API static ConnectionValidationTooltip GetModelConnnectionValidityToolTip(const GraphId& graphId, const Endpoint& sourceEndpoint, const Endpoint& targetEndpoint);
 
-        static bool CreateModelConnection(const GraphId& graphId, const ConnectionId& connectionId, const Endpoint& sourceEndpoint, const Endpoint& targetEndpoint);
+        GRAPHCANVASWIDGETS_API static bool CreateModelConnection(const GraphId& graphId, const ConnectionId& connectionId, const Endpoint& sourceEndpoint, const Endpoint& targetEndpoint);
 
-        static AZStd::unordered_set< ConnectionId > FindConnectionsForNodes(const AZStd::unordered_set<NodeId>& nodeIds, bool internalConnectionsOnly);
+        GRAPHCANVASWIDGETS_API static AZStd::unordered_set< ConnectionId > FindConnectionsForNodes(const AZStd::unordered_set<NodeId>& nodeIds, bool internalConnectionsOnly);
 
-        static bool SpliceNodeOntoConnection(const NodeId& node, const ConnectionId& connectionId, ConnectionSpliceConfig& spliceConfiguration);
-        static bool SpliceSubGraphOntoConnection(const GraphSubGraph& subGraph, const ConnectionId& connectionId);
+        GRAPHCANVASWIDGETS_API static bool SpliceNodeOntoConnection(const NodeId& node, const ConnectionId& connectionId, ConnectionSpliceConfig& spliceConfiguration);
+        GRAPHCANVASWIDGETS_API static bool SpliceSubGraphOntoConnection(const GraphSubGraph& subGraph, const ConnectionId& connectionId);
 
-        static void DetachNodeAndStitchConnections(const NodeDetachConfig& nodeDetatchConfig);
-        static void DetachSubGraphAndStitchConnections(const GraphSubGraph& subGraph);
+        GRAPHCANVASWIDGETS_API static void DetachNodeAndStitchConnections(const NodeDetachConfig& nodeDetatchConfig);
+        GRAPHCANVASWIDGETS_API static void DetachSubGraphAndStitchConnections(const GraphSubGraph& subGraph);
 
-        static bool CreateConnectionsBetween(const AZStd::vector< Endpoint >& endpoints, const AZ::EntityId& targetNode, CreateConnectionsBetweenConfig& creationConfig);
+        GRAPHCANVASWIDGETS_API static bool CreateConnectionsBetween(const AZStd::vector< Endpoint >& endpoints, const AZ::EntityId& targetNode, CreateConnectionsBetweenConfig& creationConfig);
 
-        static AZStd::unordered_set< GraphCanvas::ConnectionId > CreateOpportunisticConnectionsBetween(const Endpoint& initializingEndpoint, const Endpoint& opportunisticEndpoint);
+        GRAPHCANVASWIDGETS_API static AZStd::unordered_set< GraphCanvas::ConnectionId > CreateOpportunisticConnectionsBetween(const Endpoint& initializingEndpoint, const Endpoint& opportunisticEndpoint);
         static OpportunisticSpliceResult CreateOpportunisticsConnectionsForSplice(const GraphId& graphId, const AZStd::vector< ConnectionEndpoints >& connectedEndpoints , const NodeId& splicedNode);
 
-        static QRectF AlignNodes(const AZStd::vector< AZ::EntityId >& memberIds, const AlignConfig& alignConfig, QRectF overallBoundingRect = QRectF());
+        GRAPHCANVASWIDGETS_API static QRectF AlignNodes(const AZStd::vector< AZ::EntityId >& memberIds, const AlignConfig& alignConfig, QRectF overallBoundingRect = QRectF());
         static void OrganizeNodes(const AZStd::vector< AZ::EntityId >& memberIds, const AlignConfig& alignConfig);
 
-        static void FocusOnElements(const AZStd::vector< AZ::EntityId >& memberIds, const FocusConfig& focusConfig);
+        GRAPHCANVASWIDGETS_API static void FocusOnElements(const AZStd::vector< AZ::EntityId >& memberIds, const FocusConfig& focusConfig);
 
-        static void FindConnectedNodes(const AZStd::vector<AZ::EntityId>& seedNodeIds, AZStd::unordered_set<AZ::EntityId>& connectedNodes, const AZStd::unordered_set<ConnectionType>& connectionTypes);
+        GRAPHCANVASWIDGETS_API static void FindConnectedNodes(const AZStd::vector<AZ::EntityId>& seedNodeIds, AZStd::unordered_set<AZ::EntityId>& connectedNodes, const AZStd::unordered_set<ConnectionType>& connectionTypes);
 
         static AZStd::unordered_set<NodeId> FindTerminalForNodeChain(const AZStd::vector<AZ::EntityId>& nodeIds, ConnectionType searchDirection);
 
-        static void SanityCheckEnabledState(AZ::EntityId nodeId);
-        static void SetNodesEnabledState(const AZStd::unordered_set<NodeId>& nodeIds, RootGraphicsItemEnabledState enabledState);
+        GRAPHCANVASWIDGETS_API static void SanityCheckEnabledState(AZ::EntityId nodeId);
+        GRAPHCANVASWIDGETS_API static void SetNodesEnabledState(const AZStd::unordered_set<NodeId>& nodeIds, RootGraphicsItemEnabledState enabledState);
 
-        static bool CanHideEndpoint(const Endpoint& endpoint, const HideSlotConfig& slotConfig);
+        GRAPHCANVASWIDGETS_API static bool CanHideEndpoint(const Endpoint& endpoint, const HideSlotConfig& slotConfig);
 
-        static void AlignSlotForConnection(const GraphCanvas::Endpoint& moveableEndpoint, const GraphCanvas::Endpoint& fixedEndpoint);
+        GRAPHCANVASWIDGETS_API static void AlignSlotForConnection(const GraphCanvas::Endpoint& moveableEndpoint, const GraphCanvas::Endpoint& fixedEndpoint);
 
-        static QPointF CalculateAnchorPoint(const QPointF& position, const AZ::Vector2& anchorPoint, const QRectF& boundingBox);
-        static QPointF CalculateGridSnapPosition(const QPointF& position, const AZ::Vector2& anchorPoint, const QRectF& boundingBox, const AZ::Vector2& gridStep, CalculationType calculationType = CalculationType::Round);
+        GRAPHCANVASWIDGETS_API static QPointF CalculateAnchorPoint(const QPointF& position, const AZ::Vector2& anchorPoint, const QRectF& boundingBox);
+        GRAPHCANVASWIDGETS_API static QPointF CalculateGridSnapPosition(const QPointF& position, const AZ::Vector2& anchorPoint, const QRectF& boundingBox, const AZ::Vector2& gridStep, CalculationType calculationType = CalculationType::Round);
 
-        static void AddElementToGroup(const AZ::EntityId& memberId, const AZ::EntityId& groupTarget);
+        GRAPHCANVASWIDGETS_API static void AddElementToGroup(const AZ::EntityId& memberId, const AZ::EntityId& groupTarget);
 
-        static AZ::EntityId FindVisibleElement(const AZ::EntityId& memberId);
+        GRAPHCANVASWIDGETS_API static AZ::EntityId FindVisibleElement(const AZ::EntityId& memberId);
 
         static bool UngroupGroup(const GraphId& graphId, AZ::EntityId groupElement);
 
@@ -396,16 +398,16 @@ namespace GraphCanvas
     {
     public:
 
-        NodeFocusCyclingHelper();
+        GRAPHCANVASWIDGETS_API NodeFocusCyclingHelper();
 
-        bool IsConfigured() const;
-        void Clear();
+        GRAPHCANVASWIDGETS_API bool IsConfigured() const;
+        GRAPHCANVASWIDGETS_API void Clear();
 
-        void SetActiveGraph(const GraphId& graphId);
-        void SetNodes(const AZStd::vector<NodeId>& nodes);
+        GRAPHCANVASWIDGETS_API void SetActiveGraph(const GraphId& graphId);
+        GRAPHCANVASWIDGETS_API void SetNodes(const AZStd::vector<NodeId>& nodes);
 
-        void CycleToNextNode();
-        void CycleToPreviousNode();
+        GRAPHCANVASWIDGETS_API void CycleToNextNode();
+        GRAPHCANVASWIDGETS_API void CycleToPreviousNode();
 
     private:
 

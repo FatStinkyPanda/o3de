@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/PlatformDef.h>
 // qfontmetrics.h(118): warning C4251: 'QFontMetrics::d': class 'QExplicitlySharedDataPointer<QFontPrivate>' needs to have dll-interface to be used by clients of class 'QFontMetrics'
 // qwidget.h(858) : warning C4800 : 'uint' : forcing value to bool 'true' or 'false' (performance warning)
@@ -26,7 +28,7 @@ namespace GraphCanvas
 {
     typedef AZ::Crc32 ActionGroupId;
     
-    class ContextMenuAction
+    class GRAPHCANVASWIDGETS_API ContextMenuAction
         : public QAction
     {
         Q_OBJECT

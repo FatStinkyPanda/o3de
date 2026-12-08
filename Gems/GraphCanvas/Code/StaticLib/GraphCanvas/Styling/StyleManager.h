@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/std/containers/unordered_map.h>
 #include <AzCore/Memory/Memory.h>
 #include <AzCore/Component/EntityId.h>
@@ -33,7 +35,7 @@ namespace GraphCanvas
         {        
         public:
             AZ_COMPONENT(StyleSheetComponent, "{34B81206-2C69-4886-945B-4A9ECC0FDAEE}");
-            static void Reflect(AZ::ReflectContext* context);
+            GRAPHCANVASWIDGETS_API static void Reflect(AZ::ReflectContext* context);
             
             // AZ::Component
             static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
@@ -90,8 +92,8 @@ namespace GraphCanvas
         // Takes in the Id used to identify this StyleSheet and a relative path to the style sheet json file.
         //
         // This path should be relative to your gems <GraphCanvas GemRoot>/Assets folder.
-        StyleManager(const EditorId& editorId, AZStd::string_view assetPath);
-        virtual ~StyleManager();
+        GRAPHCANVASWIDGETS_API StyleManager(const EditorId& editorId, AZStd::string_view assetPath);
+        GRAPHCANVASWIDGETS_API virtual ~StyleManager();
 
        
         // AzFramework::AssetCatalogEventBus

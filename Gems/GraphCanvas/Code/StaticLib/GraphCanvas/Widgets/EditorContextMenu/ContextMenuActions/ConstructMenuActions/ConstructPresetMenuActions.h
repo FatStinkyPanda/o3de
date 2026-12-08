@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <GraphCanvas/Widgets/EditorContextMenu/ContextMenuActions/ConstructMenuActions/ConstructContextMenuAction.h>
 
 #include <GraphCanvas/Editor/AssetEditorBus.h>
@@ -92,7 +94,7 @@ namespace GraphCanvas
         PresetsMenuActionGroup(ConstructType constructType);
 
     public:
-        ~PresetsMenuActionGroup();
+        GRAPHCANVASWIDGETS_API ~PresetsMenuActionGroup();
 
         void PopulateMenu(EditorContextMenu* contextMenu);
         void RefreshPresets();
@@ -104,7 +106,7 @@ namespace GraphCanvas
         void OnConstructPresetsChanged(ConstructType constructType) override;
         ////
 
-        void SetEnabled(bool enabled);
+        GRAPHCANVASWIDGETS_API void SetEnabled(bool enabled);
 
     private:
 
@@ -124,7 +126,7 @@ namespace GraphCanvas
         ApplyPresetMenuActionGroup(ConstructType constructType);
 
     public:
-        ~ApplyPresetMenuActionGroup();
+        GRAPHCANVASWIDGETS_API ~ApplyPresetMenuActionGroup();
 
         void RefreshActionGroup(const GraphId& graphId, const AZ::EntityId& targetId);
 

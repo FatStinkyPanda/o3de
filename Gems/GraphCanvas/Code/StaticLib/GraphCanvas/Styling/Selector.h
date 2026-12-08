@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/std/string/string.h>
 #include <AzCore/Component/EntityId.h>
 #include <AzCore/RTTI/ReflectContext.h>
@@ -23,7 +25,7 @@ namespace GraphCanvas
 
             virtual ~SelectorImplementation() = default;
 
-            static void Reflect(AZ::ReflectContext* context);
+            GRAPHCANVASWIDGETS_API static void Reflect(AZ::ReflectContext* context);
 
             virtual int GetComplexity() const { return{}; }
             virtual bool Matches([[maybe_unused]] const AZ::EntityId& object) const { return{}; }
@@ -40,17 +42,17 @@ namespace GraphCanvas
             AZ_TYPE_INFO(Selector, "{A0BF8631-31C3-4BC8-9D7A-09DF2AD611DB}");
             AZ_CLASS_ALLOCATOR(Selector, AZ::SystemAllocator);
 
-            static void Reflect(AZ::ReflectContext* context);
+            GRAPHCANVASWIDGETS_API static void Reflect(AZ::ReflectContext* context);
 
-            static const Selector Get(const AZStd::string& selector);
+            GRAPHCANVASWIDGETS_API static const Selector Get(const AZStd::string& selector);
 
             Selector() = default;
-            Selector(SelectorImplementation* actual);
-            Selector(const Selector& other);
+            GRAPHCANVASWIDGETS_API Selector(SelectorImplementation* actual);
+            GRAPHCANVASWIDGETS_API Selector(const Selector& other);
             virtual ~Selector() = default;
 
-            Selector& operator=(const Selector& other);
-            Selector& operator=(Selector&& other);
+            GRAPHCANVASWIDGETS_API Selector& operator=(const Selector& other);
+            GRAPHCANVASWIDGETS_API Selector& operator=(Selector&& other);
             Selector& operator=(SelectorImplementation* implementation)
             {
                 m_actual.reset(implementation);

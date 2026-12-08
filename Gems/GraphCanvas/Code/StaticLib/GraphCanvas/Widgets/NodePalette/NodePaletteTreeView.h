@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <QTreeView>
 
 #include <AzCore/Memory/SystemAllocator.h>
@@ -17,7 +19,7 @@ namespace GraphCanvas
 {
     class NodePaletteTreeItem;
 
-    class NodePaletteTreeView
+    class GRAPHCANVASWIDGETS_API NodePaletteTreeView
         : public AzToolsFramework::QTreeViewWithStateSaving
     {
         Q_OBJECT

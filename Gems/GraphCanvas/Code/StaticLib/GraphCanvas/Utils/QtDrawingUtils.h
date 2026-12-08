@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <QPainter>
 #include <QPixmap>
 
@@ -25,12 +27,12 @@ namespace GraphCanvas
     class QtDrawingUtils
     {
     public:
-        static void GenerateGradients(const AZStd::vector< const Styling::StyleHelper* >& stylingHelpers, const QRectF& area, QLinearGradient& penGradient, QLinearGradient& fillGradient);
+        GRAPHCANVASWIDGETS_API static void GenerateGradients(const AZStd::vector< const Styling::StyleHelper* >& stylingHelpers, const QRectF& area, QLinearGradient& penGradient, QLinearGradient& fillGradient);
 
-        static void FillArea(QPainter& painter, const QRectF& area, const Styling::StyleHelper& styleHelper);
+        GRAPHCANVASWIDGETS_API static void FillArea(QPainter& painter, const QRectF& area, const Styling::StyleHelper& styleHelper);
 
         static void CandyStripeArea(QPainter& painter, const QRectF& area, const CandyStripeConfiguration& candyStripeConfiguration);
-        static void PatternFillArea(QPainter& painter, const QRectF& area, const QPixmap& pixmap, const PatternFillConfiguration& patternFillConfiguration);
-        static void PatternFillArea(QPainter& painter, const QRectF& area, const PatternedFillGenerator& patternedFillGenerator);
+        GRAPHCANVASWIDGETS_API static void PatternFillArea(QPainter& painter, const QRectF& area, const QPixmap& pixmap, const PatternFillConfiguration& patternFillConfiguration);
+        GRAPHCANVASWIDGETS_API static void PatternFillArea(QPainter& painter, const QRectF& area, const PatternedFillGenerator& patternedFillGenerator);
     };
 }

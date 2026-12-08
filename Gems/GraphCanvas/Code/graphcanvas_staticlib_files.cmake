@@ -7,6 +7,8 @@
 #
 
 set(FILES
+    StaticLib/GraphCanvas/GraphCanvasWidgetsAPI.h
+    StaticLib/GraphCanvas/GraphCanvasWidgetsResources.cpp
 
     Source/Translation/TranslationBus.h
     Source/Translation/TranslationDatabase.h

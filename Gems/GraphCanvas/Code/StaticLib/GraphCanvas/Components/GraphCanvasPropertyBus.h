@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/Component/EntityId.h>
 #include <AzCore/EBus/EBus.h>
 #include <AzCore/Component/Component.h>
@@ -79,7 +81,7 @@ namespace GraphCanvas
     {
     public:
         AZ_COMPONENT(GraphCanvasPropertyComponent, "{12408A55-4742-45B2-8694-EE1C80430FB4}");
-        static void Reflect(AZ::ReflectContext* context);
+        GRAPHCANVASWIDGETS_API static void Reflect(AZ::ReflectContext* context);
 
         void Init() override {};
 

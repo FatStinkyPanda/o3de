@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/EBus/EBus.h>
 #include <AzCore/Component/EntityId.h>
 
@@ -36,4 +38,4 @@ namespace GraphCanvas
     using GraphicsEffectRequestBus = AZ::EBus<GraphicsEffectRequests>;
 }
 
-DECLARE_EBUS_EXTERN(GraphCanvas::GraphicsEffectRequests);
+AZ_DECLARE_EBUS_MULTI_ADDRESS(GRAPHCANVASWIDGETS_API, GraphCanvas::GraphicsEffectRequests);

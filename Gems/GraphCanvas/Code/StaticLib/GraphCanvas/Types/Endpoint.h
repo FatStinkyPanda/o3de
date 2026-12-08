@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/Component/EntityId.h>
 #include <AzCore/Memory/Memory.h>
 #include <AzCore/RTTI/TypeInfoSimple.h>
@@ -23,7 +25,7 @@ namespace GraphCanvas
     {
     public:
         AZ_CLASS_ALLOCATOR_DECL
-        AZ_TYPE_INFO_WITH_NAME_DECL(Endpoint);
+        AZ_TYPE_INFO_WITH_NAME_DECL_API(GRAPHCANVASWIDGETS_API, Endpoint);
 
         Endpoint() = default;
         Endpoint(const AZ::EntityId& nodeId, const AZ::EntityId& slotId)
@@ -43,7 +45,7 @@ namespace GraphCanvas
             return !(this->operator==(other));
         }
 
-        static void Reflect(AZ::ReflectContext* reflection);
+        GRAPHCANVASWIDGETS_API static void Reflect(AZ::ReflectContext* reflection);
         bool IsValid() const { return m_nodeId.IsValid() && m_slotId.IsValid(); }
 
         constexpr const AZ::EntityId& GetNodeId() const { return m_nodeId; }

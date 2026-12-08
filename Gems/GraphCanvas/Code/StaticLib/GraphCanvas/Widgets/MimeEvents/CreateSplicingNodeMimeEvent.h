@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/Memory/SystemAllocator.h>
 #include <AzCore/RTTI/ReflectContext.h>
 
@@ -21,7 +23,7 @@ namespace GraphCanvas
         AZ_RTTI(CreateSplicingNodeMimeEvent, "{5191EFF0-BD91-48BF-8A95-9471B8E671A4}", GraphCanvasMimeEvent);
         AZ_CLASS_ALLOCATOR(CreateSplicingNodeMimeEvent, AZ::SystemAllocator);
 
-        static void Reflect(AZ::ReflectContext* reflectContext);
+        GRAPHCANVASWIDGETS_API static void Reflect(AZ::ReflectContext* reflectContext);
         
         virtual AZ::EntityId CreateSplicingNode(const AZ::EntityId& graphId) = 0;
     };

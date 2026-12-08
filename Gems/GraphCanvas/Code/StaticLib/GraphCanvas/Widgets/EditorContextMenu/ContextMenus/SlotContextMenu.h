@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <GraphCanvas/Widgets/EditorContextMenu/EditorContextMenu.h>
 
 namespace GraphCanvas
@@ -17,7 +19,7 @@ namespace GraphCanvas
     public:
         AZ_CLASS_ALLOCATOR(SlotContextMenu, AZ::SystemAllocator);
 
-        SlotContextMenu(EditorId editorId, QWidget* parent = nullptr);
+        GRAPHCANVASWIDGETS_API SlotContextMenu(EditorId editorId, QWidget* parent = nullptr);
         ~SlotContextMenu() override = default;
     };
 }

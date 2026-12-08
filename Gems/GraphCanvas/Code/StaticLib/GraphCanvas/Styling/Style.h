@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/std/containers/unordered_map.h>
 #include <AzCore/Memory/Memory.h>
 #include <AzCore/Component/EntityId.h>
@@ -31,7 +33,7 @@ namespace GraphCanvas
             AZ_RTTI(Style, "{61BD6B15-8AD6-4FC6-9287-9957FD076073}");
             AZ_CLASS_ALLOCATOR(Style, AZ::SystemAllocator);
 
-            static void Reflect(AZ::ReflectContext* context);
+            GRAPHCANVASWIDGETS_API static void Reflect(AZ::ReflectContext* context);
 
             Style() = default;
             Style(const Style& other) = default;
@@ -78,29 +80,29 @@ namespace GraphCanvas
         public:
             AZ_COMPONENT(ComputedStyle, "{695DEBB5-45A1-4CD5-B6B7-D9F7EF801194}");
 
-            static void Reflect(AZ::ReflectContext* context);
+            GRAPHCANVASWIDGETS_API static void Reflect(AZ::ReflectContext* context);
 
             ComputedStyle() = default;
             ComputedStyle(const EditorId& editorId, const SelectorVector& objectSelectors, StyleVector&& styles);
-            virtual ~ComputedStyle();
+            GRAPHCANVASWIDGETS_API virtual ~ComputedStyle();
 
             const SelectorVector& ObjectSelectors() { return m_objectSelectors; }
 
         private:
             // StyleRequestBus::Handler
-            AZStd::string GetDescription() const override;
+            GRAPHCANVASWIDGETS_API AZStd::string GetDescription() const override;
 
-            bool HasAttribute(AZ::u32 attribute) const override;
-            QVariant GetAttribute(AZ::u32 attribute) const override;
+            GRAPHCANVASWIDGETS_API bool HasAttribute(AZ::u32 attribute) const override;
+            GRAPHCANVASWIDGETS_API QVariant GetAttribute(AZ::u32 attribute) const override;
             ////
 
             // StyleManagerNotificationBus
-            void OnStylesUnloaded() override;
+            GRAPHCANVASWIDGETS_API void OnStylesUnloaded() override;
             ////
 
             // AZ::Component
-            void Activate() override;
-            void Deactivate() override;
+            GRAPHCANVASWIDGETS_API void Activate() override;
+            GRAPHCANVASWIDGETS_API void Deactivate() override;
             ////
 
             SelectorVector m_objectSelectors;

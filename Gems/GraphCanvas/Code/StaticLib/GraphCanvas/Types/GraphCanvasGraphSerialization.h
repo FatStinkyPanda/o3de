@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <QByteArray>
 
 #include <AzCore/Math/Vector2.h>
@@ -27,13 +29,13 @@ namespace GraphCanvas
         AZ_TYPE_INFO(GraphSerialization, "{DB95F1F9-BEEA-499F-A6AD-1492435768F8}");
         AZ_CLASS_ALLOCATOR(GraphSerialization, AZ::SystemAllocator);
 
-        static void Reflect(AZ::ReflectContext* context);
+        GRAPHCANVASWIDGETS_API static void Reflect(AZ::ReflectContext* context);
 
         GraphSerialization() = default;
 
-        explicit GraphSerialization(AZStd::string serializationKey);
-        explicit GraphSerialization(const QByteArray& dataArray);
-        explicit GraphSerialization(GraphSerialization&& other);
+        GRAPHCANVASWIDGETS_API explicit GraphSerialization(AZStd::string serializationKey);
+        GRAPHCANVASWIDGETS_API explicit GraphSerialization(const QByteArray& dataArray);
+        GRAPHCANVASWIDGETS_API explicit GraphSerialization(GraphSerialization&& other);
 
         ~GraphSerialization() = default;
 
@@ -41,21 +43,21 @@ namespace GraphCanvas
 
         void Clear();
         
-        const AZStd::string& GetSerializationKey() const;
-        void SetAveragePosition(const AZ::Vector2& averagePosition);
+        GRAPHCANVASWIDGETS_API const AZStd::string& GetSerializationKey() const;
+        GRAPHCANVASWIDGETS_API void SetAveragePosition(const AZ::Vector2& averagePosition);
 
-        const AZ::Vector2& GetAveragePosition() const;
+        GRAPHCANVASWIDGETS_API const AZ::Vector2& GetAveragePosition() const;
 
-        GraphData& GetGraphData();
-        const GraphData& GetGraphData() const;
+        GRAPHCANVASWIDGETS_API GraphData& GetGraphData();
+        GRAPHCANVASWIDGETS_API const GraphData& GetGraphData() const;
 
-        const AZStd::unordered_multimap<Endpoint, Endpoint>& GetConnectedEndpoints() const;
+        GRAPHCANVASWIDGETS_API const AZStd::unordered_multimap<Endpoint, Endpoint>& GetConnectedEndpoints() const;
         void SetConnectedEndpoints(const AZStd::unordered_multimap< Endpoint, Endpoint >& connectionIds);
 
-        AZStd::unordered_map<AZStd::string, AZStd::any>& GetUserDataMapRef();
-        const AZStd::unordered_map<AZStd::string, AZStd::any>& GetUserDataMapRef() const;
+        GRAPHCANVASWIDGETS_API AZStd::unordered_map<AZStd::string, AZStd::any>& GetUserDataMapRef();
+        GRAPHCANVASWIDGETS_API const AZStd::unordered_map<AZStd::string, AZStd::any>& GetUserDataMapRef() const;
 
-        AZ::EntityId FindRemappedEntityId(const AZ::EntityId& originalId) const;
+        GRAPHCANVASWIDGETS_API AZ::EntityId FindRemappedEntityId(const AZ::EntityId& originalId) const;
         void RegenerateIds();
 
     private:

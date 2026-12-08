@@ -59,6 +59,7 @@
 #include <GraphCanvas/Components/GraphCanvasPropertyBus.h>
 #include <GraphCanvas/Styling/Style.h>
 #include <GraphCanvas/Styling/StyleManager.h>
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
 #include <GraphCanvas/Styling/PseudoElement.h>
 
 namespace GraphCanvas
@@ -172,12 +173,10 @@ namespace GraphCanvas
 
 // Qt resources are defined in the GraphCanvas static library, so we must
 // initialize them manually
-extern int qInitResources_GraphCanvasEditorResources();
-extern int qCleanupResources_GraphCanvasEditorResources();
 namespace {
     struct initializer {
-        initializer() { qInitResources_GraphCanvasEditorResources(); }
-        ~initializer() { qCleanupResources_GraphCanvasEditorResources(); }
+        initializer() { GraphCanvas::InitEditorResources(); }
+        ~initializer() { GraphCanvas::CleanupEditorResources(); }
     } dummy;
 }
 

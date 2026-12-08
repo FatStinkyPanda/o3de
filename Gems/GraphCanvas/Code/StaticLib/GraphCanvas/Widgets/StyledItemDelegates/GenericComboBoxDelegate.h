@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/PlatformDef.h>
 #include <AzCore/Memory/SystemAllocator.h>
 
@@ -19,7 +21,7 @@ AZ_POP_DISABLE_WARNING
 namespace GraphCanvas
 {
     // General Delegate for allowing a ComboBox to be embedded into a ViewModel
-    class GenericComboBoxDelegate
+    class GRAPHCANVASWIDGETS_API GenericComboBoxDelegate
         : public QStyledItemDelegate
     {
         Q_OBJECT

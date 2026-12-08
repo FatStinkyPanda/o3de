@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/Component/Entity.h>
 #include <AzCore/Component/EntityUtils.h>
 #include <AzCore/std/any.h>
@@ -26,7 +28,7 @@ namespace GraphCanvas
         AZ_CLASS_ALLOCATOR(GraphData, AZ::SystemAllocator);
 
         void Clear();
-        void CollectItemIds(AZStd::unordered_set<AZ::EntityId>& itemIds) const;
+        GRAPHCANVASWIDGETS_API void CollectItemIds(AZStd::unordered_set<AZ::EntityId>& itemIds) const;
         void CollectEntities(AZStd::unordered_set<AZ::Entity*>& entities) const;
 
         AZStd::unordered_set<AZ::Entity*> m_nodes;

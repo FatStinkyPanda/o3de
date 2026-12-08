@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <Translation/TranslationBus.h>
 #include <Translation/TranslationAsset.h>
 #include <AzCore/Asset/AssetManagerBus.h>
@@ -31,11 +33,11 @@ namespace GraphCanvas
     {
     public:
 
-        TranslationDatabase();
+        GRAPHCANVASWIDGETS_API TranslationDatabase();
 
-        ~TranslationDatabase();
+        GRAPHCANVASWIDGETS_API ~TranslationDatabase();
 
-        void Init();
+        GRAPHCANVASWIDGETS_API void Init();
 
         void Restore() override;
 

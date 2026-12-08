@@ -8,4 +8,4 @@
 
 #include <GraphCanvas/Components/Slots/SlotBus.h>
 
-DECLARE_EBUS_INSTANTIATION(GraphCanvas::SlotRequests);
+AZ_INSTANTIATE_EBUS_MULTI_ADDRESS(GRAPHCANVASWIDGETS_API, GraphCanvas::SlotRequests);

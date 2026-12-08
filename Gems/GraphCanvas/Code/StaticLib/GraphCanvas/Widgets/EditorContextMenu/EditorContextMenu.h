@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/PlatformDef.h>
 
 AZ_PUSH_DISABLE_WARNING(4251, "-Wunknown-warning-option")
@@ -22,7 +24,7 @@ AZ_POP_DISABLE_WARNING
 
 namespace GraphCanvas
 {
-    class EditorContextMenu
+    class GRAPHCANVASWIDGETS_API EditorContextMenu
         : public QMenu
     {
         Q_OBJECT

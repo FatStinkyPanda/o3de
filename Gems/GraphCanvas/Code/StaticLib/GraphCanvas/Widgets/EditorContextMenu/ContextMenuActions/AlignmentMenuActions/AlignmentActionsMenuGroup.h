@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <GraphCanvas/Widgets/EditorContextMenu/ContextMenuActions/ContextMenuAction.h>
 #include <GraphCanvas/Widgets/EditorContextMenu/EditorContextMenu.h>
 
@@ -22,7 +24,7 @@ namespace GraphCanvas
 
         void PopulateMenu(EditorContextMenu* contextMenu);
 
-        void SetEnabled(bool enabled);
+        GRAPHCANVASWIDGETS_API void SetEnabled(bool enabled);
         
     private:
 

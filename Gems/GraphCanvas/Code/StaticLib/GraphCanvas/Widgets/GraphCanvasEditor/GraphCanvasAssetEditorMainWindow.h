@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <QByteArray>
 
 #include <AzCore/UserSettings/UserSettings.h>
@@ -40,7 +42,7 @@ namespace GraphCanvas
         AZ_RTTI(AssetEditorUserSettings, "{B4F3513D-40BF-4A74-AFAF-EC884D13DEE6}", AZ::UserSettings);
         AZ_CLASS_ALLOCATOR(AssetEditorUserSettings, AZ::SystemAllocator);
 
-        static void Reflect(AZ::ReflectContext* context);
+        GRAPHCANVASWIDGETS_API static void Reflect(AZ::ReflectContext* context);
 
         AssetEditorUserSettings() = default;
 
@@ -73,7 +75,7 @@ namespace GraphCanvas
         virtual GraphCanvasTreeItem* CreateNodePaletteRoot() = 0;
     };
 
-    class AssetEditorMainWindow
+    class GRAPHCANVASWIDGETS_API AssetEditorMainWindow
         : public AzQtComponents::DockMainWindow
         , private GraphCanvas::AssetEditorRequestBus::Handler
         , private GraphCanvas::AssetEditorSettingsRequestBus::Handler

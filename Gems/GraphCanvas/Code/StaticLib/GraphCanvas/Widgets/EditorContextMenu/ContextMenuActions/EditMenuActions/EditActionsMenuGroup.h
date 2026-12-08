@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <GraphCanvas/Widgets/EditorContextMenu/ContextMenuActions/ContextMenuAction.h>
 #include <GraphCanvas/Widgets/EditorContextMenu/EditorContextMenu.h>
 
@@ -18,15 +20,15 @@ namespace GraphCanvas
         AZ_CLASS_ALLOCATOR(EditActionsMenuGroup, AZ::SystemAllocator);
         
         EditActionsMenuGroup();
-        ~EditActionsMenuGroup();
+        GRAPHCANVASWIDGETS_API ~EditActionsMenuGroup();
 
         void PopulateMenu(EditorContextMenu* parent);
     
-        void SetCutEnabled(bool enabled);
-        void SetCopyEnabled(bool enabled);
-        void SetPasteEnabled(bool enabled);
-        void SetDeleteEnabled(bool enabled);
-        void SetDuplicateEnabled(bool enabled);
+        GRAPHCANVASWIDGETS_API void SetCutEnabled(bool enabled);
+        GRAPHCANVASWIDGETS_API void SetCopyEnabled(bool enabled);
+        GRAPHCANVASWIDGETS_API void SetPasteEnabled(bool enabled);
+        GRAPHCANVASWIDGETS_API void SetDeleteEnabled(bool enabled);
+        GRAPHCANVASWIDGETS_API void SetDuplicateEnabled(bool enabled);
         
     private:
     

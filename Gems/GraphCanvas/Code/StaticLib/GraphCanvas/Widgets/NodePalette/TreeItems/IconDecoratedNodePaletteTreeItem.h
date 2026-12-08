@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/RTTI/RTTI.h>
 
 #include <GraphCanvas/Components/StyleBus.h>
@@ -22,19 +24,19 @@ namespace GraphCanvas
         AZ_CLASS_ALLOCATOR(IconDecoratedNodePaletteTreeItem, AZ::SystemAllocator);
         AZ_RTTI(IconDecoratedNodePaletteTreeItem, "{674FE7BB-C15C-4532-B580-336C7C6173A3}", NodePaletteTreeItem);
 
-        IconDecoratedNodePaletteTreeItem(AZStd::string_view name, EditorId editorId);
+        GRAPHCANVASWIDGETS_API IconDecoratedNodePaletteTreeItem(AZStd::string_view name, EditorId editorId);
         ~IconDecoratedNodePaletteTreeItem() override = default;
 
-        void AddIconColorPalette(const AZStd::string& colorPalette);
+        GRAPHCANVASWIDGETS_API void AddIconColorPalette(const AZStd::string& colorPalette);
         
-        void OnStylesUnloaded() override;
-        void OnStylesLoaded() override;
+        GRAPHCANVASWIDGETS_API void OnStylesUnloaded() override;
+        GRAPHCANVASWIDGETS_API void OnStylesLoaded() override;
             
     protected:
 
-        QVariant OnData(const QModelIndex& index, int role) const override;
+        GRAPHCANVASWIDGETS_API QVariant OnData(const QModelIndex& index, int role) const override;
 
-        void OnTitlePaletteChanged() override;
+        GRAPHCANVASWIDGETS_API void OnTitlePaletteChanged() override;
 
     private:
         PaletteIconConfiguration m_paletteConfiguration;

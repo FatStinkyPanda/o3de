@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <QAbstractItemModel>
 #include <QMimeData>
 
@@ -33,7 +35,7 @@ namespace GraphCanvas
     using GraphCanvasTreeModelRequestBus = AZ::EBus<GraphCanvasTreeModelRequests>;
 
     //! Contains all the information required to build any Tree based widget that will support Drag/Drop with the GraphicsView.
-    class GraphCanvasTreeModel
+    class GRAPHCANVASWIDGETS_API GraphCanvasTreeModel
         : public QAbstractItemModel
     {
         Q_OBJECT

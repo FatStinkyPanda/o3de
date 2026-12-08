@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/PlatformDef.h>
 
 #include <AzCore/Component/EntityId.h>
@@ -68,7 +70,7 @@ namespace GraphCanvas
         bool m_allowArrowKeyNavigation = true;
     };
 
-    class NodePaletteWidget
+    class GRAPHCANVASWIDGETS_API NodePaletteWidget
         : public QWidget
         , public AssetEditorNotificationBus::Handler
         , public GraphCanvasTreeModelRequestBus::Handler

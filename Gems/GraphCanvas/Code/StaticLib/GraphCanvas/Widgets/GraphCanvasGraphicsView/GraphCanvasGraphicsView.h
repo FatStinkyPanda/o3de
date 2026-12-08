@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/PlatformDef.h>
 
 AZ_PUSH_DISABLE_WARNING(4244 4251 4800, "-Wunknown-warning-option")
@@ -68,10 +70,10 @@ namespace GraphCanvas
 
         AZ_CLASS_ALLOCATOR(GraphCanvasGraphicsView, AZ::SystemAllocator);
 
-        GraphCanvasGraphicsView(QWidget* parent = nullptr, bool registerShortcuts = true);
+        GRAPHCANVASWIDGETS_API GraphCanvasGraphicsView(QWidget* parent = nullptr, bool registerShortcuts = true);
         ~GraphCanvasGraphicsView();
 
-        const ViewId& GetViewId() const;
+        GRAPHCANVASWIDGETS_API const ViewId& GetViewId() const;
 
         // ViewRequestBus::Handler
         void SetEditorId(const EditorId& editorId) override;

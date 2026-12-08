@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/PlatformDef.h>
 
 #include <AzCore/EBus/EBus.h>
@@ -60,7 +62,7 @@ namespace GraphCanvas
         virtual AZStd::string GetClass() const = 0;
 
         //! Returns <element>.<class>
-        virtual AZStd::string GetFullStyleElement() const;
+        GRAPHCANVASWIDGETS_API virtual AZStd::string GetFullStyleElement() const;
     };
 
     using StyledEntityRequestBus = AZ::EBus<StyledEntityRequests>;
@@ -78,7 +80,7 @@ namespace GraphCanvas
 
         void ClearPalettes();
         void ReservePalettes(size_t size);
-        void SetColorPalette(AZStd::string_view paletteString);
+        GRAPHCANVASWIDGETS_API void SetColorPalette(AZStd::string_view paletteString);
         void AddColorPalette(AZStd::string_view paletteString);
         const AZStd::vector< AZStd::string >& GetColorPalettes() const;
         AZ::Crc32 GetPaletteCrc() const;
@@ -185,4 +187,4 @@ namespace GraphCanvas
 
 }
 
-DECLARE_EBUS_EXTERN(GraphCanvas::StyleManagerNotifications);
+AZ_DECLARE_EBUS_MULTI_ADDRESS(GRAPHCANVASWIDGETS_API, GraphCanvas::StyleManagerNotifications);

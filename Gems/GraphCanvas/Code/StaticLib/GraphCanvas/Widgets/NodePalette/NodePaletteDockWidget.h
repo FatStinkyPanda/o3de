@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <QAction>
 #include <QTimer>
 #include <QLabel>
@@ -41,7 +43,7 @@ namespace GraphCanvas
     class NodePaletteWidget;
     struct NodePaletteConfig;    
 
-    class NodePaletteDockWidget
+    class GRAPHCANVASWIDGETS_API NodePaletteDockWidget
         : public AzQtComponents::StyledDockWidget
     {
         Q_OBJECT

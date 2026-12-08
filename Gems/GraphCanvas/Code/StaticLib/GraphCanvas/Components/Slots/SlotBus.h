@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <QPoint>
 
 #include <AzCore/Component/EntityId.h>
@@ -410,4 +412,4 @@ namespace GraphCanvas
     using SlotLayoutRequestBus = AZ::EBus<SlotLayoutRequests>;
 }
 
-DECLARE_EBUS_EXTERN(GraphCanvas::SlotRequests);
+AZ_DECLARE_EBUS_MULTI_ADDRESS(GRAPHCANVASWIDGETS_API, GraphCanvas::SlotRequests);

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <QGraphicsView>
 #include <QTimer>
 
@@ -102,6 +104,6 @@ namespace GraphCanvas
     public:
         AZ_CLASS_ALLOCATOR(MiniMapDockWidget, AZ::SystemAllocator);
 
-        MiniMapDockWidget(const AZ::Crc32& graphCanvasEditorNotificationBusId, QWidget* parent = nullptr);
+        GRAPHCANVASWIDGETS_API MiniMapDockWidget(const AZ::Crc32& graphCanvasEditorNotificationBusId, QWidget* parent = nullptr);
     };
 }

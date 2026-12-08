@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <QtGlobal>
 
 #include <QRect>
@@ -373,7 +375,7 @@ namespace GraphCanvas
 
         virtual void HandleProposalDaisyChainWithGroup(const NodeId& startNode, SlotType slotType, ConnectionType connectionType, const QPoint& screenPoint, const QPointF& focusPoint, AZ::EntityId groupTarget) = 0;
 
-        virtual void HandleProposalDaisyChain(const NodeId& startNode, SlotType slotType, ConnectionType connectionType, const QPoint& screenPoint, const QPointF& focusPoint);
+        GRAPHCANVASWIDGETS_API virtual void HandleProposalDaisyChain(const NodeId& startNode, SlotType slotType, ConnectionType connectionType, const QPoint& screenPoint, const QPointF& focusPoint);
         
         virtual void StartNudging(const AZStd::unordered_set<AZ::EntityId>& fixedNodes) = 0;
         virtual void FinalizeNudging() = 0;
@@ -588,4 +590,4 @@ namespace GraphCanvas
     using SceneMemberNotificationBus = AZ::EBus<SceneMemberNotifications>;    
 }
 
-DECLARE_EBUS_EXTERN(GraphCanvas::SceneRequests);
+AZ_DECLARE_EBUS_MULTI_ADDRESS(GRAPHCANVASWIDGETS_API, GraphCanvas::SceneRequests);

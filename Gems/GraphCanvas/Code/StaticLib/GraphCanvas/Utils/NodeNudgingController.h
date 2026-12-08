@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <QPoint>
 #include <QRect>
 
@@ -29,15 +31,15 @@ namespace GraphCanvas
 
         AZ_CLASS_ALLOCATOR(NodeNudgingController, AZ::SystemAllocator);
     
-        NodeNudgingController();
-        NodeNudgingController(const GraphId& graphId, const AZStd::unordered_set< NodeId >& rootElements);
+        GRAPHCANVASWIDGETS_API NodeNudgingController();
+        GRAPHCANVASWIDGETS_API NodeNudgingController(const GraphId& graphId, const AZStd::unordered_set< NodeId >& rootElements);
         ~NodeNudgingController() = default;
 
-        void SetGraphId(const GraphId& graphId);
+        GRAPHCANVASWIDGETS_API void SetGraphId(const GraphId& graphId);
         
-        void StartNudging(const AZStd::unordered_set< NodeId >& fixedElements);
-        void FinalizeNudging();
-        void CancelNudging(bool animate = true);
+        GRAPHCANVASWIDGETS_API void StartNudging(const AZStd::unordered_set< NodeId >& fixedElements);
+        GRAPHCANVASWIDGETS_API void FinalizeNudging();
+        GRAPHCANVASWIDGETS_API void CancelNudging(bool animate = true);
     
         // SystemTickBus
         void OnSystemTick() override;

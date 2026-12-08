@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <GraphCanvas/Widgets/EditorContextMenu/EditorContextMenu.h>
 
 #include <GraphCanvas/Widgets/EditorContextMenu/ContextMenuActions/EditMenuActions/EditActionsMenuGroup.h>
@@ -18,7 +20,7 @@ namespace GraphCanvas
     {
     public:
         AZ_CLASS_ALLOCATOR(BookmarkContextMenu, AZ::SystemAllocator)
-        BookmarkContextMenu(EditorId editorId, QWidget* parent = nullptr);
+        GRAPHCANVASWIDGETS_API BookmarkContextMenu(EditorId editorId, QWidget* parent = nullptr);
         ~BookmarkContextMenu() override = default;
 
     protected:

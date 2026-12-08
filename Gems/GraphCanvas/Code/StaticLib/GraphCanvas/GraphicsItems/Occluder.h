@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/PlatformDef.h>
 // qvector2d.h(131): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
 // qevent.h(72): warning C4251: 'QInputEvent::modState': class 'QFlags<Qt::KeyboardModifier>' needs to have dll-interface to be used by clients of class 'QInputEvent'
@@ -35,7 +37,7 @@ namespace GraphCanvas
     public:
         AZ_CLASS_ALLOCATOR(Occluder, AZ::SystemAllocator);
         
-        Occluder(const OccluderConfiguration& occluderConfiguration);
+        GRAPHCANVASWIDGETS_API Occluder(const OccluderConfiguration& occluderConfiguration);
         ~Occluder() = default;
        
         // GraphicsItem

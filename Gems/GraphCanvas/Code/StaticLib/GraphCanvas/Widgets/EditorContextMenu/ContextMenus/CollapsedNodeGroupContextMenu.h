@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <GraphCanvas/Widgets/EditorContextMenu/EditorContextMenu.h>
 
 #include <GraphCanvas/Widgets/EditorContextMenu/ContextMenuActions/AlignmentMenuActions/AlignmentActionsMenuGroup.h>
@@ -20,7 +22,7 @@ namespace GraphCanvas
     {
     public:
         AZ_CLASS_ALLOCATOR(CollapsedNodeGroupContextMenu, AZ::SystemAllocator)
-        CollapsedNodeGroupContextMenu(EditorId editorId, QWidget* parent = nullptr);
+        GRAPHCANVASWIDGETS_API CollapsedNodeGroupContextMenu(EditorId editorId, QWidget* parent = nullptr);
         ~CollapsedNodeGroupContextMenu() override = default;
         
     protected:

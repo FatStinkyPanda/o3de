@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <QMimeData>
 
 #include <AzCore/Component/EntityId.h>
@@ -262,4 +264,4 @@ namespace GraphCanvas
     using GraphModelNotificationBus = AZ::EBus<GraphModelNotifications>;
 }
 
-DECLARE_EBUS_EXTERN(GraphCanvas::GraphModelRequests);
+AZ_DECLARE_EBUS_MULTI_ADDRESS(GRAPHCANVASWIDGETS_API, GraphCanvas::GraphModelRequests);

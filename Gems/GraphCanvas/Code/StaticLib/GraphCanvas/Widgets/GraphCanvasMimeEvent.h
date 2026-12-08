@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/Component/EntityId.h>
 #include <AzCore/Math/Vector2.h>
 #include <AzCore/RTTI/RTTI.h>
@@ -20,7 +22,7 @@ namespace GraphCanvas
     {
     public:
         AZ_RTTI(GraphCanvasMimeEvent, "{89AA505F-D6E7-425F-B5C0-A6599FAD71EE}");        
-        static void Reflect(AZ::ReflectContext* reflectContext);
+        GRAPHCANVASWIDGETS_API static void Reflect(AZ::ReflectContext* reflectContext);
         
         GraphCanvasMimeEvent() = default;
         virtual ~GraphCanvasMimeEvent() = default;
@@ -33,7 +35,7 @@ namespace GraphCanvas
 
         virtual bool ExecuteEvent(const AZ::Vector2& sceneMousePosition, AZ::Vector2& sceneDropPosition, const AZ::EntityId& sceneId) = 0;
 
-        const NodeId& GetCreatedNodeId() const;
+        GRAPHCANVASWIDGETS_API const NodeId& GetCreatedNodeId() const;
         
     protected:
         NodeId m_createdNodeId;

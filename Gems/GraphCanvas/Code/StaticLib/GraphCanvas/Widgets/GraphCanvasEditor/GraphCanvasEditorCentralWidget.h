@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <QWidget>
 #include <QDockWidget>
 #include <QMimeData>
@@ -36,7 +38,7 @@ namespace GraphCanvas
 {
     class EditorDockWidget;
 
-    class GraphCanvasEditorEmptyDockWidget
+    class GRAPHCANVASWIDGETS_API GraphCanvasEditorEmptyDockWidget
         : public QDockWidget
     {
         Q_OBJECT
@@ -72,7 +74,7 @@ namespace GraphCanvas
         AZStd::vector< QString > m_mimeTypes;
     };
 
-    class AssetEditorCentralDockWindow
+    class GRAPHCANVASWIDGETS_API AssetEditorCentralDockWindow
         : public AzQtComponents::DockMainWindow
     {
         Q_OBJECT

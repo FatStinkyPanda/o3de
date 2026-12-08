@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <QPixmap>
 
 #include <AzCore/Memory/SystemAllocator.h>
@@ -33,7 +35,7 @@ namespace GraphCanvas
         virtual bool IsValidEntityForPreset(const AZ::EntityId& entityId) const = 0;
         void ApplyPreset(const AZ::EntityId& entityId) const;        
 
-        const EntitySaveDataContainer& GetPresetData() const;
+        GRAPHCANVASWIDGETS_API const EntitySaveDataContainer& GetPresetData() const;
 
         void SetDisplayName(AZStd::string_view displayName);
         const AZStd::string& GetDisplayName() const;
@@ -108,10 +110,10 @@ namespace GraphCanvas
         AZStd::shared_ptr<ConstructPreset> FindPreset(int index) const;
         AZStd::shared_ptr<ConstructPreset> GetDefaultPreset() const;        
 
-        AZStd::shared_ptr<ConstructPreset> CreateNewPreset(AZStd::string_view displayName = "");
+        GRAPHCANVASWIDGETS_API AZStd::shared_ptr<ConstructPreset> CreateNewPreset(AZStd::string_view displayName = "");
         bool CreatePresetFrom(const AZ::EntityId& elementId, AZStd::string_view displayName = "");
 
-        void ClearPresets();
+        GRAPHCANVASWIDGETS_API void ClearPresets();
 
         void RemovePreset(int preset);
         bool RemovePreset(AZStd::shared_ptr< ConstructPreset > preset);
@@ -192,12 +194,12 @@ namespace GraphCanvas
         AZ_CLASS_ALLOCATOR(EditorConstructPresets, AZ::SystemAllocator);
         AZ_RTTI(EditorConstructPresets, "{3A975CAB-5CD8-4496-8B1F-092952B37953}");
 
-        static void Reflect(AZ::ReflectContext* reflectContext);
+        GRAPHCANVASWIDGETS_API static void Reflect(AZ::ReflectContext* reflectContext);
 
-        EditorConstructPresets();
-        virtual ~EditorConstructPresets();
+        GRAPHCANVASWIDGETS_API EditorConstructPresets();
+        GRAPHCANVASWIDGETS_API virtual ~EditorConstructPresets();
 
-        void SetEditorId(EditorId editorId);
+        GRAPHCANVASWIDGETS_API void SetEditorId(EditorId editorId);
 
         bool IsEmpty() const;
         void Initialize();
@@ -222,15 +224,15 @@ namespace GraphCanvas
         void CreatePresetFrom(const AZ::EntityId& entityId, AZStd::string_view displayName);
         void RemovePresets(const AZStd::vector< AZStd::shared_ptr< ConstructPreset> >& presets);
 
-        const ConstructTypePresetBucket* FindPresetBucket(ConstructType constructType) const;
+        GRAPHCANVASWIDGETS_API const ConstructTypePresetBucket* FindPresetBucket(ConstructType constructType) const;
 
         void SetDefaultPreset(ConstructType constructType, int presetIndex);
 
-        virtual void InitializeConstructType(ConstructType constructType);
+        GRAPHCANVASWIDGETS_API virtual void InitializeConstructType(ConstructType constructType);
 
     protected:
 
-        ConstructTypePresetBucket* ModPresetBucket(ConstructType presets);
+        GRAPHCANVASWIDGETS_API ConstructTypePresetBucket* ModPresetBucket(ConstructType presets);
 
     private:
 

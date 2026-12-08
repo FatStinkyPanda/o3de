@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/Asset/AssetJsonSerializer.h>
 
 namespace GraphCanvas
@@ -17,10 +19,10 @@ namespace GraphCanvas
     {
     public:
         AZ_RTTI(TranslationFormatSerializer, "{DA2EE2D2-4BF9-430F-BDA2-41D8A7EF2B31}", BaseJsonSerializer);
-        AZ_CLASS_ALLOCATOR_DECL;
-        AZ::JsonSerializationResult::Result Load(void* outputValue, const AZ::Uuid& outputValueTypeId,
+        AZ_CLASS_ALLOCATOR_DECL_API(GRAPHCANVASWIDGETS_API);
+        GRAPHCANVASWIDGETS_API AZ::JsonSerializationResult::Result Load(void* outputValue, const AZ::Uuid& outputValueTypeId,
             const rapidjson::Value& inputValue, AZ::JsonDeserializerContext& context) override;
-        AZ::JsonSerializationResult::Result Store(rapidjson::Value& outputValue, const void* inputValue,
+        GRAPHCANVASWIDGETS_API AZ::JsonSerializationResult::Result Store(rapidjson::Value& outputValue, const void* inputValue,
             const void* defaultValue, const AZ::Uuid& valueTypeId, AZ::JsonSerializerContext& context) override;
     };
 

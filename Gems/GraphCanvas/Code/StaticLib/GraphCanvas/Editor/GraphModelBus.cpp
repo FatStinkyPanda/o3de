@@ -8,4 +8,4 @@
 
 #include <GraphCanvas/Editor/GraphModelBus.h>
 
-DECLARE_EBUS_INSTANTIATION(GraphCanvas::GraphModelRequests);
+AZ_INSTANTIATE_EBUS_MULTI_ADDRESS(GRAPHCANVASWIDGETS_API, GraphCanvas::GraphModelRequests);

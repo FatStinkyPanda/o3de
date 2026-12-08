@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <QWidget>
 #include <QScopedPointer>
 
@@ -27,7 +29,7 @@ namespace GraphCanvas
     class CreateNodeGroupPresetMenuActionGroup;
     class EditorContextMenu;
 
-    class AssetEditorToolbar
+    class GRAPHCANVASWIDGETS_API AssetEditorToolbar
         : public QWidget
         , public AssetEditorNotificationBus::Handler
         , public SceneNotificationBus::Handler

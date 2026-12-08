@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/std/containers/unordered_map.h>
 
 #include <GraphCanvas/Widgets/GraphCanvasTreeItem.h>
@@ -32,13 +34,13 @@ namespace GraphCanvas
         typedef AZStd::pair<GraphCanvas::GraphCanvasTreeItem*, AZStd::string> CategoryKey;
         typedef AZStd::unordered_map<CategoryKey, GraphCanvas::GraphCanvasTreeItem*> CategoryRootsMap;
     public:
-        GraphCanvasTreeCategorizer(const CategorizerInterface& nodePaletteModel);
+        GRAPHCANVASWIDGETS_API GraphCanvasTreeCategorizer(const CategorizerInterface& nodePaletteModel);
 
-        void RegisterCategoryNode(GraphCanvas::GraphCanvasTreeItem* treeItem, const char* subCategory, GraphCanvas::GraphCanvasTreeItem* parentRoot);
-        GraphCanvas::GraphCanvasTreeItem* GetCategoryNode(const char* categoryPath, GraphCanvas::GraphCanvasTreeItem* parentRoot);
+        GRAPHCANVASWIDGETS_API void RegisterCategoryNode(GraphCanvas::GraphCanvasTreeItem* treeItem, const char* subCategory, GraphCanvas::GraphCanvasTreeItem* parentRoot);
+        GRAPHCANVASWIDGETS_API GraphCanvas::GraphCanvasTreeItem* GetCategoryNode(const char* categoryPath, GraphCanvas::GraphCanvasTreeItem* parentRoot);
 
-        void PruneEmptyNodes();
-        void PruneNode(GraphCanvasTreeItem* treeItem);
+        GRAPHCANVASWIDGETS_API void PruneEmptyNodes();
+        GRAPHCANVASWIDGETS_API void PruneNode(GraphCanvasTreeItem* treeItem);
 
         void EnableDebug(bool enabled)
         {

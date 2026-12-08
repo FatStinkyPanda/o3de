@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/PlatformIncl.h>
 
 #include <AzCore/RTTI/RTTI.h>
@@ -39,34 +41,34 @@ namespace GraphCanvas
 
         static const int k_defaultItemOrdering;
 
-        NodePaletteTreeItem(AZStd::string_view name, EditorId editorId);
+        GRAPHCANVASWIDGETS_API NodePaletteTreeItem(AZStd::string_view name, EditorId editorId);
         ~NodePaletteTreeItem() = default;
         
-        const QString& GetName() const;
-        int GetColumnCount() const override final;
+        GRAPHCANVASWIDGETS_API const QString& GetName() const;
+        GRAPHCANVASWIDGETS_API int GetColumnCount() const override final;
         
-        QVariant Data(const QModelIndex& index, int role) const override final;
-        Qt::ItemFlags Flags(const QModelIndex& index) const override final;
+        GRAPHCANVASWIDGETS_API QVariant Data(const QModelIndex& index, int role) const override final;
+        GRAPHCANVASWIDGETS_API Qt::ItemFlags Flags(const QModelIndex& index) const override final;
 
-        void SetToolTip(const QString& toolTip);
+        GRAPHCANVASWIDGETS_API void SetToolTip(const QString& toolTip);
 
-        void SetItemOrdering(int ordering);
+        GRAPHCANVASWIDGETS_API void SetItemOrdering(int ordering);
 
-        void SetStyleOverride(const AZStd::string& styleOverride);
-        const AZStd::string& GetStyleOverride() const;
+        GRAPHCANVASWIDGETS_API void SetStyleOverride(const AZStd::string& styleOverride);
+        GRAPHCANVASWIDGETS_API const AZStd::string& GetStyleOverride() const;
 
-        void SetTitlePalette(const AZStd::string& palette, bool force = false);
-        const AZStd::string& GetTitlePalette() const;
+        GRAPHCANVASWIDGETS_API void SetTitlePalette(const AZStd::string& palette, bool force = false);
+        GRAPHCANVASWIDGETS_API const AZStd::string& GetTitlePalette() const;
 
         // General Purpose flags for passing along state from the TreeView into the items
         void SetHovered(bool hovered);
-        bool IsHovered() const;
+        GRAPHCANVASWIDGETS_API bool IsHovered() const;
 
         void SetSelected(bool selected);
         bool IsSelected() const;
 
-        void SetEnabled(bool enabled);
-        bool IsEnabled() const;
+        GRAPHCANVASWIDGETS_API void SetEnabled(bool enabled);
+        GRAPHCANVASWIDGETS_API bool IsEnabled() const;
 
         void SetHighlight(const AZStd::pair<int, int>& highlight);
         bool HasHighlight() const;
@@ -77,37 +79,37 @@ namespace GraphCanvas
         void SignalClicked(int row);
         bool SignalDoubleClicked(int row);
 
-        void ClearError();
+        GRAPHCANVASWIDGETS_API void ClearError();
 
-        bool HasError() const;
+        GRAPHCANVASWIDGETS_API bool HasError() const;
 
-        void SetError(const AZStd::string& errorString);
+        GRAPHCANVASWIDGETS_API void SetError(const AZStd::string& errorString);
 
         virtual AZ::IO::Path GetTranslationDataPath() const { return AZ::IO::Path(); }
         virtual void GenerateTranslationData() {}
 
     protected:
 
-        void PreOnChildAdded(GraphCanvasTreeItem* item) override;
+        GRAPHCANVASWIDGETS_API void PreOnChildAdded(GraphCanvasTreeItem* item) override;
         
-        void SetName(const QString& name);
+        GRAPHCANVASWIDGETS_API void SetName(const QString& name);
 
         const EditorId& GetEditorId() const;
 
         // Child Overrides
-        bool LessThan(const GraphCanvasTreeItem* graphItem) const override;
-        virtual QVariant OnData(const QModelIndex& index, int role) const;
-        virtual Qt::ItemFlags OnFlags() const;
+        GRAPHCANVASWIDGETS_API bool LessThan(const GraphCanvasTreeItem* graphItem) const override;
+        GRAPHCANVASWIDGETS_API virtual QVariant OnData(const QModelIndex& index, int role) const;
+        GRAPHCANVASWIDGETS_API virtual Qt::ItemFlags OnFlags() const;
 
-        virtual void OnStyleOverrideChange();
-        virtual void OnTitlePaletteChanged();
+        GRAPHCANVASWIDGETS_API virtual void OnStyleOverrideChange();
+        GRAPHCANVASWIDGETS_API virtual void OnTitlePaletteChanged();
 
-        virtual void OnHoverStateChanged();
-        virtual void OnSelectionStateChanged();
-        virtual void OnEnabledStateChanged();
+        GRAPHCANVASWIDGETS_API virtual void OnHoverStateChanged();
+        GRAPHCANVASWIDGETS_API virtual void OnSelectionStateChanged();
+        GRAPHCANVASWIDGETS_API virtual void OnEnabledStateChanged();
 
-        virtual void OnClicked(int row);
-        virtual bool OnDoubleClicked(int row);
+        GRAPHCANVASWIDGETS_API virtual void OnClicked(int row);
+        GRAPHCANVASWIDGETS_API virtual bool OnDoubleClicked(int row);
         ////
 
     private:

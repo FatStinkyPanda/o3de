@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <QAction>
 #include <QTimer>
 #include <QLabel>
@@ -33,7 +35,7 @@ namespace Ui
 
 namespace GraphCanvas
 {
-    class BookmarkDockWidget
+    class GRAPHCANVASWIDGETS_API BookmarkDockWidget
         : public AzQtComponents::StyledDockWidget
         , public BookmarkTableRequestBus::Handler
         , public GraphCanvas::SceneNotificationBus::Handler

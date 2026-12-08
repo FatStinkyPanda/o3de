@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/Component/Component.h>
 
 namespace GraphCanvas
@@ -21,7 +23,7 @@ namespace GraphCanvas
 
         public:
             AZ_COMPONENT(ColorPaletteManagerComponent, "{486B009F-632B-44F6-81C2-3838746190AE}");
-            static void Reflect(AZ::ReflectContext* reflectContext);
+            GRAPHCANVASWIDGETS_API static void Reflect(AZ::ReflectContext* reflectContext);
 
             // Component
             static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)

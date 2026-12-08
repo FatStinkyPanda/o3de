@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <QAbstractTableModel>
 #include <QItemSelectionModel>
 #include <QMainWindow>
@@ -107,10 +109,10 @@ namespace GraphCanvas
     public:
         AZ_CLASS_ALLOCATOR(ConstructPresetDialog, AZ::SystemAllocator);
 
-        ConstructPresetDialog(QWidget* parent);
+        GRAPHCANVASWIDGETS_API ConstructPresetDialog(QWidget* parent);
         virtual ~ConstructPresetDialog();
 
-        void SetEditorId(EditorId editorId);
+        GRAPHCANVASWIDGETS_API void SetEditorId(EditorId editorId);
         void AddConstructType(ConstructType constructType);
 
         // AssetEditorPresetNotificationBus
@@ -121,7 +123,7 @@ namespace GraphCanvas
         void showEvent(QShowEvent* showEvent) override;                
 
         ConstructType GetActiveConstructType() const;
-        void SetActiveConstructType(ConstructType constructType) const;
+        GRAPHCANVASWIDGETS_API void SetActiveConstructType(ConstructType constructType) const;
 
         void OnSelectionChanged(const QItemSelection& selected, const QItemSelection& deselected);
         void RemoveSelected();

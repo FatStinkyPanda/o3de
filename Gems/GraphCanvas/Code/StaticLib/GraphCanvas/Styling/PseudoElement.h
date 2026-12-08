@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/Component/Component.h>
 
 #include <functional>
@@ -46,15 +48,15 @@ namespace GraphCanvas
         public:
             AZ_COMPONENT(VirtualChildElement, "{42C2CC3B-CEEC-434C-916E-3ACED53F7751}");
 
-            static void Reflect(AZ::ReflectContext* context);
+            GRAPHCANVASWIDGETS_API static void Reflect(AZ::ReflectContext* context);
 
-            static AZ::EntityId Create(const AZ::EntityId& real, const AZStd::string& virtualChildElement);
+            GRAPHCANVASWIDGETS_API static AZ::EntityId Create(const AZ::EntityId& real, const AZStd::string& virtualChildElement);
 
-            VirtualChildElement();
+            GRAPHCANVASWIDGETS_API VirtualChildElement();
             virtual ~VirtualChildElement() = default;
 
         protected:
-            VirtualChildElement(const AZ::EntityId& real, const AZStd::string& virtualChildElement);
+            GRAPHCANVASWIDGETS_API VirtualChildElement(const AZ::EntityId& real, const AZStd::string& virtualChildElement);
             VirtualChildElement& operator=(const VirtualChildElement&) = delete;
 
             // StyledEntityRequestBus::Handler

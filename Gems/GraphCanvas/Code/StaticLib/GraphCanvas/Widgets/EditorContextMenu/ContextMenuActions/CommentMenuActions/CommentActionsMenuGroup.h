@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <GraphCanvas/Widgets/EditorContextMenu/ContextMenuActions/ContextMenuAction.h>
 #include <GraphCanvas/Widgets/EditorContextMenu/ContextMenuActions/ConstructMenuActions/ConstructPresetMenuActions.h>
 #include <GraphCanvas/Widgets/EditorContextMenu/EditorContextMenu.h>
@@ -19,7 +21,7 @@ namespace GraphCanvas
         AZ_CLASS_ALLOCATOR(CommentActionsMenuGroup, AZ::SystemAllocator);
         
         CommentActionsMenuGroup();
-        ~CommentActionsMenuGroup();
+        GRAPHCANVASWIDGETS_API ~CommentActionsMenuGroup();
 
         void PopulateMenu(EditorContextMenu* contextMenu);
     

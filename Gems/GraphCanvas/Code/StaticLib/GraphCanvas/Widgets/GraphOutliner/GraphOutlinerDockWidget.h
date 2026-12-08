@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <QAction>
 #include <QTimer>
 #include <QHBoxLayout>
@@ -32,7 +34,7 @@
 
 namespace GraphCanvas
 {
-    class GraphOutlinerDockWidget
+    class GRAPHCANVASWIDGETS_API GraphOutlinerDockWidget
         : public AzQtComponents::StyledDockWidget
         , public GraphCanvas::SceneNotificationBus::Handler
         , public AssetEditorNotificationBus::Handler

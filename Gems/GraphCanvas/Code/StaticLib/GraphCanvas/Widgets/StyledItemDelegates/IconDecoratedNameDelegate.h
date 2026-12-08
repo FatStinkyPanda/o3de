@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GraphCanvas/GraphCanvasWidgetsAPI.h>
+
 #include <AzCore/PlatformDef.h>
 AZ_PUSH_DISABLE_WARNING(4251 4800, "-Wunknown-warning-option")
 #include <QApplication>
@@ -24,7 +26,7 @@ namespace GraphCanvas
     public:
         AZ_CLASS_ALLOCATOR(IconDecoratedNameDelegate, AZ::SystemAllocator);
         
-        IconDecoratedNameDelegate(QWidget* parent);
+        GRAPHCANVASWIDGETS_API IconDecoratedNameDelegate(QWidget* parent);
 
         void paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const override;
 
