@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/std/containers/unordered_map.h>
 
@@ -34,58 +36,58 @@ namespace ScriptCanvas
 
         static void Reflect(AZ::ReflectContext* context);
 
-        GraphVariableManagerComponent();
-        GraphVariableManagerComponent(ScriptCanvasId scriptCanvasId);
-        ~GraphVariableManagerComponent() override;
+        SCRIPTCANVAS_API GraphVariableManagerComponent();
+        SCRIPTCANVAS_API GraphVariableManagerComponent(ScriptCanvasId scriptCanvasId);
+        SCRIPTCANVAS_API ~GraphVariableManagerComponent() override;
 
-        void Init() override;
-        void Activate() override;
-        void Deactivate() override;
+        SCRIPTCANVAS_API void Init() override;
+        SCRIPTCANVAS_API void Activate() override;
+        SCRIPTCANVAS_API void Deactivate() override;
 
         // GraphConfigurationNotificationBus
-        void ConfigureScriptCanvasId(const ScriptCanvasId& scriptCanvasId) override;
+        SCRIPTCANVAS_API void ConfigureScriptCanvasId(const ScriptCanvasId& scriptCanvasId) override;
         ////
 
         ScriptCanvasId GetScriptCanvasId() const { return m_scriptCanvasId; }
 
         //// VariableRequestBus
-        GraphVariable* GetVariable() override;
+        SCRIPTCANVAS_API GraphVariable* GetVariable() override;
         const GraphVariable* GetVariableConst() const override { return const_cast<GraphVariableManagerComponent*>(this)->GetVariable(); }
 
-        Data::Type GetType() const override;
-        AZStd::string_view GetName() const override;
-        AZ::Outcome<void, AZStd::string> RenameVariable(AZStd::string_view newVarName) override;
+        SCRIPTCANVAS_API Data::Type GetType() const override;
+        SCRIPTCANVAS_API AZStd::string_view GetName() const override;
+        SCRIPTCANVAS_API AZ::Outcome<void, AZStd::string> RenameVariable(AZStd::string_view newVarName) override;
 
         //// GraphVariableManagerRequestBus
-        AZ::Outcome<VariableId, AZStd::string> CloneVariable(const GraphVariable& variableConfiguration) override;
-        AZ::Outcome<VariableId, AZStd::string> RemapVariable(const GraphVariable& variableConfiguration) override;
-        AZ::Outcome<VariableId, AZStd::string> AddVariable(AZStd::string_view name, const Datum& value, bool functionScope) override;
-        AZ::Outcome<VariableId, AZStd::string> AddVariablePair(const AZStd::pair<AZStd::string_view, Datum>& nameValuePair) override;
+        SCRIPTCANVAS_API AZ::Outcome<VariableId, AZStd::string> CloneVariable(const GraphVariable& variableConfiguration) override;
+        SCRIPTCANVAS_API AZ::Outcome<VariableId, AZStd::string> RemapVariable(const GraphVariable& variableConfiguration) override;
+        SCRIPTCANVAS_API AZ::Outcome<VariableId, AZStd::string> AddVariable(AZStd::string_view name, const Datum& value, bool functionScope) override;
+        SCRIPTCANVAS_API AZ::Outcome<VariableId, AZStd::string> AddVariablePair(const AZStd::pair<AZStd::string_view, Datum>& nameValuePair) override;
 
-        VariableValidationOutcome IsNameValid(AZStd::string_view key) override;
+        SCRIPTCANVAS_API VariableValidationOutcome IsNameValid(AZStd::string_view key) override;
 
-        bool RemoveVariable(const VariableId& variableId) override;
-        AZStd::size_t RemoveVariableByName(AZStd::string_view variableName) override;
+        SCRIPTCANVAS_API bool RemoveVariable(const VariableId& variableId) override;
+        SCRIPTCANVAS_API AZStd::size_t RemoveVariableByName(AZStd::string_view variableName) override;
 
-        GraphVariable* FindVariable(AZStd::string_view propName) override;
-        GraphVariable* FindVariableById(const VariableId& variableId) override;
-        GraphVariable* FindFirstVariableWithType(const Data::Type& dataType, const AZStd::unordered_set< ScriptCanvas::VariableId >& excludedVariableIds) override;
+        SCRIPTCANVAS_API GraphVariable* FindVariable(AZStd::string_view propName) override;
+        SCRIPTCANVAS_API GraphVariable* FindVariableById(const VariableId& variableId) override;
+        SCRIPTCANVAS_API GraphVariable* FindFirstVariableWithType(const Data::Type& dataType, const AZStd::unordered_set< ScriptCanvas::VariableId >& excludedVariableIds) override;
 
-        Data::Type GetVariableType(const VariableId& variableId) override;
+        SCRIPTCANVAS_API Data::Type GetVariableType(const VariableId& variableId) override;
         
-        const GraphVariableMapping* GetVariables() const override;
-        AZStd::string_view GetVariableName(const VariableId&) const override;
-        AZ::Outcome<void, AZStd::string> RenameVariable(const VariableId&, AZStd::string_view) override;
+        SCRIPTCANVAS_API const GraphVariableMapping* GetVariables() const override;
+        SCRIPTCANVAS_API AZStd::string_view GetVariableName(const VariableId&) const override;
+        SCRIPTCANVAS_API AZ::Outcome<void, AZStd::string> RenameVariable(const VariableId&, AZStd::string_view) override;
 
-        bool IsRemappedId(const VariableId& remappedId) const override;
+        SCRIPTCANVAS_API bool IsRemappedId(const VariableId& remappedId) const override;
         ////
 
-        GraphVariableMapping* GetVariables();
+        SCRIPTCANVAS_API GraphVariableMapping* GetVariables();
 
         const VariableData* GetVariableDataConst() const override { return &m_variableData; }
         VariableData* GetVariableData() override { return &m_variableData; }
-        void SetVariableData(const VariableData& variableData) override;
-        void DeleteVariableData(const VariableData& variableData) override;
+        SCRIPTCANVAS_API void SetVariableData(const VariableData& variableData) override;
+        SCRIPTCANVAS_API void DeleteVariableData(const VariableData& variableData) override;
 
     protected:
 

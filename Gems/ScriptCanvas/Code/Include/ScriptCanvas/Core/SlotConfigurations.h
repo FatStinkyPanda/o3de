@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/std/utils.h>
 
 #include <ScriptCanvas/Core/Contracts/SlotTypeContract.h>
@@ -61,7 +63,7 @@ namespace ScriptCanvas
     class SlotTypeUtils
     {
     public:
-        static AZStd::pair<ConnectionType, SlotTypeDescriptor> BreakApartSlotType(CombinedSlotType slotType);
+        SCRIPTCANVAS_API static AZStd::pair<ConnectionType, SlotTypeDescriptor> BreakApartSlotType(CombinedSlotType slotType);
     };
 
     enum class DynamicDataType : AZ::s32
@@ -209,7 +211,7 @@ namespace ScriptCanvas
     struct SlotConfiguration
     {
     protected:        
-        SlotConfiguration(SlotTypeDescriptor slotType);
+        SCRIPTCANVAS_API SlotConfiguration(SlotTypeDescriptor slotType);
 
     public:
         AZ_CLASS_ALLOCATOR(SlotConfiguration, AZ::SystemAllocator);
@@ -217,7 +219,7 @@ namespace ScriptCanvas
 
         virtual ~SlotConfiguration() = default;
 
-        void SetConnectionType(ConnectionType connectionType);
+        SCRIPTCANVAS_API void SetConnectionType(ConnectionType connectionType);
         ConnectionType GetConnectionType() const { return m_slotDescriptor.m_connectionType; }
 
         const SlotDescriptor& GetSlotDescriptor() const { return m_slotDescriptor; }
@@ -280,9 +282,9 @@ namespace ScriptCanvas
         {
         }
 
-        DataSlotConfiguration(Datum&& datum);
-        DataSlotConfiguration(Data::Type dataType);
-        DataSlotConfiguration(Data::Type dataType, AZStd::string name, ConnectionType connectionType);
+        SCRIPTCANVAS_API DataSlotConfiguration(Datum&& datum);
+        SCRIPTCANVAS_API DataSlotConfiguration(Data::Type dataType);
+        SCRIPTCANVAS_API DataSlotConfiguration(Data::Type dataType, AZStd::string name, ConnectionType connectionType);
 
         template<class DataType>
         void SetDefaultValue(DataType defaultValue)
@@ -297,8 +299,8 @@ namespace ScriptCanvas
             m_datum.SetAZType<DataType>();
         }
 
-        void SetType(Data::Type dataType);
-        void SetType(const AZ::BehaviorParameter& typeDesc);
+        SCRIPTCANVAS_API void SetType(Data::Type dataType);
+        SCRIPTCANVAS_API void SetType(const AZ::BehaviorParameter& typeDesc);
 
         void ConfigureDatum(Datum&& datum)
         {

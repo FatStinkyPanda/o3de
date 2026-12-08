@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <ScriptCanvas/Core/Contract.h>
 #include <ScriptCanvas/Data/Data.h>
 #include <ScriptCanvas/Core/SlotConfigurations.h>
@@ -108,7 +110,7 @@ namespace ScriptCanvas
         size_t                          m_methodIndex = 0;
         ConnectionType                  m_connectionType = ConnectionType::Input;
 
-        AZ::Outcome<void, AZStd::string> OnEvaluate(const Slot& sourceSlot, const Slot& targetSlot) const override;
-        AZ::Outcome<void, AZStd::string> OnEvaluateForType(const Data::Type& dataType) const override;
+        SCRIPTCANVAS_API AZ::Outcome<void, AZStd::string> OnEvaluate(const Slot& sourceSlot, const Slot& targetSlot) const override;
+        SCRIPTCANVAS_API AZ::Outcome<void, AZStd::string> OnEvaluateForType(const Data::Type& dataType) const override;
     };
 }

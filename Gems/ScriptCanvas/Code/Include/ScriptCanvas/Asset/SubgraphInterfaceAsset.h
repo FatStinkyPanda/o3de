@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <ScriptCanvas/Asset/AssetDescription.h>
 #include <ScriptCanvas/Core/SubgraphInterface.h>
@@ -23,7 +25,7 @@ namespace ScriptCanvas
     public:
         AZ_TYPE_INFO(SubgraphInterfaceAssetDescription, "{7F7BE1A5-9447-41C2-9190-18580075094C}");
 
-        SubgraphInterfaceAssetDescription();
+        SCRIPTCANVAS_API SubgraphInterfaceAssetDescription();
     };
 
     struct SubgraphInterfaceData

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Outcome/Outcome.h>
 
 #include <ScriptCanvas/Grammar/PrimitivesDeclarations.h>
@@ -40,7 +42,7 @@ namespace ScriptCanvas
 
         AZStd::string MakeLongBracketString(const AZStd::string& formattedString);
 
-        AZStd::string MakeRuntimeSafeStringLiteral(const AZStd::string& formattedString);
+        SCRIPTCANVAS_API AZStd::string MakeRuntimeSafeStringLiteral(const AZStd::string& formattedString);
     } 
 
 }

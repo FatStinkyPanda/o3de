@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include "ScriptEventBase.h"
 
 #include <AzCore/std/parallel/mutex.h>
@@ -50,11 +52,11 @@ namespace ScriptCanvas
                 bool HasResult() const { return (m_method == nullptr) ? false : m_method->HasResult(); }
 
                 ScriptCanvas::EBusBusId GetBusId() const;
-                ScriptCanvas::EBusEventId GetEventId() const;
+                SCRIPTCANVAS_API ScriptCanvas::EBusEventId GetEventId() const;
 
                 SlotId GetBusSlotId() const;
 
-                void ConfigureNode(const AZ::Data::AssetId& assetId, const ScriptCanvas::EBusEventId& eventId);
+                SCRIPTCANVAS_API void ConfigureNode(const AZ::Data::AssetId& assetId, const ScriptCanvas::EBusEventId& eventId);
 
                 // NodeVersioning...
                 bool IsOutOfDate(const VersionData& graphVersion) const override;

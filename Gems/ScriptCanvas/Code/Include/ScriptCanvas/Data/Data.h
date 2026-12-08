@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Debug/Budget.h>
 
 #include <ScriptCanvas/Data/DataTraitBase.h>
@@ -38,11 +40,11 @@ namespace ScriptCanvas
         AZStd::string GetBehaviorClassName(const AZ::Uuid& typeID);
 
         // returns a possibly prettier name for the type
-        AZStd::string GetName(const Type& type);
+        SCRIPTCANVAS_API AZStd::string GetName(const Type& type);
         const Type GetBehaviorParameterDataType(const AZ::BehaviorParameter& parameter);
 
-        AZStd::vector<AZ::Uuid> GetContainedTypes(const AZ::Uuid& type);
-        AZStd::vector<Type> GetContainedTypes(const Type& type);
+        SCRIPTCANVAS_API AZStd::vector<AZ::Uuid> GetContainedTypes(const AZ::Uuid& type);
+        SCRIPTCANVAS_API AZStd::vector<Type> GetContainedTypes(const Type& type);
         AZStd::pair<AZ::Uuid, AZ::Uuid> GetOutcomeTypes(const AZ::Uuid& type);
         AZStd::pair<Type, Type> GetOutcomeTypes(const Type& type);
     }

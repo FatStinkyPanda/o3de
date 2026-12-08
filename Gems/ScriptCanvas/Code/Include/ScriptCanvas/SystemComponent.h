@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 
 #include <AzCore/Component/Component.h>
 #include <AzCore/Interface/Interface.h>
@@ -39,7 +41,7 @@ namespace ScriptCanvas
     public:
         AZ_COMPONENT(SystemComponent, "{CCCCE7AE-AEC7-43F8-969C-ED592C264560}");
 
-        static Execution::PerformanceTracker* ModPerformanceTracker();
+        SCRIPTCANVAS_API static Execution::PerformanceTracker* ModPerformanceTracker();
 
         static void Reflect(AZ::ReflectContext* context);
 
@@ -49,31 +51,31 @@ namespace ScriptCanvas
         static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
 
         // AZ::Component...
-        void Init() override;
-        void Activate() override;
-        void Deactivate() override;
+        SCRIPTCANVAS_API void Init() override;
+        SCRIPTCANVAS_API void Activate() override;
+        SCRIPTCANVAS_API void Deactivate() override;
         ////
                  
-        void AddOwnedObjectReference(const void* object, BehaviorContextObject* behaviorContextObject) override;
-        BehaviorContextObject* FindOwnedObjectReference(const void* object) override;
-        void RemoveOwnedObjectReference(const void* object) override;
+        SCRIPTCANVAS_API void AddOwnedObjectReference(const void* object, BehaviorContextObject* behaviorContextObject) override;
+        SCRIPTCANVAS_API BehaviorContextObject* FindOwnedObjectReference(const void* object) override;
+        SCRIPTCANVAS_API void RemoveOwnedObjectReference(const void* object) override;
         
     protected:
 
         inline bool IsAnyScriptInterpreted() const { return true; }
 
-        AZStd::pair<DataRegistry::Createability, TypeProperties> GetCreatibility(AZ::SerializeContext* serializeContext, AZ::BehaviorClass* behaviorClass);
+        SCRIPTCANVAS_API AZStd::pair<DataRegistry::Createability, TypeProperties> GetCreatibility(AZ::SerializeContext* serializeContext, AZ::BehaviorClass* behaviorClass);
 
         // SystemRequestBus::Handler...
-        bool IsScriptUnitTestingInProgress() override;
-        void MarkScriptUnitTestBegin() override;
-        void MarkScriptUnitTestEnd() override;
-        void CreateEngineComponentsOnEntity(AZ::Entity* entity) override;
-        Graph* CreateGraphOnEntity(AZ::Entity* entity) override;
-        ScriptCanvas::Graph* MakeGraph() override;
-        ScriptCanvasId FindScriptCanvasId(AZ::Entity* graphEntity) override;
-        ScriptCanvas::Node* GetNode(const AZ::EntityId&, const AZ::Uuid&) override;
-        ScriptCanvas::Node* CreateNodeOnEntity(const AZ::EntityId& entityId, ScriptCanvasId scriptCanvasId, const AZ::Uuid& nodeType) override;
+        SCRIPTCANVAS_API bool IsScriptUnitTestingInProgress() override;
+        SCRIPTCANVAS_API void MarkScriptUnitTestBegin() override;
+        SCRIPTCANVAS_API void MarkScriptUnitTestEnd() override;
+        SCRIPTCANVAS_API void CreateEngineComponentsOnEntity(AZ::Entity* entity) override;
+        SCRIPTCANVAS_API Graph* CreateGraphOnEntity(AZ::Entity* entity) override;
+        SCRIPTCANVAS_API ScriptCanvas::Graph* MakeGraph() override;
+        SCRIPTCANVAS_API ScriptCanvasId FindScriptCanvasId(AZ::Entity* graphEntity) override;
+        SCRIPTCANVAS_API ScriptCanvas::Node* GetNode(const AZ::EntityId&, const AZ::Uuid&) override;
+        SCRIPTCANVAS_API ScriptCanvas::Node* CreateNodeOnEntity(const AZ::EntityId& entityId, ScriptCanvasId scriptCanvasId, const AZ::Uuid& nodeType) override;
 
         SystemComponentConfiguration GetSystemComponentConfiguration() override
         {
@@ -83,12 +85,12 @@ namespace ScriptCanvas
             return configuration;
         }
 
-        void SetInterpretedBuildConfiguration(BuildConfiguration config) override;
+        SCRIPTCANVAS_API void SetInterpretedBuildConfiguration(BuildConfiguration config) override;
         ////
 
         // BehaviorEventBus::Handler...
-        void OnAddClass(const char* className, AZ::BehaviorClass* behaviorClass) override;
-        void OnRemoveClass(const char* className, AZ::BehaviorClass* behaviorClass) override;
+        SCRIPTCANVAS_API void OnAddClass(const char* className, AZ::BehaviorClass* behaviorClass) override;
+        SCRIPTCANVAS_API void OnRemoveClass(const char* className, AZ::BehaviorClass* behaviorClass) override;
         ////
 
     private:

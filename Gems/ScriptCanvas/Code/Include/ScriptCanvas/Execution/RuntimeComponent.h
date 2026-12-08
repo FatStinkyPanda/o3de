@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/EntityBus.h>
 
@@ -45,8 +47,8 @@ namespace ScriptCanvas
 
         RuntimeComponent() = default;
 
-        void TakeRuntimeDataOverrides(RuntimeDataOverrides&& overrideData);
-        const RuntimeDataOverrides& GetRuntimeDataOverrides() const;
+        SCRIPTCANVAS_API void TakeRuntimeDataOverrides(RuntimeDataOverrides&& overrideData);
+        SCRIPTCANVAS_API const RuntimeDataOverrides& GetRuntimeDataOverrides() const;
 
     protected:
         static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
@@ -54,13 +56,13 @@ namespace ScriptCanvas
             provided.push_back(AZ_CRC_CE("ScriptCanvasRuntimeService"));
         }
 
-        void Activate() override;
+        SCRIPTCANVAS_API void Activate() override;
 
         void Deactivate() override {}
 
-        void OnEntityActivated(const AZ::EntityId& entityId) override;
+        SCRIPTCANVAS_API void OnEntityActivated(const AZ::EntityId& entityId) override;
 
-        void OnEntityDeactivated(const AZ::EntityId&) override;
+        SCRIPTCANVAS_API void OnEntityDeactivated(const AZ::EntityId&) override;
 
     private:
         Executor m_executor;

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/std/tuple.h>
 #include <ScriptCanvas/Data/NumericData.h>
 
@@ -17,25 +19,25 @@ namespace ScriptCanvas
     {
         using namespace Data;
 
-        NumberType DistanceToPoint(PlaneType source, Vector3Type point);
+        SCRIPTCANVAS_API NumberType DistanceToPoint(PlaneType source, Vector3Type point);
 
         PlaneType FromCoefficients(NumberType a, NumberType b, NumberType c, NumberType d);
 
-        PlaneType FromNormalAndDistance(Vector3Type normal, NumberType distance);
+        SCRIPTCANVAS_API PlaneType FromNormalAndDistance(Vector3Type normal, NumberType distance);
 
-        PlaneType FromNormalAndPoint(Vector3Type normal, Vector3Type point);
+        SCRIPTCANVAS_API PlaneType FromNormalAndPoint(Vector3Type normal, Vector3Type point);
 
-        NumberType GetDistance(PlaneType source);
+        SCRIPTCANVAS_API NumberType GetDistance(PlaneType source);
 
-        Vector3Type GetNormal(PlaneType source);
+        SCRIPTCANVAS_API Vector3Type GetNormal(PlaneType source);
 
-        AZStd::tuple<NumberType, NumberType, NumberType, NumberType> GetPlaneEquationCoefficients(PlaneType source);
+        SCRIPTCANVAS_API AZStd::tuple<NumberType, NumberType, NumberType, NumberType> GetPlaneEquationCoefficients(PlaneType source);
 
-        BooleanType IsFinite(PlaneType source);
+        SCRIPTCANVAS_API BooleanType IsFinite(PlaneType source);
 
-        Vector3Type Project(PlaneType source, Vector3Type point);
+        SCRIPTCANVAS_API Vector3Type Project(PlaneType source, Vector3Type point);
 
-        PlaneType Transform(PlaneType source, const TransformType& transform);
+        SCRIPTCANVAS_API PlaneType Transform(PlaneType source, const TransformType& transform);
     } // namespace PlaneFunctions
 } // namespace ScriptCanvas
 

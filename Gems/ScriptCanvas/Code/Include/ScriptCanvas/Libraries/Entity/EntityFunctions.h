@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Component/EntityId.h>
 #include <AzCore/Math/Vector3.h>
 
@@ -15,19 +17,19 @@ namespace ScriptCanvas
 {
     namespace EntityFunctions
     {
-        AZ::Vector3 GetEntityRight(AZ::EntityId entityId, double scale);
+        SCRIPTCANVAS_API AZ::Vector3 GetEntityRight(AZ::EntityId entityId, double scale);
 
-        AZ::Vector3 GetEntityForward(AZ::EntityId entityId, double scale);
+        SCRIPTCANVAS_API AZ::Vector3 GetEntityForward(AZ::EntityId entityId, double scale);
 
-        AZ::Vector3 GetEntityUp(AZ::EntityId entityId, double scale);
+        SCRIPTCANVAS_API AZ::Vector3 GetEntityUp(AZ::EntityId entityId, double scale);
 
-        void Rotate(const AZ::EntityId& entityId, const AZ::Vector3& angles);
+        SCRIPTCANVAS_API void Rotate(const AZ::EntityId& entityId, const AZ::Vector3& angles);
 
-        bool IsActive(const AZ::EntityId& entityId);
+        SCRIPTCANVAS_API bool IsActive(const AZ::EntityId& entityId);
 
-        bool IsValid(const AZ::EntityId& source);
+        SCRIPTCANVAS_API bool IsValid(const AZ::EntityId& source);
 
-        AZStd::string ToString(const AZ::EntityId& source);
+        SCRIPTCANVAS_API AZStd::string ToString(const AZ::EntityId& source);
     } // namespace EntityFunctions
 } // namespace ScriptCanvas
 

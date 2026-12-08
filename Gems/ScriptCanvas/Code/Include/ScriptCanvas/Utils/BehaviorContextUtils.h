@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/RTTI/BehaviorContext.h>
 #include <ScriptCanvas/Core/Core.h>
 #include <ScriptCanvas/Core/MethodConfiguration.h>
@@ -25,12 +27,12 @@ namespace ScriptCanvas
         static bool FindEvent(const AZ::BehaviorMethod*& outMethod, const AZ::BehaviorEBus* const ebus, AZStd::string_view eventName, EventType* outEventType = nullptr, bool warnOnMissing = true);
         static bool FindFree(const AZ::BehaviorMethod*& outMethod, AZStd::string_view methodName, bool warnOnMissing = true);
 
-        static size_t GenerateFingerprintForBehaviorContext();
+        SCRIPTCANVAS_API static size_t GenerateFingerprintForBehaviorContext();
         static size_t GenerateFingerprintForMethod(const MethodType& methodType, const AZStd::string& className, const AZStd::string& methodName);
 
         static AZStd::pair<const AZ::BehaviorMethod*, const AZ::BehaviorClass*> GetCheck(const AZ::BehaviorMethod& method);
 
-        static AZ::EBusAddressPolicy GetEBusAddressPolicy(const AZ::BehaviorEBus& ebus);
+        SCRIPTCANVAS_API static AZ::EBusAddressPolicy GetEBusAddressPolicy(const AZ::BehaviorEBus& ebus);
         static AZ::EBusAddressPolicy GetEBusAddressPolicyByUuid(AZ::Uuid addressTypeUuid);
         static AZ::BehaviorMethod* GetEventMethod(const AZ::BehaviorEBus& ebus, const AZ::BehaviorEBusEventSender& ebusEventSender);
         static EventType GetEventType(const AZ::BehaviorEBus& ebus);

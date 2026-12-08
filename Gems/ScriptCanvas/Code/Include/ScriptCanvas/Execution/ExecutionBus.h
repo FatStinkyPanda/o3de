@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Component/EntityId.h>
 #include <AzCore/EBus/EBus.h>
 #include <AzCore/EBus/Event.h>
@@ -108,8 +110,8 @@ namespace ScriptCanvas
         class PerformanceScopeLatent : public PerformanceScope
         {
         public:
-            PerformanceScopeLatent(const PerformanceKey& key);
-            ~PerformanceScopeLatent();
+            SCRIPTCANVAS_API PerformanceScopeLatent(const PerformanceKey& key);
+            SCRIPTCANVAS_API ~PerformanceScopeLatent();
         };
     }
 }

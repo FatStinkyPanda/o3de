@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/RTTI/BehaviorContextUtilities.h>
 #include <ScriptCanvas/Core/NodeableNode.h>
 #include <ScriptCanvas/Libraries/Operators/Math/OperatorLerpNodeable.h>
@@ -69,27 +71,27 @@ namespace ScriptCanvas
 
             static void Reflect(AZ::ReflectContext* reflectContext);
 
-            ~NodeableNodeOverloaded() override;
+            SCRIPTCANVAS_API ~NodeableNodeOverloaded() override;
 
             bool IsNodeableListEmpty() const;
             void SetNodeables(AZStd::vector<AZStd::unique_ptr<Nodeable>>&& nodeables);
 
             // Node
-            void OnInit() override;
-            void OnConfigured() override;
-            void OnPostActivate() override;
+            SCRIPTCANVAS_API void OnInit() override;
+            SCRIPTCANVAS_API void OnConfigured() override;
+            SCRIPTCANVAS_API void OnPostActivate() override;
             
-            void OnSlotDisplayTypeChanged(const SlotId& slotId, const ScriptCanvas::Data::Type& slotType) override;
+            SCRIPTCANVAS_API void OnSlotDisplayTypeChanged(const SlotId& slotId, const ScriptCanvas::Data::Type& slotType) override;
 
-            void OnDynamicGroupTypeChangeBegin(const AZ::Crc32& dynamicGroup) override;
-            void OnDynamicGroupDisplayTypeChanged(const AZ::Crc32& dynamicGroup, const Data::Type& dataType) override;
+            SCRIPTCANVAS_API void OnDynamicGroupTypeChangeBegin(const AZ::Crc32& dynamicGroup) override;
+            SCRIPTCANVAS_API void OnDynamicGroupDisplayTypeChanged(const AZ::Crc32& dynamicGroup, const Data::Type& dataType) override;
 
-            Data::Type FindFixedDataTypeForSlot(const Slot& slot) const override;
+            SCRIPTCANVAS_API Data::Type FindFixedDataTypeForSlot(const Slot& slot) const override;
             ////
 
             // EndpointNotificationBus
-            void OnEndpointConnected(const Endpoint& targetEndpoint) override;
-            void OnEndpointDisconnected(const Endpoint& targetEndpoint) override;
+            SCRIPTCANVAS_API void OnEndpointConnected(const Endpoint& targetEndpoint) override;
+            SCRIPTCANVAS_API void OnEndpointDisconnected(const Endpoint& targetEndpoint) override;
             ////
 
         protected:
@@ -98,7 +100,7 @@ namespace ScriptCanvas
 
             Grammar::FunctionPrototype GetCurrentInputPrototype(const SlotExecution::In& in) const;
 
-            virtual AZStd::vector<AZStd::unique_ptr<Nodeable>> GetInitializationNodeables() const;
+            SCRIPTCANVAS_API virtual AZStd::vector<AZStd::unique_ptr<Nodeable>> GetInitializationNodeables() const;
 
             const OverloadSelection& GetOverloadSelection(size_t methodIndex) const;
 
@@ -124,10 +126,10 @@ namespace ScriptCanvas
 
         protected:
 
-            void OnReconfigurationBegin() override;
-            void OnReconfigurationEnd() override;
+            SCRIPTCANVAS_API void OnReconfigurationBegin() override;
+            SCRIPTCANVAS_API void OnReconfigurationEnd() override;
 
-            void OnSanityCheckDisplay() override;
+            SCRIPTCANVAS_API void OnSanityCheckDisplay() override;
 
         private:
 

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/std/containers/map.h>
 #include <AzCore/std/parallel/mutex.h>
 #include <ScriptCanvas/Core/Node.h>
@@ -22,7 +24,7 @@ namespace AZ
 
 namespace ScriptCanvas
 {
-    AZ::Outcome<void, AZStd::string> IsExposable(const AZ::BehaviorMethod& method);
+    SCRIPTCANVAS_API AZ::Outcome<void, AZStd::string> IsExposable(const AZ::BehaviorMethod& method);
 
     Grammar::FunctionPrototype ToSignature(const AZ::BehaviorMethod& method);
 
@@ -36,7 +38,7 @@ namespace ScriptCanvas
             public:
                 AZ_COMPONENT(Method, "{E42861BD-1956-45AE-8DD7-CCFC1E3E5ACF}", Node);
 
-                static void Reflect(AZ::ReflectContext* reflectContext);
+                SCRIPTCANVAS_API static void Reflect(AZ::ReflectContext* reflectContext);
 
                 Method() = default;
 
@@ -44,21 +46,21 @@ namespace ScriptCanvas
 
                 bool BranchesOnResult() const;
 
-                size_t GenerateFingerprint() const override;
+                SCRIPTCANVAS_API size_t GenerateFingerprint() const override;
 
-                bool CanAcceptNullInput(const Slot& executionSlot, const Slot& inputSlot) const override;
+                SCRIPTCANVAS_API bool CanAcceptNullInput(const Slot& executionSlot, const Slot& inputSlot) const override;
 
                 bool GetBranchOnResultCheckName(AZStd::string& exposedName, Grammar::LexicalScope& lexicalScope) const;
 
-                virtual bool GetCheckedOperationInfo(AZ::CheckedOperationInfo& checkedInfo, AZStd::string& exposedName, Grammar::LexicalScope& lexicalScope) const;
+                SCRIPTCANVAS_API virtual bool GetCheckedOperationInfo(AZ::CheckedOperationInfo& checkedInfo, AZStd::string& exposedName, Grammar::LexicalScope& lexicalScope) const;
 
                 const AZ::BehaviorClass* GetClass() const;
 
-                const Slot* GetIfBranchFalseOutSlot() const override;
+                SCRIPTCANVAS_API const Slot* GetIfBranchFalseOutSlot() const override;
 
-                const Slot* GetIfBranchTrueOutSlot() const override;
+                SCRIPTCANVAS_API const Slot* GetIfBranchTrueOutSlot() const override;
 
-                const AZ::BehaviorMethod* GetMethod() const;
+                SCRIPTCANVAS_API const AZ::BehaviorMethod* GetMethod() const;
 
                 AZ_INLINE const AZStd::string& GetMethodClassName() const { return m_classNamePretty; }
 
@@ -76,9 +78,9 @@ namespace ScriptCanvas
 
                 bool IsCheckedOperation(bool* callCheckedOpOnBothBothBranches = nullptr) const;
 
-                bool IsIfBranch() const override;
+                SCRIPTCANVAS_API bool IsIfBranch() const override;
 
-                bool IsIfBranchPrefacedWithBooleanExpression() const override;
+                SCRIPTCANVAS_API bool IsIfBranchPrefacedWithBooleanExpression() const override;
 
                 bool IsMethod(AZStd::string_view methodName) const { return m_method && m_method->m_name.compare(methodName) == 0; }
 
@@ -89,13 +91,13 @@ namespace ScriptCanvas
                 //! 2) If the class name is empty, then search for a free method is searched for in the BehaviorContext and there is a warning if not found.
                 //! 3) If the class name matches an ebus, methodName is searched among the BehaviorEBus events, and there is a warning if not found.
                 //! 4) if the class name does NOT match an ebus, className and methodName are used to look for a registered BehaviorClass in the BehaviorContext, and there is a warning if not found.
-                void InitializeBehaviorMethod(const NamespacePath& namespaces, AZStd::string_view className, AZStd::string_view methodName, PropertyStatus propertyStatus);
+                SCRIPTCANVAS_API void InitializeBehaviorMethod(const NamespacePath& namespaces, AZStd::string_view className, AZStd::string_view methodName, PropertyStatus propertyStatus);
 
                 void InitializeClass(const NamespacePath& namespaces, AZStd::string_view className, AZStd::string_view methodName, PropertyStatus propertyStatus);
 
                 void InitializeEvent(const NamespacePath& namespaces, AZStd::string_view busName, AZStd::string_view eventName);
 
-                void InitializeFree(const NamespacePath& namespaces, AZStd::string_view methodName);
+                SCRIPTCANVAS_API void InitializeFree(const NamespacePath& namespaces, AZStd::string_view methodName);
 
                 bool InitializeOverloaded(const NamespacePath& namespaces, AZStd::string_view className, AZStd::string_view methodName);
 
@@ -105,9 +107,9 @@ namespace ScriptCanvas
 
                 bool HasResult() const { return (m_method == nullptr) ? false : m_method->HasResult(); }
 
-                SlotId GetBusSlotId() const;
+                SCRIPTCANVAS_API SlotId GetBusSlotId() const;
 
-                void OnDeserialize() override;
+                SCRIPTCANVAS_API void OnDeserialize() override;
 
 #if defined(OBJECT_STREAM_EDITOR_ASSET_LOADING_SUPPORT_ENABLED)////
                 void OnWriteEnd();
@@ -115,17 +117,17 @@ namespace ScriptCanvas
 
                 virtual bool IsMethodOverloaded() const { return false; }
 
-                bool IsOutOfDate(const VersionData& graphVersion) const override;
+                SCRIPTCANVAS_API bool IsOutOfDate(const VersionData& graphVersion) const override;
 
-                AZ::Outcome<DependencyReport, void> GetDependencies() const override;
+                SCRIPTCANVAS_API AZ::Outcome<DependencyReport, void> GetDependencies() const override;
 
-                AZ::Outcome<Grammar::LexicalScope, void> GetFunctionCallLexicalScope(const Slot* /*slot*/) const override;
+                SCRIPTCANVAS_API AZ::Outcome<Grammar::LexicalScope, void> GetFunctionCallLexicalScope(const Slot* /*slot*/) const override;
 
-                AZ::Outcome<AZStd::string, void> GetFunctionCallName(const Slot* slot) const override;
+                SCRIPTCANVAS_API AZ::Outcome<AZStd::string, void> GetFunctionCallName(const Slot* slot) const override;
 
-                EventType GetFunctionEventType(const Slot* slot) const override;
+                SCRIPTCANVAS_API EventType GetFunctionEventType(const Slot* slot) const override;
 
-                virtual DynamicDataType GetOverloadedOutputType(size_t resultIndex) const;
+                SCRIPTCANVAS_API virtual DynamicDataType GetOverloadedOutputType(size_t resultIndex) const;
 
                 PropertyStatus GetPropertyStatus() const;
 
@@ -138,19 +140,19 @@ namespace ScriptCanvas
 
                 AZ_INLINE AZStd::recursive_mutex& GetMutex() { return m_mutex; }
 
-                ConstSlotsOutcome GetSlotsInExecutionThreadByTypeImpl(const Slot& executionSlot, CombinedSlotType targetSlotType, const Slot* executionChildSlot) const override;
+                SCRIPTCANVAS_API ConstSlotsOutcome GetSlotsInExecutionThreadByTypeImpl(const Slot& executionSlot, CombinedSlotType targetSlotType, const Slot* executionChildSlot) const override;
 
-                AZ::Outcome<Grammar::FunctionPrototype> GetSimpleSignature() const override;
+                SCRIPTCANVAS_API AZ::Outcome<Grammar::FunctionPrototype> GetSimpleSignature() const override;
 
                 AZStd::tuple<const AZ::BehaviorMethod*, MethodType, EventType, const AZ::BehaviorClass*> LookupMethod() const;
 
-                virtual SlotId AddMethodInputSlot(const MethodConfiguration& config, size_t argumentIndex);
+                SCRIPTCANVAS_API virtual SlotId AddMethodInputSlot(const MethodConfiguration& config, size_t argumentIndex);
 
                 void InitializeOutput(const MethodConfiguration& config);
 
                 void InitializeInput(const MethodConfiguration& config);
 
-                virtual void InitializeMethod(const MethodConfiguration& config);
+                SCRIPTCANVAS_API virtual void InitializeMethod(const MethodConfiguration& config);
 
                 AZ_INLINE bool IsConfigured() const { return m_method != nullptr; }
 
@@ -170,7 +172,7 @@ namespace ScriptCanvas
 
                 bool GetBehaviorContextClassMethod(const AZ::BehaviorClass*& outClass, const AZ::BehaviorMethod*& outMethod, EventType& outType) const;
 
-                bool IsDeprecated() const override;
+                SCRIPTCANVAS_API bool IsDeprecated() const override;
 
             private:
                 friend struct ScriptCanvas::BehaviorContextMethodHelper;

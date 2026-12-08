@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/std/containers/unordered_map.h>
 #include <AzCore/std/parallel/mutex.h>
@@ -64,19 +66,19 @@ namespace ScriptCanvas
                 FunctionCallNode();
                 ~FunctionCallNode() override;
 
-                void BuildNode();
+                SCRIPTCANVAS_API void BuildNode();
 
-                SubgraphInterfaceAsset* GetAsset()  const;
+                SCRIPTCANVAS_API SubgraphInterfaceAsset* GetAsset()  const;
 
-                AZ::Data::AssetId GetAssetId() const;
+                SCRIPTCANVAS_API AZ::Data::AssetId GetAssetId() const;
 
                 const AZStd::string& GetAssetHint() const;
 
-                const AZStd::string& GetName() const;
+                SCRIPTCANVAS_API const AZStd::string& GetName() const;
 
                 Grammar::FunctionSourceId GetSourceId() const;
 
-                void Initialize(AZ::Data::AssetId assetId, const ScriptCanvas::Grammar::FunctionSourceId& sourceId);
+                SCRIPTCANVAS_API void Initialize(AZ::Data::AssetId assetId, const ScriptCanvas::Grammar::FunctionSourceId& sourceId);
 
                 bool IsOutOfDate(const VersionData& graphVersion) const override;
 

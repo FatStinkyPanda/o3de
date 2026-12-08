@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <ScriptCanvas/Core/Datum.h>
 #include <ScriptCanvas/Core/GraphScopedTypes.h>
 #include <ScriptCanvas/Variable/VariableCore.h>
@@ -61,8 +63,8 @@ namespace ScriptCanvas
             COUNT
         };
 
-        const char* GetScopeDisplayLabel(Scope scopeType);
-        Scope GetScopeFromLabel(const char* label);
+        SCRIPTCANVAS_API const char* GetScopeDisplayLabel(Scope scopeType);
+        SCRIPTCANVAS_API Scope GetScopeFromLabel(const char* label);
         const char* GetScopeToolTip(Scope scopeType);
     }
 
@@ -104,39 +106,39 @@ namespace ScriptCanvas
             }
         };
 
-        GraphVariable();
-        explicit GraphVariable(const Datum& variableData);
-        explicit GraphVariable(Datum&& variableData);
+        SCRIPTCANVAS_API GraphVariable();
+        SCRIPTCANVAS_API explicit GraphVariable(const Datum& variableData);
+        SCRIPTCANVAS_API explicit GraphVariable(Datum&& variableData);
 
-        GraphVariable(const Datum& variableData, const VariableId& variableId);
+        SCRIPTCANVAS_API GraphVariable(const Datum& variableData, const VariableId& variableId);
 
         // Conversion Information
-        GraphVariable(Deprecated::VariableNameValuePair&& valuePair);
+        SCRIPTCANVAS_API GraphVariable(Deprecated::VariableNameValuePair&& valuePair);
         ////
 
-        ~GraphVariable();
+        SCRIPTCANVAS_API ~GraphVariable();
 
         bool operator==(const GraphVariable& rhs) const;
         bool operator!=(const GraphVariable& rhs) const;
 
-        void DeepCopy(const GraphVariable& source);
+        SCRIPTCANVAS_API void DeepCopy(const GraphVariable& source);
 
-        const Data::Type& GetDataType() const;
+        SCRIPTCANVAS_API const Data::Type& GetDataType() const;
 
-        const VariableId& GetVariableId() const;
+        SCRIPTCANVAS_API const VariableId& GetVariableId() const;
 
-        const Datum*    GetDatum() const;
+        SCRIPTCANVAS_API const Datum*    GetDatum() const;
 
-        Datum& ModDatum();
+        SCRIPTCANVAS_API Datum& ModDatum();
 
-        bool IsComponentProperty() const;
+        SCRIPTCANVAS_API bool IsComponentProperty() const;
 
-        void ConfigureDatumView(ModifiableDatumView& accessController);
+        SCRIPTCANVAS_API void ConfigureDatumView(ModifiableDatumView& accessController);
         
-        void SetVariableName(AZStd::string_view displayName);
-        AZStd::string_view GetVariableName() const;
+        SCRIPTCANVAS_API void SetVariableName(AZStd::string_view displayName);
+        SCRIPTCANVAS_API AZStd::string_view GetVariableName() const;
 
-        void SetScriptInputControlVisibility(const AZ::Crc32& inputControlVisibility);
+        SCRIPTCANVAS_API void SetScriptInputControlVisibility(const AZ::Crc32& inputControlVisibility);
 
         AZ::Crc32 GetInputControlVisibility() const;
         AZ::Crc32 GetScopeControlVisibility() const;
@@ -145,8 +147,8 @@ namespace ScriptCanvas
         AZ::Crc32 GetVisibility() const;
         void SetVisibility(AZ::Crc32 visibility);
 
-        void SetScope(VariableFlags::Scope scopeType);
-        VariableFlags::Scope GetScope() const;
+        SCRIPTCANVAS_API void SetScope(VariableFlags::Scope scopeType);
+        SCRIPTCANVAS_API VariableFlags::Scope GetScope() const;
 
         bool IsInScope(VariableFlags::Scope scopeType) const;
 
@@ -155,28 +157,28 @@ namespace ScriptCanvas
 
         void GenerateNewId();
 
-        void SetAllowSignalOnChange(bool allowSignalChange);
+        SCRIPTCANVAS_API void SetAllowSignalOnChange(bool allowSignalChange);
         
         bool IsSynchronized() const { return m_networkProperties.m_isSynchronized; }
 
         void SetOwningScriptCanvasId(const ScriptCanvasId& scriptCanvasId);
-        GraphScopedVariableId GetGraphScopedId() const;
+        SCRIPTCANVAS_API GraphScopedVariableId GetGraphScopedId() const;
 
         AZStd::string_view GetInitialValueSourceName() const { return s_InitialValueSourceNames[m_InitialValueSource]; }
         VariableFlags::InitialValueSource GetInitialValueSource() const { return m_InitialValueSource; }
         AZ::u32 SetInitialValueSource(VariableFlags::InitialValueSource InitialValueSource);
 
-        AZ::u32 SetInitialValueSourceFromName(AZStd::string_view name);
+        SCRIPTCANVAS_API AZ::u32 SetInitialValueSourceFromName(AZStd::string_view name);
 
 
         // Editor Callbacks
-        void OnDatumEdited(const Datum* datum) override;
+        SCRIPTCANVAS_API void OnDatumEdited(const Datum* datum) override;
         AZStd::vector<AZStd::pair<VariableFlags::Scope, AZStd::string>> GetScopes() const;
         ////
 
-        int GetSortPriority() const;
+        SCRIPTCANVAS_API int GetSortPriority() const;
 
-        static const char* s_InitialValueSourceNames[VariableFlags::InitialValueSource::COUNT];
+        SCRIPTCANVAS_API static const char* s_InitialValueSourceNames[VariableFlags::InitialValueSource::COUNT];
         static const char* s_ScopeNames[static_cast<int>(VariableFlags::Scope::COUNT)];
 
     private:

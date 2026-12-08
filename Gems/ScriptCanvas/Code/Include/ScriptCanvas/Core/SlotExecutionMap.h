@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/std/containers/unordered_map.h>
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/std/string/string.h>
@@ -43,8 +45,8 @@ namespace ScriptCanvas
 
             Output() = default;
             // not explicit on purpose
-            Output(const SlotId& slotId);
-            Output(const SlotId& slotId, const VariableId& interfaceSourceId);
+            SCRIPTCANVAS_API Output(const SlotId& slotId);
+            SCRIPTCANVAS_API Output(const SlotId& slotId, const VariableId& interfaceSourceId);
         };
 
         using Outputs = AZStd::vector<Output>;
@@ -61,8 +63,8 @@ namespace ScriptCanvas
 
             Input() = default;
             // not explicit on purpose
-            Input(const SlotId& slotId);
-            Input(const SlotId& slotId, const VariableId & interfaceSourceId);
+            SCRIPTCANVAS_API Input(const SlotId& slotId);
+            SCRIPTCANVAS_API Input(const SlotId& slotId, const VariableId & interfaceSourceId);
         };
         using Inputs = AZStd::vector<Input>;
         using InputSlotIds = AZStd::vector<SlotId>;
@@ -119,11 +121,11 @@ namespace ScriptCanvas
 
             Map() = default;
 
-            Map(Ins&& ins);
+            SCRIPTCANVAS_API Map(Ins&& ins);
 
-            Map(Ins&& ins, Outs&& latents);
+            SCRIPTCANVAS_API Map(Ins&& ins, Outs&& latents);
 
-            Map(Outs&& latents);
+            SCRIPTCANVAS_API Map(Outs&& latents);
 
             // Takes in a data input slot id, and returns the execution in associated with it
             const In* FindInFromInputSlot(const SlotId& slotID) const;

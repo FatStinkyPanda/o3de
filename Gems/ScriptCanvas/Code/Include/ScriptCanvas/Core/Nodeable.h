@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/RTTI/BehaviorContext.h>
 #include <ScriptCanvas/Core/Node.h>
 #include <ScriptCanvas/Core/NodeableOut.h>
@@ -44,14 +46,14 @@ namespace ScriptCanvas
         static void Reflect(AZ::ReflectContext* reflectContext);
 
         // the run-time constructor for non-EBus handlers
-        Nodeable();
+        SCRIPTCANVAS_API Nodeable();
 
         // this constructor is used by EBus handlers only
-        Nodeable(ExecutionStateWeakPtr executionState);
+        SCRIPTCANVAS_API Nodeable(ExecutionStateWeakPtr executionState);
 
         virtual ~Nodeable() = default;
 
-        void CallOut(size_t index, AZ::BehaviorArgument* resultBVP, AZ::BehaviorArgument* argsBVPs, int numArguments) const;
+        SCRIPTCANVAS_API void CallOut(size_t index, AZ::BehaviorArgument* resultBVP, AZ::BehaviorArgument* argsBVPs, int numArguments) const;
 
         const Execution::FunctorOut& GetExecutionOut(size_t index) const;
         
@@ -72,7 +74,7 @@ namespace ScriptCanvas
         void SetExecutionOutChecked(size_t index, Execution::FunctorOut&& out);
 
     protected:
-        ExecutionStateWeakConstPtr GetExecutionState() const;
+        SCRIPTCANVAS_API ExecutionStateWeakConstPtr GetExecutionState() const;
 
         void InitializeExecutionOutByRequiredCount();
 

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <ScriptCanvas/Asset/RuntimeAsset.h>
 #include <ScriptCanvas/Execution/ExecutionStateHandler.h>
 #include <ScriptCanvas/Execution/ExecutionStateDeclarations.h>
@@ -45,17 +47,17 @@ namespace ScriptCanvas
 
         static void Reflect(AZ::ReflectContext* context);
 
-        void Execute();
+        SCRIPTCANVAS_API void Execute();
 
-        const RuntimeDataOverrides& GetRuntimeOverrides() const;
+        SCRIPTCANVAS_API const RuntimeDataOverrides& GetRuntimeOverrides() const;
 
-        void Initialize();
+        SCRIPTCANVAS_API void Initialize();
 
         void InitializeAndExecute();
 
-        bool IsExecutable() const;
+        SCRIPTCANVAS_API bool IsExecutable() const;
 
-        bool IsPure() const;
+        SCRIPTCANVAS_API bool IsPure() const;
 
         /// Set the RuntimeDataOverrides which provide a runtime Asset to run and the possible property overrides.
         void SetRuntimeOverrides(const RuntimeDataOverrides& overrideData);
@@ -63,15 +65,15 @@ namespace ScriptCanvas
         /// Set the ExecutionUserData which will be used on Execution.
         void SetUserData(const ExecutionUserData& userData);
 
-        void StopAndClearExecutable();
+        SCRIPTCANVAS_API void StopAndClearExecutable();
 
-        void StopAndKeepExecutable();
+        SCRIPTCANVAS_API void StopAndKeepExecutable();
 
         /// Take the RuntimeDataOverrides which provide a runtime Asset to run and the possible property overrides.
-        void TakeRuntimeDataOverrides(RuntimeDataOverrides&& overrideData);
+        SCRIPTCANVAS_API void TakeRuntimeDataOverrides(RuntimeDataOverrides&& overrideData);
 
         /// Take the ExecutionUserData which will be used on Execution.
-        void TakeUserData(ExecutionUserData&& userData);
+        SCRIPTCANVAS_API void TakeUserData(ExecutionUserData&& userData);
 
     private:
         ExecutionUserData m_userData;

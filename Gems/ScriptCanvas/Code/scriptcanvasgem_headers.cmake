@@ -7,6 +7,7 @@
 #
 
 set(FILES
+    Include/ScriptCanvas/ScriptCanvasAPI.h
     Include/ScriptCanvas/SystemComponent.h
     Include/ScriptCanvas/ScriptCanvasGem.h
     Include/ScriptCanvas/Asset/AssetDescription.h

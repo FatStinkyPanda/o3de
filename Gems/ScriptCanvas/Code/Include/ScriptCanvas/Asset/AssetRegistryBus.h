@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/std/smart_ptr/shared_ptr.h>
 #include <AzCore/std/containers/unordered_map.h>
@@ -33,4 +35,4 @@ namespace ScriptCanvas
     using AssetRegistryRequestBus = AZ::EBus<AssetRegistryRequests>;
 }
 
-DECLARE_EBUS_EXTERN(ScriptCanvas::AssetRegistryRequests);
+AZ_DECLARE_EBUS_MULTI_ADDRESS(SCRIPTCANVAS_API, ScriptCanvas::AssetRegistryRequests);

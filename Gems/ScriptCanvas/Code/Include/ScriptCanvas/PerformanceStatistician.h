@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Component/TickBus.h>
 #include <ScriptCanvas/Execution/ExecutionBus.h>
 #include <ScriptCanvas/PerformanceStatisticsBus.h>
@@ -43,19 +45,19 @@ namespace ScriptCanvas
             AZ_TYPE_INFO(PerformanceStatistician, "{3B93771A-B539-4F49-82E9-F15A75BFC703}");
             AZ_CLASS_ALLOCATOR(PerformanceStatistician, AZ::SystemAllocator);
 
-            static void Reflect(AZ::ReflectContext* context);
+            SCRIPTCANVAS_API static void Reflect(AZ::ReflectContext* context);
 
-            PerformanceStatistician();
+            SCRIPTCANVAS_API PerformanceStatistician();
 
             // PerformanceStatisticsEBus::Handler...
-            void ClearSnaphotStatistics() override;
-            void TrackAccumulatedStart(AZ::s32 tickCount) override;
-            void TrackAccumulatedStop() override;
-            void TrackPerFrameStart() override;
-            void TrackPerFrameStop() override;
+            SCRIPTCANVAS_API void ClearSnaphotStatistics() override;
+            SCRIPTCANVAS_API void TrackAccumulatedStart(AZ::s32 tickCount) override;
+            SCRIPTCANVAS_API void TrackAccumulatedStop() override;
+            SCRIPTCANVAS_API void TrackPerFrameStart() override;
+            SCRIPTCANVAS_API void TrackPerFrameStop() override;
             ///
 
-            AZStd::vector<AZStd::string> GetExecutedScriptsSinceLastSnapshot() const;
+            SCRIPTCANVAS_API AZStd::vector<AZStd::string> GetExecutedScriptsSinceLastSnapshot() const;
 
             const PerformanceStatistics& GetStatistics() const;
 
@@ -84,7 +86,7 @@ namespace ScriptCanvas
 
             void OnStartTrackingRequested();
 
-            void OnSystemTick() override;
+            SCRIPTCANVAS_API void OnSystemTick() override;
 
             void UpdateAccumulatedStatistics();
 

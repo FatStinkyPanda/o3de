@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Outcome/Outcome.h>
 #include <AzCore/std/chrono/chrono.h>
 #include <AzCore/std/containers/unordered_map.h>
@@ -95,7 +97,7 @@ namespace ScriptCanvas
 
             const DebugSymbolMap& GetDebugMap() const;
 
-            const OrderedDependencies& GetOrderedDependencies() const;
+            SCRIPTCANVAS_API const OrderedDependencies& GetOrderedDependencies() const;
 
             EBusHandlingConstPtr GetEBusEventHandling(const Node*) const;
 
@@ -111,7 +113,7 @@ namespace ScriptCanvas
 
             VariableConstPtr GetImplicitVariable(ExecutionTreeConstPtr execution) const;
 
-            const SubgraphInterface& GetInterface() const;
+            SCRIPTCANVAS_API const SubgraphInterface& GetInterface() const;
 
             const AZStd::unordered_set<VariableConstPtr>* GetLocalVariables(ExecutionTreeConstPtr execution) const;
 
@@ -119,7 +121,7 @@ namespace ScriptCanvas
 
             AZStd::sys_time_t GetParseDuration() const;
 
-            const ParsedRuntimeInputs& GetRuntimeInputs() const;
+            SCRIPTCANVAS_API const ParsedRuntimeInputs& GetRuntimeInputs() const;
 
             const Source& GetSource() const;
 
@@ -139,7 +141,7 @@ namespace ScriptCanvas
 
             const AZStd::vector<VariableConstPtr>& GetVariables() const;
 
-            const AZStd::vector<VariableConstPtr>& GetVariablesUnused() const;
+            SCRIPTCANVAS_API const AZStd::vector<VariableConstPtr>& GetVariablesUnused() const;
 
             bool IsErrorFree() const;
 

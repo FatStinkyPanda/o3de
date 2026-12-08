@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Module/Module.h>
 #include <AzCore/std/smart_ptr/unique_ptr.h>
@@ -20,11 +22,11 @@ namespace ScriptCanvas
         AZ_RTTI(ScriptCanvasModuleCommon, "{FDEA6784-C26A-435A-8A07-D8BCE87B13B0}", AZ::Module);
         AZ_CLASS_ALLOCATOR(ScriptCanvasModuleCommon, AZ::SystemAllocator);
 
-        ScriptCanvasModuleCommon();
-        ~ScriptCanvasModuleCommon();
+        SCRIPTCANVAS_API ScriptCanvasModuleCommon();
+        SCRIPTCANVAS_API ~ScriptCanvasModuleCommon();
 
     protected:
-        AZ::ComponentTypeList GetCommonSystemComponents() const;
+        SCRIPTCANVAS_API AZ::ComponentTypeList GetCommonSystemComponents() const;
     };
 
     

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/std/smart_ptr/unique_ptr.h>
 #include <ScriptCanvas/Core/Node.h>
 #include <ScriptCanvas/Core/Nodeable.h>
@@ -36,11 +38,11 @@ namespace ScriptCanvas
             AZ_COMPONENT(NodeableNode, "{80351020-5778-491A-B6CA-C78364C19499}", Node);
             static void Reflect(AZ::ReflectContext* reflectContext);
 
-            AZ::Outcome<DependencyReport, void> GetDependencies() const override;
+            SCRIPTCANVAS_API AZ::Outcome<DependencyReport, void> GetDependencies() const override;
             
-            AZ::Outcome<AZStd::string, void> GetFunctionCallName(const Slot* /*slot*/) const override;
+            SCRIPTCANVAS_API AZ::Outcome<AZStd::string, void> GetFunctionCallName(const Slot* /*slot*/) const override;
 
-            AZ::Outcome<Grammar::LexicalScope, void> GetFunctionCallLexicalScope(const Slot* /*slot*/) const override;
+            SCRIPTCANVAS_API AZ::Outcome<Grammar::LexicalScope, void> GetFunctionCallLexicalScope(const Slot* /*slot*/) const override;
 
             Nodeable* GetMutableNodeable() const;
 
@@ -48,26 +50,26 @@ namespace ScriptCanvas
 
             AZ::TypeId GetNodeableType() const;
 
-            AZStd::vector<const Slot*> GetOnVariableHandlingDataSlots() const override;
+            SCRIPTCANVAS_API AZStd::vector<const Slot*> GetOnVariableHandlingDataSlots() const override;
 
-            AZStd::vector<const Slot*> GetOnVariableHandlingExecutionSlots() const override;
+            SCRIPTCANVAS_API AZStd::vector<const Slot*> GetOnVariableHandlingExecutionSlots() const override;
 
-            NodePropertyInterface* GetPropertyInterface(AZ::Crc32 propertyId) override;
+            SCRIPTCANVAS_API NodePropertyInterface* GetPropertyInterface(AZ::Crc32 propertyId) override;
 
-            const SlotExecution::Map* GetSlotExecutionMap() const override;
+            SCRIPTCANVAS_API const SlotExecution::Map* GetSlotExecutionMap() const override;
 
-            bool IsNodeableNode() const override;            
+            SCRIPTCANVAS_API bool IsNodeableNode() const override;            
 
             Nodeable* ReleaseNodeable();
 
-            void SetNodeable(AZStd::unique_ptr<Nodeable> nodeable);
+            SCRIPTCANVAS_API void SetNodeable(AZStd::unique_ptr<Nodeable> nodeable);
 
-            void SetSlotExecutionMap(SlotExecution::Map&& map);
+            SCRIPTCANVAS_API void SetSlotExecutionMap(SlotExecution::Map&& map);
 
         protected:
-            virtual void AddOut(const Grammar::Out& out, const AZStd::string& name, const AZStd::string& dataPrefix, bool isLatent, SlotExecution::Outs& outs);
+            SCRIPTCANVAS_API virtual void AddOut(const Grammar::Out& out, const AZStd::string& name, const AZStd::string& dataPrefix, bool isLatent, SlotExecution::Outs& outs);
             
-            void ConfigureSlots() override;
+            SCRIPTCANVAS_API void ConfigureSlots() override;
 
             virtual void OnConfigureVisualExtensions() {}
 

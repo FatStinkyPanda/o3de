@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Component/EntityId.h>
 #include <AzCore/Component/EntityUtils.h>
 #include <AzCore/Component/NamedEntityId.h>
@@ -108,7 +110,7 @@ namespace ScriptCanvas
 
         static void Reflect(AZ::ReflectContext* context);
 
-        static VersionData Latest();
+        SCRIPTCANVAS_API static VersionData Latest();
 
         GrammarVersion grammarVersion = GrammarVersion::Initial;
         RuntimeVersion runtimeVersion = RuntimeVersion::Initial;
@@ -203,7 +205,7 @@ namespace ScriptCanvas
             , m_assetId(assetId)
         {}
 
-        bool operator==(const GraphIdentifier& other) const;
+        SCRIPTCANVAS_API bool operator==(const GraphIdentifier& other) const;
 
         AZStd::string ToString() const;
     };
@@ -232,8 +234,8 @@ namespace ScriptCanvas
         RuntimeVariable() = default;
         RuntimeVariable(const RuntimeVariable&) = default;
         RuntimeVariable(RuntimeVariable&&) = default;
-        explicit RuntimeVariable(const AZStd::any& source);
-        explicit RuntimeVariable(AZStd::any&& source);
+        SCRIPTCANVAS_API explicit RuntimeVariable(const AZStd::any& source);
+        SCRIPTCANVAS_API explicit RuntimeVariable(AZStd::any&& source);
 
         RuntimeVariable& operator=(const RuntimeVariable&) = default;
         RuntimeVariable& operator=(RuntimeVariable&&) = default;
@@ -283,8 +285,8 @@ namespace ScriptCanvas
     class ScopedAuxiliaryEntityHandler
     {
     public:
-        ScopedAuxiliaryEntityHandler(AZ::Entity* buildEntity);
-        ~ScopedAuxiliaryEntityHandler();
+        SCRIPTCANVAS_API ScopedAuxiliaryEntityHandler(AZ::Entity* buildEntity);
+        SCRIPTCANVAS_API ~ScopedAuxiliaryEntityHandler();
 
     private:
         bool m_wasAdded = false;
@@ -336,74 +338,74 @@ namespace ScriptCanvas
 
         static void Reflect(AZ::ReflectContext* context);
 
-        static SourceHandle FromRelativePath(const SourceHandle& data, const AZ::Uuid& id, const AZ::IO::Path& path);
+        SCRIPTCANVAS_API static SourceHandle FromRelativePath(const SourceHandle& data, const AZ::Uuid& id, const AZ::IO::Path& path);
 
-        static SourceHandle FromRelativePath(ScriptCanvas::DataPtr graph, const AZ::Uuid& id, const AZ::IO::Path& path);
+        SCRIPTCANVAS_API static SourceHandle FromRelativePath(ScriptCanvas::DataPtr graph, const AZ::Uuid& id, const AZ::IO::Path& path);
 
-        static SourceHandle FromRelativePath(const SourceHandle& data, const AZ::IO::Path& path);
+        SCRIPTCANVAS_API static SourceHandle FromRelativePath(const SourceHandle& data, const AZ::IO::Path& path);
 
-        static SourceHandle FromRelativePath(ScriptCanvas::DataPtr graph, const AZ::IO::Path& path);
+        SCRIPTCANVAS_API static SourceHandle FromRelativePath(ScriptCanvas::DataPtr graph, const AZ::IO::Path& path);
 
-        static SourceHandle FromRelativePathAndScanFolder
+        SCRIPTCANVAS_API static SourceHandle FromRelativePathAndScanFolder
             ( AZStd::string_view relativePath
             , AZStd::string_view scanFolder
             , const AZ::Uuid& sourceId);
 
-        static SourceHandle MarkAbsolutePath(const SourceHandle& data, const AZ::IO::Path& path);
+        SCRIPTCANVAS_API static SourceHandle MarkAbsolutePath(const SourceHandle& data, const AZ::IO::Path& path);
 
-        SourceHandle();
+        SCRIPTCANVAS_API SourceHandle();
 
-        SourceHandle(const SourceHandle& source);
+        SCRIPTCANVAS_API SourceHandle(const SourceHandle& source);
 
-        SourceHandle(const SourceHandle& data, const AZ::Uuid& id);
+        SCRIPTCANVAS_API SourceHandle(const SourceHandle& data, const AZ::Uuid& id);
 
-        SourceHandle(ScriptCanvas::DataPtr graph, const AZ::Uuid& id);
+        SCRIPTCANVAS_API SourceHandle(ScriptCanvas::DataPtr graph, const AZ::Uuid& id);
 
         // this can be empty, even if the relative path is not
-        const AZ::IO::Path& AbsolutePath() const;
+        SCRIPTCANVAS_API const AZ::IO::Path& AbsolutePath() const;
 
-        bool AnyEquals(const SourceHandle& other) const;
+        SCRIPTCANVAS_API bool AnyEquals(const SourceHandle& other) const;
 
-        void Clear();
+        SCRIPTCANVAS_API void Clear();
 
-        DataPtr Data() const;
+        SCRIPTCANVAS_API DataPtr Data() const;
 
         // return a SourceHandle with only the Id and Path, but without a pointer to the data
-        SourceHandle Describe() const;
+        SCRIPTCANVAS_API SourceHandle Describe() const;
 
-        ScriptCanvasEditor::GraphPtrConst Get() const;
+        SCRIPTCANVAS_API ScriptCanvasEditor::GraphPtrConst Get() const;
 
-        const AZ::Uuid& Id() const;
+        SCRIPTCANVAS_API const AZ::Uuid& Id() const;
 
-        bool IsDescriptionValid() const;
+        SCRIPTCANVAS_API bool IsDescriptionValid() const;
 
-        bool IsGraphValid() const;
+        SCRIPTCANVAS_API bool IsGraphValid() const;
 
-        ScriptCanvasEditor::GraphPtr Mod() const;
+        SCRIPTCANVAS_API ScriptCanvasEditor::GraphPtr Mod() const;
 
         AZStd::string Name() const;
 
-        bool operator==(const SourceHandle& other) const;
+        SCRIPTCANVAS_API bool operator==(const SourceHandle& other) const;
 
-        bool operator!=(const SourceHandle& other) const;
+        SCRIPTCANVAS_API bool operator!=(const SourceHandle& other) const;
 
-        const AZ::IO::Path& RelativePath() const;
+        SCRIPTCANVAS_API const AZ::IO::Path& RelativePath() const;
 
-        bool PathEquals(const SourceHandle& other) const;
+        SCRIPTCANVAS_API bool PathEquals(const SourceHandle& other) const;
 
-        AZStd::string ToString() const;
+        SCRIPTCANVAS_API AZStd::string ToString() const;
 
-        AZStd::string GetSuggestedFileName() const;
-        void SetSuggestedFileName(const AZStd::string_view suggestedFileName);
+        SCRIPTCANVAS_API AZStd::string GetSuggestedFileName() const;
+        SCRIPTCANVAS_API void SetSuggestedFileName(const AZStd::string_view suggestedFileName);
 
     private:
-        SourceHandle(const SourceHandle& data, const AZ::Uuid& id, const AZ::IO::Path& path);
+        SCRIPTCANVAS_API SourceHandle(const SourceHandle& data, const AZ::Uuid& id, const AZ::IO::Path& path);
 
-        SourceHandle(ScriptCanvas::DataPtr graph, const AZ::Uuid& id, const AZ::IO::Path& path);
+        SCRIPTCANVAS_API SourceHandle(ScriptCanvas::DataPtr graph, const AZ::Uuid& id, const AZ::IO::Path& path);
 
-        SourceHandle(const SourceHandle& data, const AZ::IO::Path& path);
+        SCRIPTCANVAS_API SourceHandle(const SourceHandle& data, const AZ::IO::Path& path);
 
-        SourceHandle(ScriptCanvas::DataPtr graph, const AZ::IO::Path& path);
+        SCRIPTCANVAS_API SourceHandle(ScriptCanvas::DataPtr graph, const AZ::IO::Path& path);
 
         DataPtr m_data;
         AZ::Uuid m_id = AZ::Uuid::CreateNull();
@@ -430,9 +432,9 @@ namespace ScriptCanvas
 
         AZ::Entity* GetScriptCanvasEntity() const { return m_scriptCanvasEntity.get(); }
 
-        const Graph* GetGraph() const;
+        SCRIPTCANVAS_API const Graph* GetGraph() const;
 
-        const ScriptCanvasEditor::EditorGraph* GetEditorGraph() const;
+        SCRIPTCANVAS_API const ScriptCanvasEditor::EditorGraph* GetEditorGraph() const;
 
         Graph* ModGraph();
 

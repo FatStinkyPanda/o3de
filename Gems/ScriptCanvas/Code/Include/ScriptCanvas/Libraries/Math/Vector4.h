@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/std/tuple.h>
 #include <ScriptCanvas/Data/NumericData.h>
 
@@ -17,45 +19,45 @@ namespace ScriptCanvas
     {
         using namespace Data;
 
-        Vector4Type Absolute(const Vector4Type source);
+        SCRIPTCANVAS_API Vector4Type Absolute(const Vector4Type source);
 
-        NumberType Dot(const Vector4Type lhs, const Vector4Type rhs);
+        SCRIPTCANVAS_API NumberType Dot(const Vector4Type lhs, const Vector4Type rhs);
 
-        Vector4Type FromValues(NumberType x, NumberType y, NumberType z, NumberType w);
+        SCRIPTCANVAS_API Vector4Type FromValues(NumberType x, NumberType y, NumberType z, NumberType w);
 
-        NumberType GetElement(const Vector4Type source, const NumberType index);
+        SCRIPTCANVAS_API NumberType GetElement(const Vector4Type source, const NumberType index);
 
-        BooleanType IsClose(const Vector4Type a, const Vector4Type b, NumberType tolerance);
+        SCRIPTCANVAS_API BooleanType IsClose(const Vector4Type a, const Vector4Type b, NumberType tolerance);
 
-        BooleanType IsFinite(const Vector4Type source);
+        SCRIPTCANVAS_API BooleanType IsFinite(const Vector4Type source);
 
-        BooleanType IsNormalized(const Vector4Type source, NumberType tolerance);
+        SCRIPTCANVAS_API BooleanType IsNormalized(const Vector4Type source, NumberType tolerance);
 
-        BooleanType IsZero(const Vector4Type source, NumberType tolerance);
+        SCRIPTCANVAS_API BooleanType IsZero(const Vector4Type source, NumberType tolerance);
 
-        NumberType Length(const Vector4Type source);
+        SCRIPTCANVAS_API NumberType Length(const Vector4Type source);
 
-        NumberType LengthReciprocal(const Vector4Type source);
+        SCRIPTCANVAS_API NumberType LengthReciprocal(const Vector4Type source);
 
-        NumberType LengthSquared(const Vector4Type source);
+        SCRIPTCANVAS_API NumberType LengthSquared(const Vector4Type source);
 
-        Vector4Type SetW(Vector4Type source, NumberType value);
+        SCRIPTCANVAS_API Vector4Type SetW(Vector4Type source, NumberType value);
 
-        Vector4Type SetX(Vector4Type source, NumberType value);
+        SCRIPTCANVAS_API Vector4Type SetX(Vector4Type source, NumberType value);
 
-        Vector4Type SetY(Vector4Type source, NumberType value);
+        SCRIPTCANVAS_API Vector4Type SetY(Vector4Type source, NumberType value);
 
-        Vector4Type SetZ(Vector4Type source, NumberType value);
+        SCRIPTCANVAS_API Vector4Type SetZ(Vector4Type source, NumberType value);
 
-        Vector4Type MultiplyByNumber(const Vector4Type source, const NumberType multiplier);
+        SCRIPTCANVAS_API Vector4Type MultiplyByNumber(const Vector4Type source, const NumberType multiplier);
 
-        Vector4Type Negate(const Vector4Type source);
+        SCRIPTCANVAS_API Vector4Type Negate(const Vector4Type source);
 
-        Vector4Type Normalize(const Vector4Type source);
+        SCRIPTCANVAS_API Vector4Type Normalize(const Vector4Type source);
 
-        Vector4Type Reciprocal(const Vector4Type source);
+        SCRIPTCANVAS_API Vector4Type Reciprocal(const Vector4Type source);
 
-        AZStd::tuple<Vector4Type, NumberType> DirectionTo(const Vector4Type from, const Vector4Type to, NumberType optionalScale = 1.f);
+        SCRIPTCANVAS_API AZStd::tuple<Vector4Type, NumberType> DirectionTo(const Vector4Type from, const Vector4Type to, NumberType optionalScale = 1.f);
     } // namespace Vector4Functions
 } // namespace ScriptCanvas
 

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 
 
 #include <AzCore/Math/Vector4.h>
@@ -45,8 +47,8 @@ namespace ScriptCanvas
             return GetRandom(lhs, rhs);
         }
 
-        void RandomEngineInit();
-        void RandomEngineReset();
+        SCRIPTCANVAS_API void RandomEngineInit();
+        SCRIPTCANVAS_API void RandomEngineReset();
     }
 }
 

@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <ScriptCanvas/Core/Datum.h>
 #include <ScriptCanvas/Variable/VariableCore.h>
 
@@ -34,29 +36,29 @@ namespace ScriptCanvas
     public:
         AZ_CLASS_ALLOCATOR(ModifiableDatumView, AZ::SystemAllocator);
 
-        ModifiableDatumView();
-        ModifiableDatumView(const AZ::EntityId& uniqueId, const VariableId& variableId);
+        SCRIPTCANVAS_API ModifiableDatumView();
+        SCRIPTCANVAS_API ModifiableDatumView(const AZ::EntityId& uniqueId, const VariableId& variableId);
 
-        ~ModifiableDatumView();
+        SCRIPTCANVAS_API ~ModifiableDatumView();
 
-        bool IsValid() const;
+        SCRIPTCANVAS_API bool IsValid() const;
 
-        bool IsType(const ScriptCanvas::Data::Type& dataType) const;
-        ScriptCanvas::Data::Type GetDataType() const;
+        SCRIPTCANVAS_API bool IsType(const ScriptCanvas::Data::Type& dataType) const;
+        SCRIPTCANVAS_API ScriptCanvas::Data::Type GetDataType() const;
         void SetDataType(const ScriptCanvas::Data::Type& dataType);
 
-        const Datum* GetDatum() const;
+        SCRIPTCANVAS_API const Datum* GetDatum() const;
         Datum CloneDatum();
 
         void SetLabel(const AZStd::string& label);
 
         void SetToDefaultValueOfType();
 
-        void AssignToDatum(Datum&& datum);
-        void AssignToDatum(const Datum& datum);
+        SCRIPTCANVAS_API void AssignToDatum(Datum&& datum);
+        SCRIPTCANVAS_API void AssignToDatum(const Datum& datum);
 
         void ReconfigureDatumTo(Datum&& datum);
-        void HardCopyDatum(const Datum& datum);
+        SCRIPTCANVAS_API void HardCopyDatum(const Datum& datum);
 
         template<typename DataType>
         void SetAs(const DataType& arg)
@@ -78,7 +80,7 @@ namespace ScriptCanvas
             return m_datum ? m_datum->GetAs<DataType>() : nullptr;
         }
 
-        void RelabelDatum(const AZStd::string& datumName);
+        SCRIPTCANVAS_API void RelabelDatum(const AZStd::string& datumName);
 
         void SetVisibility(AZ::Crc32 visibility);
         AZ::Crc32 GetVisibility() const;
@@ -91,7 +93,7 @@ namespace ScriptCanvas
         void ConfigureView(Datum& datum);
         void ConfigureView(const ScriptCanvasId& uniqueId, const VariableId& variableId);
 
-        void SignalModification();
+        SCRIPTCANVAS_API void SignalModification();
 
     private:
 

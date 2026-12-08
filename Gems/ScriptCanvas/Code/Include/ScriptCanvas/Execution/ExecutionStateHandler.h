@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <ScriptCanvas/Execution/ExecutionStateStorage.h>
 
 namespace AZ
@@ -41,7 +43,7 @@ namespace ScriptCanvas
         AZ_CLASS_ALLOCATOR(ExecutionStateHandler, AZ::SystemAllocator);
 
         /// Clears the Executable on destruction if required.
-        ~ExecutionStateHandler();
+        SCRIPTCANVAS_API ~ExecutionStateHandler();
 
         /** Executes if possible, fails an SC_RUNTIME_CHECK if not. */
         void Execute();

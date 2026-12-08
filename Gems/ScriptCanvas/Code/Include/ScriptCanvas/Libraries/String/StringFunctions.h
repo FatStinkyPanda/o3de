@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/std/string/string.h>
 
@@ -15,25 +17,25 @@ namespace ScriptCanvas
 {
     namespace StringFunctions
     {
-        AZStd::string ToLower(AZStd::string sourceString);
+        SCRIPTCANVAS_API AZStd::string ToLower(AZStd::string sourceString);
 
-        AZStd::string ToUpper(AZStd::string sourceString);
+        SCRIPTCANVAS_API AZStd::string ToUpper(AZStd::string sourceString);
 
-        AZStd::string Substring(AZStd::string sourceString, AZ::u32 index, AZ::u32 length);
+        SCRIPTCANVAS_API AZStd::string Substring(AZStd::string sourceString, AZ::u32 index, AZ::u32 length);
 
         bool IsValidFindPosition(size_t findPosition);
 
-        size_t ContainsString(const AZStd::string& sourceString, const AZStd::string& patternString, bool searchFromEnd, bool caseSensitive);
+        SCRIPTCANVAS_API size_t ContainsString(const AZStd::string& sourceString, const AZStd::string& patternString, bool searchFromEnd, bool caseSensitive);
 
-        bool StartsWith(const AZStd::string& sourceString, const AZStd::string& patternString, bool caseSensitive);
+        SCRIPTCANVAS_API bool StartsWith(const AZStd::string& sourceString, const AZStd::string& patternString, bool caseSensitive);
 
-        bool EndsWith(const AZStd::string& sourceString, const AZStd::string& patternString, bool caseSensitive);
+        SCRIPTCANVAS_API bool EndsWith(const AZStd::string& sourceString, const AZStd::string& patternString, bool caseSensitive);
 
-        AZStd::string Join(const AZStd::vector<AZStd::string>& sourceArray, const AZStd::string& separatorString);
+        SCRIPTCANVAS_API AZStd::string Join(const AZStd::vector<AZStd::string>& sourceArray, const AZStd::string& separatorString);
 
-        AZStd::string ReplaceString(AZStd::string& sourceString, const AZStd::string& replaceString, const AZStd::string& withString, bool caseSensitive);
+        SCRIPTCANVAS_API AZStd::string ReplaceString(AZStd::string& sourceString, const AZStd::string& replaceString, const AZStd::string& withString, bool caseSensitive);
 
-        AZStd::vector<AZStd::string> Split(const AZStd::string& sourceString, const AZStd::string& delimiterString);
+        SCRIPTCANVAS_API AZStd::vector<AZStd::string> Split(const AZStd::string& sourceString, const AZStd::string& delimiterString);
     } // namespace StringFunctions
 } // namespace ScriptCanvas
 

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <ScriptCanvas/Data/NumericData.h>
 
 namespace ScriptCanvas
@@ -16,19 +18,19 @@ namespace ScriptCanvas
     {
         using namespace Data;
 
-        OBBType FromAabb(const AABBType& source);
+        SCRIPTCANVAS_API OBBType FromAabb(const AABBType& source);
 
-        OBBType FromPositionRotationAndHalfLengths(Vector3Type position, QuaternionType rotation, Vector3Type halfLengths);
+        SCRIPTCANVAS_API OBBType FromPositionRotationAndHalfLengths(Vector3Type position, QuaternionType rotation, Vector3Type halfLengths);
 
-        BooleanType IsFinite(const OBBType& source);
+        SCRIPTCANVAS_API BooleanType IsFinite(const OBBType& source);
 
-        Vector3Type GetAxisX(const OBBType& source);
+        SCRIPTCANVAS_API Vector3Type GetAxisX(const OBBType& source);
 
-        Vector3Type GetAxisY(const OBBType& source);
+        SCRIPTCANVAS_API Vector3Type GetAxisY(const OBBType& source);
 
-        Vector3Type GetAxisZ(const OBBType& source);
+        SCRIPTCANVAS_API Vector3Type GetAxisZ(const OBBType& source);
 
-        Vector3Type GetPosition(const OBBType& source);
+        SCRIPTCANVAS_API Vector3Type GetPosition(const OBBType& source);
     } // namespace OBBFunctions
 } // namespace ScriptCanvas
 

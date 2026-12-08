@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/EntityBus.h>
 #include <AzCore/Outcome/Outcome.h>
@@ -51,11 +53,11 @@ namespace ScriptCanvas
 
         static void Reflect(AZ::ReflectContext* context);
 
-        Graph(const ScriptCanvasId& executionId = AZ::Entity::MakeId());
-        ~Graph() override;
+        SCRIPTCANVAS_API Graph(const ScriptCanvasId& executionId = AZ::Entity::MakeId());
+        SCRIPTCANVAS_API ~Graph() override;
 
-        void Init() override;
-        void Activate() override;
+        SCRIPTCANVAS_API void Init() override;
+        SCRIPTCANVAS_API void Activate() override;
         void Deactivate() override;
 
         const AZStd::vector<AZ::EntityId> GetNodesConst() const;
@@ -64,45 +66,45 @@ namespace ScriptCanvas
 
         const ScriptCanvas::ScriptCanvasId& GetScriptCanvasId() const { return m_scriptCanvasId; }
 
-        void MarkVersion();
-        const VersionData& GetVersion() const;
-        bool HasDeprecatedNode() const;
+        SCRIPTCANVAS_API void MarkVersion();
+        SCRIPTCANVAS_API const VersionData& GetVersion() const;
+        SCRIPTCANVAS_API bool HasDeprecatedNode() const;
 
-        void Parse(ValidationResults& validationResults);
+        SCRIPTCANVAS_API void Parse(ValidationResults& validationResults);
 
         //// GraphRequestBus::Handler
-        bool AddNode(const AZ::EntityId&) override;
-        bool RemoveNode(const AZ::EntityId& nodeId) override;
-        Node* FindNode(AZ::EntityId nodeID) const override;
+        SCRIPTCANVAS_API bool AddNode(const AZ::EntityId&) override;
+        SCRIPTCANVAS_API bool RemoveNode(const AZ::EntityId& nodeId) override;
+        SCRIPTCANVAS_API Node* FindNode(AZ::EntityId nodeID) const override;
 
-        AZStd::vector<AZ::EntityId> GetNodes() const override;        
+        SCRIPTCANVAS_API AZStd::vector<AZ::EntityId> GetNodes() const override;        
 
-        Slot* FindSlot(const Endpoint& endpoint) const override;
+        SCRIPTCANVAS_API Slot* FindSlot(const Endpoint& endpoint) const override;
 
-        bool AddConnection(const AZ::EntityId&) override;
+        SCRIPTCANVAS_API bool AddConnection(const AZ::EntityId&) override;
         void RemoveAllConnections();
-        bool RemoveConnection(const AZ::EntityId& connectionId) override;
-        AZStd::vector<AZ::EntityId> GetConnections() const override;
-        AZStd::vector<Endpoint> GetConnectedEndpoints(const Endpoint& firstEndpoint) const override;
-        AZStd::pair< EndpointMapConstIterator, EndpointMapConstIterator > GetConnectedEndpointIterators(const Endpoint& endpoint) const override;
-        bool IsEndpointConnected(const Endpoint& endpoint) const override;
-        bool FindConnection(AZ::Entity*& connectionEntity, const Endpoint& firstEndpoint, const Endpoint& otherEndpoint) const override;
-        bool FindConnection(const Endpoint& firstEndpoint, const Endpoint& otherEndpoint) const;
+        SCRIPTCANVAS_API bool RemoveConnection(const AZ::EntityId& connectionId) override;
+        SCRIPTCANVAS_API AZStd::vector<AZ::EntityId> GetConnections() const override;
+        SCRIPTCANVAS_API AZStd::vector<Endpoint> GetConnectedEndpoints(const Endpoint& firstEndpoint) const override;
+        SCRIPTCANVAS_API AZStd::pair< EndpointMapConstIterator, EndpointMapConstIterator > GetConnectedEndpointIterators(const Endpoint& endpoint) const override;
+        SCRIPTCANVAS_API bool IsEndpointConnected(const Endpoint& endpoint) const override;
+        SCRIPTCANVAS_API bool FindConnection(AZ::Entity*& connectionEntity, const Endpoint& firstEndpoint, const Endpoint& otherEndpoint) const override;
+        SCRIPTCANVAS_API bool FindConnection(const Endpoint& firstEndpoint, const Endpoint& otherEndpoint) const;
 
-        bool Connect(const AZ::EntityId& sourceNodeId, const SlotId& sourceSlotId, const AZ::EntityId& targetNodeId, const SlotId& targetSlotId) override;
-        bool Disconnect(const AZ::EntityId& sourceNodeId, const SlotId& sourceSlotId, const AZ::EntityId& targetNodeId, const SlotId& targetSlotId) override;
+        SCRIPTCANVAS_API bool Connect(const AZ::EntityId& sourceNodeId, const SlotId& sourceSlotId, const AZ::EntityId& targetNodeId, const SlotId& targetSlotId) override;
+        SCRIPTCANVAS_API bool Disconnect(const AZ::EntityId& sourceNodeId, const SlotId& sourceSlotId, const AZ::EntityId& targetNodeId, const SlotId& targetSlotId) override;
 
-        bool ConnectByEndpoint(const Endpoint& sourceEndpoint, const Endpoint& targetEndpoint) override;
-        AZ::Outcome<void, AZStd::string> CanCreateConnectionBetween(const Endpoint& sourceEndpoint, const Endpoint& targetEndpoint) const override;
+        SCRIPTCANVAS_API bool ConnectByEndpoint(const Endpoint& sourceEndpoint, const Endpoint& targetEndpoint) override;
+        SCRIPTCANVAS_API AZ::Outcome<void, AZStd::string> CanCreateConnectionBetween(const Endpoint& sourceEndpoint, const Endpoint& targetEndpoint) const override;
 
-        AZ::Outcome<void, AZStd::string> CanConnectionExistBetween(const Endpoint& sourceEndpoint, const Endpoint& targetEndpoint) const override;
+        SCRIPTCANVAS_API AZ::Outcome<void, AZStd::string> CanConnectionExistBetween(const Endpoint& sourceEndpoint, const Endpoint& targetEndpoint) const override;
 
-        bool DisconnectByEndpoint(const Endpoint& sourceEndpoint, const Endpoint& targetEndpoint) override;
-        bool DisconnectById(const AZ::EntityId& connectionId) override;
+        SCRIPTCANVAS_API bool DisconnectByEndpoint(const Endpoint& sourceEndpoint, const Endpoint& targetEndpoint) override;
+        SCRIPTCANVAS_API bool DisconnectById(const AZ::EntityId& connectionId) override;
 
         // Dependent Assets
-        bool AddDependentAsset(AZ::EntityId nodeId, const AZ::TypeId assetType, const AZ::Data::AssetId assetId) override;
-        bool RemoveDependentAsset(AZ::EntityId nodeId) override;
+        SCRIPTCANVAS_API bool AddDependentAsset(AZ::EntityId nodeId, const AZ::TypeId assetType, const AZ::Data::AssetId assetId) override;
+        SCRIPTCANVAS_API bool RemoveDependentAsset(AZ::EntityId nodeId) override;
 
 
         //! Retrieves the Entity this Graph component is currently located on
@@ -113,30 +115,30 @@ namespace ScriptCanvas
 
         GraphData* GetGraphData() override { return &m_graphData; }
         const GraphData* GetGraphDataConst() const override { return &m_graphData; }
-        VariableData* GetVariableData() override;
+        SCRIPTCANVAS_API VariableData* GetVariableData() override;
         const VariableData* GetVariableDataConst() const override { return const_cast<Graph*>(this)->GetVariableData(); }
 
-        bool AddGraphData(const GraphData&) override;
-        void RemoveGraphData(const GraphData&) override;
+        SCRIPTCANVAS_API bool AddGraphData(const GraphData&) override;
+        SCRIPTCANVAS_API void RemoveGraphData(const GraphData&) override;
 
-        bool IsBatchAddingGraphData() const override;
+        SCRIPTCANVAS_API bool IsBatchAddingGraphData() const override;
 
-        AZStd::unordered_set<AZ::Entity*> CopyItems(const AZStd::unordered_set<AZ::Entity*>& entities) override;
-        void AddItems(const AZStd::unordered_set<AZ::Entity*>& graphField) override;
-        void RemoveItems(const AZStd::unordered_set<AZ::Entity*>& graphField) override;
-        void RemoveItems(const AZStd::vector<AZ::Entity*>& graphField);
-        AZStd::unordered_set<AZ::Entity*> GetItems() const override;
+        SCRIPTCANVAS_API AZStd::unordered_set<AZ::Entity*> CopyItems(const AZStd::unordered_set<AZ::Entity*>& entities) override;
+        SCRIPTCANVAS_API void AddItems(const AZStd::unordered_set<AZ::Entity*>& graphField) override;
+        SCRIPTCANVAS_API void RemoveItems(const AZStd::unordered_set<AZ::Entity*>& graphField) override;
+        SCRIPTCANVAS_API void RemoveItems(const AZStd::vector<AZ::Entity*>& graphField);
+        SCRIPTCANVAS_API AZStd::unordered_set<AZ::Entity*> GetItems() const override;
 
-        bool AddItem(AZ::Entity* itemRef) override;
-        bool RemoveItem(AZ::Entity* itemRef) override;
+        SCRIPTCANVAS_API bool AddItem(AZ::Entity* itemRef) override;
+        SCRIPTCANVAS_API bool RemoveItem(AZ::Entity* itemRef) override;
         ///////////////////////////////////////////////////////////
 
         // StatusRequestBus
-        void ValidateGraph(ValidationResults& validationEvents) override;
+        SCRIPTCANVAS_API void ValidateGraph(ValidationResults& validationEvents) override;
         void ReportValidationResults(ValidationResults&) override { }
         ////
 
-        AZStd::pair<ScriptCanvas::ScriptCanvasId, ValidationResults> GetValidationResults() override;
+        SCRIPTCANVAS_API AZStd::pair<ScriptCanvas::ScriptCanvasId, ValidationResults> GetValidationResults() override;
 
         virtual void ReportError(const Node& node, const AZStd::string& errorSource, const AZStd::string& errorMessage);
 
@@ -156,7 +158,7 @@ namespace ScriptCanvas
             return nodes;
         }
 
-        void MarkOwnership(ScriptCanvas::ScriptCanvasData& owner);
+        SCRIPTCANVAS_API void MarkOwnership(ScriptCanvas::ScriptCanvasData& owner);
         ScriptCanvas::DataPtr GetOwnership() const;
 
     protected:
@@ -201,20 +203,20 @@ namespace ScriptCanvas
 
         void RefreshVariableReferences(const VariableId&) override {}
 
-        const GraphVariableMapping* GetVariables() const override;
-        GraphVariable* FindVariable(AZStd::string_view propName) override;
-        GraphVariable* FindVariableById(const VariableId& variableId) override;
+        SCRIPTCANVAS_API const GraphVariableMapping* GetVariables() const override;
+        SCRIPTCANVAS_API GraphVariable* FindVariable(AZStd::string_view propName) override;
+        SCRIPTCANVAS_API GraphVariable* FindVariableById(const VariableId& variableId) override;
         Data::Type GetVariableType(const VariableId& variableId) const;
         AZStd::string_view GetVariableName(const VariableId& variableId) const;
 
-        bool IsGraphObserved() const override;
-        void SetIsGraphObserved(bool isObserved) override;
+        SCRIPTCANVAS_API bool IsGraphObserved() const override;
+        SCRIPTCANVAS_API void SetIsGraphObserved(bool isObserved) override;
         ////
 
         const AZStd::unordered_map<AZ::EntityId, Node* >& GetNodeMapping() const { return m_nodeMapping; }
 
     protected:
-        void VersioningRemoveSlot(ScriptCanvas::Node& scriptCanvasNode, const SlotId& slotId);
+        SCRIPTCANVAS_API void VersioningRemoveSlot(ScriptCanvas::Node& scriptCanvasNode, const SlotId& slotId);
 
         GraphData m_graphData;
         AZ::Data::AssetType m_assetType;
@@ -233,7 +235,7 @@ namespace ScriptCanvas
         bool m_isObserved;
         bool m_batchAddingData;
 
-        void OnEntityActivated(const AZ::EntityId&) override;
+        SCRIPTCANVAS_API void OnEntityActivated(const AZ::EntityId&) override;
         class GraphEventHandler;
             
     protected:
@@ -242,7 +244,7 @@ namespace ScriptCanvas
 
     public:
         void ClearScriptEventExtension();
-        bool IsScriptEventExtension() const;
+        SCRIPTCANVAS_API bool IsScriptEventExtension() const;
         void MarkScriptEventExtension();
 
     private:

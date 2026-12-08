@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <ScriptCanvas/Data/NumericData.h>
 
 namespace ScriptCanvas
@@ -16,49 +18,49 @@ namespace ScriptCanvas
     {
         using namespace Data;
 
-        TransformType FromMatrix3x3(Matrix3x3Type source);
+        SCRIPTCANVAS_API TransformType FromMatrix3x3(Matrix3x3Type source);
 
-        TransformType FromMatrix3x3AndTranslation(Matrix3x3Type matrix, Vector3Type translation);
+        SCRIPTCANVAS_API TransformType FromMatrix3x3AndTranslation(Matrix3x3Type matrix, Vector3Type translation);
 
-        TransformType FromRotation(QuaternionType rotation);
+        SCRIPTCANVAS_API TransformType FromRotation(QuaternionType rotation);
 
-        TransformType FromScale(NumberType scale);
+        SCRIPTCANVAS_API TransformType FromScale(NumberType scale);
 
-        TransformType FromTranslation(Vector3Type translation);
+        SCRIPTCANVAS_API TransformType FromTranslation(Vector3Type translation);
 
-        TransformType FromRotationAndTranslation(QuaternionType rotation, Vector3Type translation);
+        SCRIPTCANVAS_API TransformType FromRotationAndTranslation(QuaternionType rotation, Vector3Type translation);
 
-        TransformType FromRotationScaleAndTranslation(QuaternionType rotation, NumberType scale, Vector3Type translation);
+        SCRIPTCANVAS_API TransformType FromRotationScaleAndTranslation(QuaternionType rotation, NumberType scale, Vector3Type translation);
 
-        Vector3Type GetRight(const TransformType& source, NumberType scale);
+        SCRIPTCANVAS_API Vector3Type GetRight(const TransformType& source, NumberType scale);
 
-        Vector3Type GetForward(const TransformType& source, NumberType scale);
+        SCRIPTCANVAS_API Vector3Type GetForward(const TransformType& source, NumberType scale);
 
-        Vector3Type GetUp(const TransformType& source, NumberType scale);
+        SCRIPTCANVAS_API Vector3Type GetUp(const TransformType& source, NumberType scale);
 
-        Vector3Type GetTranslation(const TransformType& source);
+        SCRIPTCANVAS_API Vector3Type GetTranslation(const TransformType& source);
 
-        BooleanType IsClose(const TransformType& a, const TransformType& b, NumberType tolerance);
+        SCRIPTCANVAS_API BooleanType IsClose(const TransformType& a, const TransformType& b, NumberType tolerance);
 
-        BooleanType IsFinite(const TransformType& source);
+        SCRIPTCANVAS_API BooleanType IsFinite(const TransformType& source);
 
-        BooleanType IsOrthogonal(const TransformType& source, NumberType tolerance);
+        SCRIPTCANVAS_API BooleanType IsOrthogonal(const TransformType& source, NumberType tolerance);
 
-        TransformType MultiplyByUniformScale(TransformType source, NumberType scale);
+        SCRIPTCANVAS_API TransformType MultiplyByUniformScale(TransformType source, NumberType scale);
 
-        Vector3Type MultiplyByVector3(const TransformType& source, const Vector3Type multiplier);
+        SCRIPTCANVAS_API Vector3Type MultiplyByVector3(const TransformType& source, const Vector3Type multiplier);
 
-        Vector4Type MultiplyByVector4(const TransformType& source, const Vector4Type multiplier);
+        SCRIPTCANVAS_API Vector4Type MultiplyByVector4(const TransformType& source, const Vector4Type multiplier);
 
-        TransformType Orthogonalize(const TransformType& source);
+        SCRIPTCANVAS_API TransformType Orthogonalize(const TransformType& source);
 
-        TransformType RotationXDegrees(NumberType degrees);
+        SCRIPTCANVAS_API TransformType RotationXDegrees(NumberType degrees);
 
-        TransformType RotationYDegrees(NumberType degrees);
+        SCRIPTCANVAS_API TransformType RotationYDegrees(NumberType degrees);
 
-        TransformType RotationZDegrees(NumberType degrees);
+        SCRIPTCANVAS_API TransformType RotationZDegrees(NumberType degrees);
 
-        NumberType ToScale(const TransformType& source);
+        SCRIPTCANVAS_API NumberType ToScale(const TransformType& source);
     } // namespace TransformFunctions
 } // namespace ScriptCanvas
 

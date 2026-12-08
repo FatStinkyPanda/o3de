@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Asset/AssetManager.h>
 #include <AzCore/Asset/AssetTypeInfoBus.h>
 
@@ -29,7 +31,7 @@ namespace ScriptCanvas
         AZ_CLASS_ALLOCATOR(SubgraphInterfaceAssetHandler, AZ::SystemAllocator);
         AZ_RTTI(SubgraphInterfaceAssetHandler, "{560A330A-2905-4A43-952D-70E21F8CE16C}", AZ::Data::AssetHandler);
 
-        SubgraphInterfaceAssetHandler(AZ::SerializeContext* context = nullptr);
+        SCRIPTCANVAS_API SubgraphInterfaceAssetHandler(AZ::SerializeContext* context = nullptr);
         ~SubgraphInterfaceAssetHandler() override;
         
         // AZ::AssetTypeInfoBus

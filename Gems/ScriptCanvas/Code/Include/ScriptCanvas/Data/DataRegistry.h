@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Module/Environment.h>
 #include <AzCore/std/utils.h>
 #include <AzCore/RTTI/ReflectContext.h>
@@ -37,11 +39,11 @@ namespace ScriptCanvas
             SlotAndVariable,
             SlotOnly,
         };
-        void RegisterType(const AZ::TypeId& typeId, TypeProperties typeProperties, Createability registration);
+        SCRIPTCANVAS_API void RegisterType(const AZ::TypeId& typeId, TypeProperties typeProperties, Createability registration);
         void UnregisterType(const AZ::TypeId& typeId);
 
-        bool IsUseableInSlot(const AZ::TypeId& typeId) const;
-        bool IsUseableInSlot(const Data::Type& type) const;
+        SCRIPTCANVAS_API bool IsUseableInSlot(const AZ::TypeId& typeId) const;
+        SCRIPTCANVAS_API bool IsUseableInSlot(const Data::Type& type) const;
 
         AZStd::unordered_map<Data::eType, Data::TypeErasedTraits> m_typeIdTraitMap; // Creates a mapping of the Data::eType TypeId to the trait structure
         AZStd::unordered_map<Data::Type, TypeProperties> m_creatableTypes;
@@ -50,7 +52,7 @@ namespace ScriptCanvas
 
     void InitDataRegistry();
     void ResetDataRegistry();
-    extern AZ::EnvironmentVariable<DataRegistry> GetDataRegistry();
+    SCRIPTCANVAS_API extern AZ::EnvironmentVariable<DataRegistry> GetDataRegistry();
 
     static constexpr const char* s_dataRegistryName = "ScriptCanvasDataRegistry";
 }

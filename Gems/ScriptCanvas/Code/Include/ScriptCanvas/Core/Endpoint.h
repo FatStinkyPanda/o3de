@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include "Core.h"
 
 namespace ScriptCanvas
@@ -20,10 +22,10 @@ namespace ScriptCanvas
         AZ_TYPE_INFO(Endpoint, "{91D4ADAC-56FE-4D82-B9AF-6975D21435C8}");
 
         Endpoint() = default;
-        Endpoint(const AZ::EntityId& nodeId, const SlotId& slotId);
+        SCRIPTCANVAS_API Endpoint(const AZ::EntityId& nodeId, const SlotId& slotId);
         ~Endpoint() = default;
 
-        bool operator==(const Endpoint& other) const;
+        SCRIPTCANVAS_API bool operator==(const Endpoint& other) const;
 
         static void Reflect(AZ::ReflectContext* reflection);
 
@@ -61,9 +63,9 @@ namespace ScriptCanvas
         ~NamedEndpoint() = default;
 
         const AZStd::string& GetNodeName() const;
-        NamedNodeId GetNamedNodeId() const;
+        SCRIPTCANVAS_API NamedNodeId GetNamedNodeId() const;
 
-        const AZStd::string& GetSlotName() const;
+        SCRIPTCANVAS_API const AZStd::string& GetSlotName() const;
         NamedSlotId GetNamedSlotId() const;
 
         bool operator==(const Endpoint& other) const;

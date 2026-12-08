@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <ScriptCanvas/Core/Core.h>
 
 namespace ScriptCanvas
@@ -49,7 +51,7 @@ namespace ScriptCanvas
             AZ_CLASS_ALLOCATOR(Context, AZ::SystemAllocator);
 
             static ActivationInputRange CreateActivateInputRange(ActivationData& activationData);
-            static void InitializeStaticActivationData(RuntimeData& runtimeData);
+            SCRIPTCANVAS_API static void InitializeStaticActivationData(RuntimeData& runtimeData);
 
         private:
             static void InitializeStaticActivationInputs(RuntimeData& runtimeData, AZ::BehaviorContext& behaviorContext);
@@ -63,7 +65,7 @@ namespace ScriptCanvas
             AZ_TYPE_INFO(TypeErasedReference, "{608FD64B-EA34-45EB-9ADB-265B8A69AE00}");
 
             // asserts the address is NOT nullptr
-            TypeErasedReference(void* validAddress, const AZ::TypeId& type);
+            SCRIPTCANVAS_API TypeErasedReference(void* validAddress, const AZ::TypeId& type);
 
             void* Address() const;
 

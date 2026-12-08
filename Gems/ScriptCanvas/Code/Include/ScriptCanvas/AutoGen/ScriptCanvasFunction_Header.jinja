@@ -23,6 +23,9 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
 
 
 #include <ScriptCanvas/AutoGen/ScriptCanvasAutoGenRegistry.h>
+#if !defined(SCRIPTCANVAS_AUTOGEN_API_{{autogenTargetName}})
+#define SCRIPTCANVAS_AUTOGEN_API_{{autogenTargetName}}
+#endif
 
 {% for ScriptCanvas in dataFiles %}
 
@@ -58,7 +61,7 @@ public:
     static void Reflect(AZ::ReflectContext* context);
 };
 
-SCRIPTCANVAS_REGISTER_EXTERN({{className}}_Reflection);
+SCRIPTCANVAS_REGISTER_EXTERN_API(SCRIPTCANVAS_AUTOGEN_API_{{autogenTargetName}}, {{className}}_Reflection);
 
 }
 

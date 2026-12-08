@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Script/ScriptAsset.h>
 #include <AzCore/std/any.h>
@@ -62,7 +64,7 @@ namespace ScriptCanvas
             AZStd::string ErrorsToString() const;
             bool IsModelValid() const;
             bool IsSourceValid() const;
-            AZ::Outcome<void, AZStd::string> IsSuccess(TargetFlags flag) const;
+            SCRIPTCANVAS_API AZ::Outcome<void, AZStd::string> IsSuccess(TargetFlags flag) const;
             bool TranslationSucceed(TargetFlags flag) const;
         };
 

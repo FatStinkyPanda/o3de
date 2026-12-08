@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Casting/lossy_cast.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/EntityBus.h>
@@ -360,7 +362,7 @@ namespace ScriptCanvas
         virtual ~EnumComboBoxNodePropertyInterface() = default;
 
         // No way of identifying Enum types properly yet. Going to fake a BCO object type for now.
-        static const AZ::Uuid k_EnumUUID;
+        SCRIPTCANVAS_API static const AZ::Uuid k_EnumUUID;
 
         Data::Type GetDataType() override
         {
@@ -489,66 +491,66 @@ namespace ScriptCanvas
 
         AZ_COMPONENT(Node, "{52B454AE-FA7E-4FE9-87D3-A1CAB235C691}", SerializationListener);
         static void Reflect(AZ::ReflectContext* reflection);
-        static int GetNodeVersion();
+        SCRIPTCANVAS_API static int GetNodeVersion();
 
-        Node();
-        ~Node() override;
-        Node(const Node&); // Needed just for DLL linkage. Does not perform a copy
+        SCRIPTCANVAS_API Node();
+        SCRIPTCANVAS_API ~Node() override;
+        SCRIPTCANVAS_API Node(const Node&); // Needed just for DLL linkage. Does not perform a copy
         Node& operator=(const Node&); // Needed just for DLL linkage. Does not perform a copy        
 
-        virtual bool CanAcceptNullInput(const Slot& executionSlot, const Slot& inputSlot) const;
+        SCRIPTCANVAS_API virtual bool CanAcceptNullInput(const Slot& executionSlot, const Slot& inputSlot) const;
 
-        virtual void CollectVariableReferences(AZStd::unordered_set< ScriptCanvas::VariableId >& variableIds) const;
+        SCRIPTCANVAS_API virtual void CollectVariableReferences(AZStd::unordered_set< ScriptCanvas::VariableId >& variableIds) const;
 
-        virtual bool ContainsReferencesToVariables(const AZStd::unordered_set< ScriptCanvas::VariableId >& variableIds) const;        
+        SCRIPTCANVAS_API virtual bool ContainsReferencesToVariables(const AZStd::unordered_set< ScriptCanvas::VariableId >& variableIds) const;        
 
-        Graph* GetGraph() const;
+        SCRIPTCANVAS_API Graph* GetGraph() const;
         AZ::EntityId GetGraphEntityId() const;
         AZ::Data::AssetId GetGraphAssetId() const;
         AZStd::string GetGraphAssetName() const;
         GraphIdentifier GetGraphIdentifier() const;
 
-        bool IsSanityCheckRequired() const;
-        void SanityCheckDynamicDisplay();
-        void SanityCheckDynamicDisplay(ExploredDynamicGroupCache& exploredGroupCache);
+        SCRIPTCANVAS_API bool IsSanityCheckRequired() const;
+        SCRIPTCANVAS_API void SanityCheckDynamicDisplay();
+        SCRIPTCANVAS_API void SanityCheckDynamicDisplay(ExploredDynamicGroupCache& exploredGroupCache);
 
-        bool ConvertSlotToReference(const SlotId& slotId, bool isNewSlot = false);
-        bool ConvertSlotToValue(const SlotId& slotId);
+        SCRIPTCANVAS_API bool ConvertSlotToReference(const SlotId& slotId, bool isNewSlot = false);
+        SCRIPTCANVAS_API bool ConvertSlotToValue(const SlotId& slotId);
 
         NamedEndpoint CreateNamedEndpoint(SlotId slotId) const;
 
         // Reconfiguration
-        void SignalReconfigurationBegin();
-        void SignalReconfigurationEnd();
+        SCRIPTCANVAS_API void SignalReconfigurationBegin();
+        SCRIPTCANVAS_API void SignalReconfigurationEnd();
 
         // CodeGen Overrides
-        virtual bool IsEntryPoint() const;
-        virtual bool RequiresDynamicSlotOrdering() const;
+        SCRIPTCANVAS_API virtual bool IsEntryPoint() const;
+        SCRIPTCANVAS_API virtual bool RequiresDynamicSlotOrdering() const;
 
 
         //! Node internal initialization, for custom init, use OnInit
-        void Init() final;
+        SCRIPTCANVAS_API void Init() final;
 
         //! Node internal activation and housekeeping, for custom activation configuration use OnActivate
-        void Activate() final;
+        SCRIPTCANVAS_API void Activate() final;
 
         //! Node internal deactivation and housekeeping, for custom deactivation configuration use OnDeactivate
-        void Deactivate() final;
+        SCRIPTCANVAS_API void Deactivate() final;
 
-        void PostActivate();
+        SCRIPTCANVAS_API void PostActivate();
 
-        void SignalDeserialized();
+        SCRIPTCANVAS_API void SignalDeserialized();
 
-        virtual AZStd::string GetNodeTypeName() const;
-        virtual AZStd::string GetDebugName() const;
-        virtual AZStd::string GetNodeName() const;
-        virtual const AZStd::string& GetNodeToolTip() const;
-        virtual const AZStd::string& GetNodeStyle() const;
+        SCRIPTCANVAS_API virtual AZStd::string GetNodeTypeName() const;
+        SCRIPTCANVAS_API virtual AZStd::string GetDebugName() const;
+        SCRIPTCANVAS_API virtual AZStd::string GetNodeName() const;
+        SCRIPTCANVAS_API virtual const AZStd::string& GetNodeToolTip() const;
+        SCRIPTCANVAS_API virtual const AZStd::string& GetNodeStyle() const;
 
-        virtual void SetNodeName(const AZStd::string& name);
-        virtual void SetNodeToolTip(const AZStd::string& toolTip);
-        virtual void SetNodeStyle(const AZStd::string& nodeStyle);
-        virtual void SetNodeLexicalId(const AZ::Crc32& nodeLexicalId);
+        SCRIPTCANVAS_API virtual void SetNodeName(const AZStd::string& name);
+        SCRIPTCANVAS_API virtual void SetNodeToolTip(const AZStd::string& toolTip);
+        SCRIPTCANVAS_API virtual void SetNodeStyle(const AZStd::string& nodeStyle);
+        SCRIPTCANVAS_API virtual void SetNodeLexicalId(const AZ::Crc32& nodeLexicalId);
 
         AZStd::string GetSlotName(const SlotId& slotId) const;
 
@@ -560,16 +562,16 @@ namespace ScriptCanvas
 
         AZStd::vector< Slot* > GetSlotsWithDisplayGroup(AZStd::string_view displayGroup) const;
         AZStd::vector< Slot* > GetSlotsWithDynamicGroup(const AZ::Crc32& dynamicGroup) const;
-        AZStd::vector<const Slot*> GetAllSlotsByDescriptor(const SlotDescriptor& slotDescriptor, bool allowLatentSlots = false) const;
+        SCRIPTCANVAS_API AZStd::vector<const Slot*> GetAllSlotsByDescriptor(const SlotDescriptor& slotDescriptor, bool allowLatentSlots = false) const;
 
         //! returns a const list of nodes connected to slot(s) of the specified type
         NodePtrConstList FindConnectedNodesByDescriptor(const SlotDescriptor& slotType, bool followLatentConnections = false) const;
         AZStd::vector<AZStd::pair<const Node*, SlotId>> FindConnectedNodesAndSlotsByDescriptor(const SlotDescriptor& slotType, bool followLatentConnections = false) const;
         
-        AZStd::vector<const Slot*> GetSlotsByType(CombinedSlotType slotType) const;
+        SCRIPTCANVAS_API AZStd::vector<const Slot*> GetSlotsByType(CombinedSlotType slotType) const;
 
-        bool IsConnected(const Slot& slot) const;
-        bool IsConnected(const SlotId& slotId) const;
+        SCRIPTCANVAS_API bool IsConnected(const Slot& slot) const;
+        SCRIPTCANVAS_API bool IsConnected(const SlotId& slotId) const;
         bool HasConnectionForDescriptor(const SlotDescriptor& slotDescriptor) const;
 
         bool IsPureData() const;
@@ -577,73 +579,73 @@ namespace ScriptCanvas
 
         //////////////////////////////////////////////////////////////////////////
         // NodeRequestBus::Handler
-        Slot* GetSlot(const SlotId& slotId) const override;
-        size_t GetSlotIndex(const SlotId& slotId) const override;
-        AZStd::vector<const Slot*> GetAllSlots() const override;
-        AZStd::vector<Slot*> ModAllSlots() override;
-        SlotId GetSlotId(AZStd::string_view slotName) const override;
-        SlotId FindSlotIdForDescriptor(AZStd::string_view slotName, const SlotDescriptor& descriptor) const override;
+        SCRIPTCANVAS_API Slot* GetSlot(const SlotId& slotId) const override;
+        SCRIPTCANVAS_API size_t GetSlotIndex(const SlotId& slotId) const override;
+        SCRIPTCANVAS_API AZStd::vector<const Slot*> GetAllSlots() const override;
+        SCRIPTCANVAS_API AZStd::vector<Slot*> ModAllSlots() override;
+        SCRIPTCANVAS_API SlotId GetSlotId(AZStd::string_view slotName) const override;
+        SCRIPTCANVAS_API SlotId FindSlotIdForDescriptor(AZStd::string_view slotName, const SlotDescriptor& descriptor) const override;
 
-        const Datum* FindDatum(const SlotId& slotId) const override;
-        bool FindModifiableDatumView(const SlotId& slotId, ModifiableDatumView& datumView) override;
+        SCRIPTCANVAS_API const Datum* FindDatum(const SlotId& slotId) const override;
+        SCRIPTCANVAS_API bool FindModifiableDatumView(const SlotId& slotId, ModifiableDatumView& datumView) override;
 
-        AZStd::vector<SlotId> GetSlotIds(AZStd::string_view slotName) const override;
+        SCRIPTCANVAS_API AZStd::vector<SlotId> GetSlotIds(AZStd::string_view slotName) const override;
         const ScriptCanvasId& GetOwningScriptCanvasId() const override { return m_scriptCanvasId; }
-        AZ::Outcome<void, AZStd::string> SlotAcceptsType(const SlotId&, const Data::Type&) const override;
-        Data::Type GetSlotDataType(const SlotId& slotId) const override;
+        SCRIPTCANVAS_API AZ::Outcome<void, AZStd::string> SlotAcceptsType(const SlotId&, const Data::Type&) const override;
+        SCRIPTCANVAS_API Data::Type GetSlotDataType(const SlotId& slotId) const override;
 
         Data::Type GetUnderlyingSlotDataType(const SlotId& slotId) const;
 
-        VariableId GetSlotVariableId(const SlotId& slotId) const override;
-        void SetSlotVariableId(const SlotId& slotId, const VariableId& variableId) override;
-        void ClearSlotVariableId(const SlotId& slotId) override;
+        SCRIPTCANVAS_API VariableId GetSlotVariableId(const SlotId& slotId) const override;
+        SCRIPTCANVAS_API void SetSlotVariableId(const SlotId& slotId, const VariableId& variableId) override;
+        SCRIPTCANVAS_API void ClearSlotVariableId(const SlotId& slotId) override;
 
-        int FindSlotIndex(const SlotId& slotId) const override;
-        bool IsOnPureDataThread(const SlotId& slotId) const override;
+        SCRIPTCANVAS_API int FindSlotIndex(const SlotId& slotId) const override;
+        SCRIPTCANVAS_API bool IsOnPureDataThread(const SlotId& slotId) const override;
 
-        AZ::Outcome<void, AZStd::string> IsValidTypeForSlot(const SlotId& slotId, const Data::Type& dataType) const override;
-        AZ::Outcome<void, AZStd::string> IsValidTypeForGroup(const AZ::Crc32& dynamicGroup, const Data::Type& dataType) const override;
+        SCRIPTCANVAS_API AZ::Outcome<void, AZStd::string> IsValidTypeForSlot(const SlotId& slotId, const Data::Type& dataType) const override;
+        SCRIPTCANVAS_API AZ::Outcome<void, AZStd::string> IsValidTypeForGroup(const AZ::Crc32& dynamicGroup, const Data::Type& dataType) const override;
 
-        void SignalBatchedConnectionManipulationBegin() override;
-        void SignalBatchedConnectionManipulationEnd() override;
+        SCRIPTCANVAS_API void SignalBatchedConnectionManipulationBegin() override;
+        SCRIPTCANVAS_API void SignalBatchedConnectionManipulationEnd() override;
 
-        void AddNodeDisabledFlag(NodeDisabledFlag disabledFlag) override;
-        void RemoveNodeDisabledFlag(NodeDisabledFlag disabledFlag) override;
+        SCRIPTCANVAS_API void AddNodeDisabledFlag(NodeDisabledFlag disabledFlag) override;
+        SCRIPTCANVAS_API void RemoveNodeDisabledFlag(NodeDisabledFlag disabledFlag) override;
 
-        bool IsNodeEnabled() const override;
-        bool HasNodeDisabledFlag(NodeDisabledFlag disabledFlag) const override;
-        NodeDisabledFlag GetNodeDisabledFlag() const;
-        void SetNodeDisabledFlag(NodeDisabledFlag disabledFlag);
+        SCRIPTCANVAS_API bool IsNodeEnabled() const override;
+        SCRIPTCANVAS_API bool HasNodeDisabledFlag(NodeDisabledFlag disabledFlag) const override;
+        SCRIPTCANVAS_API NodeDisabledFlag GetNodeDisabledFlag() const;
+        SCRIPTCANVAS_API void SetNodeDisabledFlag(NodeDisabledFlag disabledFlag);
 
-        bool RemoveVariableReferences(const AZStd::unordered_set< ScriptCanvas::VariableId >& variableIds) override;
+        SCRIPTCANVAS_API bool RemoveVariableReferences(const AZStd::unordered_set< ScriptCanvas::VariableId >& variableIds) override;
         ////
 
-        Slot* GetSlotByName(AZStd::string_view slotName) const;
-        Slot* GetSlotByTransientId(TransientSlotIdentifier transientSlotId) const;
+        SCRIPTCANVAS_API Slot* GetSlotByName(AZStd::string_view slotName) const;
+        SCRIPTCANVAS_API Slot* GetSlotByTransientId(TransientSlotIdentifier transientSlotId) const;
         const Slot* GetSlotByNameAndType(AZStd::string_view slotName, CombinedSlotType slotType) const;
 
         // DatumNotificationBus::Handler
-        void OnDatumEdited(const Datum* datum) override;
+        SCRIPTCANVAS_API void OnDatumEdited(const Datum* datum) override;
         ////
 
         ////
         // EndpointNotificationBus
-        void OnEndpointConnected(const Endpoint& endpoint) override;
-        void OnEndpointDisconnected(const Endpoint& endpoint) override;
+        SCRIPTCANVAS_API void OnEndpointConnected(const Endpoint& endpoint) override;
+        SCRIPTCANVAS_API void OnEndpointDisconnected(const Endpoint& endpoint) override;
         ////
         
         bool IsTargetInDataFlowPath(const Node* targetNode) const;
         bool IsInEventHandlingScope(const ID& possibleEventHandler) const;
         
-        virtual void MarkDefaultableInput();
+        SCRIPTCANVAS_API virtual void MarkDefaultableInput();
         
         AZStd::string CreateInputMapString(const SlotDataMap& map) const;
 
         bool IsNodeType(const NodeTypeIdentifier& nodeIdentifier) const;
-        NodeTypeIdentifier GetNodeType() const;
+        SCRIPTCANVAS_API NodeTypeIdentifier GetNodeType() const;
 
-        void ResetSlotToDefaultValue(const SlotId& slotId);
-        void ResetProperty(const AZ::Crc32& propertyId);
+        SCRIPTCANVAS_API void ResetSlotToDefaultValue(const SlotId& slotId);
+        SCRIPTCANVAS_API void ResetProperty(const AZ::Crc32& propertyId);
 
         void DeleteSlot(const SlotId& slotId)
         {
@@ -655,19 +657,19 @@ namespace ScriptCanvas
         
         bool HasExtensions() const;
         void RegisterExtension(const VisualExtensionSlotConfiguration& configuration);
-        const AZStd::vector< VisualExtensionSlotConfiguration >& GetVisualExtensions() const;
+        SCRIPTCANVAS_API const AZStd::vector< VisualExtensionSlotConfiguration >& GetVisualExtensions() const;
         
-        virtual bool CanDeleteSlot(const SlotId& slotId) const;
+        SCRIPTCANVAS_API virtual bool CanDeleteSlot(const SlotId& slotId) const;
 
-        virtual SlotId HandleExtension(AZ::Crc32 extensionId);        
-        virtual void ExtensionCancelled(AZ::Crc32 extensionId);
-        virtual void FinalizeExtension(AZ::Crc32 extensionId);
-        virtual NodePropertyInterface* GetPropertyInterface(AZ::Crc32 propertyInterface);
+        SCRIPTCANVAS_API virtual SlotId HandleExtension(AZ::Crc32 extensionId);        
+        SCRIPTCANVAS_API virtual void ExtensionCancelled(AZ::Crc32 extensionId);
+        SCRIPTCANVAS_API virtual void FinalizeExtension(AZ::Crc32 extensionId);
+        SCRIPTCANVAS_API virtual NodePropertyInterface* GetPropertyInterface(AZ::Crc32 propertyInterface);
 
         // Mainly here for EBus handlers which contain multiple 'events' which are differentiated by
         // Endpoint.
-        virtual NodeTypeIdentifier GetOutputNodeType(const SlotId& slotId) const;
-        virtual NodeTypeIdentifier GetInputNodeType(const SlotId& slotId) const;
+        SCRIPTCANVAS_API virtual NodeTypeIdentifier GetOutputNodeType(const SlotId& slotId) const;
+        SCRIPTCANVAS_API virtual NodeTypeIdentifier GetInputNodeType(const SlotId& slotId) const;
 
         // Hook here to allow CodeGen to override this
         virtual bool IsDeprecated() const { return false; };
@@ -684,7 +686,7 @@ namespace ScriptCanvas
 
         GraphVariable* FindGraphVariable(const VariableId& variableId) const;
 
-        EndpointsResolved GetConnectedNodes(const Slot& slot) const;
+        SCRIPTCANVAS_API EndpointsResolved GetConnectedNodes(const Slot& slot) const;
 
         AZStd::vector<const Slot*> GetEventSlots() const;
 
@@ -694,31 +696,31 @@ namespace ScriptCanvas
         void OnSlotConvertedToReference(const SlotId& slotId);
 
         // Versioning Overrides
-        virtual bool IsOutOfDate(const VersionData& graphVersion) const;
-        UpdateResult UpdateNode();
+        SCRIPTCANVAS_API virtual bool IsOutOfDate(const VersionData& graphVersion) const;
+        SCRIPTCANVAS_API UpdateResult UpdateNode();
 
-        virtual AZStd::string GetUpdateString() const;
+        SCRIPTCANVAS_API virtual AZStd::string GetUpdateString() const;
 
         //////////////////////////////////////////////////////////////////////////
         // Translation
 
         // \todo a hack that will disappear after conversions are properly done
-        virtual bool ConvertsInputToStrings() const;
+        SCRIPTCANVAS_API virtual bool ConvertsInputToStrings() const;
 
         // must be overridden
-        virtual AZ::Outcome<DependencyReport, void> GetDependencies() const;
+        SCRIPTCANVAS_API virtual AZ::Outcome<DependencyReport, void> GetDependencies() const;
 
         // must be overridden
-        virtual AZ::Outcome<AZStd::string, void> GetFunctionCallName(const Slot* /*slot*/) const;
+        SCRIPTCANVAS_API virtual AZ::Outcome<AZStd::string, void> GetFunctionCallName(const Slot* /*slot*/) const;
 
-        virtual EventType GetFunctionEventType(const Slot* slot) const;
+        SCRIPTCANVAS_API virtual EventType GetFunctionEventType(const Slot* slot) const;
 
-        virtual AZ::Outcome<Grammar::FunctionPrototype> GetSimpleSignature() const;
+        SCRIPTCANVAS_API virtual AZ::Outcome<Grammar::FunctionPrototype> GetSimpleSignature() const;
 
-        virtual AZ::Outcome<Grammar::FunctionPrototype> GetSignatureOfEexcutionIn(const Slot& executionSlot) const;
+        SCRIPTCANVAS_API virtual AZ::Outcome<Grammar::FunctionPrototype> GetSignatureOfEexcutionIn(const Slot& executionSlot) const;
 
         // must be overridden
-        virtual AZ::Outcome<Grammar::LexicalScope, void> GetFunctionCallLexicalScope(const Slot* /*slot*/) const;
+        SCRIPTCANVAS_API virtual AZ::Outcome<Grammar::LexicalScope, void> GetFunctionCallLexicalScope(const Slot* /*slot*/) const;
 
         // override if necessary, usually only when the node's execution topology dramatically alters at edit-time in a way that is not generally parseable 
         ConstSlotsOutcome GetSlotsInExecutionThreadByType(const Slot& executionSlot, CombinedSlotType targetSlotType, const Slot* executionChildSlot = nullptr) const;
@@ -726,26 +728,26 @@ namespace ScriptCanvas
         size_t GetOutIndex(const Slot& slot) const;
 
         // override if necessary, only used by NodeableNodes which can hide branched outs and rename them later
-        virtual AZ::Outcome<AZStd::string> GetInternalOutKey(const Slot& slot) const;
+        SCRIPTCANVAS_API virtual AZ::Outcome<AZStd::string> GetInternalOutKey(const Slot& slot) const;
 
         // override if necessary, only used by NodeableNodes which can hide branched outs and rename them later
-        virtual AZ::Outcome<AZStd::string> GetLatentOutKey(const Slot& slot) const;
+        SCRIPTCANVAS_API virtual AZ::Outcome<AZStd::string> GetLatentOutKey(const Slot& slot) const;
 
         virtual SlotId GetLoopFinishSlotId() const { return {}; }
 
         virtual SlotId GetLoopSlotId() const { return {}; }
 
-        virtual PropertyFields GetPropertyFields() const;
+        SCRIPTCANVAS_API virtual PropertyFields GetPropertyFields() const;
 
-        virtual Grammar::MultipleFunctionCallFromSingleSlotInfo GetMultipleFunctionCallFromSingleSlotInfo(const Slot& slot) const;
+        SCRIPTCANVAS_API virtual Grammar::MultipleFunctionCallFromSingleSlotInfo GetMultipleFunctionCallFromSingleSlotInfo(const Slot& slot) const;
 
-        virtual VariableId GetVariableIdRead(const Slot*) const;
+        SCRIPTCANVAS_API virtual VariableId GetVariableIdRead(const Slot*) const;
 
-        virtual VariableId GetVariableIdWritten(const Slot*) const;
+        SCRIPTCANVAS_API virtual VariableId GetVariableIdWritten(const Slot*) const;
 
-        virtual const Slot* GetVariableInputSlot() const;
+        SCRIPTCANVAS_API virtual const Slot* GetVariableInputSlot() const;
 
-        virtual const Slot* GetVariableOutputSlot() const;
+        SCRIPTCANVAS_API virtual const Slot* GetVariableOutputSlot() const;
 
         virtual bool IsFormalLoop() const { return false; }
 
@@ -753,9 +755,9 @@ namespace ScriptCanvas
 
         virtual bool IsIfBranch() const { return false; }
 
-        virtual const Slot* GetIfBranchFalseOutSlot() const;
+        SCRIPTCANVAS_API virtual const Slot* GetIfBranchFalseOutSlot() const;
 
-        virtual const Slot* GetIfBranchTrueOutSlot() const;
+        SCRIPTCANVAS_API virtual const Slot* GetIfBranchTrueOutSlot() const;
 
         virtual bool IsLogicalAND() const { return false; }
 
@@ -772,31 +774,31 @@ namespace ScriptCanvas
         // Handler translation
         virtual bool IsEventHandler() const { return false; }
 
-        virtual const Slot* GetEBusConnectSlot() const;
+        SCRIPTCANVAS_API virtual const Slot* GetEBusConnectSlot() const;
 
-        virtual const Slot* GetEBusConnectAddressSlot() const;
+        SCRIPTCANVAS_API virtual const Slot* GetEBusConnectAddressSlot() const;
 
-        virtual const Slot* GetEBusDisconnectSlot() const;
+        SCRIPTCANVAS_API virtual const Slot* GetEBusDisconnectSlot() const;
 
-        virtual AZStd::string GetEBusName() const;
+        SCRIPTCANVAS_API virtual AZStd::string GetEBusName() const;
 
-        virtual AZStd::optional<size_t> GetEventIndex(AZStd::string eventName) const;
+        SCRIPTCANVAS_API virtual AZStd::optional<size_t> GetEventIndex(AZStd::string eventName) const;
 
-        virtual AZStd::vector<SlotId> GetEventSlotIds() const;
+        SCRIPTCANVAS_API virtual AZStd::vector<SlotId> GetEventSlotIds() const;
 
-        virtual AZStd::vector<SlotId> GetNonEventSlotIds() const;
+        SCRIPTCANVAS_API virtual AZStd::vector<SlotId> GetNonEventSlotIds() const;
 
-        virtual AZStd::vector<const Slot*> GetOnVariableHandlingDataSlots() const;
+        SCRIPTCANVAS_API virtual AZStd::vector<const Slot*> GetOnVariableHandlingDataSlots() const;
 
-        virtual AZStd::vector<const Slot*> GetOnVariableHandlingExecutionSlots() const;
+        SCRIPTCANVAS_API virtual AZStd::vector<const Slot*> GetOnVariableHandlingExecutionSlots() const;
 
-        virtual bool IsAutoConnected() const;
+        SCRIPTCANVAS_API virtual bool IsAutoConnected() const;
 
-        virtual bool IsEBusAddressed() const;
+        SCRIPTCANVAS_API virtual bool IsEBusAddressed() const;
 
         virtual bool IsVariableWriteHandler() const { return false; }
 
-        virtual const Datum* GetHandlerStartAddress() const;
+        SCRIPTCANVAS_API virtual const Datum* GetHandlerStartAddress() const;
 
         // Slot mapping.
         // The parser needs to know which data slots are associated with which execution slots,
@@ -817,7 +819,7 @@ namespace ScriptCanvas
         virtual ExecutionNameMap GetExecutionNameMap() const { return ExecutionNameMap(); }
 
         // override if necessary, usually only when the node's execution topology dramatically alters at edit-time in a way that is not generally parseable 
-        virtual ConstSlotsOutcome GetSlotsInExecutionThreadByTypeImpl(const Slot& executionSlot, CombinedSlotType targetSlotType, const Slot* executionChildSlot) const;
+        SCRIPTCANVAS_API virtual ConstSlotsOutcome GetSlotsInExecutionThreadByTypeImpl(const Slot& executionSlot, CombinedSlotType targetSlotType, const Slot* executionChildSlot) const;
 
         ConstSlotsOutcome GetSlotsFromMap(const SlotExecution::Map& map, const Slot& executionSlot, CombinedSlotType targetSlotType, const Slot* executionChildSlot) const;
 
@@ -831,18 +833,18 @@ namespace ScriptCanvas
 
         ConstSlotsOutcome GetExecutionOutSlotsByExecutionIn(const SlotExecution::Map& map, const Slot& executionInSlot) const;
 
-        AZ::Outcome<AZStd::string> GetInternalOutKey(const SlotExecution::Map& map, const Slot& slot) const;
+        SCRIPTCANVAS_API AZ::Outcome<AZStd::string> GetInternalOutKey(const SlotExecution::Map& map, const Slot& slot) const;
 
-        AZ::Outcome<AZStd::string> GetLatentOutKey(const SlotExecution::Map& map, const Slot& slot) const;
+        SCRIPTCANVAS_API AZ::Outcome<AZStd::string> GetLatentOutKey(const SlotExecution::Map& map, const Slot& slot) const;
 
         // Returns the provided slot's corresponding execution slot
-        const Slot* GetCorrespondingExecutionSlot(const Slot* slot) const;
+        SCRIPTCANVAS_API const Slot* GetCorrespondingExecutionSlot(const Slot* slot) const;
 
         // Returns the provided slot's corresponding data slots
-        AZStd::vector<const Slot*> GetCorrespondingDataSlots(const Slot* slot) const;
+        SCRIPTCANVAS_API AZStd::vector<const Slot*> GetCorrespondingDataSlots(const Slot* slot) const;
 
-        void ClearDisplayType(const SlotId& slotId);
-        void SetDisplayType(const SlotId& slotId, const Data::Type& dataType);
+        SCRIPTCANVAS_API void ClearDisplayType(const SlotId& slotId);
+        SCRIPTCANVAS_API void SetDisplayType(const SlotId& slotId, const Data::Type& dataType);
 
         void SetDisplayType(const AZ::Crc32& dynamicGroup, const Data::Type& dataType, bool forceDisplaySet = false)
         {
@@ -850,20 +852,20 @@ namespace ScriptCanvas
             SetDisplayType(dynamicGroup, dataType, cache, forceDisplaySet);
         }
 
-        Data::Type GetDisplayType(const AZ::Crc32& dynamicGroup) const;
+        SCRIPTCANVAS_API Data::Type GetDisplayType(const AZ::Crc32& dynamicGroup) const;
 
         // Translation
         //////////////////////////////////////////////////////////////////////////
 
     protected:
-        void OnDeserialize() override;
+        SCRIPTCANVAS_API void OnDeserialize() override;
 
         virtual void OnReconfigurationBegin() {}
         virtual void OnReconfigurationEnd() {}
 
         virtual void OnSanityCheckDisplay() {}
 
-        virtual bool OnValidateNode(ValidationResults& validationResults);
+        SCRIPTCANVAS_API virtual bool OnValidateNode(ValidationResults& validationResults);
 
         bool IsUpdating() const { return m_isUpdatingNode; }
 
@@ -894,13 +896,13 @@ namespace ScriptCanvas
 
         const Slot* GetSlotByIndex(size_t index) const;
 public:
-        SlotId AddSlot(const SlotConfiguration& slotConfiguration, bool signalAddition = true);
+        SCRIPTCANVAS_API SlotId AddSlot(const SlotConfiguration& slotConfiguration, bool signalAddition = true);
 protected:
         // Inserts a slot before the element found at @index. If the index < 0 or >= slots.size(), the slot will be will be added at the end
-        SlotId InsertSlot(AZ::s64 index, const SlotConfiguration& slotConfiguration, bool isNewSlot = true);
+        SCRIPTCANVAS_API SlotId InsertSlot(AZ::s64 index, const SlotConfiguration& slotConfiguration, bool isNewSlot = true);
 
         // Removes the slot on this node that matches the supplied slotId
-        bool RemoveSlot(const SlotId& slotId, bool signalRemoval = true, const bool warnOnMissingSlots = true);
+        SCRIPTCANVAS_API bool RemoveSlot(const SlotId& slotId, bool signalRemoval = true, const bool warnOnMissingSlots = true);
         void RemoveConnectionsForSlot(const SlotId& slotId, bool slotDeleted = false);
         void SignalSlotRemoved(const SlotId& slotId);
 
@@ -908,7 +910,7 @@ protected:
 
         void RenameSlot(Slot& slot, const AZStd::string& slotName);
 
-        virtual void OnResetDatumToDefaultValue(ModifiableDatumView& datum);
+        SCRIPTCANVAS_API virtual void OnResetDatumToDefaultValue(ModifiableDatumView& datum);
 
     private:
         // insert or find a slot in the slot list and returns Success if a new slot was inserted.
@@ -919,7 +921,7 @@ protected:
 
         // This function is only called once, when the node is added to a graph, as opposed to Init(), which will be called 
         // soon after construction, or after deserialization. So the functionality in configure does not need to be idempotent.
-        void Configure();
+        SCRIPTCANVAS_API void Configure();
 
     protected:
         TransientSlotIdentifier ConstructTransientIdentifier(const Slot& slot) const;
@@ -934,9 +936,9 @@ protected:
             ExploredDynamicGroupCache cache;
             ClearDisplayType(dynamicGroup, cache);
         }
-        void ClearDisplayType(const AZ::Crc32& dynamicGroup, ExploredDynamicGroupCache& exploredCache);
+        SCRIPTCANVAS_API void ClearDisplayType(const AZ::Crc32& dynamicGroup, ExploredDynamicGroupCache& exploredCache);
 
-        void SetDisplayType(const AZ::Crc32& dynamicGroup, const Data::Type& dataType, ExploredDynamicGroupCache& exploredCache, bool forceDisplaySet = false);
+        SCRIPTCANVAS_API void SetDisplayType(const AZ::Crc32& dynamicGroup, const Data::Type& dataType, ExploredDynamicGroupCache& exploredCache, bool forceDisplaySet = false);
 
         Data::Type FindConcreteDisplayType(const AZ::Crc32& dynamicGroup) const
         {
@@ -944,7 +946,7 @@ protected:
             return FindConcreteDisplayType(dynamicGroup, cache);
         }
 
-        Data::Type FindConcreteDisplayType(const AZ::Crc32& dynamicGroup, ExploredDynamicGroupCache& exploredCache) const;
+        SCRIPTCANVAS_API Data::Type FindConcreteDisplayType(const AZ::Crc32& dynamicGroup, ExploredDynamicGroupCache& exploredCache) const;
 
         bool HasDynamicGroup(const AZ::Crc32& dynamicGroup) const;
 
@@ -965,7 +967,7 @@ protected:
             }
         }
 
-        Data::Type FindConnectedConcreteDisplayType(const Slot& slot, ExploredDynamicGroupCache& exploredGroupCache) const;        
+        SCRIPTCANVAS_API Data::Type FindConnectedConcreteDisplayType(const Slot& slot, ExploredDynamicGroupCache& exploredGroupCache) const;        
 
         AZ::Outcome<void, AZStd::string> IsValidTypeForSlotInternal(Slot* slot, const Data::Type& dataType, ExploredDynamicGroupCache& exploredCache) const;
         AZ::Outcome<void, AZStd::string> IsValidTypeForGroupInternal(const AZ::Crc32& dynamicGroup, const Data::Type& dataType, ExploredDynamicGroupCache& exploredCache) const;

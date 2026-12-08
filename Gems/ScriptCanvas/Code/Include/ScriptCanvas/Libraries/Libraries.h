@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/std/containers/vector.h>
 #include <ScriptCanvas/Libraries/ScriptCanvasNodeRegistry.h>
 
@@ -29,7 +31,7 @@ namespace ScriptCanvas
     AZStd::vector<AZ::ComponentDescriptor*> GetLibraryDescriptors();
 
     //! Deprecated, following is to support backward compatibility
-    AZ::EnvironmentVariable<NodeRegistry> GetNodeRegistry();
+    SCRIPTCANVAS_API AZ::EnvironmentVariable<NodeRegistry> GetNodeRegistry();
 
     namespace Library
     {

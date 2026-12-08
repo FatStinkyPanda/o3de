@@ -8,13 +8,15 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <ScriptCanvas/Data/NumericData.h>
 
 namespace ScriptCanvas
 {
     namespace CRCFunctions
     {
-        Data::CRCType FromString(Data::StringType value);
+        SCRIPTCANVAS_API Data::CRCType FromString(Data::StringType value);
     } // namespace CRCFunctions
 } // namespace ScriptCanvas
 

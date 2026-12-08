@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Serialization/SerializeContext.h>
 #include <AzCore/std/containers/unordered_map.h>
 #include <ScriptCanvas/Core/Endpoint.h>
@@ -26,13 +28,13 @@ namespace ScriptCanvas
     {
         AZ_TYPE_INFO(GraphData, "{ADCB5EB5-8D3F-42ED-8F65-EAB58A82C381}");
         AZ_CLASS_ALLOCATOR(GraphData, AZ::SystemAllocator);
-        static void Reflect(AZ::ReflectContext* context);
+        SCRIPTCANVAS_API static void Reflect(AZ::ReflectContext* context);
 
         GraphData() = default;
         GraphData(const GraphData&) = default;
         GraphData& operator=(const GraphData&) = default;
-        GraphData(GraphData&&);
-        GraphData& operator=(GraphData&&);
+        SCRIPTCANVAS_API GraphData(GraphData&&);
+        SCRIPTCANVAS_API GraphData& operator=(GraphData&&);
 
         void BuildEndpointMap();
         void Clear(bool deleteData = false);

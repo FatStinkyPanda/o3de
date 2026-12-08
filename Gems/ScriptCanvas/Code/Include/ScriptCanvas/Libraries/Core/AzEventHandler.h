@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <Include/ScriptCanvas/Libraries/Core/AzEventHandler.generated.h>
 
 #include <ScriptCanvas/Core/Core.h>
@@ -39,45 +41,45 @@ namespace ScriptCanvas::Nodes::Core
         
         AzEventHandler() = default;
         AzEventHandler(const AZ::BehaviorMethod& methodWithAzEventReturn);
-        ~AzEventHandler() override;
+        SCRIPTCANVAS_API ~AzEventHandler() override;
 
         //! Initializes the AzEventHandler a BehaviorContextMethod node which returns an AZ::Event
         //! by reference or by pointer
-        bool InitEventFromMethod(const AZ::BehaviorMethod& methodWhichReturnsEvent);
+        SCRIPTCANVAS_API bool InitEventFromMethod(const AZ::BehaviorMethod& methodWhichReturnsEvent);
 
         //! Set the node ID for the Restricted Node Contract on the Connect and AzEvent data input slot
         //! Only the BehaviorMethod ScriptCanvas node that this AzEventHandler was created from
         //! can connect to this event handler
-        void SetRestrictedNodeId(AZ::EntityId methodNodeId);
+        SCRIPTCANVAS_API void SetRestrictedNodeId(AZ::EntityId methodNodeId);
 
-        void CollectVariableReferences(AZStd::unordered_set<ScriptCanvas::VariableId>& variableIds) const override;
-        bool ContainsReferencesToVariables(const AZStd::unordered_set<ScriptCanvas::VariableId>& variableIds) const override;
+        SCRIPTCANVAS_API void CollectVariableReferences(AZStd::unordered_set<ScriptCanvas::VariableId>& variableIds) const override;
+        SCRIPTCANVAS_API bool ContainsReferencesToVariables(const AZStd::unordered_set<ScriptCanvas::VariableId>& variableIds) const override;
 
-        size_t GenerateFingerprint() const override;        
+        SCRIPTCANVAS_API size_t GenerateFingerprint() const override;        
 
-        AZ::Outcome<Grammar::LexicalScope, void> GetFunctionCallLexicalScope(const Slot* slot) const override;
+        SCRIPTCANVAS_API AZ::Outcome<Grammar::LexicalScope, void> GetFunctionCallLexicalScope(const Slot* slot) const override;
 
-        AZ::Outcome<AZStd::string, void> GetFunctionCallName(const Slot* slot) const override;
+        SCRIPTCANVAS_API AZ::Outcome<AZStd::string, void> GetFunctionCallName(const Slot* slot) const override;
 
-        const AzEventEntry& GetEventEntry() const;
+        SCRIPTCANVAS_API const AzEventEntry& GetEventEntry() const;
         const Slot* GetEventInputSlot() const;
-        AZStd::vector<SlotId> GetEventSlotIds() const override;
-        AZ::Outcome<AZStd::string> GetInternalOutKey(const Slot& slot) const override;
-        AZStd::vector<SlotId> GetNonEventSlotIds() const override;
+        SCRIPTCANVAS_API AZStd::vector<SlotId> GetEventSlotIds() const override;
+        SCRIPTCANVAS_API AZ::Outcome<AZStd::string> GetInternalOutKey(const Slot& slot) const override;
+        SCRIPTCANVAS_API AZStd::vector<SlotId> GetNonEventSlotIds() const override;
 
-        AZ::Outcome<DependencyReport, void> GetDependencies() const override;
+        SCRIPTCANVAS_API AZ::Outcome<DependencyReport, void> GetDependencies() const override;
 
         bool IsEventSlotId(const SlotId& slotId) const;
 
-        bool IsEventHandler() const override;
+        SCRIPTCANVAS_API bool IsEventHandler() const override;
 
-        AZStd::string GetNodeName() const override;
-        AZStd::string GetDebugName() const override;
+        SCRIPTCANVAS_API AZStd::string GetNodeName() const override;
+        SCRIPTCANVAS_API AZStd::string GetDebugName() const override;
 
-        NodeTypeIdentifier GetOutputNodeType(const SlotId& slotId) const override;
+        SCRIPTCANVAS_API NodeTypeIdentifier GetOutputNodeType(const SlotId& slotId) const override;
 
     protected:
-        ConstSlotsOutcome GetSlotsInExecutionThreadByTypeImpl(const Slot& executionSlot, CombinedSlotType targetSlotType, const Slot* executionChildSlot) const override;
+        SCRIPTCANVAS_API ConstSlotsOutcome GetSlotsInExecutionThreadByTypeImpl(const Slot& executionSlot, CombinedSlotType targetSlotType, const Slot* executionChildSlot) const override;
 
     private:
         AzEventEntry m_azEventEntry;

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/std/allocator.h>
 #include <AzCore/std/allocator_static.h>
 #include <AzCore/std/typetraits/internal/type_sequence_traits.h>
@@ -39,7 +41,7 @@ namespace ScriptCanvas
 
         int InterpretedSafeCall(lua_State* lua, int argCount, int returnValueCount);
 
-        void InitializeInterpretedStatics(RuntimeData& runtimeData);
+        SCRIPTCANVAS_API void InitializeInterpretedStatics(RuntimeData& runtimeData);
 
         int InitializeNodeableOutKeys(lua_State* lua);
 

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/std/containers/unordered_map.h>
 
 #include <ScriptCanvas/Variable/GraphVariable.h>
@@ -20,7 +22,7 @@ namespace ScriptCanvas
     public:
         AZ_TYPE_INFO(VariableData, "{4F80659A-CD11-424E-BF04-AF02ABAC06B0}");
         AZ_CLASS_ALLOCATOR(VariableData, AZ::SystemAllocator);
-        static void Reflect(AZ::ReflectContext* context);
+        SCRIPTCANVAS_API static void Reflect(AZ::ReflectContext* context);
 
         enum Version : AZ::s32
         {
@@ -35,8 +37,8 @@ namespace ScriptCanvas
         VariableData() = default;
         VariableData(const VariableData&) = default;
         VariableData& operator=(const VariableData&) = default;
-        VariableData(VariableData&&);
-        VariableData& operator=(VariableData&&);
+        SCRIPTCANVAS_API VariableData(VariableData&&);
+        SCRIPTCANVAS_API VariableData& operator=(VariableData&&);
 
         inline GraphVariableMapping& GetVariables() { return m_variableMap; }
         inline const GraphVariableMapping& GetVariables() const { return m_variableMap; }
@@ -44,8 +46,8 @@ namespace ScriptCanvas
         AZ::Outcome<VariableId, AZStd::string> AddVariable(AZStd::string_view varName, const GraphVariable& graphVariable);
 
         // returns GraphVariable* if found otherwise a nullptr is returned
-        GraphVariable* FindVariable(AZStd::string_view variableName);
-        GraphVariable* FindVariable(VariableId variableId);
+        SCRIPTCANVAS_API GraphVariable* FindVariable(AZStd::string_view variableName);
+        SCRIPTCANVAS_API GraphVariable* FindVariable(VariableId variableId);
 
         const GraphVariable* FindVariable(AZStd::string_view variableName) const { return const_cast<VariableData*>(this)->FindVariable(variableName); }
         const GraphVariable* FindVariable(VariableId variableId) const { return const_cast<VariableData*>(this)->FindVariable(variableId); }
@@ -96,7 +98,7 @@ namespace ScriptCanvas
         AZ_CLASS_ALLOCATOR(EditableVariableData, AZ::SystemAllocator);
         static void Reflect(AZ::ReflectContext* context);
 
-        EditableVariableData();
+        SCRIPTCANVAS_API EditableVariableData();
 
         // Returns reference to VariableNameValuePair Container
         AZStd::list<EditableVariableConfiguration>& GetVariables() { return m_variables; }

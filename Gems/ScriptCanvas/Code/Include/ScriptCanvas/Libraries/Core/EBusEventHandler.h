@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <Include/ScriptCanvas/Libraries/Core/EBusEventHandler.generated.h>
 
 #include <AzCore/std/parallel/mutex.h>
@@ -90,7 +92,7 @@ namespace ScriptCanvas
                 void SetAddressId(const Datum& datumValue) override;
                 ////
 
-                void InitializeBus(const AZStd::string& ebusName);
+                SCRIPTCANVAS_API void InitializeBus(const AZStd::string& ebusName);
 
                 void InitializeEvent(int eventIndex);
 
@@ -136,7 +138,7 @@ namespace ScriptCanvas
                     return m_ebus && BehaviorContextUtils::GetEBusAddressPolicy(*m_ebus) == AZ::EBusAddressPolicy::ById;
                 }
 
-                void SetAutoConnectToGraphOwner(bool enabled);
+                SCRIPTCANVAS_API void SetAutoConnectToGraphOwner(bool enabled);
 
                 void OnDeserialize() override;
 

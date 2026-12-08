@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Math/Aabb.h>
 #include <AzCore/Math/Obb.h>
 #include <AzCore/Math/Transform.h>
@@ -19,59 +21,59 @@ namespace ScriptCanvas
 {
     namespace AABBFunctions
     {
-        AZ::Aabb AddAABB(AZ::Aabb a, const AZ::Aabb& b);
+        SCRIPTCANVAS_API AZ::Aabb AddAABB(AZ::Aabb a, const AZ::Aabb& b);
 
-        AZ::Aabb AddPoint(AZ::Aabb source, AZ::Vector3 point);
+        SCRIPTCANVAS_API AZ::Aabb AddPoint(AZ::Aabb source, AZ::Vector3 point);
 
-        AZ::Aabb ApplyTransform(AZ::Aabb source, const AZ::Transform& transformType);
+        SCRIPTCANVAS_API AZ::Aabb ApplyTransform(AZ::Aabb source, const AZ::Transform& transformType);
 
-        AZ::Vector3 Center(const AZ::Aabb& source);
+        SCRIPTCANVAS_API AZ::Vector3 Center(const AZ::Aabb& source);
 
-        AZ::Aabb Clamp(const AZ::Aabb& source, const AZ::Aabb& clamp);
+        SCRIPTCANVAS_API AZ::Aabb Clamp(const AZ::Aabb& source, const AZ::Aabb& clamp);
 
-        bool ContainsAABB(const AZ::Aabb& source, const AZ::Aabb& candidate);
+        SCRIPTCANVAS_API bool ContainsAABB(const AZ::Aabb& source, const AZ::Aabb& candidate);
 
-        bool ContainsVector3(const AZ::Aabb& source, const AZ::Vector3& candidate);
+        SCRIPTCANVAS_API bool ContainsVector3(const AZ::Aabb& source, const AZ::Vector3& candidate);
 
-        double Distance(const AZ::Aabb& source, const AZ::Vector3 point);
+        SCRIPTCANVAS_API double Distance(const AZ::Aabb& source, const AZ::Vector3 point);
 
-        AZ::Aabb Expand(const AZ::Aabb& source, const AZ::Vector3 delta);
+        SCRIPTCANVAS_API AZ::Aabb Expand(const AZ::Aabb& source, const AZ::Vector3 delta);
 
-        AZ::Vector3 Extents(const AZ::Aabb& source);
+        SCRIPTCANVAS_API AZ::Vector3 Extents(const AZ::Aabb& source);
 
-        AZ::Aabb FromCenterHalfExtents(const AZ::Vector3 center, const AZ::Vector3 halfExtents);
+        SCRIPTCANVAS_API AZ::Aabb FromCenterHalfExtents(const AZ::Vector3 center, const AZ::Vector3 halfExtents);
 
-        AZ::Aabb FromCenterRadius(const AZ::Vector3 center, const double radius);
+        SCRIPTCANVAS_API AZ::Aabb FromCenterRadius(const AZ::Vector3 center, const double radius);
 
-        AZ::Aabb FromMinMax(const AZ::Vector3 min, const AZ::Vector3 max);
+        SCRIPTCANVAS_API AZ::Aabb FromMinMax(const AZ::Vector3 min, const AZ::Vector3 max);
 
-        AZ::Aabb FromOBB(const AZ::Obb& source);
+        SCRIPTCANVAS_API AZ::Aabb FromOBB(const AZ::Obb& source);
 
-        AZ::Aabb FromPoint(const AZ::Vector3& source);
+        SCRIPTCANVAS_API AZ::Aabb FromPoint(const AZ::Vector3& source);
 
-        AZ::Vector3 GetMax(const AZ::Aabb& source);
+        SCRIPTCANVAS_API AZ::Vector3 GetMax(const AZ::Aabb& source);
 
-        AZ::Vector3 GetMin(const AZ::Aabb& source);
+        SCRIPTCANVAS_API AZ::Vector3 GetMin(const AZ::Aabb& source);
 
-        bool IsFinite(const AZ::Aabb& source);
+        SCRIPTCANVAS_API bool IsFinite(const AZ::Aabb& source);
 
-        bool IsValid(const AZ::Aabb& source);
+        SCRIPTCANVAS_API bool IsValid(const AZ::Aabb& source);
 
-        AZ::Aabb Null();
+        SCRIPTCANVAS_API AZ::Aabb Null();
 
-        bool Overlaps(const AZ::Aabb& a, const AZ::Aabb& b);
+        SCRIPTCANVAS_API bool Overlaps(const AZ::Aabb& a, const AZ::Aabb& b);
 
-        double SurfaceArea(const AZ::Aabb& source);
+        SCRIPTCANVAS_API double SurfaceArea(const AZ::Aabb& source);
 
-        AZStd::tuple<AZ::Vector3, double> ToSphere(const AZ::Aabb& source);
+        SCRIPTCANVAS_API AZStd::tuple<AZ::Vector3, double> ToSphere(const AZ::Aabb& source);
 
-        AZ::Aabb Translate(const AZ::Aabb& source, const AZ::Vector3 translation);
+        SCRIPTCANVAS_API AZ::Aabb Translate(const AZ::Aabb& source, const AZ::Vector3 translation);
 
-        double XExtent(const AZ::Aabb& source);
+        SCRIPTCANVAS_API double XExtent(const AZ::Aabb& source);
 
-        double YExtent(const AZ::Aabb& source);
+        SCRIPTCANVAS_API double YExtent(const AZ::Aabb& source);
 
-        double ZExtent(const AZ::Aabb& source);
+        SCRIPTCANVAS_API double ZExtent(const AZ::Aabb& source);
     } // namespace AABBFunctions
 } // namespace ScriptCanvas
 

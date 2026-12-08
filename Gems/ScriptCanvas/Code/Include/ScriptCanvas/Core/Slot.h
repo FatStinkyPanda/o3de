@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/EBus/EBus.h>
 #include <AzCore/std/string/string_view.h>
 
@@ -70,7 +72,7 @@ namespace ScriptCanvas
 
         Slot& operator=(const Slot& slot);
 
-        void AddContract(const ContractDescriptor& contractDesc);
+        SCRIPTCANVAS_API void AddContract(const ContractDescriptor& contractDesc);
 
         void ClearDynamicGroup();
 
@@ -120,7 +122,7 @@ namespace ScriptCanvas
         void ConvertToLatentExecutionOut();
         ////
 
-        CombinedSlotType GetType() const;
+        SCRIPTCANVAS_API CombinedSlotType GetType() const;
         
         const SlotDescriptor& GetDescriptor() const { return m_descriptor; }
         const SlotId& GetId() const { return m_id; }
@@ -128,8 +130,8 @@ namespace ScriptCanvas
         const Node* GetNode() const { return m_node; }
         Node* GetNode() { return m_node; }
 
-        Endpoint GetEndpoint() const;
-        AZ::EntityId GetNodeId() const;
+        SCRIPTCANVAS_API Endpoint GetEndpoint() const;
+        SCRIPTCANVAS_API AZ::EntityId GetNodeId() const;
 
         void SetNode(Node* node);
         void InitializeVariables();
@@ -137,96 +139,96 @@ namespace ScriptCanvas
         const AZStd::string& GetName() const { return m_name; }
         const AZStd::string& GetToolTip() const { return m_toolTip; }
 
-        Data::Type GetDataType() const;
+        SCRIPTCANVAS_API Data::Type GetDataType() const;
 
-        bool IsConnected() const;
+        SCRIPTCANVAS_API bool IsConnected() const;
 
-        bool IsData() const;
+        SCRIPTCANVAS_API bool IsData() const;
 
-        const Datum* FindDatum() const;
-        bool FindModifiableDatumView(ModifiableDatumView& datumView);
+        SCRIPTCANVAS_API const Datum* FindDatum() const;
+        SCRIPTCANVAS_API bool FindModifiableDatumView(ModifiableDatumView& datumView);
 
         // If you are data. You could be a reference pin(i.e. must be a variable)
         // Or a value data pin.
-        bool IsVariableReference() const;
+        SCRIPTCANVAS_API bool IsVariableReference() const;
 
-        bool CanHaveInputField() const;
+        SCRIPTCANVAS_API bool CanHaveInputField() const;
 
-        bool CreatesImplicitConnections() const;
+        SCRIPTCANVAS_API bool CreatesImplicitConnections() const;
 
-        bool IsNameHidden() const;
+        SCRIPTCANVAS_API bool IsNameHidden() const;
 
-        bool CanConvertTypes() const;
+        SCRIPTCANVAS_API bool CanConvertTypes() const;
 
-        bool CanConvertToValue() const;
+        SCRIPTCANVAS_API bool CanConvertToValue() const;
         bool ConvertToValue();
 
-        bool CanConvertToReference(bool isNewSlot = false) const;
+        SCRIPTCANVAS_API bool CanConvertToReference(bool isNewSlot = false) const;
         bool ConvertToReference(bool isNewSlot = false);
         enum class IsVariableTypeChange
         {
             No,
             Yes
         };
-        void SetVariableReference(const VariableId& variableId, IsVariableTypeChange isTypeChange = IsVariableTypeChange::No);
-        const VariableId& GetVariableReference() const;
-        GraphVariable* GetVariable() const;
+        SCRIPTCANVAS_API void SetVariableReference(const VariableId& variableId, IsVariableTypeChange isTypeChange = IsVariableTypeChange::No);
+        SCRIPTCANVAS_API const VariableId& GetVariableReference() const;
+        SCRIPTCANVAS_API GraphVariable* GetVariable() const;
 
         void ClearVariableReference();
 
-        bool IsExecution() const;
+        SCRIPTCANVAS_API bool IsExecution() const;
         
-        bool IsVisible() const;
-        bool IsUserAdded() const;
+        SCRIPTCANVAS_API bool IsVisible() const;
+        SCRIPTCANVAS_API bool IsUserAdded() const;
 
-        void SetVisible(bool isVisible);
+        SCRIPTCANVAS_API void SetVisible(bool isVisible);
 
-        bool IsInput() const;
-        bool IsOutput() const;
-        ScriptCanvas::ConnectionType GetConnectionType() const;
+        SCRIPTCANVAS_API bool IsInput() const;
+        SCRIPTCANVAS_API bool IsOutput() const;
+        SCRIPTCANVAS_API ScriptCanvas::ConnectionType GetConnectionType() const;
 
-        bool IsLatent() const;
+        SCRIPTCANVAS_API bool IsLatent() const;
 
         // Here to allow conversion of the previously untyped any slots into the dynamic type any.
         void SetDynamicDataType(DynamicDataType dynamicDataType);
 
         const DynamicDataType& GetDynamicDataType() const { return m_dynamicDataType; }
-        bool IsDynamicSlot() const;
+        SCRIPTCANVAS_API bool IsDynamicSlot() const;
 
-        void SetDisplayType(Data::Type displayType);
-        void ClearDisplayType();
-        Data::Type GetDisplayType() const;
-        bool HasDisplayType() const;
+        SCRIPTCANVAS_API void SetDisplayType(Data::Type displayType);
+        SCRIPTCANVAS_API void ClearDisplayType();
+        SCRIPTCANVAS_API Data::Type GetDisplayType() const;
+        SCRIPTCANVAS_API bool HasDisplayType() const;
         bool IsSanityCheckRequired() const;
 
-        AZ::Crc32 GetDisplayGroup() const;
+        SCRIPTCANVAS_API AZ::Crc32 GetDisplayGroup() const;
 
         // Should only be used for updating slots. And never really done at runtime as slots
         // won't be re-arranged.
         void SetDisplayGroup(AZStd::string displayGroup);
 
-        AZ::Crc32 GetDynamicGroup() const;
+        SCRIPTCANVAS_API AZ::Crc32 GetDynamicGroup() const;
 
-        AZ::Outcome<void, AZStd::string> IsTypeMatchFor(const Slot& slot) const;
-        AZ::Outcome<void, AZStd::string> IsTypeMatchFor(const Data::Type& dataType) const;
+        SCRIPTCANVAS_API AZ::Outcome<void, AZStd::string> IsTypeMatchFor(const Slot& slot) const;
+        SCRIPTCANVAS_API AZ::Outcome<void, AZStd::string> IsTypeMatchFor(const Data::Type& dataType) const;
 
         // Doesn't actually push the new tooltip out to the UI. So any updates need to be done
         // before any visuals are created.
         void SetToolTip(const AZStd::string& toolTip);
 
-        void Rename(AZStd::string_view slotName);
+        SCRIPTCANVAS_API void Rename(AZStd::string_view slotName);
 
         void SignalRenamed();
         void SignalTypeChanged(const ScriptCanvas::Data::Type& dataType);
 
-        void UpdateDatumVisibility();
+        SCRIPTCANVAS_API void UpdateDatumVisibility();
 
         // Editor Fields
 
         // Returns information which can be used to identify this slot in a 'transient' fashion.
         // This data should not be stored and used for long term retrieval but should be valid within a single session
         // to identify the same slot between different nodes.
-        TransientSlotIdentifier GetTransientIdentifier() const;
+        SCRIPTCANVAS_API TransientSlotIdentifier GetTransientIdentifier() const;
         ////
 
     protected:

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <ScriptCanvas/Libraries/Core/ScriptEventBase.h>
 
 #include <Include/ScriptCanvas/Libraries/Core/ReceiveScriptEvent.generated.h>
@@ -56,7 +58,7 @@ namespace ScriptCanvas
                 AZStd::vector<SlotId> GetEventSlotIds() const override;
                 AZStd::vector<SlotId> GetNonEventSlotIds() const override;
 
-                bool IsIDRequired() const;
+                SCRIPTCANVAS_API bool IsIDRequired() const;
 
                 bool IsEventSlotId(const SlotId& slotId) const;
 
@@ -68,7 +70,7 @@ namespace ScriptCanvas
 
                 using Events = AZStd::vector<Internal::ScriptEventEntry>;
 
-                void SetAutoConnectToGraphOwner(bool enabled);
+                SCRIPTCANVAS_API void SetAutoConnectToGraphOwner(bool enabled);
 
                 AZStd::string GetEBusName() const override;
                 bool IsAutoConnected() const override;

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Outcome/Outcome.h>
 #include <AzCore/std/string/string.h>
 
@@ -17,9 +19,9 @@ namespace ScriptCanvas
 {
     namespace Translation
     {
-        AZ::Outcome<Grammar::AbstractCodeModelConstPtr, AZStd::string> ParseGraph(const Grammar::Request& request);
+        SCRIPTCANVAS_API AZ::Outcome<Grammar::AbstractCodeModelConstPtr, AZStd::string> ParseGraph(const Grammar::Request& request);
 
-        Result ParseAndTranslateGraph(const Grammar::Request& request);
+        SCRIPTCANVAS_API Result ParseAndTranslateGraph(const Grammar::Request& request);
 
         Result ToCPlusPlus(const Grammar::Request& request);
 

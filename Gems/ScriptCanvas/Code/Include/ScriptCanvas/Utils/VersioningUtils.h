@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/std/containers/unordered_map.h>
 #include <AzCore/std/containers/unordered_set.h>
 #include <AzCore/std/utils.h>
@@ -35,8 +37,8 @@ namespace ScriptCanvas
         AZStd::unordered_set<ScriptCanvas::SlotId> m_deletedOldSlots;
         AZStd::unordered_map<ScriptCanvas::SlotId, AZStd::vector<ScriptCanvas::SlotId>> m_oldSlotsToNewSlots;
 
-        void Clear();
-        bool IsEmpty() const;
+        SCRIPTCANVAS_API void Clear();
+        SCRIPTCANVAS_API bool IsEmpty() const;
     };
 
     struct GraphUpdateReport
@@ -46,19 +48,19 @@ namespace ScriptCanvas
 
         AZStd::vector<Endpoint> Convert(const Endpoint& oldEndpoint) const;
 
-        bool IsEmpty() const;
+        SCRIPTCANVAS_API bool IsEmpty() const;
     };
 
-    void MergeUpdateSlotReport(const AZ::EntityId& scriptCanvasNodeId, GraphUpdateReport& report, const NodeUpdateReport& source);
+    SCRIPTCANVAS_API void MergeUpdateSlotReport(const AZ::EntityId& scriptCanvasNodeId, GraphUpdateReport& report, const NodeUpdateReport& source);
 
     AZStd::vector<AZStd::pair<Endpoint, Endpoint>> CollectEndpoints(const AZStd::vector<AZ::Entity*>& connections, bool logEntityNames = false);
 
-    void UpdateConnectionStatus(Graph& graph, const GraphUpdateReport& report);
+    SCRIPTCANVAS_API void UpdateConnectionStatus(Graph& graph, const GraphUpdateReport& report);
 
     class VersioningUtils
     {
     public:
-        static void CopyOldValueToDataSlot(Slot* newSlot, const VariableId& oldVariableReference, const Datum* oldDatum);
+        SCRIPTCANVAS_API static void CopyOldValueToDataSlot(Slot* newSlot, const VariableId& oldVariableReference, const Datum* oldDatum);
 
         static void CreateRemapConnectionsForSourceEndpoint(const Graph& graph, const Endpoint& oldSourceEndpoint, const Endpoint& newSourceEndpoint, ReplacementConnectionMap&);
         static void CreateRemapConnectionsForTargetEndpoint(const Graph& graph, const Endpoint& oldTargetEndpoint, const Endpoint& newTargetEndpoint, ReplacementConnectionMap&);

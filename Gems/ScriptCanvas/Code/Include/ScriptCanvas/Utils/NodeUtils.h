@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Math/Crc.h>
 
 #include <ScriptCanvas/Core/Node.h>
@@ -16,32 +18,32 @@ namespace ScriptCanvas
     class NodeUtils
     {
     public:
-        static NodeTypeIdentifier ConstructNodeType(const Node* scriptCanvasNode);
+        SCRIPTCANVAS_API static NodeTypeIdentifier ConstructNodeType(const Node* scriptCanvasNode);
         
         // Individual Identifier Methods
-        static NodeTypeIdentifier ConstructEBusIdentifier(ScriptCanvas::EBusBusId ebusIdentifier);
-        static NodeTypeIdentifier ConstructEBusEventSenderIdentifier(ScriptCanvas::EBusBusId ebusIdentifier, const EBusEventId& eventId);
-        static NodeTypeIdentifier ConstructEBusEventSenderOverloadedIdentifier(ScriptCanvas::EBusBusId ebusIdentifier, const EBusEventId& eventId);
-        static NodeTypeIdentifier ConstructEBusEventReceiverIdentifier(ScriptCanvas::EBusBusId ebusIdentifier, const EBusEventId& eventId);
+        SCRIPTCANVAS_API static NodeTypeIdentifier ConstructEBusIdentifier(ScriptCanvas::EBusBusId ebusIdentifier);
+        SCRIPTCANVAS_API static NodeTypeIdentifier ConstructEBusEventSenderIdentifier(ScriptCanvas::EBusBusId ebusIdentifier, const EBusEventId& eventId);
+        SCRIPTCANVAS_API static NodeTypeIdentifier ConstructEBusEventSenderOverloadedIdentifier(ScriptCanvas::EBusBusId ebusIdentifier, const EBusEventId& eventId);
+        SCRIPTCANVAS_API static NodeTypeIdentifier ConstructEBusEventReceiverIdentifier(ScriptCanvas::EBusBusId ebusIdentifier, const EBusEventId& eventId);
         // \todo examine if this is required
         // static NodeTypeIdentifier ConstructEBusEventReceiverOverloadedIdentifier(const ScriptCanvas::EBusBusId& ebusIdentifier, const EBusEventId& eventId);
-        static NodeTypeIdentifier ConstructFunctionNodeIdentifier(const AZ::Data::AssetId& assetId);
+        SCRIPTCANVAS_API static NodeTypeIdentifier ConstructFunctionNodeIdentifier(const AZ::Data::AssetId& assetId);
         static NodeTypeIdentifier ConstructEmbeddedFunctionNodeIdentifier(const AZ::Data::AssetId& assetId);
 
-        static NodeTypeIdentifier ConstructScriptEventIdentifier(ScriptCanvas::EBusBusId busId);
-        static NodeTypeIdentifier ConstructSendScriptEventIdentifier(ScriptCanvas::EBusBusId ebusIdentifier, const EBusEventId& eventId);
-        static NodeTypeIdentifier ConstructScriptEventReceiverIdentifier(ScriptCanvas::EBusBusId ebusIdentifier, const EBusEventId& eventId);
+        SCRIPTCANVAS_API static NodeTypeIdentifier ConstructScriptEventIdentifier(ScriptCanvas::EBusBusId busId);
+        SCRIPTCANVAS_API static NodeTypeIdentifier ConstructSendScriptEventIdentifier(ScriptCanvas::EBusBusId ebusIdentifier, const EBusEventId& eventId);
+        SCRIPTCANVAS_API static NodeTypeIdentifier ConstructScriptEventReceiverIdentifier(ScriptCanvas::EBusBusId ebusIdentifier, const EBusEventId& eventId);
         
-        static NodeTypeIdentifier ConstructCustomNodeIdentifier(const AZ::Uuid& nodeId);
+        SCRIPTCANVAS_API static NodeTypeIdentifier ConstructCustomNodeIdentifier(const AZ::Uuid& nodeId);
         
-        static NodeTypeIdentifier ConstructMethodNodeIdentifier(AZStd::string_view methodClass, AZStd::string_view methodName, ScriptCanvas::PropertyStatus propertyStatus);
-        static NodeTypeIdentifier ConstructGlobalMethodNodeIdentifier(AZStd::string_view methodName);
-        static NodeTypeIdentifier ConstructMethodOverloadedNodeIdentifier(AZStd::string_view methodName);
+        SCRIPTCANVAS_API static NodeTypeIdentifier ConstructMethodNodeIdentifier(AZStd::string_view methodClass, AZStd::string_view methodName, ScriptCanvas::PropertyStatus propertyStatus);
+        SCRIPTCANVAS_API static NodeTypeIdentifier ConstructGlobalMethodNodeIdentifier(AZStd::string_view methodName);
+        SCRIPTCANVAS_API static NodeTypeIdentifier ConstructMethodOverloadedNodeIdentifier(AZStd::string_view methodName);
 
-        static NodeTypeIdentifier ConstructGetVariableNodeIdentifier(const VariableId& variableId);
-        static NodeTypeIdentifier ConstructSetVariableNodeIdentifier(const VariableId& variableId);
+        SCRIPTCANVAS_API static NodeTypeIdentifier ConstructGetVariableNodeIdentifier(const VariableId& variableId);
+        SCRIPTCANVAS_API static NodeTypeIdentifier ConstructSetVariableNodeIdentifier(const VariableId& variableId);
         static NodeTypeIdentifier ConstructAzEventIdentifier(AzEventIdentifier azEventIdentifier);
 
-        static void InitializeNode(Node* node, const NodeReplacementConfiguration& config);
+        SCRIPTCANVAS_API static void InitializeNode(Node* node, const NodeReplacementConfiguration& config);
     };
 }

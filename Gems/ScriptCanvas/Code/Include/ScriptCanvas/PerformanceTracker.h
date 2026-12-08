@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <ScriptCanvas/Execution/ExecutionBus.h>
 #include <ScriptCanvas/Execution/ExecutionPerformanceTimer.h>
 
@@ -30,7 +32,7 @@ namespace ScriptCanvas
 
             ~PerformanceTracker();
 
-            void CalculateReports();
+            SCRIPTCANVAS_API void CalculateReports();
 
             void ClearGlobalReport();
 
@@ -45,7 +47,7 @@ namespace ScriptCanvas
             // Not thread safe
             const PerformanceReport& GetGlobalReportFull() const;
 
-            PerformanceTrackingReport GetSnapshotReport() const;
+            SCRIPTCANVAS_API PerformanceTrackingReport GetSnapshotReport() const;
             
             PerformanceTrackingReport GetSnapshotReportByAsset(const AZ::Data::AssetId& assetId) const;
 

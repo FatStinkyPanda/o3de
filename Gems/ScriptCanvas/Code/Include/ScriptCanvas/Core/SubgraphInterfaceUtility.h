@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include "SubgraphInterface.h"
 
 namespace AZ
@@ -32,7 +34,7 @@ namespace ScriptCanvas
 
         FunctionSourceId MakeFunctionSourceIdObject();
 
-        FunctionSourceId MakeFunctionSourceIdNodeable();
+        SCRIPTCANVAS_API FunctionSourceId MakeFunctionSourceIdNodeable();
 
         bool OutIdIsEqual(const FunctionSourceId& lhs, const FunctionSourceId& rhs);
 

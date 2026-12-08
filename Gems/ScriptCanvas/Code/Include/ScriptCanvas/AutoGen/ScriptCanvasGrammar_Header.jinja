@@ -22,6 +22,9 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
 #include <ScriptCanvas/Core/Node.h>
 
 #include <ScriptCanvas/AutoGen/ScriptCanvasAutoGenRegistry.h>
+#if !defined(SCRIPTCANVAS_AUTOGEN_API_{{autogenTargetName}})
+#define SCRIPTCANVAS_AUTOGEN_API_{{autogenTargetName}}
+#endif
 
 {% for xml in dataFiles %}
 {%     for Class in xml.iter('Class') %}
@@ -72,10 +75,10 @@ namespace {{attribute_Namespace}}
 #define SCRIPTCANVAS_NODE_{{ className }} \
 public: \
     AZ_COMPONENT({{ className }}, "{{ classUuid }}", {{ baseClass }} ); \
-    static void Reflect(AZ::ReflectContext* reflection); \
-    void ConfigureSlots() override; \
-    bool RequiresDynamicSlotOrdering() const override; \
-    bool IsDeprecated() const override; \
+    SCRIPTCANVAS_AUTOGEN_API_{{autogenTargetName}} static void Reflect(AZ::ReflectContext* reflection); \
+    SCRIPTCANVAS_AUTOGEN_API_{{autogenTargetName}} void ConfigureSlots() override; \
+    SCRIPTCANVAS_AUTOGEN_API_{{autogenTargetName}} bool RequiresDynamicSlotOrdering() const override; \
+    SCRIPTCANVAS_AUTOGEN_API_{{autogenTargetName}} bool IsDeprecated() const override; \
     using Node::FindDatum; \
 {% if Class.attrib['GraphEntryPoint'] is defined %}    bool IsEntryPoint() const override { return {%if Class.attrib['GraphEntryPoint'] == "True" %}true{%else%}false{%endif%}; } \
 {% endif %}
@@ -172,7 +175,7 @@ public:
 
 };
 
-SCRIPTCANVAS_REGISTER_EXTERN({{className}}_Reflection);
+SCRIPTCANVAS_REGISTER_EXTERN_API(SCRIPTCANVAS_AUTOGEN_API_{{autogenTargetName}}, {{className}}_Reflection);
 
 
 

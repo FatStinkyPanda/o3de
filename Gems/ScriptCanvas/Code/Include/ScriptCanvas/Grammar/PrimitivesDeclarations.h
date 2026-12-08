@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Console/IConsole.h>
 #include <AzCore/Memory/Memory.h>
@@ -249,19 +251,19 @@ namespace ScriptCanvas
         using VariableWriteHandlingByVariable = AZStd::unordered_map<VariableConstPtr, VariableWriteHandlingSet>;
 
         AZ_CVAR_EXTERNED(bool, g_disableParseOnGraphValidation);
-        AZ_CVAR_EXTERNED(bool, g_printAbstractCodeModel);
-        AZ_CVAR_EXTERNED(bool, g_printAbstractCodeModelAtPrefabTime);
-        AZ_CVAR_EXTERNED(bool, g_processingErrorsForUnitTestsEnabled);
-        AZ_CVAR_EXTERNED(bool, g_saveRawTranslationOuputToFile);
-        AZ_CVAR_EXTERNED(bool, g_saveRawTranslationOuputToFileAtPrefabTime);
+        AZ_CVAR_API_EXTERNED(SCRIPTCANVAS_API, bool, g_printAbstractCodeModel);
+        AZ_CVAR_API_EXTERNED(SCRIPTCANVAS_API, bool, g_printAbstractCodeModelAtPrefabTime);
+        AZ_CVAR_API_EXTERNED(SCRIPTCANVAS_API, bool, g_processingErrorsForUnitTestsEnabled);
+        AZ_CVAR_API_EXTERNED(SCRIPTCANVAS_API, bool, g_saveRawTranslationOuputToFile);
+        AZ_CVAR_API_EXTERNED(SCRIPTCANVAS_API, bool, g_saveRawTranslationOuputToFileAtPrefabTime);
 
         class SettingsCache
         {
         public:
             AZ_CLASS_ALLOCATOR(SettingsCache, AZ::SystemAllocator);
 
-            SettingsCache();
-            ~SettingsCache();
+            SCRIPTCANVAS_API SettingsCache();
+            SCRIPTCANVAS_API ~SettingsCache();
 
         private:
             bool m_disableParseOnGraphValidation;

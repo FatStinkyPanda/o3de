@@ -23,6 +23,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/std/containers/unordered_map.h>
 #include <AzCore/std/functional.h>
@@ -51,6 +53,18 @@ namespace ScriptCanvas
     void RegistrationCall<cls>(); \
     static const int CONCATENATION(temp, __COUNTER__ ) = \
         RegistrationHelper::Register<cls>(&RegistrationCall<cls>)
+
+// As SCRIPTCANVAS_REGISTER_EXTERN, with an export/import macro on the specialisation's declaration.
+#define SCRIPTCANVAS_REGISTER_EXTERN_API(api, cls) \
+    template <typename T> \
+    extern void RegistrationCall(); \
+    template <> \
+    api void RegistrationCall<cls>(); \
+    static const int CONCATENATION(temp, __COUNTER__ ) = \
+        RegistrationHelper::Register<cls>(&RegistrationCall<cls>)
+
+// Export macro for the AutoGen target ScriptCanvas.API (sanitised name ScriptCanvasAPI).
+#define SCRIPTCANVAS_AUTOGEN_API_ScriptCanvasAPI SCRIPTCANVAS_API
 
 #define SCRIPTCANVAS_REGISTER(cls) \
     template <> \

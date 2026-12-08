@@ -13,7 +13,7 @@
 #include <ScriptCanvas/Asset/RuntimeAssetHandler.h>
 #include <AzCore/std/smart_ptr/make_shared.h>
 
-DECLARE_EBUS_INSTANTIATION(ScriptCanvas::AssetRegistryRequests);
+AZ_INSTANTIATE_EBUS_MULTI_ADDRESS(SCRIPTCANVAS_API, ScriptCanvas::AssetRegistryRequests);
 
 namespace ScriptCanvas
 {

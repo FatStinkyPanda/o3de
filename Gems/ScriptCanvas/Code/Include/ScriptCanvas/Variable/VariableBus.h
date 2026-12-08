@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/EBus/EBus.h>
 #include <AzCore/std/string/string.h>
 #include <AzCore/Outcome/Outcome.h>
@@ -57,7 +59,7 @@ namespace ScriptCanvas
 
         virtual ~CopiedVariableData() = default;
 
-        static const char* k_variableKey;
+        SCRIPTCANVAS_API static const char* k_variableKey;
         GraphVariableMapping m_variableMapping;
     };
 

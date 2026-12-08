@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include "Primitives.h"
 #include "PrimitivesExecution.h"
 
@@ -148,7 +150,7 @@ namespace ScriptCanvas
 
         bool IsOnSelfEntityActivated(const AbstractCodeModel& model, ExecutionTreeConstPtr execution);
 
-        bool IsParserGeneratedId(const VariableId& id);
+        SCRIPTCANVAS_API bool IsParserGeneratedId(const VariableId& id);
 
         bool IsPropertyExtractionSlot(const ExecutionTreeConstPtr& execution, const Slot* outputSlot);
 
@@ -208,7 +210,7 @@ namespace ScriptCanvas
 
         AZStd::string SlotNameToIndexString(const Slot& slot);
 
-        AZStd::string ToIdentifier(AZStd::string_view name);
+        SCRIPTCANVAS_API AZStd::string ToIdentifier(AZStd::string_view name);
 
         AZStd::string ToIdentifierSafe(AZStd::string_view name);
 

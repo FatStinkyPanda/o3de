@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/std/any.h>
 #include <AzCore/std/containers/unordered_map.h>
 #include <AzCore/std/containers/vector.h>
@@ -138,7 +140,7 @@ namespace ScriptCanvas
 
             const In& GetIn(size_t index) const;
 
-            const Ins& GetIns() const;
+            SCRIPTCANVAS_API const Ins& GetIns() const;
 
             size_t GetInCount() const;
 
@@ -187,13 +189,13 @@ namespace ScriptCanvas
             // returns true iff there is at least one latent out
             bool IsLatent() const;
 
-            bool IsMarkedPure() const;
+            SCRIPTCANVAS_API bool IsMarkedPure() const;
 
             bool IsParsedPure() const;
 
-            bool IsUserNodeable() const;
+            SCRIPTCANVAS_API bool IsUserNodeable() const;
 
-            bool HasAnyFunctionality() const;
+            SCRIPTCANVAS_API bool HasAnyFunctionality() const;
 
             bool HasBranches() const;
 
@@ -237,7 +239,7 @@ namespace ScriptCanvas
             // Populates the list of out keys
             AZ::Outcome<void, AZStd::string> Parse();
 
-            bool RefersToSelfEntityId() const;
+            SCRIPTCANVAS_API bool RefersToSelfEntityId() const;
 
             bool RequiresConstructionParameters() const;
 

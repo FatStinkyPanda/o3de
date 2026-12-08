@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Outcome/Outcome.h>
 #include <AzCore/RTTI/BehaviorContext.h>
 #include <AzCore/Serialization/EditContext.h>
@@ -56,23 +58,23 @@ namespace ScriptCanvas
 
         static void Reflect(AZ::ReflectContext* reflectContext);
 
-        Datum();
-        Datum(const Datum& object);
-        Datum(Datum&& object);
-        Datum(const Data::Type& type, eOriginality originality);
-        Datum(const Data::Type& type, eOriginality originality, const void* source, const AZ::Uuid& sourceTypeID);
-        Datum(const AZ::BehaviorParameter& parameterDesc, eOriginality originality, const void* source);
-        Datum(BehaviorContextResultTag, const AZ::BehaviorParameter& resultType);
-        Datum(const AZStd::string& behaviorClassName, eOriginality originality);
-        Datum(const AZ::BehaviorArgument& value);
+        SCRIPTCANVAS_API Datum();
+        SCRIPTCANVAS_API Datum(const Datum& object);
+        SCRIPTCANVAS_API Datum(Datum&& object);
+        SCRIPTCANVAS_API Datum(const Data::Type& type, eOriginality originality);
+        SCRIPTCANVAS_API Datum(const Data::Type& type, eOriginality originality, const void* source, const AZ::Uuid& sourceTypeID);
+        SCRIPTCANVAS_API Datum(const AZ::BehaviorParameter& parameterDesc, eOriginality originality, const void* source);
+        SCRIPTCANVAS_API Datum(BehaviorContextResultTag, const AZ::BehaviorParameter& resultType);
+        SCRIPTCANVAS_API Datum(const AZStd::string& behaviorClassName, eOriginality originality);
+        SCRIPTCANVAS_API Datum(const AZ::BehaviorArgument& value);
 
-        void ReconfigureDatumTo(Datum&& object);
-        void ReconfigureDatumTo(const Datum& object);
+        SCRIPTCANVAS_API void ReconfigureDatumTo(Datum&& object);
+        SCRIPTCANVAS_API void ReconfigureDatumTo(const Datum& object);
 
         void CopyDatumTypeAndValue(const Datum& object);
-        void DeepCopyDatum(const Datum& object);
+        SCRIPTCANVAS_API void DeepCopyDatum(const Datum& object);
 
-        const AZStd::any& ToAny() const;
+        SCRIPTCANVAS_API const AZStd::any& ToAny() const;
 
         /// If t_Value is a ScriptCanvas value type, regardless of pointer/reference, this will create datum with a copy of that
         /// value. That is, Datum<AZ::Vector3>(source), Datum<AZ::Vector3&>(source), Datum<AZ::Vector3*>(&source), will all produce
@@ -101,7 +103,7 @@ namespace ScriptCanvas
             Forced,
             Requested,
         };
-        void SetType(const Data::Type& dataType, TypeChange typeChange = TypeChange::Requested);
+        SCRIPTCANVAS_API void SetType(const Data::Type& dataType, TypeChange typeChange = TypeChange::Requested);
 
         template<typename T>
         void SetAZType()
@@ -133,10 +135,10 @@ namespace ScriptCanvas
         AZ_INLINE void* ModAsDanger();
 
         // can cause de-allocation of original datum, to which other data can point!
-        Datum& operator=(const Datum& other);
-        Datum& operator=(Datum&& other);
+        SCRIPTCANVAS_API Datum& operator=(const Datum& other);
+        SCRIPTCANVAS_API Datum& operator=(Datum&& other);
 
-        ComparisonOutcome operator==(const Datum& other) const;
+        SCRIPTCANVAS_API ComparisonOutcome operator==(const Datum& other) const;
         ComparisonOutcome operator!=(const Datum& other) const;
 
         ComparisonOutcome operator<(const Datum& other) const;
@@ -148,7 +150,7 @@ namespace ScriptCanvas
         template<typename t_Value>
         AZ_INLINE bool Set(const t_Value& value);
 
-        void SetToDefaultValueOfType();
+        SCRIPTCANVAS_API void SetToDefaultValueOfType();
 
         void SetNotificationsTarget(AZ::EntityId notificationId);
 
@@ -163,11 +165,11 @@ namespace ScriptCanvas
         // so it is appropriate for the value output to be nullptr
         AZ::Outcome<AZ::BehaviorArgument, AZStd::string> ToBehaviorValueParameter(const AZ::BehaviorParameter& description) const;
 
-        AZ_INLINE AZStd::string ToString() const;
+        SCRIPTCANVAS_API AZ_INLINE AZStd::string ToString() const;
 
-        bool ToString(Data::StringType& result) const;
+        SCRIPTCANVAS_API bool ToString(Data::StringType& result) const;
 
-        void SetLabel(AZStd::string_view name);
+        SCRIPTCANVAS_API void SetLabel(AZStd::string_view name);
         AZStd::string GetLabel() const;
 
         void SetVisibility(AZ::Crc32 visibility);
@@ -290,17 +292,17 @@ namespace ScriptCanvas
         // Destroys the datum, and the type information
         void Clear();
 
-        bool FromBehaviorContext(const void* source);
+        SCRIPTCANVAS_API bool FromBehaviorContext(const void* source);
 
-        bool FromBehaviorContext(const void* source, const AZ::Uuid& typeID);
+        SCRIPTCANVAS_API bool FromBehaviorContext(const void* source, const AZ::Uuid& typeID);
 
-        bool FromBehaviorContextNumber(const void* source, const AZ::Uuid& typeID);
+        SCRIPTCANVAS_API bool FromBehaviorContextNumber(const void* source, const AZ::Uuid& typeID);
 
         bool FromBehaviorContextObject(const AZ::BehaviorClass* behaviorClass, const void* source);
 
         const void* GetValueAddress() const;
 
-        bool Initialize(const Data::Type& type, eOriginality originality, const void* source, const AZ::Uuid& sourceTypeID);
+        SCRIPTCANVAS_API bool Initialize(const Data::Type& type, eOriginality originality, const void* source, const AZ::Uuid& sourceTypeID);
 
         bool InitializeBehaviorContextParameter(const AZ::BehaviorParameter& parameterDesc, eOriginality originality, const void* source);
 
@@ -352,7 +354,7 @@ namespace ScriptCanvas
 
         void OnDatumEdited();
 
-        void OnDeserialize() override;
+        SCRIPTCANVAS_API void OnDeserialize() override;
                
 #if defined(OBJECT_STREAM_EDITOR_ASSET_LOADING_SUPPORT_ENABLED)////
         void OnWriteEnd();
@@ -360,7 +362,7 @@ namespace ScriptCanvas
 
         AZ_INLINE bool SatisfiesTraits(AZ::u8 behaviorValueTraits) const;
 
-        bool ToBehaviorContextNumber(void* target, const AZ::Uuid& typeID) const;
+        SCRIPTCANVAS_API bool ToBehaviorContextNumber(void* target, const AZ::Uuid& typeID) const;
 
         AZ::BehaviorArgument ToBehaviorValueParameterNumber(const AZ::BehaviorParameter& description);
 

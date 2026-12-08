@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/std/any.h>
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/std/utils.h>
@@ -48,7 +50,7 @@ namespace ScriptCanvas
 
         RuntimeInputs() = default;
         RuntimeInputs(const RuntimeInputs&) = default;
-        RuntimeInputs(RuntimeInputs&&);
+        SCRIPTCANVAS_API RuntimeInputs(RuntimeInputs&&);
         ~RuntimeInputs() = default;
 
         void CopyFrom(const Grammar::ParsedRuntimeInputs& inputs);
@@ -56,6 +58,6 @@ namespace ScriptCanvas
         size_t GetConstructorParameterCount() const;
 
         RuntimeInputs& operator=(const RuntimeInputs&) = default;
-        RuntimeInputs& operator=(RuntimeInputs&&);
+        SCRIPTCANVAS_API RuntimeInputs& operator=(RuntimeInputs&&);
     };
 } // namespace ScriptCanvas

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/std/smart_ptr/shared_ptr.h>
 #include <AzCore/std/containers/unordered_map.h>
@@ -24,8 +26,8 @@ namespace ScriptCanvas
     public:
         AZ_CLASS_ALLOCATOR(AssetRegistry, AZ::SystemAllocator);
 
-        AssetRegistry();
-        ~AssetRegistry();
+        SCRIPTCANVAS_API AssetRegistry();
+        SCRIPTCANVAS_API ~AssetRegistry();
 
         template <typename AssetType, typename HandlerType, typename AssetDescriptionType>
         void Register()
@@ -58,7 +60,7 @@ namespace ScriptCanvas
             AssetRegistryRequestBus::MultiHandler::BusConnect(assetType);
         }
 
-        void Unregister();
+        SCRIPTCANVAS_API void Unregister();
 
         template <typename AssetType>
         AZ::Data::AssetHandler* GetAssetHandler()

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <ScriptCanvas/Data/NumericData.h>
 
 
@@ -17,17 +19,17 @@ namespace ScriptCanvas
     {
         using namespace Data;
 
-        NumberType Dot(ColorType a, ColorType b);
-        NumberType Dot3(ColorType a, ColorType b);
-        ColorType FromValues(NumberType r, NumberType g, NumberType b, NumberType a);
-        ColorType FromVector3(Vector3Type source);
-        ColorType FromVector3AndNumber(Vector3Type RGB, NumberType A);
-        ColorType GammaToLinear(ColorType source);
-        BooleanType IsClose(ColorType a, ColorType b, NumberType tolerance);
-        BooleanType IsZero(ColorType source, NumberType tolerance);
-        ColorType LinearToGamma(ColorType source);
-        ColorType MultiplyByNumber(ColorType source, NumberType multiplier);
-        ColorType One();
+        SCRIPTCANVAS_API NumberType Dot(ColorType a, ColorType b);
+        SCRIPTCANVAS_API NumberType Dot3(ColorType a, ColorType b);
+        SCRIPTCANVAS_API ColorType FromValues(NumberType r, NumberType g, NumberType b, NumberType a);
+        SCRIPTCANVAS_API ColorType FromVector3(Vector3Type source);
+        SCRIPTCANVAS_API ColorType FromVector3AndNumber(Vector3Type RGB, NumberType A);
+        SCRIPTCANVAS_API ColorType GammaToLinear(ColorType source);
+        SCRIPTCANVAS_API BooleanType IsClose(ColorType a, ColorType b, NumberType tolerance);
+        SCRIPTCANVAS_API BooleanType IsZero(ColorType source, NumberType tolerance);
+        SCRIPTCANVAS_API ColorType LinearToGamma(ColorType source);
+        SCRIPTCANVAS_API ColorType MultiplyByNumber(ColorType source, NumberType multiplier);
+        SCRIPTCANVAS_API ColorType One();
     } // namespace ColorFunctions
 } // namespace ScriptCanvas
 

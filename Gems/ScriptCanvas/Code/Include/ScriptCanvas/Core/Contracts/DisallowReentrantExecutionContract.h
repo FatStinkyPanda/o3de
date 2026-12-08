@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <ScriptCanvas/Core/Contract.h>
 
 namespace ScriptCanvas
@@ -25,6 +27,6 @@ namespace ScriptCanvas
         static void Reflect(AZ::ReflectContext* reflection);
 
     protected:
-        AZ::Outcome<void, AZStd::string> OnEvaluate(const Slot& sourceSlot, const Slot& targetSlot) const override;
+        SCRIPTCANVAS_API AZ::Outcome<void, AZStd::string> OnEvaluate(const Slot& sourceSlot, const Slot& targetSlot) const override;
     };
 }

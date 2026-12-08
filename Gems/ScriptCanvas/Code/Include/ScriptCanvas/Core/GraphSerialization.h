@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Memory/Memory.h>
 #include <AzCore/Memory/SystemAllocator.h>
 #include <AzCore/Outcome/Outcome.h>
@@ -66,7 +68,7 @@ namespace ScriptCanvas
         }
     };
 
-    DeserializeResult Deserialize
+    SCRIPTCANVAS_API DeserializeResult Deserialize
         ( AZStd::string_view source
         , MakeInternalGraphEntitiesUnique makeUniqueEntities = MakeInternalGraphEntitiesUnique::Yes
         , LoadReferencedAssets loadReferencedAssets = LoadReferencedAssets::Yes);
@@ -87,5 +89,5 @@ namespace ScriptCanvas
         }
     };
 
-    SerializationResult Serialize(const ScriptCanvasData& graphData, AZ::IO::GenericStream& stream);
+    SCRIPTCANVAS_API SerializationResult Serialize(const ScriptCanvasData& graphData, AZ::IO::GenericStream& stream);
 }

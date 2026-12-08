@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <ScriptCanvas/Core/Graph.h>
 #include <ScriptCanvas/Core/Node.h>
 #include <ScriptCanvas/Core/NodelingBus.h>
@@ -38,7 +40,7 @@ namespace ScriptCanvas
 
                 ~FunctionDefinitionNode() = default;
 
-                bool IsExecutionEntry() const;
+                SCRIPTCANVAS_API bool IsExecutionEntry() const;
 
                 bool IsExecutionExit() const;
                 
@@ -55,7 +57,7 @@ namespace ScriptCanvas
 
                 AZ::Outcome<DependencyReport, void> GetDependencies() const override;
 
-                void MarkExecutionExit();
+                SCRIPTCANVAS_API void MarkExecutionExit();
 
             protected:
 

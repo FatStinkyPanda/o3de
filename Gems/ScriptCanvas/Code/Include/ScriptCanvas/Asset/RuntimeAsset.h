@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Script/ScriptAsset.h>
 #include <ScriptCanvas/Asset/AssetDescription.h>
@@ -53,10 +55,10 @@ namespace ScriptCanvas
         ~RuntimeData() = default;
         RuntimeData(const RuntimeData&) = default;
         RuntimeData& operator=(const RuntimeData&) = default;
-        RuntimeData(RuntimeData&&);
-        RuntimeData& operator=(RuntimeData&&);
+        SCRIPTCANVAS_API RuntimeData(RuntimeData&&);
+        SCRIPTCANVAS_API RuntimeData& operator=(RuntimeData&&);
 
-        static void Reflect(AZ::ReflectContext* reflectContext);
+        SCRIPTCANVAS_API static void Reflect(AZ::ReflectContext* reflectContext);
 
         RuntimeInputs m_input;
         Grammar::DebugSymbolMap m_debugMap;
@@ -109,7 +111,7 @@ namespace ScriptCanvas
         DataNotLoaded,
     };
 
-    IsPreloadedResult IsPreloaded(const RuntimeDataOverrides& overrides);
+    SCRIPTCANVAS_API IsPreloadedResult IsPreloaded(const RuntimeDataOverrides& overrides);
     
     constexpr const char* ToString(IsPreloadedResult result)
     {
@@ -148,5 +150,5 @@ namespace ScriptCanvas
 
     using RuntimeAssetPtr = AZ::Data::Asset<RuntimeAsset>;
 
-    IsPreloadedResult IsPreloaded(RuntimeAssetPtr asset);
+    SCRIPTCANVAS_API IsPreloadedResult IsPreloaded(RuntimeAssetPtr asset);
 }

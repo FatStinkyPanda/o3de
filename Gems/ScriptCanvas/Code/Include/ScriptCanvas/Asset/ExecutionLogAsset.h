@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/IO/Path/Path_fwd.h>
@@ -26,7 +28,7 @@ namespace ScriptCanvas
         ExecutionLogData() = default;
         ExecutionLogData(const ExecutionLogData& source);
         ExecutionLogData(ExecutionLogData&&) = delete;
-        ~ExecutionLogData();
+        SCRIPTCANVAS_API ~ExecutionLogData();
 
         void Clear();
         ExecutionLogData& operator=(const ExecutionLogData& source);
@@ -45,13 +47,13 @@ namespace ScriptCanvas
         static const char* GetGroup() { return "ScriptCanvasLogs"; }
         static const char* GetFileExtension() { return "scriptcanvas_log"; }
         static const char* GetFileFilter() { return "*.scriptcanvas_log"; }
-        static AZ::IO::FixedMaxPath GetDefaultDirectoryPath();
+        SCRIPTCANVAS_API static AZ::IO::FixedMaxPath GetDefaultDirectoryPath();
 
-        ExecutionLogAsset(const AZ::Data::AssetId& assetId = AZ::Data::AssetId(), AZ::Data::AssetData::AssetStatus status = AZ::Data::AssetData::AssetStatus::NotLoaded);
+        SCRIPTCANVAS_API ExecutionLogAsset(const AZ::Data::AssetId& assetId = AZ::Data::AssetId(), AZ::Data::AssetData::AssetStatus status = AZ::Data::AssetData::AssetStatus::NotLoaded);
         
         const ExecutionLogData& GetData() const { return m_logData; }
         ExecutionLogData& GetData() { return m_logData; }
-        void SetData(const ExecutionLogData& runtimeData);
+        SCRIPTCANVAS_API void SetData(const ExecutionLogData& runtimeData);
 
     protected:
         friend class ExecutionLogAssetHandler;

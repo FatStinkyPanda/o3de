@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <ScriptCanvas/Core/Graph.h>
 #include <ScriptCanvas/Core/Node.h>
 #include <ScriptCanvas/Core/NodelingBus.h>
@@ -68,7 +70,7 @@ namespace ScriptCanvas
                     void SetDisplayName(const AZStd::string& displayName) override;
                     ////
 
-                    void RemapId();
+                    SCRIPTCANVAS_API void RemapId();
 
                     virtual void OnSetup() {}
 

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include "Core.h"
 #include "Core/Datum.h"
 #include "Core/Endpoint.h"
@@ -42,9 +44,9 @@ namespace ScriptCanvas
         GraphInfo(const NamedActiveEntityId& runtimeEntity, const GraphIdentifier& graphIdentifier);
         virtual ~GraphInfo() = default;
 
-        bool operator==(const GraphInfo& graphInfo) const;
+        SCRIPTCANVAS_API bool operator==(const GraphInfo& graphInfo) const;
 
-        AZStd::string ToString() const;
+        SCRIPTCANVAS_API AZStd::string ToString() const;
     };
 
     struct VariableIdentifier
@@ -371,7 +373,7 @@ namespace ScriptCanvas
         {
         }
 
-        AZStd::string ToString() const;
+        SCRIPTCANVAS_API AZStd::string ToString() const;
     };
 
     using SlotDataMap = AZStd::unordered_map<NamedSlotId, DatumValue>;
@@ -396,7 +398,7 @@ namespace ScriptCanvas
 
         ActivationInfo(const GraphInfo& info, const VariableValues& variableValues);
 
-        AZStd::string ToString() const;
+        SCRIPTCANVAS_API AZStd::string ToString() const;
     };
 
     struct Signal : public GraphInfo
@@ -436,7 +438,7 @@ namespace ScriptCanvas
 
         bool operator==(const Signal& other) const;
 
-        AZStd::string ToString() const;
+        SCRIPTCANVAS_API AZStd::string ToString() const;
     };
 
     template<typename t_Tag>
@@ -546,8 +548,8 @@ namespace ScriptCanvas
         GraphInfoEventBase();
         GraphInfoEventBase(const GraphInfo& graphInfo);
 
-        Timestamp GetTimestamp() const override final;
-        void SetTimestamp(Timestamp timestamp) override final;
+        SCRIPTCANVAS_API Timestamp GetTimestamp() const override final;
+        SCRIPTCANVAS_API void SetTimestamp(Timestamp timestamp) override final;
 
         Timestamp m_timestamp;
     };
@@ -580,14 +582,14 @@ namespace ScriptCanvas
             Error
         };
 
-        AnnotateNodeSignal();
+        SCRIPTCANVAS_API AnnotateNodeSignal();
         AnnotateNodeSignal(const AnnotateNodeSignal&) = default;
-        AnnotateNodeSignal(
+        SCRIPTCANVAS_API AnnotateNodeSignal(
             const GraphInfo& graphInfo, AnnotationLevel annotationLevel, AZStd::string_view annotation, const AZ::NamedEntityId& assetId);
 
-        AZStd::string ToString() const override;
+        SCRIPTCANVAS_API AZStd::string ToString() const override;
 
-        void Visit(LoggableEventVisitor& visitor) override;
+        SCRIPTCANVAS_API void Visit(LoggableEventVisitor& visitor) override;
 
         AnnotationLevel m_annotationLevel;
         AZStd::string m_annotation;
@@ -633,7 +635,7 @@ namespace ScriptCanvas
         void Visit(Breakpoint&) {};
     };
 
-    void ReflectExecutionBusArguments(AZ::ReflectContext* context);
+    SCRIPTCANVAS_API void ReflectExecutionBusArguments(AZ::ReflectContext* context);
     AZStd::string ToString(const SlotDataMap& map);
     AZStd::string ToString(const VariableValues& variableValues);
 
