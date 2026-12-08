@@ -25,7 +25,7 @@ namespace AZ
 namespace AssetBuilderSDK
 {
     using UniqueDependencyList = AZStd::unordered_map<AZ::Data::AssetId, AZ::Data::ProductDependencyInfo::ProductDependencyFlags>;
-    bool UpdateDependenciesFromClassData(
+    ASSETBUILDERSDK_API bool UpdateDependenciesFromClassData(
         const AZ::SerializeContext& serializeContext,
         void* instancePointer,
         const AZ::SerializeContext::ClassData* classData,
@@ -36,7 +36,7 @@ namespace AssetBuilderSDK
 
     void FillDependencyVectorFromSet(AZStd::vector<AssetBuilderSDK::ProductDependency>& productDependencies, UniqueDependencyList& productDependencySet);
 
-    bool GatherProductDependenciesForFile(
+    ASSETBUILDERSDK_API bool GatherProductDependenciesForFile(
         AZ::SerializeContext& serializeContext,
         const AZStd::string& filePath,
         AZStd::vector<AssetBuilderSDK::ProductDependency>& productDependencies,
@@ -51,7 +51,7 @@ namespace AssetBuilderSDK
         ProductPathDependencySet& /*productPathDependencySet*/,
         bool enumerateChildren)>;
 
-    bool GatherProductDependencies(
+    ASSETBUILDERSDK_API bool GatherProductDependencies(
         AZ::SerializeContext& serializeContext,
         const void* obj,
         AZ::TypeId typeId,
@@ -83,7 +83,7 @@ namespace AssetBuilderSDK
         return GatherProductDependencies(serializeContext, obj, azrtti_typeid<T>(), productDependencies, productPathDependencySet, handler);
     }
 
-    bool OutputObject(const void* obj, AZ::TypeId typeId, AZStd::string_view outputPath, AZ::Data::AssetType assetType, AZ::u32 subId, JobProduct& jobProduct, AZ::SerializeContext* serializeContext = nullptr,
+    ASSETBUILDERSDK_API bool OutputObject(const void* obj, AZ::TypeId typeId, AZStd::string_view outputPath, AZ::Data::AssetType assetType, AZ::u32 subId, JobProduct& jobProduct, AZ::SerializeContext* serializeContext = nullptr,
         const DependencyHandler& handler = &UpdateDependenciesFromClassData);
 
     template<class T>

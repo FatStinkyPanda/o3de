@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <AssetBuilderSDK/AssetBuilderSDKAPI.h>
+
 #include <AzCore/Debug/TraceMessageBus.h>
 #include <AzCore/JSON/prettywriter.h>
 #include <AzCore/std/string/regex.h>
@@ -60,7 +62,7 @@ namespace AssetBuilderSDK
      * Indicates a product asset that depends on another product based on the path
      * Should only be used by legacy systems.  Prefer ProductDependencies whenever possible
      */
-    struct ProductPathDependency
+    struct ASSETBUILDERSDK_API ProductPathDependency
     {
         AZ_CLASS_ALLOCATOR(ProductPathDependency, AZ::SystemAllocator);
         AZ_TYPE_INFO(ProductPathDependency, "{2632bfae-7490-476f-9214-a6d1f02e6085}");
@@ -83,7 +85,7 @@ namespace AssetBuilderSDK
         static void Reflect(AZ::ReflectContext* context);
     };
 
-    void CreateABDataFile(AZStd::string& folder, AZStd::function<void(rapidjson::PrettyWriter<rapidjson::StringBuffer>&)> body);
+    ASSETBUILDERSDK_API void CreateABDataFile(AZStd::string& folder, AZStd::function<void(rapidjson::PrettyWriter<rapidjson::StringBuffer>&)> body);
 }
 
 namespace AZStd
@@ -112,12 +114,12 @@ namespace AssetBuilderSDK
         const static AZ::Crc32 AssetBuilder = AZ_CRC_CE("AssetBuilder");
     }
 
-    extern const char* const ErrorWindow; //Use this window name to log error messages.
-    extern const char* const WarningWindow; //Use this window name to log warning messages.
-    extern const char* const InfoWindow; //Use this window name to log info messages.
+    extern ASSETBUILDERSDK_API const char* const ErrorWindow; //Use this window name to log error messages.
+    extern ASSETBUILDERSDK_API const char* const WarningWindow; //Use this window name to log warning messages.
+    extern ASSETBUILDERSDK_API const char* const InfoWindow; //Use this window name to log info messages.
 
-    extern const char* const s_processJobRequestFileName; //!< File name for having job requests send from the Asset Processor.
-    extern const char* const s_processJobResponseFileName; //!< File name for having job responses returned to the Asset Processor.
+    extern ASSETBUILDERSDK_API const char* const s_processJobRequestFileName; //!< File name for having job requests send from the Asset Processor.
+    extern ASSETBUILDERSDK_API const char* const s_processJobResponseFileName; //!< File name for having job responses returned to the Asset Processor.
 
     constexpr const char* CommonPlatformName = "common"; // Use for platform-agnostic jobs
 
@@ -125,28 +127,28 @@ namespace AssetBuilderSDK
     // currently we use a scheme where various bits of the subId (which is a 32 bit unsigned) are used to designate different things.
     // we may expand this into a 64-bit "namespace" by adding additional 32 bits at the front at some point, if it becomes necessary.
     extern const AZ::u32 SUBID_MASK_ID;         //!< mask is 0xFFFF - so you can have up to 64k subids from a single asset before you start running into the upper bits which are used for other reasons.
-    extern const AZ::u32 SUBID_MASK_LOD_LEVEL;  //!< the LOD level can be masked up to 15 LOD levels (it also represents the MIP level).  note that it starts at 1.
-    extern const AZ::u32 SUBID_LOD_LEVEL_SHIFT; //!< the shift to move the LOD level in its expected bits.
+    extern ASSETBUILDERSDK_API const AZ::u32 SUBID_MASK_LOD_LEVEL;  //!< the LOD level can be masked up to 15 LOD levels (it also represents the MIP level).  note that it starts at 1.
+    extern ASSETBUILDERSDK_API const AZ::u32 SUBID_LOD_LEVEL_SHIFT; //!< the shift to move the LOD level in its expected bits.
     extern const AZ::u32 SUBID_FLAG_DIFF;       //!< this is a 'diff' map.  It may have the alpha, and lod set too if its an alpha of a diff
     extern const AZ::u32 SUBID_FLAG_ALPHA;      //!< this is an alpha mip or alpha channel.
 
     //! extract only the ID using the above masks
-    AZ::u32 GetSubID_ID(AZ::u32 packedSubId);
+    ASSETBUILDERSDK_API AZ::u32 GetSubID_ID(AZ::u32 packedSubId);
     //! extract only the LOD using the above masks.  note that it starts at 1, not 0.  0 would be the base asset.
-    AZ::u32 GetSubID_LOD(AZ::u32 packedSubId);
+    ASSETBUILDERSDK_API AZ::u32 GetSubID_LOD(AZ::u32 packedSubId);
 
     //! create a subid using the above masks.  Note that if you want to add additional bits such as DIFF or ALPHA, you must add them afterwards.
     //! fromsubindex contains an existing subindex to replace the LODs and SUBs but no other bits with.
-    AZ::u32 ConstructSubID(AZ::u32 subIndex, AZ::u32 lodLevel, AZ::u32 fromSubIndex = 0);
+    ASSETBUILDERSDK_API AZ::u32 ConstructSubID(AZ::u32 subIndex, AZ::u32 lodLevel, AZ::u32 fromSubIndex = 0);
 
     //! Initializes the serialization context with all the reflection information for AssetBuilderSDK structures
     //! Should be called on startup by standalone builders.  Builders run by AssetBuilder will have this set up already
-    void InitializeSerializationContext();
-    void InitializeBehaviorContext();
+    ASSETBUILDERSDK_API void InitializeSerializationContext();
+    ASSETBUILDERSDK_API void InitializeBehaviorContext();
 
     //! This method is used for logging builder related messages/error
     //! Do not use this inside ProcessJob, use AZ_TracePrintF instead.  This is only for general messages about your builder, not for job-specific messages
-    extern void BuilderLog(AZ::Uuid builderId, const char* message, ...);
+    extern ASSETBUILDERSDK_API void BuilderLog(AZ::Uuid builderId, const char* message, ...);
 
 #if defined(ENABLE_LEGACY_PLATFORMFLAGS_SUPPORT)
     /**
@@ -181,7 +183,7 @@ namespace AssetBuilderSDK
     typedef AZStd::function<void(const ProcessJobRequest& request, ProcessJobResponse& response)> ProcessJobFunction;
 
     //! Structure defining the type of pattern to use to apply
-    struct AssetBuilderPattern
+    struct ASSETBUILDERSDK_API AssetBuilderPattern
     {
         AZ_CLASS_ALLOCATOR(AssetBuilderPattern, AZ::SystemAllocator);
         AZ_TYPE_INFO(AssetBuilderPattern, "{A8818121-D106-495E-9776-11F59E897BAD}");
@@ -208,7 +210,7 @@ namespace AssetBuilderSDK
 
     //! This class represents a matching pattern that is based on AssetBuilderSDK::AssetBuilderPattern::PatternType, which can either be a regex
     //! pattern or a wildcard (glob) pattern
-    class FilePatternMatcher
+    class ASSETBUILDERSDK_API FilePatternMatcher
     {
     public:
         AZ_CLASS_ALLOCATOR(FilePatternMatcher, AZ::SystemAllocator);
@@ -239,7 +241,7 @@ namespace AssetBuilderSDK
     };
 
     //!Information that builders will send to the Asset Processor
-    struct AssetBuilderDesc
+    struct ASSETBUILDERSDK_API AssetBuilderDesc
     {
         AZ_CLASS_ALLOCATOR(AssetBuilderDesc, AZ::SystemAllocator);
         AZ_TYPE_INFO(AssetBuilderDesc, "{7778EB3D-7B3B-4231-80C0-94C4226309AF}");
@@ -313,7 +315,7 @@ namespace AssetBuilderSDK
     //! Source file dependency information that the builder will send to the Asset Processor
     //! It is important to note that the builder do not need to provide both the sourceFileDependencyUUID or sourceFileDependencyPath info to the Asset Processor,
     //! any one of them should be sufficient
-    struct SourceFileDependency
+    struct ASSETBUILDERSDK_API SourceFileDependency
     {
         AZ_CLASS_ALLOCATOR(SourceFileDependency, AZ::SystemAllocator);
         AZ_TYPE_INFO(SourceFileDependency, "{d3c055d8-b5e8-44ab-a6ce-1ecb0da091ec}");
@@ -382,7 +384,7 @@ namespace AssetBuilderSDK
     };
 
     //! Job dependency information that the builder will send to the Asset Processor.
-    struct JobDependency
+    struct ASSETBUILDERSDK_API JobDependency
     {
         AZ_CLASS_ALLOCATOR(JobDependency, AZ::SystemAllocator);
         AZ_TYPE_INFO(JobDependency, "{93A9D915-8C9E-4588-8D86-578C01EEA388}");
@@ -414,7 +416,7 @@ namespace AssetBuilderSDK
     };
 
     //! JobDescriptor is used by the builder to store job related information
-    struct JobDescriptor
+    struct ASSETBUILDERSDK_API JobDescriptor
     {
         AZ_CLASS_ALLOCATOR(JobDescriptor, AZ::SystemAllocator);
         AZ_TYPE_INFO(JobDescriptor, "{bd0472a4-7634-41f3-97ef-00f3b239bae2}");
@@ -495,7 +497,7 @@ namespace AssetBuilderSDK
     /**
     *  This tells you about a platform in your CreateJobsRequest or your ProcessJobRequest
     */
-    struct PlatformInfo
+    struct ASSETBUILDERSDK_API PlatformInfo
     {
         AZ_CLASS_ALLOCATOR(PlatformInfo, AZ::SystemAllocator);
         AZ_TYPE_INFO(PlatformInfo, "{F7DA39A5-C319-4552-954B-3479E2454D3F}");
@@ -515,7 +517,7 @@ namespace AssetBuilderSDK
     };
 
     //! CreateJobsRequest contains input job data that will be send by the Asset Processor to the builder for creating jobs
-    struct CreateJobsRequest
+    struct ASSETBUILDERSDK_API CreateJobsRequest
     {
         AZ_CLASS_ALLOCATOR(CreateJobsRequest, AZ::SystemAllocator);
         AZ_TYPE_INFO(CreateJobsRequest, "{02d470fb-4cb6-4cd7-876f-f0652910ff75}");
@@ -601,7 +603,7 @@ namespace AssetBuilderSDK
     };
 
     //! CreateJobsResponse contains job data that will be send by the builder to the Asset Processor in response to CreateJobsRequest
-    struct CreateJobsResponse
+    struct ASSETBUILDERSDK_API CreateJobsResponse
     {
         AZ_CLASS_ALLOCATOR(CreateJobsResponse, AZ::SystemAllocator);
         AZ_TYPE_INFO(CreateJobsResponse, "{32a27d68-25bc-4425-a12b-bab961d6afcd}");
@@ -618,7 +620,7 @@ namespace AssetBuilderSDK
 
     //! Product dependency information that the builder will send to the Asset Processor
     //! Indicates a product asset that depends on another product asset
-    struct ProductDependency
+    struct ASSETBUILDERSDK_API ProductDependency
     {
         AZ_CLASS_ALLOCATOR(ProductDependency, AZ::SystemAllocator);
         AZ_TYPE_INFO(ProductDependency, "{54338921-b437-4f39-a0da-b1d0d1ee7b57}");
@@ -653,14 +655,14 @@ namespace AssetBuilderSDK
         CachedAsset = 4 // This product asset has been archived using the Asset Cache Server feature (aka Shared Cache)
     };
 
-    bool IsProductOutputFlagSet(const AzToolsFramework::AssetDatabase::ProductDatabaseEntry& product, ProductOutputFlags flag);
+    ASSETBUILDERSDK_API bool IsProductOutputFlagSet(const AzToolsFramework::AssetDatabase::ProductDatabaseEntry& product, ProductOutputFlags flag);
 
     AZ_DEFINE_ENUM_BITWISE_OPERATORS(ProductOutputFlags);
 
     using ProductPathDependencySet = AZStd::unordered_set<AssetBuilderSDK::ProductPathDependency>;
 
     //! JobProduct is used by the builder to store job product information
-    struct JobProduct
+    struct ASSETBUILDERSDK_API JobProduct
     {
         AZ_CLASS_ALLOCATOR(JobProduct, AZ::SystemAllocator);
         AZ_TYPE_INFO(JobProduct, "{d1d35d2c-3e4a-45c6-a13a-e20056344516}");
@@ -764,7 +766,7 @@ namespace AssetBuilderSDK
     };
 
     //! ProcessJobResponse contains job data that will be send by the builder to the Asset Processor in response to ProcessJobRequest
-    struct ProcessJobResponse
+    struct ASSETBUILDERSDK_API ProcessJobResponse
     {
         AZ_CLASS_ALLOCATOR(ProcessJobResponse, AZ::SystemAllocator);
         AZ_TYPE_INFO(ProcessJobResponse, "{6b48ada5-0d52-43be-ad57-0bf8aeaef04b}");
@@ -801,7 +803,7 @@ namespace AssetBuilderSDK
 
     //! JobCancelListener can be used by builders in their processJob method to listen for job cancellation request.
     //! The address of this listener is the jobid which can be found in the process job request.
-    class JobCancelListener : public JobCommandBus::Handler
+    class ASSETBUILDERSDK_API JobCancelListener : public JobCommandBus::Handler
     {
     public:
         explicit JobCancelListener(AZ::u64 jobId);
@@ -838,7 +840,7 @@ namespace AssetBuilderSDK
 
     //! Trace hook for asserts/errors.
     //! This allows us to detect any errors that occur during a job so we can fail it.
-    class AssertAndErrorAbsorber
+    class ASSETBUILDERSDK_API AssertAndErrorAbsorber
         : public AZ::Debug::TraceMessageBus::Handler
     {
     public:
@@ -865,13 +867,13 @@ namespace AssetBuilderSDK
     //! @filePath the path for the file
     //! @bytesReadOut output the read file size in bytes
     //! @hashMsDelay [Do not use except for unit test] add a delay in ms for between each block reading.
-    AZ::u64 GetFileHash(const char* filePath, AZ::IO::SizeType* bytesReadOut = nullptr, int hashMsDelay = 0);
+    ASSETBUILDERSDK_API AZ::u64 GetFileHash(const char* filePath, AZ::IO::SizeType* bytesReadOut = nullptr, int hashMsDelay = 0);
 
     //! Get hash for a generic IO stream
     //! @readStream the input readable stream
     //! @bytesReadOut output the read size in bytes
     //! @hashMsDelay [Do not use except for unit test] add a delay in ms for between each block reading.
-    AZ::u64 GetHashFromIOStream(AZ::IO::GenericStream& readStream, AZ::IO::SizeType* bytesReadOut = nullptr, int hashMsDelay = 0);
+    ASSETBUILDERSDK_API AZ::u64 GetHashFromIOStream(AZ::IO::GenericStream& readStream, AZ::IO::SizeType* bytesReadOut = nullptr, int hashMsDelay = 0);
 
 } // namespace AssetBuilderSDK
 

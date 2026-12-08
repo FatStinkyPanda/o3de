@@ -16,7 +16,7 @@ foreach(enabled_platform ${LY_PAL_TOOLS_ENABLED})
 endforeach()
 
 ly_add_target(
-    NAME AssetBuilderSDK STATIC
+    NAME AssetBuilderSDK ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
     NAMESPACE AZ
     FILES_CMAKE
         assetbuilder_files.cmake
@@ -33,6 +33,9 @@ ly_add_target(
             AZ::AzFramework
             AZ::AzToolsFramework
             3rdParty::xxhash
+    COMPILE_DEFINITIONS
+        PRIVATE
+            ASSETBUILDERSDK_EXPORTS
 )
 ly_add_source_properties(
     SOURCES AssetBuilderSDK/AssetBuilderSDK.cpp

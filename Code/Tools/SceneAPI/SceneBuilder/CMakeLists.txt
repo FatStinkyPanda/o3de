@@ -31,6 +31,7 @@ ly_add_target(
             AZ::SceneCore
             AZ::SceneData
             AZ::SDKWrapper
+            AZ::AssetBuilderSDK
 )
 
 ly_add_target(

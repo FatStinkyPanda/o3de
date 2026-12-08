@@ -7,6 +7,7 @@
 #
 
 set(FILES
+    AssetBuilderSDK/AssetBuilderSDKAPI.h
     AssetBuilderSDK/AssetBuilderSDK.h
     AssetBuilderSDK/AssetBuilderSDK.cpp
     AssetBuilderSDK/AssetBuilderBusses.h
