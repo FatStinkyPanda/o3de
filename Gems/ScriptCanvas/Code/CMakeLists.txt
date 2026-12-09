@@ -53,6 +53,7 @@ ly_add_target(
             SCRIPTCANVAS_ERRORS_ENABLED
             ${SCRIPT_CANVAS_EXECUTION_NOTIFICATION_DEFINES}
         PRIVATE
+            SCRIPTCANVAS_EXPORTS
             ${SCRIPT_CANVAS_COMMON_DEFINES}
             ${SCRIPT_CANVAS_DEBUG_DEBUGGER_DEFINES}
     BUILD_DEPENDENCIES
@@ -207,7 +208,6 @@ if(PAL_TRAIT_BUILD_HOST_TOOLS)
                 Gem::GraphCanvasWidgets
                 Gem::ExpressionEvaluation.Static
             PRIVATE
-                Gem::${gem_name}Debugger
                 Legacy::EditorCore
                 Gem::AtomToolsFramework.Static
         RUNTIME_DEPENDENCIES

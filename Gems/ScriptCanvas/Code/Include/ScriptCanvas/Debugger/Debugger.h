@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include "Bus.h"
 
 #include <AzCore/Component/Component.h>
@@ -40,10 +42,10 @@ namespace ScriptCanvas
         public:
             AZ_COMPONENT(ServiceComponent, "{794B1BA5-DE13-46C7-9149-74FFB02CB51B}");
 
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-            static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
-            static void Reflect(AZ::ReflectContext* reflection);
+            SCRIPTCANVAS_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            SCRIPTCANVAS_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+            SCRIPTCANVAS_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+            SCRIPTCANVAS_API static void Reflect(AZ::ReflectContext* reflection);
 
             ServiceComponent() = default;
             ServiceComponent(const ServiceComponent&) = delete;
@@ -51,14 +53,14 @@ namespace ScriptCanvas
 
             //////////////////////////////////////////////////////////////////////////
             // AZ::ServiceComponent
-            void Init() override;
-            void Activate() override;
-            void Deactivate() override;
+            SCRIPTCANVAS_API void Init() override;
+            SCRIPTCANVAS_API void Activate() override;
+            SCRIPTCANVAS_API void Deactivate() override;
             //////////////////////////////////////////////////////////////////////////
 
             //////////////////////////////////////////////////////////////////////////
             // AZ::SystemTickBus::Handler
-            void OnSystemTick() override;
+            SCRIPTCANVAS_API void OnSystemTick() override;
             //////////////////////////////////////////////////////////////////////////
 
             void OnReceivedMsg(AzFramework::RemoteToolsMessagePointer msg);
@@ -70,35 +72,35 @@ namespace ScriptCanvas
 
             //////////////////////////////////////////////////////////////////////////
             // ExecutionNotifications
-            void GraphActivated(const GraphActivation&) override;
-            void GraphDeactivated(const GraphDeactivation&) override;
-            bool IsGraphObserved(const AZ::EntityId& entityId, const GraphIdentifier& identifier) override;
-            bool IsVariableObserved(const VariableId& variableId) override;
-            void NodeSignaledOutput(const OutputSignal&) override;
-            void NodeSignaledInput(const InputSignal&) override;
-            void GraphSignaledReturn(const ReturnSignal&) override;
-            void NodeStateUpdated(const NodeStateChange&) override;
-            void RuntimeError(const ExecutionState& executionState, const AZStd::string_view& description) override;
-            void VariableChanged(const VariableChange&) override;
-            void AnnotateNode(const AnnotateNodeSignal&) override;
+            SCRIPTCANVAS_API void GraphActivated(const GraphActivation&) override;
+            SCRIPTCANVAS_API void GraphDeactivated(const GraphDeactivation&) override;
+            SCRIPTCANVAS_API bool IsGraphObserved(const AZ::EntityId& entityId, const GraphIdentifier& identifier) override;
+            SCRIPTCANVAS_API bool IsVariableObserved(const VariableId& variableId) override;
+            SCRIPTCANVAS_API void NodeSignaledOutput(const OutputSignal&) override;
+            SCRIPTCANVAS_API void NodeSignaledInput(const InputSignal&) override;
+            SCRIPTCANVAS_API void GraphSignaledReturn(const ReturnSignal&) override;
+            SCRIPTCANVAS_API void NodeStateUpdated(const NodeStateChange&) override;
+            SCRIPTCANVAS_API void RuntimeError(const ExecutionState& executionState, const AZStd::string_view& description) override;
+            SCRIPTCANVAS_API void VariableChanged(const VariableChange&) override;
+            SCRIPTCANVAS_API void AnnotateNode(const AnnotateNodeSignal&) override;
             //////////////////////////////////////////////////////////////////////////
 
             bool IsAssetObserved(const AZ::Data::AssetId& assetId) const;
 
             //////////////////////////////////////////////////////////////////////////
             // Message processing
-            void Visit(Message::AddBreakpointRequest& request) override;
-            void Visit(Message::BreakRequest& request) override;
-            void Visit(Message::ContinueRequest& request) override;
-            void Visit(Message::AddTargetsRequest& request) override;
-            void Visit(Message::RemoveTargetsRequest& request) override;
-            void Visit(Message::StartLoggingRequest& request) override;
-            void Visit(Message::StopLoggingRequest& request) override;
-            void Visit(Message::GetAvailableScriptTargets& request) override;
-            void Visit(Message::GetActiveEntitiesRequest& request) override;
-            void Visit(Message::GetActiveGraphsRequest& request) override;
-            void Visit(Message::RemoveBreakpointRequest& request) override;
-            void Visit(Message::StepOverRequest& request) override;
+            SCRIPTCANVAS_API void Visit(Message::AddBreakpointRequest& request) override;
+            SCRIPTCANVAS_API void Visit(Message::BreakRequest& request) override;
+            SCRIPTCANVAS_API void Visit(Message::ContinueRequest& request) override;
+            SCRIPTCANVAS_API void Visit(Message::AddTargetsRequest& request) override;
+            SCRIPTCANVAS_API void Visit(Message::RemoveTargetsRequest& request) override;
+            SCRIPTCANVAS_API void Visit(Message::StartLoggingRequest& request) override;
+            SCRIPTCANVAS_API void Visit(Message::StopLoggingRequest& request) override;
+            SCRIPTCANVAS_API void Visit(Message::GetAvailableScriptTargets& request) override;
+            SCRIPTCANVAS_API void Visit(Message::GetActiveEntitiesRequest& request) override;
+            SCRIPTCANVAS_API void Visit(Message::GetActiveGraphsRequest& request) override;
+            SCRIPTCANVAS_API void Visit(Message::RemoveBreakpointRequest& request) override;
+            SCRIPTCANVAS_API void Visit(Message::StepOverRequest& request) override;
             //////////////////////////////////////////////////////////////////////////
 
         protected:

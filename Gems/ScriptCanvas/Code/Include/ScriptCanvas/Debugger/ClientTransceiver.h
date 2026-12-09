@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Component/EntityId.h>
 #include <AzCore/Component/TickBus.h>
 #include <AzCore/EBus/EBus.h>
@@ -46,8 +48,8 @@ namespace ScriptCanvas
             AZ_CLASS_ALLOCATOR(ClientTransceiver, AZ::SystemAllocator);
             AZ_RTTI(ClientTransceiver, "{C6F5ACDC-5415-48FE-A7C3-E6398FDDED33}");
             
-            ClientTransceiver();
-            ~ClientTransceiver();
+            SCRIPTCANVAS_API ClientTransceiver();
+            SCRIPTCANVAS_API ~ClientTransceiver();
             
             //////////////////////////////////////////////////////////////////////////
             // ClientRequests

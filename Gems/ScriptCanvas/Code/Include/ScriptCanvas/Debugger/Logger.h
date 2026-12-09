@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasAPI.h>
+
 #include <AzCore/Component/EntityId.h>
 #include <ScriptCanvas/Core/Core.h>
 #include <ScriptCanvas/Asset/ExecutionLogAsset.h>
@@ -33,8 +35,8 @@ namespace ScriptCanvas
             AZ_CLASS_ALLOCATOR(Logger, AZ::SystemAllocator);
             AZ_RTTI(Logger, "{BBA556C4-973B-4B2F-B2B9-357188086F78}");
             
-            Logger();
-            ~Logger() override;
+            SCRIPTCANVAS_API Logger();
+            SCRIPTCANVAS_API ~Logger() override;
                 
             //////////////////////////////////////////////////////////////////////////
             // ServiceNotificationsBus::Handler
