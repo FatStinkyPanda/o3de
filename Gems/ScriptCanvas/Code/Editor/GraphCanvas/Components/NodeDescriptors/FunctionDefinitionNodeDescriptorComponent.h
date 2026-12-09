@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include "NodelingDescriptorComponent.h"
 
 #include <Editor/GraphCanvas/Components/NodeDescriptors/NodeDescriptorComponent.h>
@@ -24,9 +26,9 @@ namespace ScriptCanvasEditor
     {
     public:
         AZ_COMPONENT(FunctionDefinitionNodeDescriptorComponent, "{F433EC33-D8A7-40E0-97E7-B29C3C68323E}", NodelingDescriptorComponent);
-        static void Reflect(AZ::ReflectContext* reflectContext);
+        SCRIPTCANVAS_EDITOR_API static void Reflect(AZ::ReflectContext* reflectContext);
 
-        FunctionDefinitionNodeDescriptorComponent();
+        SCRIPTCANVAS_EDITOR_API FunctionDefinitionNodeDescriptorComponent();
         ~FunctionDefinitionNodeDescriptorComponent() override = default;
 
         static bool RenameDialog(FunctionDefinitionNodeDescriptorComponent* descriptor);

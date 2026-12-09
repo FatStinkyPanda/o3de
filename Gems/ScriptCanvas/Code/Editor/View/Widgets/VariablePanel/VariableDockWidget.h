@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include <AzCore/PlatformDef.h>
 AZ_PUSH_DISABLE_WARNING(4244 4251 4800, "-Wunknown-warning-option")
 #include <QAbstractListModel>
@@ -64,10 +66,10 @@ namespace ScriptCanvasEditor
     public:
         AZ_COMPONENT(VariablePropertiesComponent, "{885F276B-9633-42F7-85BD-10869E606873}", GraphCanvasPropertyComponent);
 
-        static void Reflect(AZ::ReflectContext*);
+        SCRIPTCANVAS_EDITOR_API static void Reflect(AZ::ReflectContext*);
         static AZ::Entity* CreateVariablePropertiesEntity();
 
-        VariablePropertiesComponent();
+        SCRIPTCANVAS_EDITOR_API VariablePropertiesComponent();
         ~VariablePropertiesComponent() = default;
 
         const char* GetTitle();

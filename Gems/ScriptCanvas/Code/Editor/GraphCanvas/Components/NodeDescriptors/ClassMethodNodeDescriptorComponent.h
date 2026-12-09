@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include "Editor/GraphCanvas/Components/NodeDescriptors/NodeDescriptorComponent.h"
 
 namespace ScriptCanvasEditor
@@ -16,9 +18,9 @@ namespace ScriptCanvasEditor
     {
     public:
         AZ_COMPONENT(ClassMethodNodeDescriptorComponent, "{853F137F-C2E8-4D7D-8A1C-D99D167BD569}", NodeDescriptorComponent);
-        static void Reflect(AZ::ReflectContext* reflectContext);
+        SCRIPTCANVAS_EDITOR_API static void Reflect(AZ::ReflectContext* reflectContext);
 
-        ClassMethodNodeDescriptorComponent();
+        SCRIPTCANVAS_EDITOR_API ClassMethodNodeDescriptorComponent();
         ~ClassMethodNodeDescriptorComponent() = default;
     };
 }

@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include <AzCore/Component/Component.h>
 
 #include <GraphCanvas/Components/Slots/SlotBus.h>
@@ -26,10 +28,10 @@ namespace ScriptCanvasEditor
     {
     public:
         AZ_COMPONENT(DynamicSlotComponent, "{977152B6-1A7D-49A4-8E70-644AFAD1586A}");
-        static void Reflect(AZ::ReflectContext* serializeContext);
+        SCRIPTCANVAS_EDITOR_API static void Reflect(AZ::ReflectContext* serializeContext);
          
-        DynamicSlotComponent();
-        DynamicSlotComponent(GraphCanvas::SlotGroup slotGroup);
+        SCRIPTCANVAS_EDITOR_API DynamicSlotComponent();
+        SCRIPTCANVAS_EDITOR_API DynamicSlotComponent(GraphCanvas::SlotGroup slotGroup);
         ~DynamicSlotComponent() override = default;
         
         // AZ::Component

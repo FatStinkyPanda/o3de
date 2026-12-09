@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include <GraphCanvas/Components/Nodes/NodeBus.h>
 
 #include "Editor/Include/ScriptCanvas/Bus/NodeIdPair.h"
@@ -23,10 +25,10 @@ namespace ScriptCanvasEditor
     {
     public:
         AZ_COMPONENT(EBusHandlerEventNodeDescriptorComponent, "{F08F673C-0815-4CCA-AB9D-21965E9A14F2}", NodeDescriptorComponent);
-        static void Reflect(AZ::ReflectContext* reflectContext);
+        SCRIPTCANVAS_EDITOR_API static void Reflect(AZ::ReflectContext* reflectContext);
         
-        EBusHandlerEventNodeDescriptorComponent();
-        EBusHandlerEventNodeDescriptorComponent(const AZStd::string& busName, const AZStd::string& methodName, ScriptCanvas::EBusEventId eventId);
+        SCRIPTCANVAS_EDITOR_API EBusHandlerEventNodeDescriptorComponent();
+        SCRIPTCANVAS_EDITOR_API EBusHandlerEventNodeDescriptorComponent(const AZStd::string& busName, const AZStd::string& methodName, ScriptCanvas::EBusEventId eventId);
         ~EBusHandlerEventNodeDescriptorComponent() = default;
 
         void Activate() override;

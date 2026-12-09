@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzFramework/Asset/AssetCatalogBus.h>
 #include <AzFramework/Asset/AssetSystemBus.h>
@@ -57,8 +59,8 @@ namespace ScriptCanvasBuilder
         AZ_TYPE_INFO(DataSystem, "{27B74209-319D-4A8C-B37D-F85EFA6D2FFA}");
         AZ_CLASS_ALLOCATOR(DataSystem, AZ::SystemAllocator);
 
-        DataSystem();
-        virtual ~DataSystem();
+        SCRIPTCANVAS_EDITOR_API DataSystem();
+        SCRIPTCANVAS_EDITOR_API virtual ~DataSystem();
 
         /// <summary>
         /// Returns the latest built editor properties for the source file

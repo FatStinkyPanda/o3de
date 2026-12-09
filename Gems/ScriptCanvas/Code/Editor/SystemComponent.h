@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TickBus.h>
 #include <AzCore/Jobs/JobContext.h>
@@ -53,15 +55,15 @@ namespace ScriptCanvasEditor
     public:
         AZ_COMPONENT(SystemComponent, "{1DE7A120-4371-4009-82B5-8140CB1D7B31}");
 
-        SystemComponent();
+        SCRIPTCANVAS_EDITOR_API SystemComponent();
         ~SystemComponent() override;
 
-        static void Reflect(AZ::ReflectContext* context);
+        SCRIPTCANVAS_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-        static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+        SCRIPTCANVAS_EDITOR_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        SCRIPTCANVAS_EDITOR_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        SCRIPTCANVAS_EDITOR_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        SCRIPTCANVAS_EDITOR_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
 
         ////////////////////////////////////////////////////////////////////////
         // AZ::Component...

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include <GraphCanvas/Components/Nodes/NodeBus.h>
 #include <GraphCanvas/Components/SceneBus.h>
 
@@ -28,10 +30,10 @@ namespace ScriptCanvasEditor
     {
     public:
         AZ_COMPONENT(ScriptEventReceiverEventNodeDescriptorComponent, "{EFC9CCCE-32FC-466F-AA29-2EEE1320FF4F}", NodeDescriptorComponent);
-        static void Reflect(AZ::ReflectContext* reflectContext);
+        SCRIPTCANVAS_EDITOR_API static void Reflect(AZ::ReflectContext* reflectContext);
 
-        ScriptEventReceiverEventNodeDescriptorComponent();
-        ScriptEventReceiverEventNodeDescriptorComponent(const AZ::Data::AssetId assetId, const ScriptEvents::Method& methodDefinition);
+        SCRIPTCANVAS_EDITOR_API ScriptEventReceiverEventNodeDescriptorComponent();
+        SCRIPTCANVAS_EDITOR_API ScriptEventReceiverEventNodeDescriptorComponent(const AZ::Data::AssetId assetId, const ScriptEvents::Method& methodDefinition);
         ~ScriptEventReceiverEventNodeDescriptorComponent() = default;
 
         void Activate() override;

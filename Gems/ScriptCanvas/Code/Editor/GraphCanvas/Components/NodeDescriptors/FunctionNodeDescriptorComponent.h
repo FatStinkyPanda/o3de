@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include <GraphCanvas/Components/Nodes/NodeBus.h>
 #include <GraphCanvas/Components/VisualBus.h>
 
@@ -24,10 +26,10 @@ namespace ScriptCanvasEditor
     {
     public:    
         AZ_COMPONENT(FunctionNodeDescriptorComponent, "{B9DA0350-AF62-475E-8DD7-30E8F4F313BB}", NodeDescriptorComponent);
-        static void Reflect(AZ::ReflectContext* reflectContext);
+        SCRIPTCANVAS_EDITOR_API static void Reflect(AZ::ReflectContext* reflectContext);
         
-        FunctionNodeDescriptorComponent();
-        FunctionNodeDescriptorComponent(const AZ::Data::AssetId& assetId, const AZStd::string& name);
+        SCRIPTCANVAS_EDITOR_API FunctionNodeDescriptorComponent();
+        SCRIPTCANVAS_EDITOR_API FunctionNodeDescriptorComponent(const AZ::Data::AssetId& assetId, const AZStd::string& name);
         ~FunctionNodeDescriptorComponent() = default;
 
         // Component

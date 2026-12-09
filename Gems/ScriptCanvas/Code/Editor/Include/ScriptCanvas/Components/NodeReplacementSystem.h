@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include <AzCore/Math/Uuid.h>
 #include <AzCore/std/containers/unordered_map.h>
 #include <AzCore/std/string/string.h>
@@ -22,27 +24,27 @@ namespace ScriptCanvasEditor
         : public NodeReplacementRequestBus::Handler
     {
     public:
-        NodeReplacementSystem();
-        virtual ~NodeReplacementSystem();
+        SCRIPTCANVAS_EDITOR_API NodeReplacementSystem();
+        SCRIPTCANVAS_EDITOR_API virtual ~NodeReplacementSystem();
 
         //! Generate node replacement id based on the given node metadata,
         //! including type, class name (optional) and method name (optional)
-        static NodeReplacementId GenerateReplacementId(
+        SCRIPTCANVAS_EDITOR_API static NodeReplacementId GenerateReplacementId(
             const AZ::Uuid& id, const AZStd::string& className = "", const AZStd::string& methodName = "");
 
         //! Generate node replacement id based on the given node object
-        static NodeReplacementId GenerateReplacementId(ScriptCanvas::Node* node);
+        SCRIPTCANVAS_EDITOR_API static NodeReplacementId GenerateReplacementId(ScriptCanvas::Node* node);
 
         //! Load replacement metadata
-        void LoadReplacementMetadata();
+        SCRIPTCANVAS_EDITOR_API void LoadReplacementMetadata();
 
         //! Unload replacement metadata
-        void UnloadReplacementMetadata();
+        SCRIPTCANVAS_EDITOR_API void UnloadReplacementMetadata();
 
         // NodeReplacementRequests implements
-        ScriptCanvas::NodeReplacementConfiguration GetNodeReplacementConfiguration(
+        SCRIPTCANVAS_EDITOR_API ScriptCanvas::NodeReplacementConfiguration GetNodeReplacementConfiguration(
             const NodeReplacementId& replacementId) const override;
-        ScriptCanvas::NodeUpdateReport ReplaceNodeByReplacementConfiguration(
+        SCRIPTCANVAS_EDITOR_API ScriptCanvas::NodeUpdateReport ReplaceNodeByReplacementConfiguration(
             const AZ::EntityId& graphId, ScriptCanvas::Node* oldNode, const ScriptCanvas::NodeReplacementConfiguration& config) override;
 
     private:

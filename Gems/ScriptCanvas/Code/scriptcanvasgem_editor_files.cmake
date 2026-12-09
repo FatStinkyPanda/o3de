@@ -7,13 +7,14 @@
 #
 
 set(FILES
+    Editor/Include/ScriptCanvas/ScriptCanvasEditorAPI.h
     Editor/Include/ScriptCanvas/Bus/GraphAutomationRequestBus.h
     Editor/GraphAutomation.h
     Editor/GraphAutomation.cpp
     Editor/GraphAutomationGraph.cpp
     Editor/GraphAutomationAttachment.cpp
     Editor/ScriptCanvasContextIdentifiers.h
-    Editor/ScriptCanvasEditorGem.cpp
+    Editor/ScriptCanvasEditorResources.cpp
     Editor/Settings.h
     Editor/Settings.cpp
     Editor/ReflectComponent.h
@@ -277,8 +278,4 @@ set(FILES
     Editor/Framework/ScriptCanvasTraceUtilities.h
     Editor/Framework/ScriptCanvasReporter.inl
     Editor/Framework/ScriptCanvasReporter.h
-)
-
-set(SKIP_UNITY_BUILD_INCLUSION_FILES
-    Editor/ScriptCanvasEditorGem.cpp
 )

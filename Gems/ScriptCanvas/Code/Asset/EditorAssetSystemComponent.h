@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include <AzCore/Component/Component.h>
 
 #include "EditorAssetConversionBus.h"
@@ -25,24 +27,24 @@ namespace ScriptCanvasEditor
         AZ_COMPONENT(EditorAssetSystemComponent, "{2FB1C848-B863-4562-9C4B-01E18BD61583}");
 
         EditorAssetSystemComponent() = default;
-        ~EditorAssetSystemComponent() override;
+        SCRIPTCANVAS_EDITOR_API ~EditorAssetSystemComponent() override;
 
-        static void Reflect(AZ::ReflectContext* context);
+        SCRIPTCANVAS_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        SCRIPTCANVAS_EDITOR_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        SCRIPTCANVAS_EDITOR_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
 
         ////////////////////////////////////////////////////////////////////////
         // AZ::Component...
-        void Init() override;
-        void Activate() override;
-        void Deactivate() override;
+        SCRIPTCANVAS_EDITOR_API void Init() override;
+        SCRIPTCANVAS_EDITOR_API void Activate() override;
+        SCRIPTCANVAS_EDITOR_API void Deactivate() override;
         ////////////////////////////////////////////////////////////////////////
 
         //////////////////////////////////////////////////////////////////////////
         // EditorAssetConversionBus::Handler...
-        AZ::Outcome<AZ::Data::Asset<ScriptCanvas::RuntimeAsset>, AZStd::string> CreateRuntimeAsset(const SourceHandle& editAsset) override;
-        AZ::Outcome<ScriptCanvas::Translation::LuaAssetResult, AZStd::string> CreateLuaAsset(const SourceHandle& editAsset, AZStd::string_view graphPathForRawLuaFile) override;
+        SCRIPTCANVAS_EDITOR_API AZ::Outcome<AZ::Data::Asset<ScriptCanvas::RuntimeAsset>, AZStd::string> CreateRuntimeAsset(const SourceHandle& editAsset) override;
+        SCRIPTCANVAS_EDITOR_API AZ::Outcome<ScriptCanvas::Translation::LuaAssetResult, AZStd::string> CreateLuaAsset(const SourceHandle& editAsset, AZStd::string_view graphPathForRawLuaFile) override;
         //////////////////////////////////////////////////////////////////////////
         
         ScriptCanvas::AssetRegistry& GetAssetRegistry();

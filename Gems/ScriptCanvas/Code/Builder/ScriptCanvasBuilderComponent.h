@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AssetBuilderSDK/AssetBuilderBusses.h>
 #include <AssetBuilderSDK/AssetBuilderSDK.h>
@@ -23,19 +25,19 @@ namespace ScriptCanvasBuilder
     {
     public:
         AZ_COMPONENT(PluginComponent, "{F8286B21-E751-4745-8BC4-512F190215FF}")
-            static void Reflect(AZ::ReflectContext* context);
+            SCRIPTCANVAS_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
         PluginComponent() = default;
         ~PluginComponent() override = default;
 
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-        static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+        SCRIPTCANVAS_EDITOR_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        SCRIPTCANVAS_EDITOR_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        SCRIPTCANVAS_EDITOR_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component
-        void Activate() override;
-        void Deactivate() override;
+        SCRIPTCANVAS_EDITOR_API void Activate() override;
+        SCRIPTCANVAS_EDITOR_API void Deactivate() override;
         //////////////////////////////////////////////////////////////////////////
 
     private:

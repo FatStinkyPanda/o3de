@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include <AzCore/Component/Component.h>
 
 namespace ScriptCanvasEditor
@@ -23,15 +25,15 @@ namespace ScriptCanvasEditor
 
         ReflectComponent() = default;
 
-        static void Reflect(AZ::ReflectContext* context);
+        SCRIPTCANVAS_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        SCRIPTCANVAS_EDITOR_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        SCRIPTCANVAS_EDITOR_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        SCRIPTCANVAS_EDITOR_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
 
         //// AZ::Component
-        void Activate();
-        void Deactivate();
+        SCRIPTCANVAS_EDITOR_API void Activate();
+        SCRIPTCANVAS_EDITOR_API void Deactivate();
         ////
 
         void ReflectEventTypes();

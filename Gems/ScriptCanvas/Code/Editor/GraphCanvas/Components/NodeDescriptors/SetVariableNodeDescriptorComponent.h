@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include <GraphCanvas/Components/Nodes/NodeBus.h>
 
 #include <Editor/GraphCanvas/Components/NodeDescriptors/VariableNodeDescriptorComponent.h>
@@ -20,9 +22,9 @@ namespace ScriptCanvasEditor
     {
     public:
         AZ_COMPONENT(SetVariableNodeDescriptorComponent, "{5C1183AC-09E9-4D43-A6F4-76B4F3EE18ED}", VariableNodeDescriptorComponent);
-        static void Reflect(AZ::ReflectContext* reflectContext);
+        SCRIPTCANVAS_EDITOR_API static void Reflect(AZ::ReflectContext* reflectContext);
 
-        SetVariableNodeDescriptorComponent();
+        SCRIPTCANVAS_EDITOR_API SetVariableNodeDescriptorComponent();
 
     protected:
         void UpdateTitle(AZStd::string_view variableName) override;

@@ -172,7 +172,7 @@ ly_create_alias(NAME ${gem_name}.Unified  NAMESPACE Gem TARGETS Gem::${gem_name}
 if(PAL_TRAIT_BUILD_HOST_TOOLS)
 
     ly_add_target(
-        NAME ${gem_name}.Editor.Static STATIC
+        NAME ${gem_name}.Editor.Static ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
         NAMESPACE Gem
         AUTOMOC
         AUTOUIC
@@ -187,6 +187,7 @@ if(PAL_TRAIT_BUILD_HOST_TOOLS)
             PUBLIC
                 SCRIPTCANVAS_ERRORS_ENABLED
             PRIVATE
+                SCRIPTCANVAS_EDITOR_EXPORTS
                 ${SCRIPT_CANVAS_COMMON_DEFINES}
                 ${SCRIPTCANVAS_STANDALONE_APPLICATION_DEFINE}
         INCLUDE_DIRECTORIES

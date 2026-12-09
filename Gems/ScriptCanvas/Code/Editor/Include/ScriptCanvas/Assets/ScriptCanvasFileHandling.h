@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include <AzCore/Asset/AssetManager.h>
 #include <AzCore/Asset/AssetTypeInfoBus.h>
 #include <AzCore/Serialization/ObjectStream.h>
@@ -53,7 +55,7 @@ namespace ScriptCanvas
     * graph and underlying nodes are fully activated.
     * @return An FileLoadResult with either the handle to the data loaded and a string with deserialization issues, or a failure if the file did not load.
     */
-    FileLoadResult LoadFromFile
+    SCRIPTCANVAS_EDITOR_API FileLoadResult LoadFromFile
         ( AZStd::string_view path
         , MakeInternalGraphEntitiesUnique makeEntityIdsUnique = MakeInternalGraphEntitiesUnique::Yes
         , LoadReferencedAssets loadReferencedAssets = LoadReferencedAssets::Yes);

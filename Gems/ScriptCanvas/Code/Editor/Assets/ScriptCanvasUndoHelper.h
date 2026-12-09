@@ -7,6 +7,8 @@
  */
 
 #pragma once
+
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
 #include <ScriptCanvas/Bus/UndoBus.h>
 #include <Editor/Undo/ScriptCanvasUndoManager.h>
 
@@ -20,8 +22,8 @@ namespace ScriptCanvasEditor
     {
     public:
 
-        UndoHelper();
-        UndoHelper(EditorGraph* source);
+        SCRIPTCANVAS_EDITOR_API UndoHelper();
+        SCRIPTCANVAS_EDITOR_API UndoHelper(EditorGraph* source);
         ~UndoHelper();
 
         UndoCache* GetSceneUndoCache()  override;

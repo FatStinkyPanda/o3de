@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include <AzCore/Math/Uuid.h>
 #include <AzCore/Component/Component.h>
 #include <Editor/Include/ScriptCanvas/Bus/IconBus.h>
@@ -26,20 +28,20 @@ namespace ScriptCanvasEditor
         IconComponent(const AZ::Uuid& classId);
         ~IconComponent() = default;
 
-        static void Reflect(AZ::ReflectContext* serialize);
+        SCRIPTCANVAS_EDITOR_API static void Reflect(AZ::ReflectContext* serialize);
 
         // AZ::Component
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        SCRIPTCANVAS_EDITOR_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        SCRIPTCANVAS_EDITOR_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+        SCRIPTCANVAS_EDITOR_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        SCRIPTCANVAS_EDITOR_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
 
-        void Init() override;
-        void Activate() override;
-        void Deactivate() override;
+        SCRIPTCANVAS_EDITOR_API void Init() override;
+        SCRIPTCANVAS_EDITOR_API void Activate() override;
+        SCRIPTCANVAS_EDITOR_API void Deactivate() override;
 
         // IconBus
-        AZStd::string GetIconPath() const override;
+        SCRIPTCANVAS_EDITOR_API AZStd::string GetIconPath() const override;
 
     private:
         AZStd::string m_iconPath;

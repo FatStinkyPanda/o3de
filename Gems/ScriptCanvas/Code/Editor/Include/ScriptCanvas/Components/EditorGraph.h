@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include <AzCore/std/containers/unordered_map.h>
 #include <AzToolsFramework/UI/Notifications/ToastBus.h>
 #include <ScriptCanvas/Core/Graph.h>
@@ -104,7 +106,7 @@ namespace ScriptCanvasEditor
 
         static ScriptCanvas::DataPtr Create();
 
-        static void Reflect(AZ::ReflectContext* context);
+        SCRIPTCANVAS_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
         EditorGraph(const ScriptCanvas::ScriptCanvasId& scriptCanvasId = AZ::Entity::MakeId())
             : ScriptCanvas::Graph(scriptCanvasId)
@@ -115,10 +117,10 @@ namespace ScriptCanvasEditor
             , m_upgradeSM(this)
         {}
 
-        ~EditorGraph() override;
+        SCRIPTCANVAS_EDITOR_API ~EditorGraph() override;
 
-        void Activate() override;
-        void Deactivate() override;
+        SCRIPTCANVAS_EDITOR_API void Activate() override;
+        SCRIPTCANVAS_EDITOR_API void Deactivate() override;
 
         static const char* GetMimeType()
         {
@@ -147,97 +149,97 @@ namespace ScriptCanvasEditor
         }
 
         // SceneCounterRequestBus
-        AZ::u32 GetNewVariableCounter() override;
-        void ReleaseVariableCounter(AZ::u32 variableCounter) override;
+        SCRIPTCANVAS_EDITOR_API AZ::u32 GetNewVariableCounter() override;
+        SCRIPTCANVAS_EDITOR_API void ReleaseVariableCounter(AZ::u32 variableCounter) override;
         ////
 
         // GraphCanvas::GraphModelRequestBus
-        void RequestUndoPoint() override;
+        SCRIPTCANVAS_EDITOR_API void RequestUndoPoint() override;
 
-        void RequestPushPreventUndoStateUpdate() override;
-        void RequestPopPreventUndoStateUpdate() override;
+        SCRIPTCANVAS_EDITOR_API void RequestPushPreventUndoStateUpdate() override;
+        SCRIPTCANVAS_EDITOR_API void RequestPopPreventUndoStateUpdate() override;
 
-        void TriggerUndo() override;
-        void TriggerRedo() override;
+        SCRIPTCANVAS_EDITOR_API void TriggerUndo() override;
+        SCRIPTCANVAS_EDITOR_API void TriggerRedo() override;
 
-        void EnableNodes(const AZStd::unordered_set< GraphCanvas::NodeId >& nodeIds) override;
-        void DisableNodes(const AZStd::unordered_set< GraphCanvas::NodeId >& nodeIds) override;
+        SCRIPTCANVAS_EDITOR_API void EnableNodes(const AZStd::unordered_set< GraphCanvas::NodeId >& nodeIds) override;
+        SCRIPTCANVAS_EDITOR_API void DisableNodes(const AZStd::unordered_set< GraphCanvas::NodeId >& nodeIds) override;
 
-        GraphCanvas::NodePropertyDisplay* CreateDataSlotPropertyDisplay(const AZ::Uuid& dataType, const AZ::EntityId& nodeId, const AZ::EntityId& slotId) const override;
-        GraphCanvas::NodePropertyDisplay* CreatePropertySlotPropertyDisplay(const AZ::Crc32& propertyId, const AZ::EntityId& nodeId, const AZ::EntityId& slotId) const override;
+        SCRIPTCANVAS_EDITOR_API GraphCanvas::NodePropertyDisplay* CreateDataSlotPropertyDisplay(const AZ::Uuid& dataType, const AZ::EntityId& nodeId, const AZ::EntityId& slotId) const override;
+        SCRIPTCANVAS_EDITOR_API GraphCanvas::NodePropertyDisplay* CreatePropertySlotPropertyDisplay(const AZ::Crc32& propertyId, const AZ::EntityId& nodeId, const AZ::EntityId& slotId) const override;
 
-        void DisconnectConnection(const GraphCanvas::ConnectionId& connectionId) override;
-        bool CreateConnection(const GraphCanvas::ConnectionId& connectionId, const GraphCanvas::Endpoint& sourcePoint, const GraphCanvas::Endpoint& targetPoint) override;
+        SCRIPTCANVAS_EDITOR_API void DisconnectConnection(const GraphCanvas::ConnectionId& connectionId) override;
+        SCRIPTCANVAS_EDITOR_API bool CreateConnection(const GraphCanvas::ConnectionId& connectionId, const GraphCanvas::Endpoint& sourcePoint, const GraphCanvas::Endpoint& targetPoint) override;
 
         // Adds or removes an implicit execution connection between the nodes these endpoints are connected if necessary
-        void UpdateCorrespondingImplicitConnection(const ScriptCanvas::Endpoint& sourceEndpoint, const ScriptCanvas::Endpoint& targetEndpoint);
+        SCRIPTCANVAS_EDITOR_API void UpdateCorrespondingImplicitConnection(const ScriptCanvas::Endpoint& sourceEndpoint, const ScriptCanvas::Endpoint& targetEndpoint);
 
-        bool IsValidConnection(const GraphCanvas::Endpoint& sourcePoint, const GraphCanvas::Endpoint& targetPoint) const override;
+        SCRIPTCANVAS_EDITOR_API bool IsValidConnection(const GraphCanvas::Endpoint& sourcePoint, const GraphCanvas::Endpoint& targetPoint) const override;
 
-        AZStd::string GetDataTypeString(const AZ::Uuid& typeId) override;
+        SCRIPTCANVAS_EDITOR_API AZStd::string GetDataTypeString(const AZ::Uuid& typeId) override;
 
-        void OnRemoveUnusedNodes() override;
-        void OnRemoveUnusedElements() override;
+        SCRIPTCANVAS_EDITOR_API void OnRemoveUnusedNodes() override;
+        SCRIPTCANVAS_EDITOR_API void OnRemoveUnusedElements() override;
 
-        bool AllowReset(const GraphCanvas::Endpoint& endpoint) const override;
+        SCRIPTCANVAS_EDITOR_API bool AllowReset(const GraphCanvas::Endpoint& endpoint) const override;
 
-        void ResetSlotToDefaultValue(const GraphCanvas::Endpoint& endpoint) override;
-        void ResetReference(const GraphCanvas::Endpoint& endpoint) override;
-        void ResetProperty(const GraphCanvas::NodeId& nodeId, const AZ::Crc32& propertyId) override;
+        SCRIPTCANVAS_EDITOR_API void ResetSlotToDefaultValue(const GraphCanvas::Endpoint& endpoint) override;
+        SCRIPTCANVAS_EDITOR_API void ResetReference(const GraphCanvas::Endpoint& endpoint) override;
+        SCRIPTCANVAS_EDITOR_API void ResetProperty(const GraphCanvas::NodeId& nodeId, const AZ::Crc32& propertyId) override;
 
-        void RemoveSlot(const GraphCanvas::Endpoint& endpoint) override;
-        bool IsSlotRemovable(const GraphCanvas::Endpoint& endpoint) const override;
+        SCRIPTCANVAS_EDITOR_API void RemoveSlot(const GraphCanvas::Endpoint& endpoint) override;
+        SCRIPTCANVAS_EDITOR_API bool IsSlotRemovable(const GraphCanvas::Endpoint& endpoint) const override;
 
-        bool ConvertSlotToReference(const GraphCanvas::Endpoint& endpoint, bool isNewSlot = false) override;
-        bool CanConvertSlotToReference(const GraphCanvas::Endpoint& endpoint, bool isNewSlot = false) override;
-        GraphCanvas::CanHandleMimeEventOutcome CanHandleReferenceMimeEvent(const GraphCanvas::Endpoint& endpoint, const QMimeData* mimeData) override;
-        bool HandleReferenceMimeEvent(const GraphCanvas::Endpoint& endpoint, const QMimeData* mimeData) override;
-        bool CanPromoteToVariable(const GraphCanvas::Endpoint& endpoint, bool isNewSlot = false) const override;
-        bool PromoteToVariableAction(const GraphCanvas::Endpoint& endpoint, bool isNewSlot = false) override;
-        bool SynchronizeReferences(const GraphCanvas::Endpoint& sourceEndpoint, const GraphCanvas::Endpoint& targetEndpoint) override;
+        SCRIPTCANVAS_EDITOR_API bool ConvertSlotToReference(const GraphCanvas::Endpoint& endpoint, bool isNewSlot = false) override;
+        SCRIPTCANVAS_EDITOR_API bool CanConvertSlotToReference(const GraphCanvas::Endpoint& endpoint, bool isNewSlot = false) override;
+        SCRIPTCANVAS_EDITOR_API GraphCanvas::CanHandleMimeEventOutcome CanHandleReferenceMimeEvent(const GraphCanvas::Endpoint& endpoint, const QMimeData* mimeData) override;
+        SCRIPTCANVAS_EDITOR_API bool HandleReferenceMimeEvent(const GraphCanvas::Endpoint& endpoint, const QMimeData* mimeData) override;
+        SCRIPTCANVAS_EDITOR_API bool CanPromoteToVariable(const GraphCanvas::Endpoint& endpoint, bool isNewSlot = false) const override;
+        SCRIPTCANVAS_EDITOR_API bool PromoteToVariableAction(const GraphCanvas::Endpoint& endpoint, bool isNewSlot = false) override;
+        SCRIPTCANVAS_EDITOR_API bool SynchronizeReferences(const GraphCanvas::Endpoint& sourceEndpoint, const GraphCanvas::Endpoint& targetEndpoint) override;
 
-        bool ConvertSlotToValue(const GraphCanvas::Endpoint& endpoint) override;
-        bool CanConvertSlotToValue(const GraphCanvas::Endpoint& endpoint) override;
-        GraphCanvas::CanHandleMimeEventOutcome CanHandleValueMimeEvent(const GraphCanvas::Endpoint& endpoint, const QMimeData* mimeData) override;
-        bool HandleValueMimeEvent(const GraphCanvas::Endpoint& endpoint, const QMimeData* mimeData) override;
+        SCRIPTCANVAS_EDITOR_API bool ConvertSlotToValue(const GraphCanvas::Endpoint& endpoint) override;
+        SCRIPTCANVAS_EDITOR_API bool CanConvertSlotToValue(const GraphCanvas::Endpoint& endpoint) override;
+        SCRIPTCANVAS_EDITOR_API GraphCanvas::CanHandleMimeEventOutcome CanHandleValueMimeEvent(const GraphCanvas::Endpoint& endpoint, const QMimeData* mimeData) override;
+        SCRIPTCANVAS_EDITOR_API bool HandleValueMimeEvent(const GraphCanvas::Endpoint& endpoint, const QMimeData* mimeData) override;
 
-        GraphCanvas::SlotId RequestExtension(const GraphCanvas::NodeId& nodeId, const GraphCanvas::ExtenderId& extenderId, GraphModelRequests::ExtensionRequestReason) override;
-        void ExtensionCancelled(const GraphCanvas::NodeId& nodeId, const GraphCanvas::ExtenderId& extenderId) override;
-        void FinalizeExtension(const GraphCanvas::NodeId& nodeId, const GraphCanvas::ExtenderId& extenderId) override;
+        SCRIPTCANVAS_EDITOR_API GraphCanvas::SlotId RequestExtension(const GraphCanvas::NodeId& nodeId, const GraphCanvas::ExtenderId& extenderId, GraphModelRequests::ExtensionRequestReason) override;
+        SCRIPTCANVAS_EDITOR_API void ExtensionCancelled(const GraphCanvas::NodeId& nodeId, const GraphCanvas::ExtenderId& extenderId) override;
+        SCRIPTCANVAS_EDITOR_API void FinalizeExtension(const GraphCanvas::NodeId& nodeId, const GraphCanvas::ExtenderId& extenderId) override;
 
-        void AddBreakpoints(const AZStd::unordered_set<GraphCanvas::NodeId>& nodeIds) override;
+        SCRIPTCANVAS_EDITOR_API void AddBreakpoints(const AZStd::unordered_set<GraphCanvas::NodeId>& nodeIds) override;
 
-        bool ShouldWrapperAcceptDrop(const GraphCanvas::NodeId& wrapperNode, const QMimeData* mimeData) const override;
+        SCRIPTCANVAS_EDITOR_API bool ShouldWrapperAcceptDrop(const GraphCanvas::NodeId& wrapperNode, const QMimeData* mimeData) const override;
 
-        void AddWrapperDropTarget(const GraphCanvas::NodeId& wrapperNode) override;
-        void RemoveWrapperDropTarget(const GraphCanvas::NodeId& wrapperNode) override;
+        SCRIPTCANVAS_EDITOR_API void AddWrapperDropTarget(const GraphCanvas::NodeId& wrapperNode) override;
+        SCRIPTCANVAS_EDITOR_API void RemoveWrapperDropTarget(const GraphCanvas::NodeId& wrapperNode) override;
         ////
 
         // SceneNotificationBus
-        void OnEntitiesSerialized(GraphCanvas::GraphSerialization& serializationTarget) override;
-        void OnEntitiesDeserialized(const GraphCanvas::GraphSerialization& serializationSource) override;
-        void OnPreNodeDeleted(const AZ::EntityId& nodeId) override;
-        void OnPreConnectionDeleted(const AZ::EntityId& nodeId) override;
+        SCRIPTCANVAS_EDITOR_API void OnEntitiesSerialized(GraphCanvas::GraphSerialization& serializationTarget) override;
+        SCRIPTCANVAS_EDITOR_API void OnEntitiesDeserialized(const GraphCanvas::GraphSerialization& serializationSource) override;
+        SCRIPTCANVAS_EDITOR_API void OnPreNodeDeleted(const AZ::EntityId& nodeId) override;
+        SCRIPTCANVAS_EDITOR_API void OnPreConnectionDeleted(const AZ::EntityId& nodeId) override;
 
-        void OnUnknownPaste(const QPointF& scenePos) override;
+        SCRIPTCANVAS_EDITOR_API void OnUnknownPaste(const QPointF& scenePos) override;
 
-        void OnSelectionChanged() override;
+        SCRIPTCANVAS_EDITOR_API void OnSelectionChanged() override;
 
-        void PostDeletionEvent() override;
-        void PostCreationEvent() override;
-        void OnPasteBegin() override;
-        void OnPasteEnd() override;
+        SCRIPTCANVAS_EDITOR_API void PostDeletionEvent() override;
+        SCRIPTCANVAS_EDITOR_API void PostCreationEvent() override;
+        SCRIPTCANVAS_EDITOR_API void OnPasteBegin() override;
+        SCRIPTCANVAS_EDITOR_API void OnPasteEnd() override;
 
-        void OnViewRegistered() override;
+        SCRIPTCANVAS_EDITOR_API void OnViewRegistered() override;
         /////////////////////////////////////////////////////////////////////////////////////////////
 
         //! NodeCreationNotifications
-        void OnGraphCanvasNodeCreated(const AZ::EntityId& nodeId) override;
+        SCRIPTCANVAS_EDITOR_API void OnGraphCanvasNodeCreated(const AZ::EntityId& nodeId) override;
         ///////////////////////////
 
-        void CreateGraphCanvasScene() override;
-        void ClearGraphCanvasScene() override;
-        void DisplayGraphCanvasScene() override;
+        SCRIPTCANVAS_EDITOR_API void CreateGraphCanvasScene() override;
+        SCRIPTCANVAS_EDITOR_API void ClearGraphCanvasScene() override;
+        SCRIPTCANVAS_EDITOR_API void DisplayGraphCanvasScene() override;
 
         /////
         enum UpgradeRequest
@@ -251,55 +253,55 @@ namespace ScriptCanvasEditor
         ///////
 
         // SystemTickBus
-        void OnSystemTick() override;
+        SCRIPTCANVAS_EDITOR_API void OnSystemTick() override;
         ////
 
         // EditorGraphRequestBus
-        void OnGraphCanvasSceneVisible() override;
+        SCRIPTCANVAS_EDITOR_API void OnGraphCanvasSceneVisible() override;
 
-        GraphCanvas::GraphId GetGraphCanvasGraphId() const override;
+        SCRIPTCANVAS_EDITOR_API GraphCanvas::GraphId GetGraphCanvasGraphId() const override;
 
-        AZStd::unordered_map< AZ::EntityId, GraphCanvas::EntitySaveDataContainer* > GetGraphCanvasSaveData() override;
-        void UpdateGraphCanvasSaveData(const AZStd::unordered_map< AZ::EntityId, GraphCanvas::EntitySaveDataContainer* >& saveData) override;
+        SCRIPTCANVAS_EDITOR_API AZStd::unordered_map< AZ::EntityId, GraphCanvas::EntitySaveDataContainer* > GetGraphCanvasSaveData() override;
+        SCRIPTCANVAS_EDITOR_API void UpdateGraphCanvasSaveData(const AZStd::unordered_map< AZ::EntityId, GraphCanvas::EntitySaveDataContainer* >& saveData) override;
 
-        NodeIdPair CreateCustomNode(const AZ::Uuid& typeId, const AZ::Vector2& position) override;
+        SCRIPTCANVAS_EDITOR_API NodeIdPair CreateCustomNode(const AZ::Uuid& typeId, const AZ::Vector2& position) override;
 
-        void AddCrcCache(const AZ::Crc32& crcValue, const AZStd::string& cacheString) override;
-        void RemoveCrcCache(const AZ::Crc32& crcValue) override;
-        AZStd::string DecodeCrc(const AZ::Crc32& crcValue) override;
+        SCRIPTCANVAS_EDITOR_API void AddCrcCache(const AZ::Crc32& crcValue, const AZStd::string& cacheString) override;
+        SCRIPTCANVAS_EDITOR_API void RemoveCrcCache(const AZ::Crc32& crcValue) override;
+        SCRIPTCANVAS_EDITOR_API AZStd::string DecodeCrc(const AZ::Crc32& crcValue) override;
 
-        void ClearHighlights() override;
-        void HighlightMembersFromTreeItem(const GraphCanvas::GraphCanvasTreeItem* treeItem) override;
-        void HighlightVariables(const AZStd::unordered_set< ScriptCanvas::VariableId>& variableIds) override;
-        void HighlightNodes(const AZStd::vector<NodeIdPair>& nodes) override;
+        SCRIPTCANVAS_EDITOR_API void ClearHighlights() override;
+        SCRIPTCANVAS_EDITOR_API void HighlightMembersFromTreeItem(const GraphCanvas::GraphCanvasTreeItem* treeItem) override;
+        SCRIPTCANVAS_EDITOR_API void HighlightVariables(const AZStd::unordered_set< ScriptCanvas::VariableId>& variableIds) override;
+        SCRIPTCANVAS_EDITOR_API void HighlightNodes(const AZStd::vector<NodeIdPair>& nodes) override;
 
-        AZStd::vector<NodeIdPair> GetNodesOfType(const ScriptCanvas::NodeTypeIdentifier&) override;
-        AZStd::vector<NodeIdPair> GetVariableNodes(const ScriptCanvas::VariableId&) override;
+        SCRIPTCANVAS_EDITOR_API AZStd::vector<NodeIdPair> GetNodesOfType(const ScriptCanvas::NodeTypeIdentifier&) override;
+        SCRIPTCANVAS_EDITOR_API AZStd::vector<NodeIdPair> GetVariableNodes(const ScriptCanvas::VariableId&) override;
 
-        void RemoveUnusedVariables() override;
+        SCRIPTCANVAS_EDITOR_API void RemoveUnusedVariables() override;
 
-        bool CanConvertVariableNodeToReference(const GraphCanvas::NodeId& nodeId) override;
-        bool ConvertVariableNodeToReference(const GraphCanvas::NodeId& nodeId) override;
-        bool ConvertReferenceToVariableNode(const GraphCanvas::Endpoint& endpoint) override;
+        SCRIPTCANVAS_EDITOR_API bool CanConvertVariableNodeToReference(const GraphCanvas::NodeId& nodeId) override;
+        SCRIPTCANVAS_EDITOR_API bool ConvertVariableNodeToReference(const GraphCanvas::NodeId& nodeId) override;
+        SCRIPTCANVAS_EDITOR_API bool ConvertReferenceToVariableNode(const GraphCanvas::Endpoint& endpoint) override;
 
-        void QueueVersionUpdate(const AZ::EntityId& graphCanvasNodeId) override;
+        SCRIPTCANVAS_EDITOR_API void QueueVersionUpdate(const AZ::EntityId& graphCanvasNodeId) override;
 
-        bool CanExposeEndpoint(const GraphCanvas::Endpoint& endpoint) override;
+        SCRIPTCANVAS_EDITOR_API bool CanExposeEndpoint(const GraphCanvas::Endpoint& endpoint) override;
 
-        ScriptCanvas::Endpoint ConvertToScriptCanvasEndpoint(const GraphCanvas::Endpoint& endpoint) const override;
-        GraphCanvas::Endpoint ConvertToGraphCanvasEndpoint(const ScriptCanvas::Endpoint& endpoint) const override;
+        SCRIPTCANVAS_EDITOR_API ScriptCanvas::Endpoint ConvertToScriptCanvasEndpoint(const GraphCanvas::Endpoint& endpoint) const override;
+        SCRIPTCANVAS_EDITOR_API GraphCanvas::Endpoint ConvertToGraphCanvasEndpoint(const ScriptCanvas::Endpoint& endpoint) const override;
 
-        void SetOriginalToNewIdsMap(const AZStd::unordered_map<AZ::EntityId, AZ::EntityId>& originalIdToNewIds) override;
-        void GetOriginalToNewIdsMap(AZStd::unordered_map<AZ::EntityId, AZ::EntityId>& originalIdToNewIdsOut) const override;
-        AZ::EntityId FindNewIdFromOriginal(const AZ::EntityId& originalId) const override;
-        AZ::EntityId FindOriginalIdFromNew(const AZ::EntityId& newId) const override;
+        SCRIPTCANVAS_EDITOR_API void SetOriginalToNewIdsMap(const AZStd::unordered_map<AZ::EntityId, AZ::EntityId>& originalIdToNewIds) override;
+        SCRIPTCANVAS_EDITOR_API void GetOriginalToNewIdsMap(AZStd::unordered_map<AZ::EntityId, AZ::EntityId>& originalIdToNewIdsOut) const override;
+        SCRIPTCANVAS_EDITOR_API AZ::EntityId FindNewIdFromOriginal(const AZ::EntityId& originalId) const override;
+        SCRIPTCANVAS_EDITOR_API AZ::EntityId FindOriginalIdFromNew(const AZ::EntityId& newId) const override;
         ////
 
         bool OnVersionConversionBegin(ScriptCanvas::Node& node);
         void OnVersionConversionEnd(ScriptCanvas::Node& node);
 
         // EntitySaveDataGraphActionBus
-        void OnSaveDataDirtied(const AZ::EntityId& savedElement) override;
+        SCRIPTCANVAS_EDITOR_API void OnSaveDataDirtied(const AZ::EntityId& savedElement) override;
         ////
 
         // Save Information Conversion
@@ -310,20 +312,20 @@ namespace ScriptCanvasEditor
         ////
 
         // ToastNotifications
-        void OnToastInteraction() override;
-        void OnToastDismissed() override;
+        SCRIPTCANVAS_EDITOR_API void OnToastInteraction() override;
+        SCRIPTCANVAS_EDITOR_API void OnToastDismissed() override;
         ////
 
         // GeneralEditorNotificationBus
-        void OnUndoRedoEnd() override;
+        SCRIPTCANVAS_EDITOR_API void OnUndoRedoEnd() override;
         ////
 
-        void ReportError(const ScriptCanvas::Node& node, const AZStd::string& errorSource, const AZStd::string& errorMessage) override;
+        SCRIPTCANVAS_EDITOR_API void ReportError(const ScriptCanvas::Node& node, const AZStd::string& errorSource, const AZStd::string& errorMessage) override;
 
         const GraphStatisticsHelper& GetNodeUsageStatistics() const;
 
     protected:
-        void PostRestore(const UndoData& restoredData) override;
+        SCRIPTCANVAS_EDITOR_API void PostRestore(const UndoData& restoredData) override;
 
         void UnregisterToast(const AzToolsFramework::ToastId& toastId);
 
@@ -397,7 +399,7 @@ namespace ScriptCanvasEditor
             , LiveSlotStates& slotState
             , const ReplacementInfoByNode& infoByOldNode, FixConnections fixConnections);
 
-        void RefreshVariableReferences(const ScriptCanvas::VariableId& variableId) override;
+        SCRIPTCANVAS_EDITOR_API void RefreshVariableReferences(const ScriptCanvas::VariableId& variableId) override;
 
     private:
         AZStd::unordered_map<AZ::EntityId, AZ::EntityId> m_originalIdToNewIds;

@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include "Editor/GraphCanvas/Components/NodeDescriptors/NodeDescriptorComponent.h"
 
 namespace ScriptCanvasEditor
@@ -16,9 +18,9 @@ namespace ScriptCanvasEditor
     {
     public:
         AZ_COMPONENT(UserDefinedNodeDescriptorComponent, "{24109899-2026-4981-BFA1-38DB134246A2}", NodeDescriptorComponent);
-        static void Reflect(AZ::ReflectContext* reflectContext);
+        SCRIPTCANVAS_EDITOR_API static void Reflect(AZ::ReflectContext* reflectContext);
         
-        UserDefinedNodeDescriptorComponent();
+        SCRIPTCANVAS_EDITOR_API UserDefinedNodeDescriptorComponent();
         ~UserDefinedNodeDescriptorComponent() = default;
     };
 }

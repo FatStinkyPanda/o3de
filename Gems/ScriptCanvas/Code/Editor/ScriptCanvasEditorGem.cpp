@@ -129,14 +129,14 @@ namespace ScriptCanvas
 
 #include <QDir>
 
-// Qt resources are defined in the ScriptCanvas static library, so we must
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
+// Qt resources are defined in the ScriptCanvas.Editor library, so we must
 // initialize them manually
-extern int qInitResources_ScriptCanvasEditorResources();
-extern int qCleanupResources_ScriptCanvasEditorResources();
 namespace {
     struct initializer {
-        initializer() { qInitResources_ScriptCanvasEditorResources(); }
-        ~initializer() { qCleanupResources_ScriptCanvasEditorResources(); }
+        initializer() { ScriptCanvasEditor::InitResources(); }
+        ~initializer() { ScriptCanvasEditor::CleanupResources(); }
     } dummy;
 }
 

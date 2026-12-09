@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include <QAbstractItemModel>
 
 #include <ScriptCanvas/Variable/GraphVariableManagerComponent.h>
@@ -28,18 +30,18 @@ namespace ScriptCanvasEditor
         ScriptCanvas::VariableId FindVariableIdForIndex(const QModelIndex& modelIndex) const;
 
         // QAbstractItemModel
-        QModelIndex index(int row, int column, const QModelIndex& parent = QModelIndex()) const override;
-        QModelIndex parent(const QModelIndex& index) const override;
+        SCRIPTCANVAS_EDITOR_API QModelIndex index(int row, int column, const QModelIndex& parent = QModelIndex()) const override;
+        SCRIPTCANVAS_EDITOR_API QModelIndex parent(const QModelIndex& index) const override;
 
-        int columnCount(const QModelIndex& parent = QModelIndex()) const override;
-        int rowCount(const QModelIndex& parent = QModelIndex()) const override;
+        SCRIPTCANVAS_EDITOR_API int columnCount(const QModelIndex& parent = QModelIndex()) const override;
+        SCRIPTCANVAS_EDITOR_API int rowCount(const QModelIndex& parent = QModelIndex()) const override;
 
-        QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
+        SCRIPTCANVAS_EDITOR_API QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
         ////
 
         // SceneVariableManagerNotificationBus
-        void OnVariableAddedToGraph(const ScriptCanvas::VariableId& variableId, AZStd::string_view variableName) override;
-        void OnVariableRemovedFromGraph(const ScriptCanvas::VariableId& variableId, AZStd::string_view variableName) override;
+        SCRIPTCANVAS_EDITOR_API void OnVariableAddedToGraph(const ScriptCanvas::VariableId& variableId, AZStd::string_view variableName) override;
+        SCRIPTCANVAS_EDITOR_API void OnVariableRemovedFromGraph(const ScriptCanvas::VariableId& variableId, AZStd::string_view variableName) override;
         ////
 
     private:
@@ -60,18 +62,18 @@ namespace ScriptCanvasEditor
     public:
         AZ_COMPONENT(EditorGraphVariableManagerComponent, "{86B7CC96-9830-4BD1-85C3-0C0BD0BFBEE7}", ScriptCanvas::GraphVariableManagerComponent);
 
-        static void Reflect(AZ::ReflectContext* context);
+        SCRIPTCANVAS_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
         EditorGraphVariableManagerComponent() = default;
         EditorGraphVariableManagerComponent(ScriptCanvas::ScriptCanvasId scriptCanvasId);
         ~EditorGraphVariableManagerComponent() override = default;
 
         // GraphConfigurationNotificationBus
-        void ConfigureScriptCanvasId(const ScriptCanvas::ScriptCanvasId& scriptCanvasId) override;
+        SCRIPTCANVAS_EDITOR_API void ConfigureScriptCanvasId(const ScriptCanvas::ScriptCanvasId& scriptCanvasId) override;
         ////
 
         // EditorSceneVariableManagerRequestBus
-        QAbstractItemModel* GetVariableItemModel() override;
+        SCRIPTCANVAS_EDITOR_API QAbstractItemModel* GetVariableItemModel() override;
         ////
 
     protected:

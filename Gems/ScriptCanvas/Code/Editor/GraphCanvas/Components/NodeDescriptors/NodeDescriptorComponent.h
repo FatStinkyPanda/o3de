@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include <AzCore/Component/Component.h>
 
 #include <GraphCanvas/Components/Nodes/NodeBus.h>
@@ -29,15 +31,15 @@ namespace ScriptCanvasEditor
     {
     public:
         AZ_COMPONENT(NodeDescriptorComponent, "{C775A98E-D64E-457F-8ABA-B34CBAD10905}");
-        static void Reflect(AZ::ReflectContext* reflect);
+        SCRIPTCANVAS_EDITOR_API static void Reflect(AZ::ReflectContext* reflect);
 
-        NodeDescriptorComponent();
-        NodeDescriptorComponent(NodeDescriptorType descriptorType);
+        SCRIPTCANVAS_EDITOR_API NodeDescriptorComponent();
+        SCRIPTCANVAS_EDITOR_API NodeDescriptorComponent(NodeDescriptorType descriptorType);
 
         ~NodeDescriptorComponent() override = default;
 
         // Component
-        void Init() override;
+        SCRIPTCANVAS_EDITOR_API void Init() override;
         void Activate() override;
         void Deactivate() override;
         ////
@@ -48,15 +50,15 @@ namespace ScriptCanvasEditor
         ////
 
         // GraphCanvas::NodeNotificationBus
-        void OnAddedToScene(const AZ::EntityId& sceneId) override final;
-        void OnNodeDisabled() override;
-        void OnNodeEnabled() override;
+        SCRIPTCANVAS_EDITOR_API void OnAddedToScene(const AZ::EntityId& sceneId) override final;
+        SCRIPTCANVAS_EDITOR_API void OnNodeDisabled() override;
+        SCRIPTCANVAS_EDITOR_API void OnNodeEnabled() override;
         ////
 
     protected:
 
         virtual void OnAddedToGraphCanvasGraph(const GraphCanvas::GraphId& graphId, const AZ::EntityId& scriptCanvasNodeId);
-        virtual AZ::EntityId FindScriptCanvasNodeId() const;
+        SCRIPTCANVAS_EDITOR_API virtual AZ::EntityId FindScriptCanvasNodeId() const;
 
     private:
 

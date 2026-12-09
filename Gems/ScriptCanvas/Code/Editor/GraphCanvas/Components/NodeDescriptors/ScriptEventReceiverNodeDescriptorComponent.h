@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include <GraphCanvas/Components/Nodes/NodeBus.h>
 #include <GraphCanvas/Components/Nodes/Wrapper/WrapperNodeBus.h>
 #include <GraphCanvas/Components/GraphCanvasPropertyBus.h>
@@ -59,10 +61,10 @@ namespace ScriptCanvasEditor
         friend class ScriptEventReceiverHandlerNodeDescriptorSaveData;
 
         AZ_COMPONENT(ScriptEventReceiverNodeDescriptorComponent, "{FF9D3121-64B5-41C8-99D4-211528F39615}", NodeDescriptorComponent);
-        static void Reflect(AZ::ReflectContext* reflectContext);
+        SCRIPTCANVAS_EDITOR_API static void Reflect(AZ::ReflectContext* reflectContext);
 
-        ScriptEventReceiverNodeDescriptorComponent();
-        ScriptEventReceiverNodeDescriptorComponent(AZ::Data::AssetId assetId);
+        SCRIPTCANVAS_EDITOR_API ScriptEventReceiverNodeDescriptorComponent();
+        SCRIPTCANVAS_EDITOR_API ScriptEventReceiverNodeDescriptorComponent(AZ::Data::AssetId assetId);
         ~ScriptEventReceiverNodeDescriptorComponent() = default;
 
         void Activate() override;

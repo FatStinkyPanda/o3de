@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include <AzToolsFramework/Entity/EditorEntityContextBus.h>
 #include <AzToolsFramework/ToolsComponents/EditorComponentBase.h>
 #include <Editor/Framework/Configuration.h>
@@ -45,8 +47,8 @@ namespace ScriptCanvasEditor
 
         friend class AZ::EditorScriptCanvasComponentSerializer;
 
-        EditorScriptCanvasComponent();
-        EditorScriptCanvasComponent(const SourceHandle& sourceHandle);
+        SCRIPTCANVAS_EDITOR_API EditorScriptCanvasComponent();
+        SCRIPTCANVAS_EDITOR_API EditorScriptCanvasComponent(const SourceHandle& sourceHandle);
         ~EditorScriptCanvasComponent() override;
 
         //! Returns the source graph selected on this component.
@@ -65,7 +67,7 @@ namespace ScriptCanvasEditor
             provided.push_back(AZ_CRC_CE("ScriptCanvasService"));
         }
 
-        static void Reflect(AZ::ReflectContext* context);
+        SCRIPTCANVAS_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
         //=====================================================================
         // AZ::Component

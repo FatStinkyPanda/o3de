@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <ScriptCanvas/ScriptCanvasEditorAPI.h>
+
 #include <AzCore/Component/EntityId.h>
 #include <AzCore/Component/Component.h>
 #include <GraphCanvas/Components/MimeDataHandlerBus.h>
@@ -22,9 +24,9 @@ namespace ScriptCanvasEditor
 
         AZ_COMPONENT(EntityMimeDataHandler, "{C5557609-DBB6-4ACA-A042-D03844B1EB2B}");
 
-        static void Reflect(AZ::ReflectContext* context);
+        SCRIPTCANVAS_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
-        EntityMimeDataHandler();
+        SCRIPTCANVAS_EDITOR_API EntityMimeDataHandler();
 
         // SceneMimeDelegateHandlerRequestBus
         bool IsInterestedInMimeData(const AZ::EntityId& sceneId, const QMimeData* mimeData) override;
