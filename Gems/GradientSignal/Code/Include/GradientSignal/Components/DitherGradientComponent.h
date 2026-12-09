@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/GradientSignalAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/ComponentBus.h>
 #include <AzCore/std/parallel/shared_mutex.h>
@@ -59,49 +61,49 @@ namespace GradientSignal
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(DitherGradientComponent, DitherGradientComponentTypeId);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void Reflect(AZ::ReflectContext* context);
 
-        DitherGradientComponent(const DitherGradientConfig& configuration);
+        GRADIENTSIGNAL_API DitherGradientComponent(const DitherGradientConfig& configuration);
         DitherGradientComponent() = default;
         ~DitherGradientComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        GRADIENTSIGNAL_API void Activate() override;
+        GRADIENTSIGNAL_API void Deactivate() override;
+        GRADIENTSIGNAL_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        GRADIENTSIGNAL_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // GradientRequestBus
-        float GetValue(const GradientSampleParams& sampleParams) const override;
-        void GetValues(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
-        bool IsEntityInHierarchy(const AZ::EntityId& entityId) const override;
+        GRADIENTSIGNAL_API float GetValue(const GradientSampleParams& sampleParams) const override;
+        GRADIENTSIGNAL_API void GetValues(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
+        GRADIENTSIGNAL_API bool IsEntityInHierarchy(const AZ::EntityId& entityId) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // SectorDataNotificationBus
-        void OnSectorDataConfigurationUpdated() const override;
+        GRADIENTSIGNAL_API void OnSectorDataConfigurationUpdated() const override;
 
     protected:
 
         //////////////////////////////////////////////////////////////////////////
         // DitheredGradientRequestBus
-        bool GetUseSystemPointsPerUnit() const override;
-        void SetUseSystemPointsPerUnit(bool value) override;
+        GRADIENTSIGNAL_API bool GetUseSystemPointsPerUnit() const override;
+        GRADIENTSIGNAL_API void SetUseSystemPointsPerUnit(bool value) override;
 
-        float GetPointsPerUnit() const override;
-        void SetPointsPerUnit(float points) override;
+        GRADIENTSIGNAL_API float GetPointsPerUnit() const override;
+        GRADIENTSIGNAL_API void SetPointsPerUnit(float points) override;
 
-        AZ::Vector3 GetPatternOffset() const override;
-        void SetPatternOffset(AZ::Vector3 offset) override;
+        GRADIENTSIGNAL_API AZ::Vector3 GetPatternOffset() const override;
+        GRADIENTSIGNAL_API void SetPatternOffset(AZ::Vector3 offset) override;
 
-        AZ::u8 GetPatternType() const override;
-        void SetPatternType(AZ::u8 type) override;
+        GRADIENTSIGNAL_API AZ::u8 GetPatternType() const override;
+        GRADIENTSIGNAL_API void SetPatternType(AZ::u8 type) override;
 
-        GradientSampler& GetGradientSampler() override;
+        GRADIENTSIGNAL_API GradientSampler& GetGradientSampler() override;
 
     private:
         static int ScaledPositionToPatternIndex(const AZ::Vector3& scaledPosition, int patternSize);

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/GradientSignalAPI.h>
+
 #include <Atom/RPI.Reflect/Image/StreamingImageAsset.h>
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Component/Component.h>
@@ -39,7 +41,7 @@ namespace GradientSignal
         ~ImageTileBuffer() = default;
 
         //! Returns true if we don't have any pixel modifications, false if we do.
-        bool Empty() const;
+        GRADIENTSIGNAL_API bool Empty() const;
 
         //! Get the original gradient value for the given pixel index.
         //! Since we "lazy-cache" our unmodified image as tiles, create it here the first time we request a pixel from a tile.
@@ -49,7 +51,7 @@ namespace GradientSignal
         void SetModifiedPixelValue(const PixelIndex& pixelIndex, float modifiedValue, float opacity);
 
         //! For undo/redo operations, apply the buffer of changes back to the image gradient.
-        void ApplyChangeBuffer(bool undo);
+        GRADIENTSIGNAL_API void ApplyChangeBuffer(bool undo);
 
     private:
         //! Given a pixel index, get the tile index that it maps to.

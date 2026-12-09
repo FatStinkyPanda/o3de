@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/GradientSignalAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/std/parallel/shared_mutex.h>
 #include <GradientSignal/GradientSampler.h>
@@ -46,32 +48,32 @@ namespace GradientSignal
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(InvertGradientComponent, InvertGradientComponentTypeId);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void Reflect(AZ::ReflectContext* context);
 
-        InvertGradientComponent(const InvertGradientConfig& configuration);
+        GRADIENTSIGNAL_API InvertGradientComponent(const InvertGradientConfig& configuration);
         InvertGradientComponent() = default;
         ~InvertGradientComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        GRADIENTSIGNAL_API void Activate() override;
+        GRADIENTSIGNAL_API void Deactivate() override;
+        GRADIENTSIGNAL_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        GRADIENTSIGNAL_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // GradientRequestBus
-        float GetValue(const GradientSampleParams& sampleParams) const override;
-        void GetValues(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
-        bool IsEntityInHierarchy(const AZ::EntityId& entityId) const override;
+        GRADIENTSIGNAL_API float GetValue(const GradientSampleParams& sampleParams) const override;
+        GRADIENTSIGNAL_API void GetValues(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
+        GRADIENTSIGNAL_API bool IsEntityInHierarchy(const AZ::EntityId& entityId) const override;
 
     protected:
         //////////////////////////////////////////////////////////////////////////
         // DitheredGradientRequestBus
-        GradientSampler& GetGradientSampler() override;
+        GRADIENTSIGNAL_API GradientSampler& GetGradientSampler() override;
 
     private:
         InvertGradientConfig m_configuration;

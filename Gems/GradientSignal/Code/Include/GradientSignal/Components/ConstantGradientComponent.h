@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/GradientSignalAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/std/parallel/shared_mutex.h>
 #include <GradientSignal/Ebuses/GradientRequestBus.h>
@@ -44,32 +46,32 @@ namespace GradientSignal
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(ConstantGradientComponent, ConstantGradientComponentTypeId);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void Reflect(AZ::ReflectContext* context);
 
-        ConstantGradientComponent(const ConstantGradientConfig& configuration);
+        GRADIENTSIGNAL_API ConstantGradientComponent(const ConstantGradientConfig& configuration);
         ConstantGradientComponent() = default;
         ~ConstantGradientComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        GRADIENTSIGNAL_API void Activate() override;
+        GRADIENTSIGNAL_API void Deactivate() override;
+        GRADIENTSIGNAL_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        GRADIENTSIGNAL_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // GradientRequestBus
-        float GetValue(const GradientSampleParams& sampleParams) const override;
-        void GetValues(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
+        GRADIENTSIGNAL_API float GetValue(const GradientSampleParams& sampleParams) const override;
+        GRADIENTSIGNAL_API void GetValues(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
 
     protected:
         //////////////////////////////////////////////////////////////////////////
         // ConstantGradientRequestBus
-        float GetConstantValue() const override;
-        void SetConstantValue(float constant) override;
+        GRADIENTSIGNAL_API float GetConstantValue() const override;
+        GRADIENTSIGNAL_API void SetConstantValue(float constant) override;
 
     private:
         ConstantGradientConfig m_configuration;

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/GradientSignalAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/std/parallel/shared_mutex.h>
 #include <GradientSignal/Ebuses/GradientRequestBus.h>
@@ -81,35 +83,35 @@ namespace GradientSignal
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(MixedGradientComponent, MixedGradientComponentTypeId);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void Reflect(AZ::ReflectContext* context);
 
-        MixedGradientComponent(const MixedGradientConfig& configuration);
+        GRADIENTSIGNAL_API MixedGradientComponent(const MixedGradientConfig& configuration);
         MixedGradientComponent() = default;
         ~MixedGradientComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        GRADIENTSIGNAL_API void Activate() override;
+        GRADIENTSIGNAL_API void Deactivate() override;
+        GRADIENTSIGNAL_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        GRADIENTSIGNAL_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // GradientRequestBus
-        float GetValue(const GradientSampleParams& sampleParams) const override;
-        void GetValues(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
-        bool IsEntityInHierarchy(const AZ::EntityId& entityId) const override;
+        GRADIENTSIGNAL_API float GetValue(const GradientSampleParams& sampleParams) const override;
+        GRADIENTSIGNAL_API void GetValues(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
+        GRADIENTSIGNAL_API bool IsEntityInHierarchy(const AZ::EntityId& entityId) const override;
 
     protected:
         //////////////////////////////////////////////////////////////////////////
         // MixedGradientRequestBus
-        size_t GetNumLayers() const override;
-        void AddLayer() override;
-        void RemoveLayer(int layerIndex) override;
-        MixedGradientLayer* GetLayer(int layerIndex) override;
+        GRADIENTSIGNAL_API size_t GetNumLayers() const override;
+        GRADIENTSIGNAL_API void AddLayer() override;
+        GRADIENTSIGNAL_API void RemoveLayer(int layerIndex) override;
+        GRADIENTSIGNAL_API MixedGradientLayer* GetLayer(int layerIndex) override;
 
     private:
         static float PerformMixingOperation(MixedGradientLayer::MixingOperation operation, float prevValue, float currentUnpremultiplied)

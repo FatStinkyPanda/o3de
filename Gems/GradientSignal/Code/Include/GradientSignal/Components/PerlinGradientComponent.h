@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/GradientSignalAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/ComponentBus.h>
 #include <AzCore/std/parallel/shared_mutex.h>
@@ -54,24 +56,24 @@ namespace GradientSignal
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(PerlinGradientComponent, PerlinGradientComponentTypeId);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void Reflect(AZ::ReflectContext* context);
 
-        PerlinGradientComponent(const PerlinGradientConfig& configuration);
+        GRADIENTSIGNAL_API PerlinGradientComponent(const PerlinGradientConfig& configuration);
         PerlinGradientComponent() = default;
         ~PerlinGradientComponent() = default;
 
         // AZ::Component overrides...
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        GRADIENTSIGNAL_API void Activate() override;
+        GRADIENTSIGNAL_API void Deactivate() override;
+        GRADIENTSIGNAL_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        GRADIENTSIGNAL_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         // GradientRequestBus overrides...
-        float GetValue(const GradientSampleParams& sampleParams) const override;
-        void GetValues(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
+        GRADIENTSIGNAL_API float GetValue(const GradientSampleParams& sampleParams) const override;
+        GRADIENTSIGNAL_API void GetValues(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
 
     protected:
         PerlinGradientConfig m_configuration;
@@ -81,19 +83,19 @@ namespace GradientSignal
         mutable AZStd::shared_mutex m_queryMutex;
 
         // GradientTransformNotificationBus overrides...
-        void OnGradientTransformChanged(const GradientTransform& newTransform) override;
+        GRADIENTSIGNAL_API void OnGradientTransformChanged(const GradientTransform& newTransform) override;
 
         // PerlinGradientRequestBus overrides...
-        int GetRandomSeed() const override;
-        void SetRandomSeed(int seed) override;
+        GRADIENTSIGNAL_API int GetRandomSeed() const override;
+        GRADIENTSIGNAL_API void SetRandomSeed(int seed) override;
 
-        int GetOctaves() const override;
-        void SetOctaves(int octaves) override;
+        GRADIENTSIGNAL_API int GetOctaves() const override;
+        GRADIENTSIGNAL_API void SetOctaves(int octaves) override;
 
-        float GetAmplitude() const override;
-        void SetAmplitude(float amp) override;
+        GRADIENTSIGNAL_API float GetAmplitude() const override;
+        GRADIENTSIGNAL_API void SetAmplitude(float amp) override;
 
-        float GetFrequency() const override;
-        void SetFrequency(float frequency) override;
+        GRADIENTSIGNAL_API float GetFrequency() const override;
+        GRADIENTSIGNAL_API void SetFrequency(float frequency) override;
     };
 }

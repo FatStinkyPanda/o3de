@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GradientSignal/GradientSignalAPI.h>
+
 #include <AzCore/std/containers/span.h>
 #include <AzCore/Memory/Memory.h>
 #include <AzCore/Memory/SystemAllocator.h>
@@ -25,12 +27,12 @@ namespace GradientSignal
         /**
         * Prepares the permutation table with a given random seed
         */          
-        PerlinImprovedNoise(int seed);
+        GRADIENTSIGNAL_API PerlinImprovedNoise(int seed);
 
         /**
          * Initializes the permutation table from a preset table
          */
-        PerlinImprovedNoise(const AZStd::span<int, 512>& permutationTable);
+        GRADIENTSIGNAL_API PerlinImprovedNoise(const AZStd::span<int, 512>& permutationTable);
 
         /**
         * Creates a Perlin 'natural' noise factor values based on a position with smoothing parameters

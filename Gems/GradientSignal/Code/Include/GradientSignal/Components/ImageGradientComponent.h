@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/GradientSignalAPI.h>
+
 #include <Atom/RPI.Reflect/Image/StreamingImageAsset.h>
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Component/Component.h>
@@ -76,13 +78,13 @@ namespace GradientSignal
         AZ_RTTI(ImageGradientConfig, "{1BDB5DA4-A4A8-452B-BE6D-6BD451D4E7CD}", AZ::ComponentConfig);
         static void Reflect(AZ::ReflectContext* context);
 
-        bool GetManualScaleVisibility() const;
+        GRADIENTSIGNAL_API bool GetManualScaleVisibility() const;
 
-        bool IsImageAssetReadOnly() const;
-        bool AreImageOptionsReadOnly() const;
+        GRADIENTSIGNAL_API bool IsImageAssetReadOnly() const;
+        GRADIENTSIGNAL_API bool AreImageOptionsReadOnly() const;
 
-        AZStd::string GetImageAssetPropertyName() const;
-        void SetImageAssetPropertyName(const AZStd::string& imageAssetPropertyName);
+        GRADIENTSIGNAL_API AZStd::string GetImageAssetPropertyName() const;
+        GRADIENTSIGNAL_API void SetImageAssetPropertyName(const AZStd::string& imageAssetPropertyName);
 
         // Serialized properties that control the image data.
 
@@ -127,68 +129,68 @@ namespace GradientSignal
     public:
         friend class EditorImageGradientComponent;
         AZ_COMPONENT(ImageGradientComponent, ImageGradientComponentTypeId);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void Reflect(AZ::ReflectContext* context);
 
-        ImageGradientComponent(const ImageGradientConfig& configuration);
+        GRADIENTSIGNAL_API ImageGradientComponent(const ImageGradientConfig& configuration);
         ImageGradientComponent() = default;
         ~ImageGradientComponent() = default;
 
         // AZ::Component overrides...
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        GRADIENTSIGNAL_API void Activate() override;
+        GRADIENTSIGNAL_API void Deactivate() override;
+        GRADIENTSIGNAL_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        GRADIENTSIGNAL_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         // GradientRequestBus overrides...
-        float GetValue(const GradientSampleParams& sampleParams) const override;
-        void GetValues(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
+        GRADIENTSIGNAL_API float GetValue(const GradientSampleParams& sampleParams) const override;
+        GRADIENTSIGNAL_API void GetValues(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
 
         // AZ::Data::AssetBus overrides...
-        void OnAssetReady(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
-        void OnAssetReloaded(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
+        GRADIENTSIGNAL_API void OnAssetReady(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
+        GRADIENTSIGNAL_API void OnAssetReloaded(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
 
         // ImageGradientRequestBus overrides...
-        AZStd::string GetImageAssetPath() const override;
-        AZStd::string GetImageAssetSourcePath() const override;
-        void SetImageAssetPath(const AZStd::string& assetPath) override;
-        void SetImageAssetSourcePath(const AZStd::string& assetPath) override;
-        uint32_t GetImageHeight() const override;
-        uint32_t GetImageWidth() const override;
-        AZ::Vector2 GetImagePixelsPerMeter() const override;
+        GRADIENTSIGNAL_API AZStd::string GetImageAssetPath() const override;
+        GRADIENTSIGNAL_API AZStd::string GetImageAssetSourcePath() const override;
+        GRADIENTSIGNAL_API void SetImageAssetPath(const AZStd::string& assetPath) override;
+        GRADIENTSIGNAL_API void SetImageAssetSourcePath(const AZStd::string& assetPath) override;
+        GRADIENTSIGNAL_API uint32_t GetImageHeight() const override;
+        GRADIENTSIGNAL_API uint32_t GetImageWidth() const override;
+        GRADIENTSIGNAL_API AZ::Vector2 GetImagePixelsPerMeter() const override;
 
         // ImageGradientModificationBus overrides...
-        void StartImageModification() override;
-        void EndImageModification() override;
-        void GetPixelValuesByPosition(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
-        void SetPixelValuesByPosition(AZStd::span<const AZ::Vector3> positions, AZStd::span<const float> values) override;
+        GRADIENTSIGNAL_API void StartImageModification() override;
+        GRADIENTSIGNAL_API void EndImageModification() override;
+        GRADIENTSIGNAL_API void GetPixelValuesByPosition(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
+        GRADIENTSIGNAL_API void SetPixelValuesByPosition(AZStd::span<const AZ::Vector3> positions, AZStd::span<const float> values) override;
 
-        void GetPixelIndicesForPositions(AZStd::span<const AZ::Vector3> positions, AZStd::span<PixelIndex> outIndices) const override;
-        void GetPixelValuesByPixelIndex(AZStd::span<const PixelIndex> positions, AZStd::span<float> outValues) const override;
-        void SetPixelValuesByPixelIndex(AZStd::span<const PixelIndex> positions, AZStd::span<const float> values) override;
+        GRADIENTSIGNAL_API void GetPixelIndicesForPositions(AZStd::span<const AZ::Vector3> positions, AZStd::span<PixelIndex> outIndices) const override;
+        GRADIENTSIGNAL_API void GetPixelValuesByPixelIndex(AZStd::span<const PixelIndex> positions, AZStd::span<float> outValues) const override;
+        GRADIENTSIGNAL_API void SetPixelValuesByPixelIndex(AZStd::span<const PixelIndex> positions, AZStd::span<const float> values) override;
 
-        bool ImageIsModified() const;
+        GRADIENTSIGNAL_API bool ImageIsModified() const;
 
     protected:
         AZ::Data::Asset<AZ::RPI::StreamingImageAsset> GetImageAsset() const;
-        void SetImageAsset(const AZ::Data::Asset<AZ::RPI::StreamingImageAsset>& asset);
+        GRADIENTSIGNAL_API void SetImageAsset(const AZ::Data::Asset<AZ::RPI::StreamingImageAsset>& asset);
 
-        AZStd::vector<float>* GetImageModificationBuffer();
+        GRADIENTSIGNAL_API AZStd::vector<float>* GetImageModificationBuffer();
 
         // PaintBrushNotificationBus overrides...
-        void OnPaintModeBegin() override;
-        void OnPaintModeEnd() override;
-        AZ::Color OnGetColor(const AZ::Vector3& brushCenter) const override;
+        GRADIENTSIGNAL_API void OnPaintModeBegin() override;
+        GRADIENTSIGNAL_API void OnPaintModeEnd() override;
+        GRADIENTSIGNAL_API AZ::Color OnGetColor(const AZ::Vector3& brushCenter) const override;
 
         // GradientTransformNotificationBus overrides...
-        void OnGradientTransformChanged(const GradientTransform& newTransform) override;
+        GRADIENTSIGNAL_API void OnGradientTransformChanged(const GradientTransform& newTransform) override;
 
         void CreateImageModificationBuffer();
-        void ClearImageModificationBuffer();
-        bool ModificationBufferIsActive() const;
+        GRADIENTSIGNAL_API void ClearImageModificationBuffer();
+        GRADIENTSIGNAL_API bool ModificationBufferIsActive() const;
         void UpdateCachedImageBufferData(const AZ::RHI::ImageDescriptor& imageDescriptor, AZStd::span<const uint8_t> imageData);
 
         void GetSubImageData();
@@ -223,11 +225,11 @@ namespace GradientSignal
         float GetClampedValue(int32_t x, int32_t y) const;
         float GetValueForSamplingType(SamplingType samplingType, AZ::u32 x0, AZ::u32 y0, float pixelX, float pixelY) const;
 
-        float GetTilingX() const override;
-        void SetTilingX(float tilingX) override;
+        GRADIENTSIGNAL_API float GetTilingX() const override;
+        GRADIENTSIGNAL_API void SetTilingX(float tilingX) override;
 
-        float GetTilingY() const override;
-        void SetTilingY(float tilingY) override;
+        GRADIENTSIGNAL_API float GetTilingY() const override;
+        GRADIENTSIGNAL_API void SetTilingY(float tilingY) override;
 
         bool PixelIndexIsValid(const PixelIndex& pixelIndex) const;
         PixelIndex GetPixelIndexForPositionInternal(const AZ::Vector3& position) const;

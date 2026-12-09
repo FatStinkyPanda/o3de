@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/GradientSignalAPI.h>
+
 #include <AzCore/Math/Vector3.h>
 #include <AzCore/Component/EntityId.h>
 #include <AzCore/Debug/Profiler.h>
@@ -35,7 +37,7 @@ namespace GradientSignal
         inline float GetValue(const GradientSampleParams& sampleParams) const;
         inline void GetValues(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const;
 
-        bool IsEntityInHierarchy(const AZ::EntityId& entityId) const;
+        GRADIENTSIGNAL_API bool IsEntityInHierarchy(const AZ::EntityId& entityId) const;
 
         //! Given a dirty region for a gradient, transform the dirty region in world space based on the gradient transform settings.
         AZ::Aabb TransformDirtyRegion(const AZ::Aabb& dirtyRegion) const;
@@ -60,7 +62,7 @@ namespace GradientSignal
         float m_outputMin = 0.0f;
         float m_outputMax = 1.0f;
 
-        bool ValidateGradientEntityId();
+        GRADIENTSIGNAL_API bool ValidateGradientEntityId();
 
     private:
         AZ::Matrix3x4 GetTransformMatrix() const;

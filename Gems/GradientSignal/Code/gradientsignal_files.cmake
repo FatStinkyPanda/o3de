@@ -7,6 +7,7 @@
 #
 
 set(FILES
+    Include/GradientSignal/GradientSignalAPI.h
     Include/GradientSignal/GradientSampler.h
     Include/GradientSignal/GradientTransform.h
     Include/GradientSignal/SmoothStep.h

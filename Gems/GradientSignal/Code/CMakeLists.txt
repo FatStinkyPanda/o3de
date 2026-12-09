@@ -7,10 +7,13 @@
 #
 
 ly_add_target(
-    NAME ${gem_name}.Static STATIC
+    NAME ${gem_name}.Static ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
     NAMESPACE Gem
     FILES_CMAKE
         gradientsignal_files.cmake
+    COMPILE_DEFINITIONS
+        PRIVATE
+            GRADIENTSIGNAL_EXPORTS
     INCLUDE_DIRECTORIES
         PRIVATE
             Source

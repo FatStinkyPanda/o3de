@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/GradientSignalAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/std/parallel/shared_mutex.h>
 #include <GradientSignal/Ebuses/GradientRequestBus.h>
@@ -75,54 +77,54 @@ namespace GradientSignal
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(SurfaceSlopeGradientComponent, SurfaceSlopeGradientComponentTypeId);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void Reflect(AZ::ReflectContext* context);
 
-        SurfaceSlopeGradientComponent(const SurfaceSlopeGradientConfig& configuration);
+        GRADIENTSIGNAL_API SurfaceSlopeGradientComponent(const SurfaceSlopeGradientConfig& configuration);
         SurfaceSlopeGradientComponent() = default;
         ~SurfaceSlopeGradientComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        GRADIENTSIGNAL_API void Activate() override;
+        GRADIENTSIGNAL_API void Deactivate() override;
+        GRADIENTSIGNAL_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        GRADIENTSIGNAL_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // GradientRequestBus
-        float GetValue(const GradientSampleParams& sampleParams) const override;
-        void GetValues(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
+        GRADIENTSIGNAL_API float GetValue(const GradientSampleParams& sampleParams) const override;
+        GRADIENTSIGNAL_API void GetValues(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
 
     protected:
         //////////////////////////////////////////////////////////////////////////
         // SurfaceSlopeGradientRequestBus
-        float GetSlopeMin() const override;
-        void SetSlopeMin(float slopeMin) override;
+        GRADIENTSIGNAL_API float GetSlopeMin() const override;
+        GRADIENTSIGNAL_API void SetSlopeMin(float slopeMin) override;
 
-        float GetSlopeMax() const override;
-        void SetSlopeMax(float slopeMax) override;
+        GRADIENTSIGNAL_API float GetSlopeMax() const override;
+        GRADIENTSIGNAL_API void SetSlopeMax(float slopeMax) override;
 
-        size_t GetNumTags() const override;
-        AZ::Crc32 GetTag(int tagIndex) const override;
-        void RemoveTag(int tagIndex) override;
-        void AddTag(AZStd::string tag) override;
+        GRADIENTSIGNAL_API size_t GetNumTags() const override;
+        GRADIENTSIGNAL_API AZ::Crc32 GetTag(int tagIndex) const override;
+        GRADIENTSIGNAL_API void RemoveTag(int tagIndex) override;
+        GRADIENTSIGNAL_API void AddTag(AZStd::string tag) override;
 
-        AZ::u8 GetRampType() const override;
-        void SetRampType(AZ::u8 rampType) override;
+        GRADIENTSIGNAL_API AZ::u8 GetRampType() const override;
+        GRADIENTSIGNAL_API void SetRampType(AZ::u8 rampType) override;
 
         //////////////////////////////////////////////////////////////////////////
         // SmoothStepRequestBus
-        float GetFallOffRange() const override;
-        void SetFallOffRange(float range) override;
+        GRADIENTSIGNAL_API float GetFallOffRange() const override;
+        GRADIENTSIGNAL_API void SetFallOffRange(float range) override;
 
-        float GetFallOffStrength() const override;
-        void SetFallOffStrength(float strength) override;
+        GRADIENTSIGNAL_API float GetFallOffStrength() const override;
+        GRADIENTSIGNAL_API void SetFallOffStrength(float strength) override;
 
-        float GetFallOffMidpoint() const override;
-        void SetFallOffMidpoint(float midpoint) override;
+        GRADIENTSIGNAL_API float GetFallOffMidpoint() const override;
+        GRADIENTSIGNAL_API void SetFallOffMidpoint(float midpoint) override;
 
     private:
         SurfaceSlopeGradientConfig m_configuration;

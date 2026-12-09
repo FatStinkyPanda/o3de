@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/GradientSignalAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TickBus.h>
 #include <AzCore/Math/Aabb.h>
@@ -39,7 +41,7 @@ namespace GradientSignal
         static void Reflect(AZ::ReflectContext* context);
 
         bool operator==(const GradientTransformConfig& other) const;
-        bool operator!=(const GradientTransformConfig& other) const;
+        GRADIENTSIGNAL_API bool operator!=(const GradientTransformConfig& other) const;
 
         bool IsAdvancedModeReadOnly() const;
         bool IsReferenceReadOnly() const;
@@ -85,87 +87,87 @@ namespace GradientSignal
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(GradientTransformComponent, GradientTransformComponentTypeId);
 
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void Reflect(AZ::ReflectContext* context);
 
-        GradientTransformComponent(const GradientTransformConfig& configuration);
+        GRADIENTSIGNAL_API GradientTransformComponent(const GradientTransformConfig& configuration);
         GradientTransformComponent() = default;
         ~GradientTransformComponent() = default;
 
         // AZ::Component interface
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        GRADIENTSIGNAL_API void Activate() override;
+        GRADIENTSIGNAL_API void Deactivate() override;
+        GRADIENTSIGNAL_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        GRADIENTSIGNAL_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // GradientTransformRequestBus
-        const GradientTransform& GetGradientTransform() const override;
+        GRADIENTSIGNAL_API const GradientTransform& GetGradientTransform() const override;
 
         //////////////////////////////////////////////////////////////////////////
         // DependencyNotificationBus
-        void OnCompositionChanged() override;
+        GRADIENTSIGNAL_API void OnCompositionChanged() override;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::TickBus::Handler
-        void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
+        GRADIENTSIGNAL_API void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
 
-        void UpdateFromShape(bool notifyDependentsOfChange);
+        GRADIENTSIGNAL_API void UpdateFromShape(bool notifyDependentsOfChange);
 
         AZ::EntityId GetShapeEntityId() const;
 
     protected:
         //////////////////////////////////////////////////////////////////////////
         // GradientTransformModifierRequestBus
-        bool GetAllowReference() const override;
-        void SetAllowReference(bool value) override;
+        GRADIENTSIGNAL_API bool GetAllowReference() const override;
+        GRADIENTSIGNAL_API void SetAllowReference(bool value) override;
 
-        AZ::EntityId GetShapeReference() const override;
-        void SetShapeReference(AZ::EntityId shapeReference) override;
+        GRADIENTSIGNAL_API AZ::EntityId GetShapeReference() const override;
+        GRADIENTSIGNAL_API void SetShapeReference(AZ::EntityId shapeReference) override;
 
-        bool GetOverrideBounds() const override;
-        void SetOverrideBounds(bool value) override;
+        GRADIENTSIGNAL_API bool GetOverrideBounds() const override;
+        GRADIENTSIGNAL_API void SetOverrideBounds(bool value) override;
 
-        AZ::Vector3 GetBounds() const override;
-        void SetBounds(const AZ::Vector3& bounds) override;
+        GRADIENTSIGNAL_API AZ::Vector3 GetBounds() const override;
+        GRADIENTSIGNAL_API void SetBounds(const AZ::Vector3& bounds) override;
 
-        AZ::Vector3 GetCenter() const override;
-        void SetCenter(const AZ::Vector3& center) override;
+        GRADIENTSIGNAL_API AZ::Vector3 GetCenter() const override;
+        GRADIENTSIGNAL_API void SetCenter(const AZ::Vector3& center) override;
 
-        TransformType GetTransformType() const override;
-        void SetTransformType(TransformType type) override;
+        GRADIENTSIGNAL_API TransformType GetTransformType() const override;
+        GRADIENTSIGNAL_API void SetTransformType(TransformType type) override;
 
-        bool GetOverrideTranslate() const override;
-        void SetOverrideTranslate(bool value) override;
+        GRADIENTSIGNAL_API bool GetOverrideTranslate() const override;
+        GRADIENTSIGNAL_API void SetOverrideTranslate(bool value) override;
 
-        AZ::Vector3 GetTranslate() const override;
-        void SetTranslate(const AZ::Vector3& translate) override;
+        GRADIENTSIGNAL_API AZ::Vector3 GetTranslate() const override;
+        GRADIENTSIGNAL_API void SetTranslate(const AZ::Vector3& translate) override;
 
-        bool GetOverrideRotate() const override;
-        void SetOverrideRotate(bool value) override;
+        GRADIENTSIGNAL_API bool GetOverrideRotate() const override;
+        GRADIENTSIGNAL_API void SetOverrideRotate(bool value) override;
 
-        AZ::Vector3 GetRotate() const override;
-        void SetRotate(const AZ::Vector3& rotate) override;
+        GRADIENTSIGNAL_API AZ::Vector3 GetRotate() const override;
+        GRADIENTSIGNAL_API void SetRotate(const AZ::Vector3& rotate) override;
 
-        bool GetOverrideScale() const override;
-        void SetOverrideScale(bool value) override;
+        GRADIENTSIGNAL_API bool GetOverrideScale() const override;
+        GRADIENTSIGNAL_API void SetOverrideScale(bool value) override;
 
-        AZ::Vector3 GetScale() const override;
-        void SetScale(const AZ::Vector3& scale) override;
+        GRADIENTSIGNAL_API AZ::Vector3 GetScale() const override;
+        GRADIENTSIGNAL_API void SetScale(const AZ::Vector3& scale) override;
 
-        float GetFrequencyZoom() const override;
-        void SetFrequencyZoom(float frequencyZoom) override;
+        GRADIENTSIGNAL_API float GetFrequencyZoom() const override;
+        GRADIENTSIGNAL_API void SetFrequencyZoom(float frequencyZoom) override;
 
-        WrappingType GetWrappingType() const override;
-        void SetWrappingType(WrappingType type) override;
+        GRADIENTSIGNAL_API WrappingType GetWrappingType() const override;
+        GRADIENTSIGNAL_API void SetWrappingType(WrappingType type) override;
 
-        bool GetIs3D() const override;
-        void SetIs3D(bool value) override;
+        GRADIENTSIGNAL_API bool GetIs3D() const override;
+        GRADIENTSIGNAL_API void SetIs3D(bool value) override;
 
-        bool GetAdvancedMode() const override;
-        void SetAdvancedMode(bool value) override;
+        GRADIENTSIGNAL_API bool GetAdvancedMode() const override;
+        GRADIENTSIGNAL_API void SetAdvancedMode(bool value) override;
 
     private:
         mutable AZStd::recursive_mutex m_cacheMutex;

@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <GradientSignal/GradientSignalAPI.h>
+
 #include <AzCore/Math/Aabb.h>
 #include <AzCore/Math/Vector3.h>
 #include <AzCore/Math/Matrix3x4.h>
@@ -40,7 +42,7 @@ namespace GradientSignal
          * \param frequencyZoom Amount to scale the UVW results after wrapping is applied.
          * \param wrappingType The way in which the gradient repeats itself outside the shape bounds.
          */
-        GradientTransform(
+        GRADIENTSIGNAL_API GradientTransform(
             const AZ::Aabb& shapeBounds,
             const AZ::Matrix3x4& transform,
             bool use3d,
@@ -84,7 +86,7 @@ namespace GradientSignal
          *     Most gradients have values mapped to infinite world space, so wasPointRejected will almost always be false.
          *     It will only be true when using ClampToZero and the world space position falls outside the shape bounds.
          */
-        void TransformPositionToUVW(const AZ::Vector3& inPosition, AZ::Vector3& outUVW, bool& wasPointRejected) const;
+        GRADIENTSIGNAL_API void TransformPositionToUVW(const AZ::Vector3& inPosition, AZ::Vector3& outUVW, bool& wasPointRejected) const;
 
         /**
          * Transform the given world space position to a gradient space UVW lookup value and normalize to the shape bounds.

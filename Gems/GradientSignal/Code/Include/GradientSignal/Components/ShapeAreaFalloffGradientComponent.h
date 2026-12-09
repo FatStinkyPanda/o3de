@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/GradientSignalAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/EntityBus.h>
 #include <AzCore/std/parallel/shared_mutex.h>
@@ -54,50 +56,50 @@ namespace GradientSignal
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(ShapeAreaFalloffGradientComponent, ShapeAreaFalloffGradientComponentTypeId);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void Reflect(AZ::ReflectContext* context);
 
-        ShapeAreaFalloffGradientComponent(const ShapeAreaFalloffGradientConfig& configuration);
+        GRADIENTSIGNAL_API ShapeAreaFalloffGradientComponent(const ShapeAreaFalloffGradientConfig& configuration);
         ShapeAreaFalloffGradientComponent() = default;
         ~ShapeAreaFalloffGradientComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        GRADIENTSIGNAL_API void Activate() override;
+        GRADIENTSIGNAL_API void Deactivate() override;
+        GRADIENTSIGNAL_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        GRADIENTSIGNAL_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // GradientRequestBus
-        float GetValue(const GradientSampleParams& sampleParams) const override;
-        void GetValues(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
+        GRADIENTSIGNAL_API float GetValue(const GradientSampleParams& sampleParams) const override;
+        GRADIENTSIGNAL_API void GetValues(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
 
     protected:
         ////////////////////////////////////////////////////////////////////////
         // EntityEvents
-        void OnEntityActivated(const AZ::EntityId& entityId) override;
-        void OnEntityDeactivated(const AZ::EntityId& entityId) override;
+        GRADIENTSIGNAL_API void OnEntityActivated(const AZ::EntityId& entityId) override;
+        GRADIENTSIGNAL_API void OnEntityDeactivated(const AZ::EntityId& entityId) override;
 
         ////////////////////////////////////////////////////////////////////////
         // LmbrCentral::ShapeComponentNotificationsBus
-        void OnShapeChanged(LmbrCentral::ShapeComponentNotifications::ShapeChangeReasons reasons) override;
+        GRADIENTSIGNAL_API void OnShapeChanged(LmbrCentral::ShapeComponentNotifications::ShapeChangeReasons reasons) override;
 
         //////////////////////////////////////////////////////////////////////////
         // ShapeAreaFalloffGradientRequestBus
-        AZ::EntityId GetShapeEntityId() const override;
-        void SetShapeEntityId(AZ::EntityId entityId) override;
+        GRADIENTSIGNAL_API AZ::EntityId GetShapeEntityId() const override;
+        GRADIENTSIGNAL_API void SetShapeEntityId(AZ::EntityId entityId) override;
 
-        float GetFalloffWidth() const override;
-        void SetFalloffWidth(float falloffWidth) override;
+        GRADIENTSIGNAL_API float GetFalloffWidth() const override;
+        GRADIENTSIGNAL_API void SetFalloffWidth(float falloffWidth) override;
 
-        FalloffType GetFalloffType() const override;
-        void SetFalloffType(FalloffType type) override;
+        GRADIENTSIGNAL_API FalloffType GetFalloffType() const override;
+        GRADIENTSIGNAL_API void SetFalloffType(FalloffType type) override;
 
-        bool Get3dFalloff() const override;
-        void Set3dFalloff(bool is3dFalloff) override;
+        GRADIENTSIGNAL_API bool Get3dFalloff() const override;
+        GRADIENTSIGNAL_API void Set3dFalloff(bool is3dFalloff) override;
 
         void CacheShapeBounds();
 

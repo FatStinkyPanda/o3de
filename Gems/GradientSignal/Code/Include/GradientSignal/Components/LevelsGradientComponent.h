@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/GradientSignalAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/std/parallel/shared_mutex.h>
 #include <GradientSignal/Ebuses/GradientRequestBus.h>
@@ -51,47 +53,47 @@ namespace GradientSignal
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(LevelsGradientComponent, LevelsGradientComponentTypeId);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_API static void Reflect(AZ::ReflectContext* context);
 
-        LevelsGradientComponent(const LevelsGradientConfig& configuration);
+        GRADIENTSIGNAL_API LevelsGradientComponent(const LevelsGradientConfig& configuration);
         LevelsGradientComponent() = default;
         ~LevelsGradientComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        GRADIENTSIGNAL_API void Activate() override;
+        GRADIENTSIGNAL_API void Deactivate() override;
+        GRADIENTSIGNAL_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        GRADIENTSIGNAL_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // GradientRequestBus
-        float GetValue(const GradientSampleParams& sampleParams) const override;
-        void GetValues(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
-        bool IsEntityInHierarchy(const AZ::EntityId& entityId) const override;
+        GRADIENTSIGNAL_API float GetValue(const GradientSampleParams& sampleParams) const override;
+        GRADIENTSIGNAL_API void GetValues(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
+        GRADIENTSIGNAL_API bool IsEntityInHierarchy(const AZ::EntityId& entityId) const override;
 
     protected:
         //////////////////////////////////////////////////////////////////////////
         // LevelsGradientRequestBus
-        float GetInputMin() const override;
-        void SetInputMin(float value) override;
+        GRADIENTSIGNAL_API float GetInputMin() const override;
+        GRADIENTSIGNAL_API void SetInputMin(float value) override;
 
-        float GetInputMid() const override;
-        void SetInputMid(float value) override;
+        GRADIENTSIGNAL_API float GetInputMid() const override;
+        GRADIENTSIGNAL_API void SetInputMid(float value) override;
 
-        float GetInputMax() const override;
-        void SetInputMax(float value) override;
+        GRADIENTSIGNAL_API float GetInputMax() const override;
+        GRADIENTSIGNAL_API void SetInputMax(float value) override;
 
-        float GetOutputMin() const override;
-        void SetOutputMin(float value) override;
+        GRADIENTSIGNAL_API float GetOutputMin() const override;
+        GRADIENTSIGNAL_API void SetOutputMin(float value) override;
 
-        float GetOutputMax() const override;
-        void SetOutputMax(float value) override;
+        GRADIENTSIGNAL_API float GetOutputMax() const override;
+        GRADIENTSIGNAL_API void SetOutputMax(float value) override;
 
-        GradientSampler& GetGradientSampler() override;
+        GRADIENTSIGNAL_API GradientSampler& GetGradientSampler() override;
 
     private:
         LevelsGradientConfig m_configuration;
