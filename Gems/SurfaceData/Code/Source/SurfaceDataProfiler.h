@@ -8,8 +8,9 @@
 #pragma once
 
 #include <AzCore/Debug/Profiler.h>
+#include <SurfaceData/SurfaceDataAPI.h>
 
-AZ_DECLARE_BUDGET(SurfaceData);
+SURFACEDATA_API AZ_DECLARE_BUDGET(SurfaceData);
 
 //#define ENABLE_SURFACE_DATA_PROFILE_VERBOSE
 #ifdef ENABLE_SURFACE_DATA_PROFILE_VERBOSE

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <SurfaceData/SurfaceDataAPI.h>
+
 #include <AzCore/Math/Aabb.h>
 #include <AzCore/Math/Crc.h>
 #include <AzCore/Math/Vector3.h>
@@ -57,21 +59,21 @@ namespace SurfaceData
         // ---------- List Construction APIs -------------
 
         //! Clear the surface point list.
-        void Clear();
+        SURFACEDATA_API void Clear();
 
         //! Constructor for creating a SurfacePointList from a list of SurfacePoint data.
         //! Primarily used as a convenience for unit tests.
         //! @param surfacePoints - A set of SurfacePoint points to store in the SurfacePointList.
         //! Each point that's passed in will be treated as both the input and output position.
         //! The list will be fully constructed and queryable after this runs.
-        SurfacePointList(AZStd::span<const AzFramework::SurfaceData::SurfacePoint> surfacePoints);
+        SURFACEDATA_API SurfacePointList(AZStd::span<const AzFramework::SurfaceData::SurfacePoint> surfacePoints);
 
         //! Start construction of a SurfacePointList from a list of SurfacePoint data.
         //! Primarily used as a convenience for unit tests.
         //! @param surfacePoints - A set of SurfacePoint points to store in the SurfacePointList.
         //! The list will remain in the "constructing" state after this is called, so it will still be possible to add/modify
         //! points, and EndListConstruction() will still need to be called.
-        void StartListConstruction(AZStd::span<const AzFramework::SurfaceData::SurfacePoint> surfacePoints);
+        SURFACEDATA_API void StartListConstruction(AZStd::span<const AzFramework::SurfaceData::SurfacePoint> surfacePoints);
 
         //! Start construction of a SurfacePointList.
         //! @param inPositions - the list of input positions that will be used to generate this list. This list is expected to remain
@@ -81,7 +83,7 @@ namespace SurfaceData
         //! @param filterTags - optional list of tags to filter the generated surface points by. If this list is provided, every surface
         //! point remaining in the list after construction will contain at least one of these tags. If the list is empty, all generated
         //! points will remain in the list. The filterTags list is expected to remain valid until EndListConstruction() is called.
-        void StartListConstruction(AZStd::span<const AZ::Vector3> inPositions, size_t maxPointsPerInput,
+        SURFACEDATA_API void StartListConstruction(AZStd::span<const AZ::Vector3> inPositions, size_t maxPointsPerInput,
             AZStd::span<const SurfaceTag> filterTags);
 
         //! Add a surface point to the list.
@@ -91,36 +93,36 @@ namespace SurfaceData
         //! @param position - The position of the surface point.
         //! @param normal - The normal for the surface point.
         //! @param weights - The surface tags and weights for this surface point.
-        void AddSurfacePoint(const AZ::EntityId& entityId, const AZ::Vector3& inPosition,
+        SURFACEDATA_API void AddSurfacePoint(const AZ::EntityId& entityId, const AZ::Vector3& inPosition,
             const AZ::Vector3& position, const AZ::Vector3& normal, const SurfaceTagWeights& weights);
 
         //! Modify the surface weights for each surface point in the list.
         //! @param surfaceModifierHandle - The handle to the surface modifier that will modify the surface weights.
-        void ModifySurfaceWeights(const SurfaceDataRegistryHandle& surfaceModifierHandle);
+        SURFACEDATA_API void ModifySurfaceWeights(const SurfaceDataRegistryHandle& surfaceModifierHandle);
 
         //! End construction of the SurfacePointList.
         //! After this is called, surface points can no longer be added or modified, and all of the query APIs can start getting used.
-        void EndListConstruction();
+        SURFACEDATA_API void EndListConstruction();
 
         // ---------- List Query APIs -------------
 
         //! Return whether or not the entire surface point list is empty.
         //! @return True if empty, false if it contains any points.
-        bool IsEmpty() const;
+        SURFACEDATA_API bool IsEmpty() const;
 
         //! Return whether or not a given input position index has any output points associated with it.
         //! @param inputPositionIndex - The input position to look for output points for.
         //! @return True if empty, false if there is at least one output point associated with the input position.
-        bool IsEmpty(size_t inputPositionIndex) const;
+        SURFACEDATA_API bool IsEmpty(size_t inputPositionIndex) const;
 
         //! Return the total number of output points generated.
         //! @return The total number of output points generated.
-        size_t GetSize() const;
+        SURFACEDATA_API size_t GetSize() const;
 
         //! Return the total number of output points generated from a specific input position index.
         //! @param inputPositionIndex - The input position to look for output points for.
         //! @return The total number of output points generated from a specific input position index.
-        size_t GetSize(size_t inputPositionIndex) const;
+        SURFACEDATA_API size_t GetSize(size_t inputPositionIndex) const;
 
         //! Return the total number of input positions.
         //! Normally the caller would already be expected to know this, but in the case of using region-based queries, the number of
@@ -134,7 +136,7 @@ namespace SurfaceData
         //! Enumerate every surface point and call a callback for each point found.
         //! Note: There is no guaranteed order to which the points will be enumerated.
         //! @pointCallback - The method to call with each surface point.
-        void EnumeratePoints(
+        SURFACEDATA_API void EnumeratePoints(
             AZStd::function<bool(
                 size_t inputPositionIndex, const AZ::Vector3& position, const AZ::Vector3& normal, const SurfaceTagWeights& surfaceWeights)>
                 pointCallback) const;
@@ -143,7 +145,7 @@ namespace SurfaceData
         //! Note: There is no guaranteed order to which the points will be enumerated.
         //! @inputPositionIndex - The input position to get the outputs for.
         //! @pointCallback - The method to call with each surface point.
-        void EnumeratePoints(
+        SURFACEDATA_API void EnumeratePoints(
             size_t inputPositionIndex,
             AZStd::function<bool(
                 const AZ::Vector3& position, const AZ::Vector3& normal, const SurfaceTagWeights& surfaceWeights)> pointCallback) const;
@@ -151,7 +153,7 @@ namespace SurfaceData
         //! Get the surface point with the highest Z value for a given input position.
         //! @inputPositionIndex - The input position to get the highest surface point for.
         //! @return The surface point with the highest Z value for the given input position.
-        AzFramework::SurfaceData::SurfacePoint GetHighestSurfacePoint(size_t inputPositionIndex) const;
+        SURFACEDATA_API AzFramework::SurfaceData::SurfacePoint GetHighestSurfacePoint(size_t inputPositionIndex) const;
 
         //! Get the AABB that encapsulates all of the generated output surface points.
         //! @return The AABB surrounding all the output surface points.

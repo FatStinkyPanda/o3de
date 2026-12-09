@@ -10,12 +10,13 @@
 
 #include <SurfaceData/SurfaceDataTypes.h>
 #include <AzCore/Debug/Profiler.h>
+#include <SurfaceData/SurfaceDataAPI.h>
 #include <AzCore/Math/MathUtils.h>
 #include <AzCore/Math/IntersectSegment.h>
 #include <AzCore/Math/Transform.h>
 #include <AzCore/Math/Vector3.h>
 
-AZ_DECLARE_BUDGET(SurfaceData);
+SURFACEDATA_API AZ_DECLARE_BUDGET(SurfaceData);
 
 namespace AZ
 {
@@ -83,7 +84,7 @@ namespace SurfaceData
         return false;
     }
 
-    bool GetMeshRayIntersection(
+    SURFACEDATA_API bool GetMeshRayIntersection(
         const AZ::RPI::ModelAsset& meshAsset, const AZ::Transform& meshTransform,
         const AZ::Transform& meshTransformInverse, const AZ::Vector3& nonUniformScale,
         const AZ::Vector3& rayStart, const AZ::Vector3& rayEnd,

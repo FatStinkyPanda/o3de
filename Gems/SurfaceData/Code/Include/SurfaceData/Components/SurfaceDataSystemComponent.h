@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <SurfaceData/SurfaceDataAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Math/Aabb.h>
 #include <AzCore/std/parallel/shared_mutex.h>
@@ -23,28 +25,28 @@ namespace SurfaceData
     public:
         AZ_COMPONENT(SurfaceDataSystemComponent, "{6F334BAA-7BD5-45F8-A9BA-760667D25FA0}");
 
-        static void Reflect(AZ::ReflectContext* context);
+        SURFACEDATA_API static void Reflect(AZ::ReflectContext* context);
 
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-        static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+        SURFACEDATA_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        SURFACEDATA_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        SURFACEDATA_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        SURFACEDATA_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
 
     protected:
         ////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Init() override;
-        void Activate() override;
-        void Deactivate() override;
+        SURFACEDATA_API void Init() override;
+        SURFACEDATA_API void Activate() override;
+        SURFACEDATA_API void Deactivate() override;
         
         
         ////////////////////////////////////////////////////////////////////////
         // SurfaceDataSystemRequestBus implementation
-        void GetSurfacePoints(const AZ::Vector3& inPosition, const SurfaceTagVector& desiredTags, SurfacePointList& surfacePointList) const override;
-        void GetSurfacePointsFromRegion(
+        SURFACEDATA_API void GetSurfacePoints(const AZ::Vector3& inPosition, const SurfaceTagVector& desiredTags, SurfacePointList& surfacePointList) const override;
+        SURFACEDATA_API void GetSurfacePointsFromRegion(
             const AZ::Aabb& inRegion, const AZ::Vector2 stepSize, const SurfaceTagVector& desiredTags,
             SurfacePointList& surfacePointListPerPosition) const override;
-        void GetSurfacePointsFromList(
+        SURFACEDATA_API void GetSurfacePointsFromList(
             AZStd::span<const AZ::Vector3> inPositions,
             const SurfaceTagVector& desiredTags,
             SurfacePointList& surfacePointLists) const override;
@@ -55,18 +57,18 @@ namespace SurfaceData
             const SurfaceTagVector& desiredTags,
             SurfacePointList& surfacePointLists) const;
 
-        SurfaceDataRegistryHandle RegisterSurfaceDataProvider(const SurfaceDataRegistryEntry& entry) override;
-        void UnregisterSurfaceDataProvider(const SurfaceDataRegistryHandle& handle) override;
-        void UpdateSurfaceDataProvider(const SurfaceDataRegistryHandle& handle, const SurfaceDataRegistryEntry& entry) override;
+        SURFACEDATA_API SurfaceDataRegistryHandle RegisterSurfaceDataProvider(const SurfaceDataRegistryEntry& entry) override;
+        SURFACEDATA_API void UnregisterSurfaceDataProvider(const SurfaceDataRegistryHandle& handle) override;
+        SURFACEDATA_API void UpdateSurfaceDataProvider(const SurfaceDataRegistryHandle& handle, const SurfaceDataRegistryEntry& entry) override;
 
-        SurfaceDataRegistryHandle RegisterSurfaceDataModifier(const SurfaceDataRegistryEntry& entry) override;
-        void UnregisterSurfaceDataModifier(const SurfaceDataRegistryHandle& handle) override;
-        void UpdateSurfaceDataModifier(const SurfaceDataRegistryHandle& handle, const SurfaceDataRegistryEntry& entry) override;
+        SURFACEDATA_API SurfaceDataRegistryHandle RegisterSurfaceDataModifier(const SurfaceDataRegistryEntry& entry) override;
+        SURFACEDATA_API void UnregisterSurfaceDataModifier(const SurfaceDataRegistryHandle& handle) override;
+        SURFACEDATA_API void UpdateSurfaceDataModifier(const SurfaceDataRegistryHandle& handle, const SurfaceDataRegistryEntry& entry) override;
 
-        void RefreshSurfaceData(const SurfaceDataRegistryHandle& providerHandle, const AZ::Aabb& dirtyArea) override;
+        SURFACEDATA_API void RefreshSurfaceData(const SurfaceDataRegistryHandle& providerHandle, const AZ::Aabb& dirtyArea) override;
 
-        SurfaceDataRegistryHandle GetSurfaceDataProviderHandle(const AZ::EntityId& providerEntityId) override;
-        SurfaceDataRegistryHandle GetSurfaceDataModifierHandle(const AZ::EntityId& modifierEntityId) override;
+        SURFACEDATA_API SurfaceDataRegistryHandle GetSurfaceDataProviderHandle(const AZ::EntityId& providerEntityId) override;
+        SURFACEDATA_API SurfaceDataRegistryHandle GetSurfaceDataModifierHandle(const AZ::EntityId& modifierEntityId) override;
 
     private:
 

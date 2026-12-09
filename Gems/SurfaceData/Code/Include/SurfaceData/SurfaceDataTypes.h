@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <SurfaceData/SurfaceDataAPI.h>
+
 #include <AzCore/Math/Aabb.h>
 #include <AzCore/Math/Crc.h>
 #include <AzCore/Math/Vector3.h>
@@ -42,12 +44,12 @@ namespace SurfaceData
 
         //! Replace the existing surface tag weights with the given set.
         //! @param weights - The list of weights to assign to this instance.
-        void AssignSurfaceTagWeights(const AzFramework::SurfaceData::SurfaceTagWeightList& weights);
+        SURFACEDATA_API void AssignSurfaceTagWeights(const AzFramework::SurfaceData::SurfaceTagWeightList& weights);
 
         //! Replace the existing surface tag weights with the given set.
         //! @param tags - The list of tags to assign to this instance.
         //! @param weight - The weight to assign to each tag.
-        void AssignSurfaceTagWeights(const SurfaceTagVector& tags, float weight);
+        SURFACEDATA_API void AssignSurfaceTagWeights(const SurfaceTagVector& tags, float weight);
 
         //! Add a surface tag weight to this collection. If the tag already exists, the higher weight will be preserved.
         //! (This method is intentionally inlined for its performance impact)
@@ -115,7 +117,7 @@ namespace SurfaceData
         }
 
         //! Equality comparison operator for SurfaceTagWeights.
-        bool operator==(const SurfaceTagWeights& rhs) const;
+        SURFACEDATA_API bool operator==(const SurfaceTagWeights& rhs) const;
 
         //! Inequality comparison operator for SurfaceTagWeights.
         bool operator!=(const SurfaceTagWeights& rhs) const
@@ -126,18 +128,18 @@ namespace SurfaceData
         //! Compares a SurfaceTagWeightList with a SurfaceTagWeights instance to look for equality.
         //! They will be equal if they have the exact same set of tags and weights.
         //! @param compareWeights - the set of weights to compare against.
-        bool SurfaceWeightsAreEqual(const AzFramework::SurfaceData::SurfaceTagWeightList& compareWeights) const;
+        SURFACEDATA_API bool SurfaceWeightsAreEqual(const AzFramework::SurfaceData::SurfaceTagWeightList& compareWeights) const;
 
         //! Clear the surface tag weight collection.
-        void Clear();
+        SURFACEDATA_API void Clear();
 
         //! Get the size of the surface tag weight collection.
         //! @return The size of the collection.
-        size_t GetSize() const;
+        SURFACEDATA_API size_t GetSize() const;
 
         //! Get the collection of surface tag weights as a SurfaceTagWeightList.
         //! @return SurfaceTagWeightList containing the same tags and weights as this collection.
-        AzFramework::SurfaceData::SurfaceTagWeightList GetSurfaceTagWeightList() const;
+        SURFACEDATA_API AzFramework::SurfaceData::SurfaceTagWeightList GetSurfaceTagWeightList() const;
 
         //! Enumerate every tag and weight and call a callback for each one found.
         //! Callback params:
@@ -145,12 +147,12 @@ namespace SurfaceData
         //!     float - The surface tag weight.
         //!     return - true to keep enumerating, false to stop.
         //! @param weightCallback - the callback to use for each surface tag / weight found.
-        void EnumerateWeights(AZStd::function<bool(AZ::Crc32 tag, float weight)> weightCallback) const;
+        SURFACEDATA_API void EnumerateWeights(AZStd::function<bool(AZ::Crc32 tag, float weight)> weightCallback) const;
 
         //! Check to see if the collection has any valid tags stored within it.
         //! A tag of "Unassigned" is considered an invalid tag.
         //! @return True if there is at least one valid tag, false if there isn't.
-        bool HasValidTags() const;
+        SURFACEDATA_API bool HasValidTags() const;
 
         //! Check to see if the collection contains the given tag.
         //! @param sampleTag - The tag to look for.
@@ -168,7 +170,7 @@ namespace SurfaceData
         //! Check to see if the collection contains any of the given tags.
         //! @param sampleTags - The tags to look for.
         //! @return True if any of the tags is found, false if none are found.
-        bool HasAnyMatchingTags(AZStd::span<const SurfaceTag> sampleTags) const;
+        SURFACEDATA_API bool HasAnyMatchingTags(AZStd::span<const SurfaceTag> sampleTags) const;
 
         //! Check to see if the collection contains the given tag with the given weight range.
         //! The range check is inclusive on both sides of the range: [weightMin, weightMax]
@@ -176,7 +178,7 @@ namespace SurfaceData
         //! @param weightMin - The minimum weight for this tag.
         //! @param weightMax - The maximum weight for this tag.
         //! @return True if any of the tags is found, false if none are found.
-        bool HasAnyMatchingTags(AZStd::span<const SurfaceTag> sampleTags, float weightMin, float weightMax) const;
+        SURFACEDATA_API bool HasAnyMatchingTags(AZStd::span<const SurfaceTag> sampleTags, float weightMin, float weightMax) const;
 
     private:
         //! Search for the given tag entry.

@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <SurfaceData/SurfaceDataAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <SurfaceData/SurfaceDataConstants.h>
 
@@ -48,9 +50,9 @@ namespace SurfaceData
             m_surfaceTagCrc = AZ::Crc32(value.data());
         }
 
-        AZStd::string GetDisplayName() const;
+        SURFACEDATA_API AZStd::string GetDisplayName() const;
 
-        static AZStd::vector<AZStd::pair<AZ::u32, AZStd::string>> GetRegisteredTags();
+        SURFACEDATA_API static AZStd::vector<AZStd::pair<AZ::u32, AZStd::string>> GetRegisteredTags();
 
     private:
         bool FindDisplayName(const AZStd::vector<AZStd::pair<AZ::u32, AZStd::string>>& selectableTags, AZStd::string& name) const;

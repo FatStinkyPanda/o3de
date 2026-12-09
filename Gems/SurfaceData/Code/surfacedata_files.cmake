@@ -7,6 +7,7 @@
 #
 
 set(FILES
+    Include/SurfaceData/SurfaceDataAPI.h
     Include/SurfaceData/Components/SurfaceDataColliderComponent.h
     Include/SurfaceData/Components/SurfaceDataShapeComponent.h
     Include/SurfaceData/Components/SurfaceDataSystemComponent.h

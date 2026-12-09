@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <SurfaceData/SurfaceDataAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TickBus.h>
 #include <AzCore/Component/TransformBus.h>
@@ -47,44 +49,44 @@ namespace SurfaceData
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(SurfaceDataShapeComponent, "{F746C7F6-EF59-45C3-AB5C-011F7AC43415}");
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        SURFACEDATA_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        SURFACEDATA_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        SURFACEDATA_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        SURFACEDATA_API static void Reflect(AZ::ReflectContext* context);
 
-        SurfaceDataShapeComponent(const SurfaceDataShapeConfig& configuration);
+        SURFACEDATA_API SurfaceDataShapeComponent(const SurfaceDataShapeConfig& configuration);
         SurfaceDataShapeComponent() = default;
         ~SurfaceDataShapeComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        SURFACEDATA_API void Activate() override;
+        SURFACEDATA_API void Deactivate() override;
+        SURFACEDATA_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        SURFACEDATA_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // SurfaceDataProviderRequestBus
-        void GetSurfacePoints(const AZ::Vector3& inPosition, SurfacePointList& surfacePointList) const override;
-        void GetSurfacePointsFromList(AZStd::span<const AZ::Vector3> inPositions, SurfacePointList& surfacePointList) const override;
+        SURFACEDATA_API void GetSurfacePoints(const AZ::Vector3& inPosition, SurfacePointList& surfacePointList) const override;
+        SURFACEDATA_API void GetSurfacePointsFromList(AZStd::span<const AZ::Vector3> inPositions, SurfacePointList& surfacePointList) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // SurfaceDataModifierRequestBus
-        void ModifySurfacePoints(
+        SURFACEDATA_API void ModifySurfacePoints(
             AZStd::span<const AZ::Vector3> positions,
             AZStd::span<const AZ::EntityId> creatorEntityIds,
             AZStd::span<SurfaceData::SurfaceTagWeights> weights) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::TransformNotificationBus
-        void OnTransformChanged(const AZ::Transform& /*local*/, const AZ::Transform& /*world*/) override;
+        SURFACEDATA_API void OnTransformChanged(const AZ::Transform& /*local*/, const AZ::Transform& /*world*/) override;
 
         // ShapeComponentNotificationsBus
-        void OnShapeChanged(ShapeChangeReasons changeReason) override;
+        SURFACEDATA_API void OnShapeChanged(ShapeChangeReasons changeReason) override;
 
         ////////////////////////////////////////////////////////////////////////
         // AZ::TickBus
-        void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
+        SURFACEDATA_API void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
 
     private:
         void OnCompositionChanged();

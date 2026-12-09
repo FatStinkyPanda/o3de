@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <SurfaceData/SurfaceDataAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TickBus.h>
@@ -49,44 +51,44 @@ namespace SurfaceData
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(SurfaceDataColliderComponent, "{8BECC930-9B2A-442D-A291-8A3F6B6D1071}");
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        SURFACEDATA_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        SURFACEDATA_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        SURFACEDATA_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        SURFACEDATA_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        SURFACEDATA_API static void Reflect(AZ::ReflectContext* context);
 
-        SurfaceDataColliderComponent(const SurfaceDataColliderConfig& configuration);
+        SURFACEDATA_API SurfaceDataColliderComponent(const SurfaceDataColliderConfig& configuration);
         SurfaceDataColliderComponent() = default;
         ~SurfaceDataColliderComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;                
+        SURFACEDATA_API void Activate() override;
+        SURFACEDATA_API void Deactivate() override;
+        SURFACEDATA_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        SURFACEDATA_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;                
 
         //////////////////////////////////////////////////////////////////////////
         // ColliderComponentEventBus
         // For physics meshes only
-        void OnColliderChanged() override;
+        SURFACEDATA_API void OnColliderChanged() override;
 
         //////////////////////////////////////////////////////////////////////////
         // TransformNotificationBus
-        void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+        SURFACEDATA_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
 
         ////////////////////////////////////////////////////////////////////////
         // AZ::TickBus
-        void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
+        SURFACEDATA_API void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
 
         ////////////////////////////////////////////////////////////////////////
         // SurfaceDataProviderRequestBus
-        void GetSurfacePoints(const AZ::Vector3& inPosition, SurfacePointList& surfacePointList) const override;
-        void GetSurfacePointsFromList(AZStd::span<const AZ::Vector3> inPositions, SurfacePointList& surfacePointList) const override;
+        SURFACEDATA_API void GetSurfacePoints(const AZ::Vector3& inPosition, SurfacePointList& surfacePointList) const override;
+        SURFACEDATA_API void GetSurfacePointsFromList(AZStd::span<const AZ::Vector3> inPositions, SurfacePointList& surfacePointList) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // SurfaceDataModifierRequestBus
-        void ModifySurfacePoints(
+        SURFACEDATA_API void ModifySurfacePoints(
             AZStd::span<const AZ::Vector3> positions,
             AZStd::span<const AZ::EntityId> creatorEntityIds,
             AZStd::span<SurfaceData::SurfaceTagWeights> weights) const override;

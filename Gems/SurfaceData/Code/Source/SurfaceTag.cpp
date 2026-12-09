@@ -13,10 +13,11 @@
 #include <AzCore/Serialization/SerializeContext.h>
 #include <SurfaceData/SurfaceDataTagProviderRequestBus.h>
 #include <AzCore/Debug/Profiler.h>
+#include <SurfaceData/SurfaceDataAPI.h>
 #include <AzCore/std/sort.h>
 #include <AzFramework/Translation/TranslationDef.h>
 
-AZ_DECLARE_BUDGET(SurfaceData);
+SURFACEDATA_API AZ_DECLARE_BUDGET(SurfaceData);
 
 namespace SurfaceData
 {
