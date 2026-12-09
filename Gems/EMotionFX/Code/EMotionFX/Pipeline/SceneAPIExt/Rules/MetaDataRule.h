@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/Memory/SystemAllocator.h>
 #include <SceneAPI/SceneCore/DataTypes/Rules/IRule.h>
 #include <SceneAPI/SceneData/SceneDataConfiguration.h>
@@ -87,12 +89,18 @@ namespace EMotionFX
                 template<typename T, typename MetaDataType>
                 static bool SaveMetaDataToFile(const AZStd::string& sourceAssetFilename, const AZStd::string& groupName, const MetaDataType& metaDataString, AZStd::string& outResult);
 
-                static void Reflect(AZ::ReflectContext* context);
+                EMSTUDIO_API static void Reflect(AZ::ReflectContext* context);
 
             protected:
                 AZStd::string m_metaData;
                 AZStd::vector<MCore::Command*> m_commands;
             };
+
+            // The explicit specializations defined in MetaDataRule.cpp, declared before any use (as the standard requires).
+            template <>
+            const AZStd::string& MetaDataRule::GetMetaData<const AZStd::string&>() const;
+            template <>
+            EMSTUDIO_API const AZStd::vector<MCore::Command*>& MetaDataRule::GetMetaData<const AZStd::vector<MCore::Command*>&>() const;
 
         } // Rule
     } // Pipeline

@@ -1,5 +1,7 @@
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 /*
  * Copyright (c) Contributors to the Open 3D Engine Project.
  * For complete copyright and license terms please see the LICENSE at the root of this distribution.
@@ -97,11 +99,11 @@ namespace EMotionFX
         {
             AZ_RTTI(ActorGroupExportContext, "{9FBECA5A-8EDB-4178-8A66-793A5F55B194}", AZ::SceneAPI::Events::ICallContext);
 
-            ActorGroupExportContext(AZ::SceneAPI::Events::ExportEventContext& parent,
+            EMSTUDIO_API ActorGroupExportContext(AZ::SceneAPI::Events::ExportEventContext& parent,
                 const Group::IActorGroup& group, AZ::RC::Phase phase);
-            ActorGroupExportContext(AZ::SceneAPI::Events::ExportProductList& products, const AZ::SceneAPI::Containers::Scene& scene,
+            EMSTUDIO_API ActorGroupExportContext(AZ::SceneAPI::Events::ExportProductList& products, const AZ::SceneAPI::Containers::Scene& scene,
                 const AZStd::string& outputDirectory, const Group::IActorGroup& group, AZ::RC::Phase phase);
-            ActorGroupExportContext(const ActorGroupExportContext& copyContext, AZ::RC::Phase phase);
+            EMSTUDIO_API ActorGroupExportContext(const ActorGroupExportContext& copyContext, AZ::RC::Phase phase);
             ActorGroupExportContext(const ActorGroupExportContext& copyContext) = delete;
             ~ActorGroupExportContext() override = default;
 
@@ -120,9 +122,9 @@ namespace EMotionFX
         {
             AZ_RTTI(ActorBuilderContext, "{92048988-F567-4E6C-B6BD-3EFD2A5B6AA1}", AZ::SceneAPI::Events::ICallContext);
 
-            ActorBuilderContext(const AZ::SceneAPI::Containers::Scene& scene, const AZStd::string& outputDirectory,
+            EMSTUDIO_API ActorBuilderContext(const AZ::SceneAPI::Containers::Scene& scene, const AZStd::string& outputDirectory,
                 const Group::IActorGroup& actorGroup, EMotionFX::Actor* actor, AZStd::vector<AZStd::string>& materialReferences, AZ::RC::Phase phase);
-            ActorBuilderContext(const ActorBuilderContext& copyContext, AZ::RC::Phase phase);
+            EMSTUDIO_API ActorBuilderContext(const ActorBuilderContext& copyContext, AZ::RC::Phase phase);
             ActorBuilderContext(const ActorBuilderContext& copyContext) = delete;
             ~ActorBuilderContext() override = default;
 

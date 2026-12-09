@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/RTTI/TypeInfo.h>
 #include <MCore/Source/CommandGroup.h>
 #include <EMotionFX/Source/PhysicsSetup.h>
@@ -29,7 +31,7 @@ namespace EMotionFX
 
         static void AddCopyColliderCommandToGroup(const Actor* actor, const Node* joint, PhysicsSetup::ColliderConfigType copyFrom, PhysicsSetup::ColliderConfigType copyTo, MCore::CommandGroup& commandGroup);
         static void CopyColliders(const QModelIndexList& modelIndices, PhysicsSetup::ColliderConfigType copyFrom, PhysicsSetup::ColliderConfigType copyTo, bool removeExistingColliders = true);
-        static void AddCollider(const QModelIndexList& modelIndices, PhysicsSetup::ColliderConfigType addTo, const AZ::TypeId& colliderType);
+        EMSTUDIO_API static void AddCollider(const QModelIndexList& modelIndices, PhysicsSetup::ColliderConfigType addTo, const AZ::TypeId& colliderType);
         static void AddToRagdoll(const QModelIndexList& modelIndices);
         static void RemoveFromRagdoll(const QModelIndexList &modelIndices);
         static void ClearColliders(const QModelIndexList& modelIndices, PhysicsSetup::ColliderConfigType removeFrom);
@@ -43,8 +45,8 @@ namespace EMotionFX
         static void CopyColliderToClipboard(const QModelIndex& modelIndex, size_t shapeIndex, PhysicsSetup::ColliderConfigType type);
         static void PasteColliderFromClipboard(const QModelIndex& modelIndex, size_t shapeIndex, PhysicsSetup::ColliderConfigType type, bool replace);
 
-        static bool NodeHasRagdoll(const QModelIndex& modelIndex);
-        static bool NodeHasClothCollider(const QModelIndex& modelIndex);
-        static bool NodeHasHitDetection(const QModelIndex& modelIndex);
+        EMSTUDIO_API static bool NodeHasRagdoll(const QModelIndex& modelIndex);
+        EMSTUDIO_API static bool NodeHasClothCollider(const QModelIndex& modelIndex);
+        EMSTUDIO_API static bool NodeHasHitDetection(const QModelIndex& modelIndex);
     };
 } // namespace EMotionFX

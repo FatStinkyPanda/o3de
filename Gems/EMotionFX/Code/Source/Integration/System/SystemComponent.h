@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TickBus.h>
 #include <AzCore/std/smart_ptr/unique_ptr.h>
@@ -65,16 +67,16 @@ namespace EMotionFX
         public:
             AZ_COMPONENT(SystemComponent, "{7AE4102B-387C-4157-B8C7-8D1EA3BCFD60}");
 
-            SystemComponent();
+            EMSTUDIO_API SystemComponent();
             ~SystemComponent() override;
 
             static void ReflectEMotionFX(AZ::ReflectContext* context);
-            static void Reflect(AZ::ReflectContext* context);
+            EMSTUDIO_API static void Reflect(AZ::ReflectContext* context);
 
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-            static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-            static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+            EMSTUDIO_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            EMSTUDIO_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+            EMSTUDIO_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+            EMSTUDIO_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
 
         private:
             //unique_ptr cannot be copied -> vector of unique_ptrs cannot be copied -> class cannot be copied

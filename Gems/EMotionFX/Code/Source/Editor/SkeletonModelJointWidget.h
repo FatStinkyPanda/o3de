@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/RTTI/TypeInfo.h>
 #include <AzQtComponents/Components/Widgets/Card.h>
 #include <EMotionFX/Source/ActorInstance.h>
@@ -25,7 +27,7 @@ namespace EMotionFX
     class Node;
     class ColliderContainerWidget;
 
-    class SkeletonModelJointWidget : public QWidget
+    class EMSTUDIO_API SkeletonModelJointWidget : public QWidget
     {
         Q_OBJECT // AUTOMOC
 

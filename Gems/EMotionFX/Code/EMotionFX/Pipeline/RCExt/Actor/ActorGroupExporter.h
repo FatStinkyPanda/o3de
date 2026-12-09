@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/std/optional.h>
 #include <SceneAPI/SceneCore/Components/ExportingComponent.h>
 #include <SceneAPI/SceneCore/Events/ExportProductList.h>
@@ -27,13 +29,13 @@ namespace EMotionFX
         public:
             AZ_COMPONENT(ActorGroupExporter, "{9E21DF50-202B-44CB-A9E7-F429D3B5E5BE}", AZ::SceneAPI::SceneCore::ExportingComponent);
 
-            ActorGroupExporter();
+            EMSTUDIO_API ActorGroupExporter();
 
-            Actor* GetActor() const;
+            EMSTUDIO_API Actor* GetActor() const;
 
-            static void Reflect(AZ::ReflectContext* context);
+            EMSTUDIO_API static void Reflect(AZ::ReflectContext* context);
 
-            AZ::SceneAPI::Events::ProcessingResult ProcessContext(ActorGroupExportContext& context);
+            EMSTUDIO_API AZ::SceneAPI::Events::ProcessingResult ProcessContext(ActorGroupExportContext& context);
 
         private:
             AZ::SceneAPI::Events::ProcessingResult SaveActor(ActorGroupExportContext& context);

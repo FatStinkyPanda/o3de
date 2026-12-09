@@ -18,7 +18,7 @@
 
 namespace EMStudio
 {
-    class EMSTUDIO_API NotificationWindow
+    class NotificationWindow
         : public QWidget
     {
         Q_OBJECT

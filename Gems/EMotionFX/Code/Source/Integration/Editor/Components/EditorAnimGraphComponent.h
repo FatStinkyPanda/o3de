@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/std/smart_ptr/unique_ptr.h>
 #include <AzCore/Script/ScriptProperty.h>
 
@@ -31,7 +33,7 @@ namespace EMotionFX
 
             AZ_EDITOR_COMPONENT(EditorAnimGraphComponent, "{770F0A71-59EA-413B-8DAB-235FB0FF1384}");
 
-            EditorAnimGraphComponent();
+            EMSTUDIO_API EditorAnimGraphComponent();
             ~EditorAnimGraphComponent() override;
 
             //////////////////////////////////////////////////////////////////////////
@@ -53,8 +55,8 @@ namespace EMotionFX
             const AZ::Data::AssetId& GetAnimGraphAssetId() override;
             const AZ::Data::AssetId& GetMotionSetAssetId() override;
 
-            void SetAnimGraphAssetId(const AZ::Data::AssetId& assetId);
-            void SetMotionSetAssetId(const AZ::Data::AssetId& assetId);
+            EMSTUDIO_API void SetAnimGraphAssetId(const AZ::Data::AssetId& assetId);
+            EMSTUDIO_API void SetMotionSetAssetId(const AZ::Data::AssetId& assetId);
 
             //////////////////////////////////////////////////////////////////////////
             static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
@@ -77,7 +79,7 @@ namespace EMotionFX
                 AnimGraphComponent::GetRequiredServices(required);
             }
 
-            static void Reflect(AZ::ReflectContext* context);
+            EMSTUDIO_API static void Reflect(AZ::ReflectContext* context);
             //////////////////////////////////////////////////////////////////////////
 
         private:

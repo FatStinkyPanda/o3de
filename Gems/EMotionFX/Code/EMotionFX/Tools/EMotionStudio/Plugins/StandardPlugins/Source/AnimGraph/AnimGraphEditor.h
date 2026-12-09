@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <MCore/Source/Command.h>
 #include <EMotionFX/Source/AnimGraphObject.h>
 #include <Editor/AnimGraphEditorBus.h>
@@ -28,7 +30,7 @@ namespace EMotionFX
 {
     class AnimGraph;
 
-    class AnimGraphEditor
+    class EMSTUDIO_API AnimGraphEditor
         : public QWidget
         , public EMotionFX::AnimGraphEditorRequestBus::Handler
     {

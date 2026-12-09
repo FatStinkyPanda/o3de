@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/std/optional.h>
 #include <EMotionFX/Source/SimulatedObjectSetup.h>
 #include <QModelIndexList>
@@ -20,8 +22,8 @@ namespace EMotionFX
     class SimulatedObjectHelpers
     {
     public:
-        static bool AddSimulatedObject(AZ::u32 actorID, AZStd::optional<AZStd::string> name = AZStd::nullopt, MCore::CommandGroup* commandGroup = nullptr);
-        static bool AddSimulatedJoints(const QModelIndexList& modelIndices /* SkeletonModel */, size_t objectIndex, bool addChildren, MCore::CommandGroup* commandGroup = nullptr);
+        EMSTUDIO_API static bool AddSimulatedObject(AZ::u32 actorID, AZStd::optional<AZStd::string> name = AZStd::nullopt, MCore::CommandGroup* commandGroup = nullptr);
+        EMSTUDIO_API static bool AddSimulatedJoints(const QModelIndexList& modelIndices /* SkeletonModel */, size_t objectIndex, bool addChildren, MCore::CommandGroup* commandGroup = nullptr);
         static void RemoveSimulatedObject(const QModelIndex& modelIndex /* SimulatedObjectModel */);
         static void RemoveSimulatedJoint(const QModelIndex& modelIndex /* SimulatedObjectModel */, bool removeChildren);
         static void RemoveSimulatedJoints(const QModelIndexList& modelIndices /* SimulatedObjectModel */, bool removeChildren);

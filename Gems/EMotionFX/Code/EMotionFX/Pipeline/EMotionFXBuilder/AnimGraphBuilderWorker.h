@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AssetBuilderSDK/AssetBuilderSDK.h>
 
 namespace EMotionFX
@@ -23,13 +25,13 @@ namespace EMotionFX
             void RegisterBuilderWorker();
 
             //!AssetBuilderSDK::AssetBuilderCommandBus interface
-            void ShutDown() override;
+            EMSTUDIO_API void ShutDown() override;
 
             void CreateJobs(const AssetBuilderSDK::CreateJobsRequest& request, AssetBuilderSDK::CreateJobsResponse& response);
 
             void ProcessJob(const AssetBuilderSDK::ProcessJobRequest& request, AssetBuilderSDK::ProcessJobResponse& response);
 
-            bool ParseProductDependencies(const AZStd::string& fullPath, const AZStd::string& sourceFile, AZStd::vector<AssetBuilderSDK::ProductDependency>& pathDependencies);
+            EMSTUDIO_API bool ParseProductDependencies(const AZStd::string& fullPath, const AZStd::string& sourceFile, AZStd::vector<AssetBuilderSDK::ProductDependency>& pathDependencies);
 
         private:
             bool m_isShuttingDown = false;

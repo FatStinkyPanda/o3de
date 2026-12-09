@@ -19,7 +19,7 @@
 
 namespace EMStudio
 {
-    class EMSTUDIO_API MotionEventPreset
+    class MotionEventPreset
     {
     public:
         AZ_RTTI(EMStudio::MotionEventPreset, "{EDE6662A-32C4-4DE1-9EC5-19C9F506ACAE}")
@@ -51,7 +51,7 @@ namespace EMStudio
     };
 
 
-    class EMSTUDIO_API MotionEventPresetManager
+    class MotionEventPresetManager
     {
     public:
         AZ_TYPE_INFO(EMStudio::MotionEventPresetManager, "{EEDD56F6-DDBC-40E7-A280-F2FBA09A63D4}")

@@ -26,7 +26,7 @@ namespace AZ::Render
 
 namespace EMStudio
 {
-    class EMSTUDIO_API RenderOptions 
+    class RenderOptions 
         : public PluginOptions
     {
     public:
@@ -104,12 +104,12 @@ namespace EMStudio
             DEFAULT
         };
 
-        RenderOptions();
-        ~RenderOptions();
-        RenderOptions& operator=(const RenderOptions& other);
+        EMSTUDIO_API RenderOptions();
+        EMSTUDIO_API ~RenderOptions();
+        EMSTUDIO_API RenderOptions& operator=(const RenderOptions& other);
 
-        void Save(QSettings* settings);
-        static RenderOptions Load(QSettings* settings);
+        EMSTUDIO_API void Save(QSettings* settings);
+        EMSTUDIO_API static RenderOptions Load(QSettings* settings);
 
         static AZ::Color StringToColor(const QString& text);
         static QString ColorToString(const AZ::Color& color);
@@ -275,18 +275,18 @@ namespace EMStudio
         bool GetRenderSelectionBox() const { return m_renderSelectionBox; }
         void SetRenderSelectionBox(bool renderSelectionBox);
 
-        void SetManipulatorMode(ManipulatorMode mode);
-        ManipulatorMode GetManipulatorMode() const;
+        EMSTUDIO_API void SetManipulatorMode(ManipulatorMode mode);
+        EMSTUDIO_API ManipulatorMode GetManipulatorMode() const;
 
-        void SetCameraViewMode(CameraViewMode mode);
+        EMSTUDIO_API void SetCameraViewMode(CameraViewMode mode);
         CameraViewMode GetCameraViewMode() const;
 
-        void SetCameraFollowUp(bool followUp);
-        bool GetCameraFollowUp() const;
+        EMSTUDIO_API void SetCameraFollowUp(bool followUp);
+        EMSTUDIO_API bool GetCameraFollowUp() const;
 
-        void ToggerRenderFlag(uint8 index);
+        EMSTUDIO_API void ToggerRenderFlag(uint8 index);
         void SetRenderFlags(EMotionFX::ActorRenderFlags renderFlags);
-        EMotionFX::ActorRenderFlags GetRenderFlags() const;
+        EMSTUDIO_API EMotionFX::ActorRenderFlags GetRenderFlags() const;
 
     private:
         void OnGridUnitSizeChangedCallback() const;

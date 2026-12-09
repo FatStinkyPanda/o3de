@@ -27,7 +27,7 @@ namespace AzQtComponents
     class FilteredSearchWidget;
 }
 
-struct EMSTUDIO_API SelectionItem
+struct SelectionItem
 {
     uint32          m_actorInstanceId;
     uint32          m_nodeNameId;
@@ -55,7 +55,7 @@ struct EMSTUDIO_API SelectionItem
 
 namespace EMStudio
 {
-    class EMSTUDIO_API NodeHierarchyWidget
+    class NodeHierarchyWidget
         : public QWidget
     {
         Q_OBJECT

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/std/containers/list.h>
 #include <AzCore/std/smart_ptr/unique_ptr.h>
 #include <AzCore/std/utils.h>
@@ -64,7 +66,7 @@ namespace EMotionFX
         static float                                        s_displayedRoundingError;
     };
 
-    class MotionSetMotionIdPicker
+    class EMSTUDIO_API MotionSetMotionIdPicker
         : public QWidget
         , public IRandomMotionSelectionDataContainer
     {

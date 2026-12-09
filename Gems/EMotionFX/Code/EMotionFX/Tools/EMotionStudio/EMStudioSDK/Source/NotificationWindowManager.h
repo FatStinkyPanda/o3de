@@ -16,7 +16,7 @@
 
 namespace EMStudio
 {
-    class EMSTUDIO_API NotificationWindowManager
+    class NotificationWindowManager
     {
         MCORE_MEMORYOBJECTCATEGORY(NotificationWindowManager, MCore::MCORE_DEFAULT_ALIGNMENT, MEMCATEGORY_EMSTUDIOSDK)
 

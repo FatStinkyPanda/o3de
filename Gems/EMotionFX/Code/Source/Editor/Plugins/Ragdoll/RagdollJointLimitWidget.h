@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzFramework/Physics/Ragdoll.h>
 #include <AzQtComponents/Components/Widgets/Card.h>
 #include <AzToolsFramework/UI/PropertyEditor/PropertyEditorAPI.h>
@@ -36,7 +38,7 @@ namespace EMotionFX
         void SealUndoStack() override {}
     };
 
-    class RagdollJointLimitWidget
+    class EMSTUDIO_API RagdollJointLimitWidget
         : public AzQtComponents::Card
     {
         Q_OBJECT //AUTOMOC

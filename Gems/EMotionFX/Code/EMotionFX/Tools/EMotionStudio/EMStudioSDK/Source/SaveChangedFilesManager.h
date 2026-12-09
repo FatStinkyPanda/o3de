@@ -27,7 +27,7 @@
 
 namespace EMStudio
 {
-    class EMSTUDIO_API SaveDirtyFilesCallback
+    class SaveDirtyFilesCallback
     {
         MCORE_MEMORYOBJECTCATEGORY(SaveDirtyFilesCallback, MCore::MCORE_DEFAULT_ALIGNMENT, MEMCATEGORY_EMSTUDIOSDK)
 
@@ -59,7 +59,7 @@ namespace EMStudio
     };
 
 
-    class EMSTUDIO_API DirtyFileManager
+    class DirtyFileManager
     {
         MCORE_MEMORYOBJECTCATEGORY(DirtyFileManager, MCore::MCORE_DEFAULT_ALIGNMENT, MEMCATEGORY_EMSTUDIOSDK)
 

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/RTTI/RTTI.h>
 #include <AzCore/Memory/SystemAllocator.h>
@@ -71,9 +73,9 @@ namespace EMotionFX
             virtual ~EditorAnimAudioComponent() = default;
 
         protected:
-            void BuildGameEntity(AZ::Entity* gameEntity) override;
+            EMSTUDIO_API void BuildGameEntity(AZ::Entity* gameEntity) override;
 
-            static void Reflect(AZ::ReflectContext* context);
+            EMSTUDIO_API static void Reflect(AZ::ReflectContext* context);
 
             static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
             {

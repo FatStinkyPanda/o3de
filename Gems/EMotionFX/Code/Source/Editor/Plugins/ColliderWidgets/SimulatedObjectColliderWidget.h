@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <Editor/SkeletonModelJointWidget.h>
 #include <Editor/Plugins/SimulatedObject/SimulatedObjectActionManager.h>
 #include <AzCore/std/smart_ptr/unique_ptr.h>
@@ -25,7 +27,7 @@ namespace EMotionFX
     class ColliderContainerWidget;
     class NotificationWidget;
 
-    class SimulatedObjectColliderWidget
+    class EMSTUDIO_API SimulatedObjectColliderWidget
         : public SkeletonModelJointWidget
     {
         Q_OBJECT //AUTOMOC

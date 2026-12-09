@@ -124,14 +124,14 @@ namespace EMotionFX
 #if defined(EMOTIONFXANIMATION_EDITOR)
 #include <QDir>
 
-// Qt resources are defined in the EMotionFX.Editor static library, so we must
+#include <EMotionStudio/EMStudioSDK/Source/EMStudioConfig.h>   // EMStudio::InitResources/CleanupResources
+
+// Qt resources are defined in the EMotionFX.Editor library, so we must
 // initialize them manually
-extern int qInitResources_Resources();
-extern int qCleanupResources_Resources();
 namespace {
    struct initializer {
-       initializer() { qInitResources_Resources(); }
-       ~initializer() { qCleanupResources_Resources(); }
+       initializer() { EMStudio::InitResources(); }
+       ~initializer() { EMStudio::CleanupResources(); }
    } dummy;
 } // namespace
 #endif

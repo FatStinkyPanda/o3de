@@ -20,7 +20,7 @@
 
 namespace EMStudio
 {
-    class EMSTUDIO_API RecoverFilesWindow
+    class RecoverFilesWindow
         : public QDialog
     {
         Q_OBJECT

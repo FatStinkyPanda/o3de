@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 // include MCore
 #include "../StandardPluginsConfig.h"
 
@@ -95,7 +97,7 @@ namespace EMStudio
      *
      *
      */
-    class AnimGraphPlugin
+    class EMSTUDIO_API AnimGraphPlugin
         : public EMStudio::DockWidgetPlugin
     {
         MCORE_MEMORYOBJECTCATEGORY(AnimGraphPlugin, MCore::MCORE_DEFAULT_ALIGNMENT, MEMCATEGORY_STANDARDPLUGINS_ANIMGRAPH);

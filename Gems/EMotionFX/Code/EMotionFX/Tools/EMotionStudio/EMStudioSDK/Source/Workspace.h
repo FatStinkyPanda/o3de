@@ -17,7 +17,7 @@
 
 namespace EMStudio
 {
-    class EMSTUDIO_API Workspace
+    class Workspace
     {
         MCORE_MEMORYOBJECTCATEGORY(Workspace, MCore::MCORE_DEFAULT_ALIGNMENT, MEMCATEGORY_EMSTUDIOSDK)
 
@@ -42,7 +42,7 @@ namespace EMStudio
          * when the user changed something like adding a motion event. When the user saves the motion, the indicator is usually set to false.
          * @param dirty The dirty flag.
          */
-        void SetDirtyFlag(bool dirty);
+        EMSTUDIO_API void SetDirtyFlag(bool dirty);
 
         /**
          * Get the dirty flag which indicates whether the user has made changes to the motion. This indicator is set to true

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzToolsFramework/UI/PropertyEditor/ReflectedPropertyEditor.hxx>
 #include <EMotionFX/Source/AnimGraphBus.h>
 #include <EMotionStudio/Plugins/StandardPlugins/Source/AnimGraph/AnimGraphModel.h>
@@ -52,7 +54,7 @@ namespace EMStudio
     class ParameterWindowTreeWidget;
     class ParameterCreateEditWidget;
 
-    class ParameterCreateRenameWindow
+    class EMSTUDIO_API ParameterCreateRenameWindow
         : public QDialog
     {
         Q_OBJECT
@@ -77,7 +79,7 @@ namespace EMStudio
         QLineEdit*                      m_lineEdit;
     };
 
-    class ParameterWindow
+    class EMSTUDIO_API ParameterWindow
         : public QWidget
         , private AzToolsFramework::IPropertyEditorNotify
         , protected EMotionFX::AnimGraphNotificationBus::Handler

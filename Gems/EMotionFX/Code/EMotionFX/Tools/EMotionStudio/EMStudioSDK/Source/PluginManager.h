@@ -18,7 +18,7 @@
 
 namespace EMStudio
 {
-    class EMSTUDIO_API PluginManager
+    class PluginManager
     {
     public:
         typedef AZStd::vector<EMStudioPlugin*> PluginVector;
@@ -35,8 +35,8 @@ namespace EMStudio
         const PluginVector& GetRegisteredPlugins() { return m_registeredPlugins; }
 
         // Active window plugins
-        EMStudioPlugin* CreateWindowOfType(const char* pluginType, const char* objectName = nullptr);
-        void RemoveActivePlugin(EMStudioPlugin* plugin);
+        EMSTUDIO_API EMStudioPlugin* CreateWindowOfType(const char* pluginType, const char* objectName = nullptr);
+        EMSTUDIO_API void RemoveActivePlugin(EMStudioPlugin* plugin);
 
         size_t GetNumActivePlugins() const { return m_activePlugins.size(); }
         EMStudioPlugin* GetActivePlugin(uint32 index) { return m_activePlugins[index]; }
@@ -50,14 +50,14 @@ namespace EMStudio
         {
             return static_cast<PluginType*>(FindActivePlugin(PluginType::CLASS_ID));
         }
-        EMStudioPlugin* FindActivePlugin(uint32 classID) const;
+        EMSTUDIO_API EMStudioPlugin* FindActivePlugin(uint32 classID) const;
 
         size_t CalcNumActivePluginsOfType(const char* pluginType) const;
         size_t CalcNumActivePluginsOfType(uint32 classID) const;
 
         // Persistent plugins
         void AddPersistentPlugin(PersistentPlugin* plugin) { m_persistentPlugins.push_back(AZStd::unique_ptr<PersistentPlugin>(plugin)); }
-        void RemovePersistentPlugin(PersistentPlugin* plugin);
+        EMSTUDIO_API void RemovePersistentPlugin(PersistentPlugin* plugin);
         size_t GetNumPersistentPlugins() const { return m_persistentPlugins.size(); }
         PersistentPlugin* GetPersistentPlugin(size_t index) { return m_persistentPlugins[index].get(); }
         const PersistentPluginVector& GetPersistentPlugins() { return m_persistentPlugins; }

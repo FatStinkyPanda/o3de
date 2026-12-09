@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzFramework/Physics/Ragdoll.h>
 #include <AzQtComponents/Components/Widgets/Card.h>
 #include <AzQtComponents/Components/Widgets/CardHeader.h>
@@ -43,7 +45,7 @@ namespace EMotionFX
         RagdollCard(QWidget* parent = nullptr);
     };
 
-    class RagdollNodeWidget : public SkeletonModelJointWidget
+    class EMSTUDIO_API RagdollNodeWidget : public SkeletonModelJointWidget
     {
         Q_OBJECT // AUTOMOC
 

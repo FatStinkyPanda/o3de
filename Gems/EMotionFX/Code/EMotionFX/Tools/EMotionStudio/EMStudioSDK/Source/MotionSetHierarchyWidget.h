@@ -30,7 +30,7 @@ namespace AzQtComponents
 
 namespace EMStudio
 {
-    struct EMSTUDIO_API MotionSetSelectionItem
+    struct MotionSetSelectionItem
     {
         AZStd::string           m_motionId;
         EMotionFX::MotionSet*   m_motionSet;

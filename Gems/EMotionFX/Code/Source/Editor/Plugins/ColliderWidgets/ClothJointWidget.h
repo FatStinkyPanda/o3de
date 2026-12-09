@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <Editor/Plugins/ColliderWidgets/ClothOutlinerNotificationHandler.h>
 #include <Editor/SkeletonModelJointWidget.h>
 
@@ -21,7 +23,7 @@ namespace EMotionFX
     class AddColliderButton;
     class ColliderContainerWidget;
 
-    class ClothJointWidget : public SkeletonModelJointWidget
+    class EMSTUDIO_API ClothJointWidget : public SkeletonModelJointWidget
     {
         Q_OBJECT // AUTOMOC
 

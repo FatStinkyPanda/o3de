@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/RTTI/RTTI.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Module/Environment.h>
@@ -36,12 +38,12 @@ namespace EMotionFX
 
             EMotionFXBuilderComponent() = default;
 
-            static void Reflect(AZ::ReflectContext* context);
+            EMSTUDIO_API static void Reflect(AZ::ReflectContext* context);
 
             //////////////////////////////////////////////////////////////////////////
             // AZ::Component
-            void Activate() override;
-            void Deactivate() override;
+            EMSTUDIO_API void Activate() override;
+            EMSTUDIO_API void Deactivate() override;
             //////////////////////////////////////////////////////////////////////////
 
         private:

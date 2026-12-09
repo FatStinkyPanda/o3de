@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include "../StandardPluginsConfig.h"
 #include <AzCore/std/containers/vector.h>
 #include <EMotionFX/Source/MorphTarget.h>
@@ -26,7 +28,7 @@ namespace AzQtComponents
 
 namespace EMStudio
 {
-    class MorphTargetGroupWidget
+    class EMSTUDIO_API MorphTargetGroupWidget
         : public QWidget
     {
         Q_OBJECT

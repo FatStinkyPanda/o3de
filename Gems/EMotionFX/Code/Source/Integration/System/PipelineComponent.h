@@ -8,6 +8,8 @@
 #if defined(EMOTIONFXANIMATION_EDITOR)
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <SceneAPI/SceneCore/Components/SceneSystemComponent.h>
 #include <EMotionFX/CommandSystem/Source/CommandManager.h>
 
@@ -23,13 +25,13 @@ namespace EMotionFX
         public:
             AZ_COMPONENT(PipelineComponent, "{F74E0D7C-BF22-4BC0-897A-2D80DA960DB0}", AZ::SceneAPI::SceneCore::SceneSystemComponent);
 
-            PipelineComponent();
+            EMSTUDIO_API PipelineComponent();
             ~PipelineComponent() override = default;
 
             void Activate() override;
             void Deactivate() override;
 
-            static void Reflect(AZ::ReflectContext* context);
+            EMSTUDIO_API static void Reflect(AZ::ReflectContext* context);
 
         private:
             bool                                                m_eMotionFxInited;

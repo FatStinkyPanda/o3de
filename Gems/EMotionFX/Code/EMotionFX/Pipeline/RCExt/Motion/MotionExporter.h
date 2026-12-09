@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <SceneAPI/SceneCore/Components/ExportingComponent.h>
 
 namespace AZ
@@ -31,10 +33,10 @@ namespace EMotionFX
         public:
             AZ_COMPONENT(MotionExporter, "{A4F826D8-D710-4DF2-B660-9ED010072C1B}", AZ::SceneAPI::SceneCore::ExportingComponent);
 
-            explicit MotionExporter();
+            EMSTUDIO_API explicit MotionExporter();
             ~MotionExporter() override = default;
 
-            static void Reflect(AZ::ReflectContext* context);
+            EMSTUDIO_API static void Reflect(AZ::ReflectContext* context);
 
             AZ::SceneAPI::Events::ProcessingResult ProcessContext(AZ::SceneAPI::Events::ExportEventContext& context) const;
         };

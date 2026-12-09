@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/std/containers/set.h>
 #include <AzCore/std/hash.h>
@@ -45,7 +47,7 @@ namespace EMStudio
     //   specific to a type. If the type is unknown, it can be checked with teh ROLE_MODEL_ITEM_TYPE
     //
     //
-    class AnimGraphModel
+    class EMSTUDIO_API AnimGraphModel
         : public QAbstractItemModel
         , private EMotionFX::AnimGraphNotificationBus::Handler
         , private AZ::Data::AssetBus::Router // to load anim graphs from non-command sources

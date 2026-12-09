@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/Memory/Memory.h>
 #include <SceneAPI/SceneCore/Events/ManifestMetaInfoBus.h>
 #include <SceneAPI/SceneCore/Components/BehaviorComponent.h>
@@ -25,11 +27,11 @@ namespace EMotionFX::Pipeline::Behavior
         ~RootMotionExtractionRuleBehavior() override = default;
 
         // BehaviorComponent override...
-        void Activate() override;
-        void Deactivate() override;
-        static void Reflect(AZ::ReflectContext* context);
+        EMSTUDIO_API void Activate() override;
+        EMSTUDIO_API void Deactivate() override;
+        EMSTUDIO_API static void Reflect(AZ::ReflectContext* context);
 
         // ManifestMetaInfo override...
-        void InitializeObject(const AZ::SceneAPI::Containers::Scene& scene, AZ::SceneAPI::DataTypes::IManifestObject& target) override;
+        EMSTUDIO_API void InitializeObject(const AZ::SceneAPI::Containers::Scene& scene, AZ::SceneAPI::DataTypes::IManifestObject& target) override;
     };
 } // namespace EMotionFX::Pipeline::Behavior

@@ -24,7 +24,7 @@
 
 namespace EMStudio
 {
-    class EMSTUDIO_API ShortcutReceiverDialog
+    class ShortcutReceiverDialog
         : public QDialog
     {
         Q_OBJECT

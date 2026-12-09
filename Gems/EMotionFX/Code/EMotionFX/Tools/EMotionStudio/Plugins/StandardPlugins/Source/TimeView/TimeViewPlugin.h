@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/PlatformIncl.h>
 #include <EMotionFX/CommandSystem/Source/MotionEventCommands.h>
 #include <EMotionFX/Source/Recorder.h>
@@ -43,7 +45,7 @@ namespace EMStudio
         EMotionFX::Motion*              m_motion;// the parent motion of the event track
     };
 
-    class TimeViewPlugin
+    class EMSTUDIO_API TimeViewPlugin
         : public EMStudio::DockWidgetPlugin
         , private EMotionFX::AnimGraphEditorNotificationBus::Handler
     {

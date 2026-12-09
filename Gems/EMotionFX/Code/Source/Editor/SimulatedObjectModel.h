@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/RTTI/TypeInfo.h>
 #include <Editor/ActorEditorBus.h>
 #include <EMotionFX/Source/Actor.h>
@@ -30,7 +32,7 @@ namespace EMotionFX
 
     // Simulated object model
     // Columns: Node Name
-    class SimulatedObjectModel
+    class EMSTUDIO_API SimulatedObjectModel
         : public QAbstractItemModel
     {
         Q_OBJECT // AUTOMOC

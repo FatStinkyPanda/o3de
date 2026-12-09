@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <SceneAPI/SceneCore/Components/ExportingComponent.h>
 #include <SceneAPI/SceneCore/DataTypes/MatrixType.h>
 
@@ -40,10 +42,10 @@ namespace EMotionFX
         public:
             AZ_COMPONENT(MorphTargetExporter, "{3B657DB7-1737-40BE-8056-117090965B06}", AZ::SceneAPI::SceneCore::ExportingComponent);
 
-            MorphTargetExporter();
+            EMSTUDIO_API MorphTargetExporter();
             ~MorphTargetExporter() override = default;
 
-            static void Reflect(AZ::ReflectContext* context);
+            EMSTUDIO_API static void Reflect(AZ::ReflectContext* context);
 
             AZ::SceneAPI::Events::ProcessingResult ProcessMorphTargets(ActorMorphBuilderContext& context);
         };

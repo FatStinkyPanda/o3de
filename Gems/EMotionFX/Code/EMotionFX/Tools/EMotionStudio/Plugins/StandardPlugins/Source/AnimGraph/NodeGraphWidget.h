@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/Debug/Timer.h>
 #include <AzCore/std/string/string.h>
 #include <EMotionStudio/Plugins/StandardPlugins/Source/StandardPluginsConfig.h>
@@ -31,7 +33,7 @@ namespace EMStudio
     class NodeConnection;
     class AnimGraphPlugin;
 
-    class NodeGraphWidget
+    class EMSTUDIO_API NodeGraphWidget
         : public QWidget
     {
         Q_OBJECT

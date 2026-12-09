@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/Memory/SystemAllocator.h>
 #include <EMotionFX/Source/SimulatedObjectSetup.h>
 #include <SceneAPI/SceneCore/DataTypes/Rules/IRule.h>
@@ -45,8 +47,8 @@ namespace EMotionFX
                 AZ_RTTI(SimulatedObjectSetupRule, "{7A69FC94-874B-4EF7-8F15-89781953CD3C}", AZ::SceneAPI::DataTypes::IRule);
                 AZ_CLASS_ALLOCATOR(SimulatedObjectSetupRule, AZ::SystemAllocator)
 
-                SimulatedObjectSetupRule();
-                SimulatedObjectSetupRule(const AZStd::shared_ptr<EMotionFX::SimulatedObjectSetup>& data);
+                EMSTUDIO_API SimulatedObjectSetupRule();
+                EMSTUDIO_API SimulatedObjectSetupRule(const AZStd::shared_ptr<EMotionFX::SimulatedObjectSetup>& data);
 
                 const AZStd::shared_ptr<EMotionFX::SimulatedObjectSetup>& GetData() const override      { return m_data; }
                 void SetData(const AZStd::shared_ptr<EMotionFX::SimulatedObjectSetup>& data) override   { m_data = data; }

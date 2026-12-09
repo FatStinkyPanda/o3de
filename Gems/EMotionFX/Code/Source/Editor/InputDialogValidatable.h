@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <Editor/LineEditValidatable.h>
 
 #include <QDialog>
@@ -17,7 +19,7 @@ class QDialogButtonBox;
 
 namespace EMStudio
 {
-    class InputDialogValidatable
+    class EMSTUDIO_API InputDialogValidatable
         : public QDialog
     {
         Q_OBJECT //AUTOMOC

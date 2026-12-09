@@ -96,7 +96,7 @@ ly_create_alias(NAME ${gem_name}.Unified NAMESPACE Gem TARGETS ${gem_name})
 if (PAL_TRAIT_BUILD_HOST_TOOLS)
     
     ly_add_target(
-        NAME ${gem_name}.Editor.Static STATIC
+        NAME ${gem_name}.Editor.Static ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
         NAMESPACE Gem
         AUTOMOC
         AUTORCC
@@ -137,6 +137,8 @@ if (PAL_TRAIT_BUILD_HOST_TOOLS)
             PUBLIC
                 EMFX_EMSTUDIOLYEMBEDDED
                 EMOTIONFXANIMATION_EDITOR
+            PRIVATE
+                EMSTUDIO_DLL_EXPORT
     )
 
     ly_add_target(

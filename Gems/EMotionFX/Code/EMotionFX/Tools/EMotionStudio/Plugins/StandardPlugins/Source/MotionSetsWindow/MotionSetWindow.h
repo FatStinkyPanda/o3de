@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include "../StandardPluginsConfig.h"
 #include <AzCore/std/containers/vector.h>
 #include "../../../../EMStudioSDK/Source/DockWidgetPlugin.h"
@@ -103,7 +105,7 @@ namespace EMStudio
     };
 
 
-    class MotionSetTableWidget
+    class EMSTUDIO_API MotionSetTableWidget
         : public QTableWidget
     {
         Q_OBJECT
@@ -127,7 +129,7 @@ namespace EMStudio
     };
 
 
-    class MotionSetWindow
+    class EMSTUDIO_API MotionSetWindow
         : public QWidget
     {
         Q_OBJECT // AUTOMOC

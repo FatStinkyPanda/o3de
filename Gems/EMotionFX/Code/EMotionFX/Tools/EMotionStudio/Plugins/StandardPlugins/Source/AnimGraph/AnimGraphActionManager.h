@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/std/containers/vector.h>
 #include <EMotionFX/Source/MotionSet.h>
 #include <MCore/Source/StandardHeaders.h>
@@ -46,7 +48,7 @@ namespace EMStudio
         bool m_editNodeGroups = true;
     };
 
-    class AnimGraphActionManager
+    class EMSTUDIO_API AnimGraphActionManager
         : public QObject
     {
         Q_OBJECT // AUTOMOC

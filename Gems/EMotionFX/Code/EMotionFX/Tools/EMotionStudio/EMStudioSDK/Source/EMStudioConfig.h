@@ -10,16 +10,14 @@
 
 #include <QString>
 
-// when we use DLL files, setup the EMFX_API macro
-#if defined(EMSTUDIO_DLL_EXPORT)
-    #define EMSTUDIO_API MCORE_EXPORT
-#else
-    #if defined(EMSTUDIO_DLL)
-        #define EMSTUDIO_API MCORE_IMPORT
-    #else
-        #define EMSTUDIO_API
-    #endif
-#endif
+#include <Integration/EMotionFXEditorAPI.h>
+
+namespace EMStudio
+{
+    //! Registers / unregisters the library's Qt resources (Assets/Editor/Images/Icons/Resources.qrc).
+    EMSTUDIO_API void InitResources();
+    EMSTUDIO_API void CleanupResources();
+}
 
 // memory categories
 enum

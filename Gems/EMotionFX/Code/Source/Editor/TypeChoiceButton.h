@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/RTTI/TypeInfo.h>
 #include <AzCore/std/containers/unordered_map.h>
 #include <AzCore/std/string/string.h>
@@ -17,7 +19,7 @@
 
 namespace EMotionFX
 {
-    class TypeChoiceButton
+    class EMSTUDIO_API TypeChoiceButton
         : public QPushButton
     {
         Q_OBJECT //AUTOMOC

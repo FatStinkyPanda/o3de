@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Asset/AssetCommon.h>
 
@@ -32,7 +34,7 @@ namespace EMotionFX
 
             AZ_EDITOR_COMPONENT(EditorSimpleMotionComponent, "{0CF1ADF7-DA51-4183-89EC-BDD7D2E17D36}");
 
-            EditorSimpleMotionComponent();
+            EMSTUDIO_API EditorSimpleMotionComponent();
             ~EditorSimpleMotionComponent() override;
 
             // AZ::Component interface implementation
@@ -67,7 +69,7 @@ namespace EMotionFX
                 SimpleMotionComponent::GetIncompatibleServices(incompatible);
             }
 
-            static void Reflect(AZ::ReflectContext* context);
+            EMSTUDIO_API static void Reflect(AZ::ReflectContext* context);
 
             // SimpleMotionComponentRequestBus::Handler
             void LoopMotion(bool enable) override;

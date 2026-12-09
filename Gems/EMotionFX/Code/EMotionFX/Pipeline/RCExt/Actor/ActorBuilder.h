@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <SceneAPI/SceneCore/Components/ExportingComponent.h>
 #include <SceneAPI/SceneCore/Containers/Scene.h>
 
@@ -24,10 +26,10 @@ namespace EMotionFX
 
             using BoneNameEmfxIndexMap = AZStd::unordered_map<AZStd::string, AZ::u32>;
 
-            ActorBuilder();
+            EMSTUDIO_API ActorBuilder();
             ~ActorBuilder() override = default;
 
-            static void Reflect(AZ::ReflectContext* context);
+            EMSTUDIO_API static void Reflect(AZ::ReflectContext* context);
             AZ::SceneAPI::Events::ProcessingResult BuildActor(ActorBuilderContext& context);
 
         private:

@@ -16,6 +16,7 @@
 
 #include <MCore/Source/Command.h>
 #include <EMotionFX/Tools/EMotionStudio/EMStudioSDK/Source/DockWidgetPlugin.h>
+#include <EMotionFX/Tools/EMotionStudio/EMStudioSDK/Source/EMStudioManager.h>
 #include <EMotionFX/Tools/EMotionStudio/EMStudioSDK/Source/RenderPlugin/RenderOptions.h>
 #include <EMStudio/AnimViewportWidget.h>
 #include <Editor/Picking.h>
@@ -99,6 +100,4 @@ namespace EMStudio
         ImportActorCallback* m_importActorCallback = nullptr;
         RemoveActorCallback* m_removeActorCallback = nullptr;
     };
-
-    extern const AzToolsFramework::ManipulatorManagerId g_animManipulatorManagerId;
 }// namespace EMStudio

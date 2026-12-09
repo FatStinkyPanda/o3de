@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <MCore/Source/StandardHeaders.h>
 #include <AzCore/std/containers/vector.h>
 #include "MysticQtConfig.h"
@@ -81,7 +83,7 @@ namespace MysticQt
 
 
     // the global
-    extern MYSTICQT_API MysticQtManager* gMysticQtManager;
+    extern EMSTUDIO_API MYSTICQT_API MysticQtManager* gMysticQtManager;
 
     // shortcuts
     MCORE_INLINE MysticQtManager*           GetMysticQt()                   { return MysticQt::gMysticQtManager; }

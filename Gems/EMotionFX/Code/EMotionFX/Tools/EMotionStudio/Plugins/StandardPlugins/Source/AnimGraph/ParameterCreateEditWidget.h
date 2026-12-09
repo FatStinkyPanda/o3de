@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzToolsFramework/UI/PropertyEditor/ReflectedPropertyEditor.hxx>
 #include <EMotionStudio/Plugins/StandardPlugins/Source/StandardPluginsConfig.h>
 #include <MCore/Source/StandardHeaders.h>
@@ -27,7 +29,7 @@ namespace EMStudio
     class AnimGraphPlugin;
     class ValueParameterEditor;
 
-    class ParameterCreateEditWidget
+    class EMSTUDIO_API ParameterCreateEditWidget
         : public QWidget
         , private AzToolsFramework::IPropertyEditorNotify
     {

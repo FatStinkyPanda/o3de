@@ -20,7 +20,7 @@
 
 namespace EMStudio
 {
-    class EMSTUDIO_API LoadActorSettingsWindow
+    class LoadActorSettingsWindow
         : public QDialog
     {
         Q_OBJECT

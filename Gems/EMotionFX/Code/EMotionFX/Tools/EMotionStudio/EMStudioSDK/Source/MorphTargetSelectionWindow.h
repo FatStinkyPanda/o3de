@@ -19,7 +19,7 @@
 
 namespace EMStudio
 {
-    class EMSTUDIO_API MorphTargetSelectionWindow
+    class MorphTargetSelectionWindow
         : public QDialog
     {
         Q_OBJECT

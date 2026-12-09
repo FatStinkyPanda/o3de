@@ -23,7 +23,7 @@ namespace EMStudio
      *
      *
      */
-    class EMSTUDIO_API ToolBarPlugin
+    class ToolBarPlugin
         : public EMStudioPlugin
     {
         Q_OBJECT

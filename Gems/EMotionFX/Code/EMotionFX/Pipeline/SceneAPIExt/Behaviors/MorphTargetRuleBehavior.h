@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <SceneAPI/SceneCore/Components/BehaviorComponent.h>
 #include <SceneAPI/SceneCore/Events/ManifestMetaInfoBus.h>
 #include <SceneAPI/SceneCore/Events/AssetImportRequest.h>
@@ -38,12 +40,12 @@ namespace EMotionFX
 
                 ~MorphTargetRuleBehavior() override = default;
 
-                void Activate() override;
-                void Deactivate() override;
-                static void Reflect(AZ::ReflectContext* context);
+                EMSTUDIO_API void Activate() override;
+                EMSTUDIO_API void Deactivate() override;
+                EMSTUDIO_API static void Reflect(AZ::ReflectContext* context);
 
-                void InitializeObject(const AZ::SceneAPI::Containers::Scene& scene, AZ::SceneAPI::DataTypes::IManifestObject& target) override;
-                AZ::SceneAPI::Events::ProcessingResult UpdateManifest(AZ::SceneAPI::Containers::Scene& scene, ManifestAction action,
+                EMSTUDIO_API void InitializeObject(const AZ::SceneAPI::Containers::Scene& scene, AZ::SceneAPI::DataTypes::IManifestObject& target) override;
+                EMSTUDIO_API AZ::SceneAPI::Events::ProcessingResult UpdateManifest(AZ::SceneAPI::Containers::Scene& scene, ManifestAction action,
                     RequestingApplication requester) override;
                 void GetPolicyName(AZStd::string& result) const override
                 {

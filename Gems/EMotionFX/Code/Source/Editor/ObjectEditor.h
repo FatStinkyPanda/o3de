@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/RTTI/TypeInfo.h>
 
 #include <QFrame>
@@ -24,7 +26,7 @@ namespace AzToolsFramework
 
 namespace EMotionFX
 {
-    class ObjectEditor
+    class EMSTUDIO_API ObjectEditor
         : public QFrame
     {
         Q_OBJECT // AUTOMOC

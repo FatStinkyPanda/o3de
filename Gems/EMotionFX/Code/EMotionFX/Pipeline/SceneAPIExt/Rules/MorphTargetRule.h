@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/Memory/Memory.h>
 #include <AzCore/std/containers/vector.h>
 #include <SceneAPI/SceneCore/DataTypes/Rules/IBlendShapeRule.h>
@@ -31,7 +33,7 @@ namespace EMotionFX
                 AZ_RTTI(MorphTargetRule, "{B27836D7-B76C-4797-A74A-F0C29B9E056C}", AZ::SceneAPI::DataTypes::IBlendShapeRule);
                 AZ_CLASS_ALLOCATOR_DECL
 
-                MorphTargetRule();
+                EMSTUDIO_API MorphTargetRule();
                 ~MorphTargetRule() override = default;
 
                 AZ::SceneAPI::DataTypes::ISceneNodeSelectionList& GetSceneNodeSelectionList() override;

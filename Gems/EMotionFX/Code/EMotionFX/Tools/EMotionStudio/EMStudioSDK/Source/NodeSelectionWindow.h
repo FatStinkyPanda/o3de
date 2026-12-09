@@ -30,7 +30,7 @@ namespace EMStudio
      * connect( m_nodeSelectionWindow->GetNodeHierarchyWidget()->GetTreeWidget(),    SIGNAL(itemSelectionChanged()), this, SLOT(SelectionChanged_2()) );
      * connect( m_nodeSelectionWindow->GetNodeHierarchyWidget(),                     SIGNAL(OnSelectionDone(AZStd::vector<SelectionItem>)), this, SLOT(FinishedSelectionAndPressedOK_3(AZStd::vector<SelectionItem>)) );
     */
-    class EMSTUDIO_API NodeSelectionWindow
+    class NodeSelectionWindow
         : public QDialog
     {
         Q_OBJECT

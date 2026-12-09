@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/Memory/Memory.h>
 #include <SceneAPI/SceneCore/Containers/RuleContainer.h>
 #include <SceneAPI/SceneData/ManifestBase/SceneNodeSelectionList.h>
@@ -32,21 +34,21 @@ namespace EMotionFX
                 AZ_RTTI(ActorGroup, "{D1AC3803-8282-46C5-8610-93CD39B0F843}", IActorGroup);
                 AZ_CLASS_ALLOCATOR_DECL
 
-                ActorGroup();
+                EMSTUDIO_API ActorGroup();
                 ~ActorGroup() override = default;
 
                 const AZStd::string& GetName() const override;
-                void SetName(const AZStd::string& name);
-                void SetName(AZStd::string&& name);
+                EMSTUDIO_API void SetName(const AZStd::string& name);
+                EMSTUDIO_API void SetName(AZStd::string&& name);
                 const AZ::Uuid& GetId() const override;
                 void OverrideId(const AZ::Uuid& id);
 
-                AZ::SceneAPI::Containers::RuleContainer& GetRuleContainer() override;
+                EMSTUDIO_API AZ::SceneAPI::Containers::RuleContainer& GetRuleContainer() override;
                 const AZ::SceneAPI::Containers::RuleContainer& GetRuleContainerConst() const override;
 
                 // IActorGroup overrides
                 const AZStd::string& GetSelectedRootBone() const override;
-                void SetSelectedRootBone(const AZStd::string& selectedRootBone)  override;
+                EMSTUDIO_API void SetSelectedRootBone(const AZStd::string& selectedRootBone)  override;
                 void SetBestMatchingRootBone(const AZ::SceneAPI::Containers::SceneGraph& sceneGraph) override;
 
                 static void Reflect(AZ::ReflectContext* context);

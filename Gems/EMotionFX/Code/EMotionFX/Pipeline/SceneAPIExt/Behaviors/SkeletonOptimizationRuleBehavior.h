@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzSceneDef.h>
 #include <SceneAPI/SceneCore/Components/BehaviorComponent.h>
 #include <SceneAPI/SceneCore/Events/AssetImportRequest.h>
@@ -29,12 +31,12 @@ namespace EMotionFX
 
                 ~SkeletonOptimizationRuleBehavior() override = default;
 
-                void Activate() override;
-                void Deactivate() override;
-                static void Reflect(AZ::ReflectContext* context);
+                EMSTUDIO_API void Activate() override;
+                EMSTUDIO_API void Deactivate() override;
+                EMSTUDIO_API static void Reflect(AZ::ReflectContext* context);
 
-                void InitializeObject(const SceneContainers::Scene& scene, SceneDataTypes::IManifestObject& target) override;
-                SceneEvents::ProcessingResult UpdateManifest(SceneContainers::Scene& scene, ManifestAction action,
+                EMSTUDIO_API void InitializeObject(const SceneContainers::Scene& scene, SceneDataTypes::IManifestObject& target) override;
+                EMSTUDIO_API SceneEvents::ProcessingResult UpdateManifest(SceneContainers::Scene& scene, ManifestAction action,
                     RequestingApplication requester) override;
 
                 void GetPolicyName(AZStd::string& result) const override

@@ -45,7 +45,7 @@ namespace EMStudio
         //      int8    pluginData[m_dataSize]
     };
 
-    class EMSTUDIO_API LayoutManager
+    class LayoutManager
     {
         MCORE_MEMORYOBJECTCATEGORY(LayoutManager, MCore::MCORE_DEFAULT_ALIGNMENT, MEMCATEGORY_EMSTUDIOSDK)
 
@@ -60,7 +60,7 @@ namespace EMStudio
         void SaveDialogAccepted();
         void SaveDialogRejected();
 
-        InputDialogValidatable* GetSaveLayoutNameDialog();
+        EMSTUDIO_API InputDialogValidatable* GetSaveLayoutNameDialog();
     private:
         bool m_isSwitching;
         InputDialogValidatable* m_inputDialog = nullptr;

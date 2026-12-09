@@ -7,6 +7,7 @@
 #
 
 set(FILES
+    Source/EMStudioResources.cpp
     Source/Allocators.h
     Source/Commands.cpp
     Source/Commands.h

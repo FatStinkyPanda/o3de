@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/Debug/Timer.h>
 #include <EMotionStudio/Plugins/StandardPlugins/Source/AnimGraph/AnimGraphModel.h>
 #include <EMotionStudio/Plugins/StandardPlugins/Source/StandardPluginsConfig.h>
@@ -37,7 +39,7 @@ namespace EMStudio
     class StateConnection;
     class ZoomableLineEdit;
 
-    class NodeGraph
+    class EMSTUDIO_API NodeGraph
         : public QObject
     {
         MCORE_MEMORYOBJECTCATEGORY(NodeGraph, EMFX_DEFAULT_ALIGNMENT, MEMCATEGORY_STANDARDPLUGINS_ANIMGRAPH);

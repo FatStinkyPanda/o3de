@@ -1,5 +1,7 @@
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 /*
  * Copyright (c) Contributors to the Open 3D Engine Project.
  * For complete copyright and license terms please see the LICENSE at the root of this distribution.
@@ -30,15 +32,15 @@ namespace EMotionFX
                 ~MotionRangeRuleBehavior() override = default;
 
                 // From BehaviorComponent
-                void Activate() override;
-                void Deactivate() override;
-                static void Reflect(AZ::ReflectContext* context);
+                EMSTUDIO_API void Activate() override;
+                EMSTUDIO_API void Deactivate() override;
+                EMSTUDIO_API static void Reflect(AZ::ReflectContext* context);
 
                 // ManifestMetaInfo
-                void InitializeObject(const AZ::SceneAPI::Containers::Scene& scene, AZ::SceneAPI::DataTypes::IManifestObject& target) override;
+                EMSTUDIO_API void InitializeObject(const AZ::SceneAPI::Containers::Scene& scene, AZ::SceneAPI::DataTypes::IManifestObject& target) override;
 
                 // AssetImportRequest
-                AZ::SceneAPI::Events::ProcessingResult UpdateManifest(AZ::SceneAPI::Containers::Scene& scene, ManifestAction action,
+                EMSTUDIO_API AZ::SceneAPI::Events::ProcessingResult UpdateManifest(AZ::SceneAPI::Containers::Scene& scene, ManifestAction action,
                     RequestingApplication requester) override;
 
                 void GetPolicyName(AZStd::string& result) const override

@@ -7,6 +7,8 @@
  */
 
 #pragma once
+
+#include <Integration/EMotionFXEditorAPI.h>
 #include <AzCore/RTTI/TypeInfo.h>
 #include <Integration/Rendering/RenderFlag.h>
 
@@ -23,8 +25,8 @@ namespace EMotionFX
     class Picking
     {
     public:
-        bool HandleMouseInteraction(const AzToolsFramework::ViewportInteraction::MouseInteractionEvent& mouseInteractionEvent);
-        void SetRenderFlags(ActorRenderFlags renderFlags);
+        EMSTUDIO_API bool HandleMouseInteraction(const AzToolsFramework::ViewportInteraction::MouseInteractionEvent& mouseInteractionEvent);
+        EMSTUDIO_API void SetRenderFlags(ActorRenderFlags renderFlags);
 
     private:
         ActorRenderFlags m_renderFlags;

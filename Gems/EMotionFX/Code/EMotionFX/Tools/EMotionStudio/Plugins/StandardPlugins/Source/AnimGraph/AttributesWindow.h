@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/EBus/EBus.h>
 #include <AzCore/Outcome/Outcome.h>
 #include <AzCore/std/containers/vector.h>
@@ -86,7 +88,7 @@ namespace EMStudio
         AZStd::vector<QCheckBox*>   m_checkboxes;
     };
 
-    class AttributesWindow
+    class EMSTUDIO_API AttributesWindow
         : public QWidget
         , public AttributesWindowRequestBus::Handler
     {

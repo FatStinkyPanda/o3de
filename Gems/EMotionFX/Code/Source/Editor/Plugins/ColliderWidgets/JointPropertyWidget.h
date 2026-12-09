@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 
 #include <Editor/Plugins/ColliderWidgets/ClothJointWidget.h>
 #include <Editor/Plugins/ColliderWidgets/HitDetectionJointWidget.h>
@@ -68,7 +70,7 @@ namespace EMotionFX
 
 
     //! Button To Add different Colliders
-    class AddCollidersButton : public QPushButton
+    class EMSTUDIO_API AddCollidersButton : public QPushButton
     {
         Q_OBJECT
     public:

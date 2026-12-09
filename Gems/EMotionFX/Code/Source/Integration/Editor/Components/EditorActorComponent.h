@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TickBus.h>
@@ -47,7 +49,7 @@ namespace EMotionFX
         public:
             AZ_EDITOR_COMPONENT(EditorActorComponent, "{A863EE1B-8CFD-4EDD-BA0D-1CEC2879AD44}");
 
-            EditorActorComponent();
+            EMSTUDIO_API EditorActorComponent();
             ~EditorActorComponent() override;
 
             // AZ::Component overrides ...
@@ -111,7 +113,7 @@ namespace EMotionFX
 
             void SetRenderFlag(ActorRenderFlags renderFlags);
 
-            static void Reflect(AZ::ReflectContext* context);
+            EMSTUDIO_API static void Reflect(AZ::ReflectContext* context);
 
         private:
             // Property callbacks.

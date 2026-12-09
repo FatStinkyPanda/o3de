@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Asset/AssetCommon.h>
 
@@ -30,7 +32,7 @@ namespace EMotionFX
 
             AZ_EDITOR_COMPONENT(EditorSimpleLODComponent, "{2A78936A-FA43-41C5-89C4-B588ED45DE2F}");
 
-            EditorSimpleLODComponent();
+            EMSTUDIO_API EditorSimpleLODComponent();
             ~EditorSimpleLODComponent() override;
 
             // AZ::Component interface implementation
@@ -57,7 +59,7 @@ namespace EMotionFX
                 SimpleLODComponent::GetIncompatibleServices(incompatible);
             }
 
-            static void Reflect(AZ::ReflectContext* context);
+            EMSTUDIO_API static void Reflect(AZ::ReflectContext* context);
             static bool VersionConverter(AZ::SerializeContext& context, AZ::SerializeContext::DataElementNode& classElement);
 
         private:

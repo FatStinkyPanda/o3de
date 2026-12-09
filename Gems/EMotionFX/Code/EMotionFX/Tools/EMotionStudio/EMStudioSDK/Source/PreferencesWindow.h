@@ -26,7 +26,7 @@ namespace AzToolsFramework
 
 namespace EMStudio
 {
-    class EMSTUDIO_API PreferencesWindow
+    class PreferencesWindow
         : public QDialog
     {
         Q_OBJECT // AUTOMOC

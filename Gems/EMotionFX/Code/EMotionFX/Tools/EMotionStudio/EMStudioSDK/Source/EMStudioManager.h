@@ -50,7 +50,7 @@ namespace EMStudio
      *
      *
      */
-    class EMSTUDIO_API EMStudioManager
+    class EMStudioManager
         : private EMotionFX::SkeletonOutlinerNotificationBus::Handler
         , private EMotionFX::JointSelectionRequestBus::Handler
     {
@@ -70,12 +70,12 @@ namespace EMStudio
         MCORE_INLINE LayoutManager* GetLayoutManager()                          { return m_layoutManager; }
         MCORE_INLINE NotificationWindowManager* GetNotificationWindowManager()  { return m_notificationWindowManager; }
         MCORE_INLINE CommandSystem::CommandManager* GetCommandManager()         { return m_commandManager; }
-        AZStd::string GetAppDataFolder() const;
+        EMSTUDIO_API AZStd::string GetAppDataFolder() const;
         AZStd::string GetRecoverFolder() const;
-        AZStd::string GetAutosavesFolder() const;
+        EMSTUDIO_API AZStd::string GetAutosavesFolder() const;
 
         // Singleton pattern
-        static EMStudioManager* GetInstance();
+        EMSTUDIO_API static EMStudioManager* GetInstance();
 
         // text rendering helper function
         static void RenderText(QPainter& painter, const QString& text, const QColor& textColor, const QFont& font, const QFontMetrics& fontMetrics, Qt::Alignment textAlignment, const QRect& rect);
@@ -154,7 +154,7 @@ namespace EMStudio
         void JointSelectionChanged();
         void JointHoveredChanged(size_t hoveredJointIndex);
 
-        class EMSTUDIO_API EventProcessingCallback
+        class EventProcessingCallback
             : public MCore::CommandManagerCallback
         {
             MCORE_MEMORYOBJECTCATEGORY(EventProcessingCallback, MCore::MCORE_DEFAULT_ALIGNMENT, MEMCATEGORY_EMSTUDIOSDK);
@@ -172,16 +172,16 @@ namespace EMStudio
     };
 
     // Define the manipulator id for atom viewport in animation editor.
-    extern const AzToolsFramework::ManipulatorManagerId g_animManipulatorManagerId;
+    extern EMSTUDIO_API const AzToolsFramework::ManipulatorManagerId g_animManipulatorManagerId;
 
     // Shortcuts
     QApplication* GetApp();
-    EMStudioManager* GetManager();
+    EMSTUDIO_API EMStudioManager* GetManager();
     bool HasMainWindow();
-    MainWindow* GetMainWindow();
-    PluginManager* GetPluginManager();
-    LayoutManager* GetLayoutManager();
+    EMSTUDIO_API MainWindow* GetMainWindow();
+    EMSTUDIO_API PluginManager* GetPluginManager();
+    EMSTUDIO_API LayoutManager* GetLayoutManager();
     NotificationWindowManager* GetNotificationWindowManager();
     MotionEventPresetManager* GetEventPresetManager();
-    CommandSystem::CommandManager* GetCommandManager();
+    EMSTUDIO_API CommandSystem::CommandManager* GetCommandManager();
 }   // namespace EMStudio

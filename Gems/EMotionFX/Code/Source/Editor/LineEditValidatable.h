@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/Memory/Memory.h>
 #include <AzCore/std/functional.h>
 
@@ -16,7 +18,7 @@
 
 namespace EMStudio
 {
-    class LineEditValidatable
+    class EMSTUDIO_API LineEditValidatable
         : public QLineEdit
     {
         Q_OBJECT //AUTOMOC

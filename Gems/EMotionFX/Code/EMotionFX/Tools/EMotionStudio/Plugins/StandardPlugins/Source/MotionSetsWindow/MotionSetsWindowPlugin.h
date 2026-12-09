@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include "../StandardPluginsConfig.h"
 #include "../../../../EMStudioSDK/Source/DockWidgetPlugin.h"
 #include <MysticQt/Source/DialogStack.h>
@@ -32,7 +34,7 @@ namespace EMStudio
     // forward declarations
     class MotionPropertiesWindow;
 
-    class MotionSetsWindowPlugin
+    class EMSTUDIO_API MotionSetsWindowPlugin
         : public EMStudio::DockWidgetPlugin
     {
         Q_OBJECT // AUTOMOC

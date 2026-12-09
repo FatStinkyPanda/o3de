@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <EMotionFX/Tools/EMotionStudio/EMStudioSDK/Source/DockWidgetPlugin.h>
 #include <Editor/Plugins/SimulatedObject/SimulatedObjectActionManager.h>
 #include <Editor/Plugins/SkeletonOutliner/SkeletonOutlinerBus.h>
@@ -26,7 +28,7 @@ namespace EMotionFX
     class Actor;
     class ActorInstance;
 
-    class SimulatedObjectWidget
+    class EMSTUDIO_API SimulatedObjectWidget
         : public EMStudio::DockWidgetPlugin
         , private EMotionFX::SkeletonOutlinerNotificationBus::Handler
         , private EMotionFX::SimulatedObjectRequestBus::Handler

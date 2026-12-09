@@ -8,12 +8,14 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <QTreeView>
 
 namespace EMotionFX
 {
     // A QTreeView subclass that emits selectionChanged whenever it gains focus
-    class ReselectingTreeView
+    class EMSTUDIO_API ReselectingTreeView
         : public QTreeView
     {
         Q_OBJECT

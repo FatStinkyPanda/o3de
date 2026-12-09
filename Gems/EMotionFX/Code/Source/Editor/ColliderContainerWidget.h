@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Integration/EMotionFXEditorAPI.h>
+
 #include <AzCore/std/smart_ptr/unique_ptr.h>
 #include <AzCore/RTTI/TypeInfo.h>
 #include <AzFramework/Physics/SimulatedBodies/RigidBody.h>
@@ -58,7 +60,7 @@ namespace EMotionFX
         ColliderWidget* m_colliderWidget;
     };
 
-    class ColliderWidget
+    class EMSTUDIO_API ColliderWidget
         : public AzQtComponents::Card
     {
         Q_OBJECT //AUTOMOC
@@ -133,7 +135,7 @@ namespace EMotionFX
         PhysicsSetup::ColliderConfigType m_copyToColliderType = PhysicsSetup::ColliderConfigType::Unknown;
     };
 
-    class ColliderContainerWidget
+    class EMSTUDIO_API ColliderContainerWidget
         : public QWidget
     {
         Q_OBJECT //AUTOMOC
