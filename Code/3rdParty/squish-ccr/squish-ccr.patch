@@ -12,7 +12,6 @@ index bc0a0a7..3dc456d 100644
  }
  #endif
 diff --git a/colourset.cpp b/colourset.cpp
-index 9af55ef..dcc4a5d 100644
 --- a/colourset.cpp
 +++ b/colourset.cpp
 @@ -25,6 +25,7 @@
@@ -23,7 +22,33 @@ index 9af55ef..dcc4a5d 100644
  #include "colourset.h"
  #include "helpers.h"
  
-@@ -409,7 +410,7 @@ bool ColourSet::RemoveBlack(const Vec3 &metric, Scr3 &error)
+@@ -207,10 +208,22 @@ ColourSet::ColourSet(u8 const* rgba, int mask, int flags)
+   m_transparent = m_transparent & !clearAlpha;
+ }
+ 
++namespace
++{
++  // 16 pixels of 16-bit RGBA as normalised floats, for the float path
++  struct Rgba16AsFloat
++  {
++    f23 values[64];
++    explicit Rgba16AsFloat(u16 const* rgba)
++    {
++      for (int i = 0; i < 64; ++i)
++        values[i] = f23(rgba[i]) / 65535.0f;
++    }
++  };
++}
++
+ ColourSet::ColourSet(u16 const* rgba, int mask, int flags)
+-  : m_count(0)
+-  , m_unweighted(true)
+-  , m_transparent(false)
++  : ColourSet(Rgba16AsFloat(rgba).values, mask, flags)
+ {
+ }
+ 
+@@ -409,7 +422,7 @@ bool ColourSet::RemoveBlack(const Vec3 &metric, Scr3 &error)
  	continue;
  
        // maps to black
@@ -32,7 +57,7 @@ index 9af55ef..dcc4a5d 100644
        /*Vec3 result = q.SnapToLattice(colour);*/
        if (true /*CompareAllEqualTo(result, Vec3(0.0f))*/) {
  	Scr3 len = LengthSquared(metric * colour);
-@@ -451,7 +452,7 @@ bool ColourSet::RemoveBlack(const Vec3 &metric, Scr3 &error)
+@@ -451,7 +464,7 @@ bool ColourSet::RemoveBlack(const Vec3 &metric, Scr3 &error)
  void ColourSet::RemapIndices(u8 const* source, u8* target) const
  {
    for (int i = 0; i < 16; ++i) {
@@ -56,7 +81,6 @@ index ef7dbbd..9b1bf89 100644
  #define assume		__assume
  #define doinline	__forceinline
 diff --git a/inlineables.cpp b/inlineables.cpp
-index f2e0ca1..cdb51bc 100644
 --- a/inlineables.cpp
 +++ b/inlineables.cpp
 @@ -162,6 +162,8 @@ static const vQuantizer q8880s1(8, 8, 8, 0, ~0);
@@ -86,15 +110,43 @@ index f2e0ca1..cdb51bc 100644
  
  template<const int rb, const int gb, const int bb, const int ab, const int eb, const int sb>
  static doinline void passreg FloatTo(Vec4 (&colour)[1], Col4 (&field)[1][FIELDN], int bitset) ccr_restricted
-@@ -900,15 +902,16 @@ static doinline void passreg Codebook6or8(s16 (&codes)[8*1], bool bw) ccr_restri
-       cd = (2 * c + 3 * d); codes[4 + i] = (s16)((cd * 0x3334) >> 16) + (cd < 0);
-       cd = (1 * c + 4 * d); codes[5 + i] = (s16)((cd * 0x3334) >> 16) + (cd < 0);
+@@ -875,12 +877,12 @@ static doinline void passreg Codebook6or8(u16 (&codes)[8*1], bool bw) ccr_restri
+       codes[7 + i] = (u16)255 << prc;
+     }
+     else {
+-      cd = (6 * c + 1 * d); codes[2 + i] = (u16)((((cd * 0x2493) >> 16) + cd) >> 3);
+-      cd = (5 * c + 2 * d); codes[3 + i] = (u16)((((cd * 0x2493) >> 16) + cd) >> 3);
+-      cd = (4 * c + 3 * d); codes[4 + i] = (u16)((((cd * 0x2493) >> 16) + cd) >> 3);
+-      cd = (3 * c + 4 * d); codes[5 + i] = (u16)((((cd * 0x2493) >> 16) + cd) >> 3);
+-      cd = (2 * c + 5 * d); codes[6 + i] = (u16)((((cd * 0x2493) >> 16) + cd) >> 3);
+-      cd = (1 * c + 6 * d); codes[7 + i] = (u16)((((cd * 0x2493) >> 16) + cd) >> 3);
++      cd = (6 * c + 1 * d); codes[2 + i] = (u16)(cd / 7);
++      cd = (5 * c + 2 * d); codes[3 + i] = (u16)(cd / 7);
++      cd = (4 * c + 3 * d); codes[4 + i] = (u16)(cd / 7);
++      cd = (3 * c + 4 * d); codes[5 + i] = (u16)(cd / 7);
++      cd = (2 * c + 5 * d); codes[6 + i] = (u16)(cd / 7);
++      cd = (1 * c + 6 * d); codes[7 + i] = (u16)(cd / 7);
+     }
+   }
+ }
+@@ -895,28 +897,29 @@ static doinline void passreg Codebook6or8(s16 (&codes)[8*1], bool bw) ccr_restri
+     int cd;
+     
+     if (bw) {
+-      cd = (4 * c + 1 * d); codes[2 + i] = (s16)((cd * 0x3334) >> 16) + (cd < 0);
+-      cd = (3 * c + 2 * d); codes[3 + i] = (s16)((cd * 0x3334) >> 16) + (cd < 0);
+-      cd = (2 * c + 3 * d); codes[4 + i] = (s16)((cd * 0x3334) >> 16) + (cd < 0);
+-      cd = (1 * c + 4 * d); codes[5 + i] = (s16)((cd * 0x3334) >> 16) + (cd < 0);
++      cd = (4 * c + 1 * d); codes[2 + i] = (s16)(cd / 5);
++      cd = (3 * c + 2 * d); codes[3 + i] = (s16)(cd / 5);
++      cd = (2 * c + 3 * d); codes[4 + i] = (s16)(cd / 5);
++      cd = (1 * c + 4 * d); codes[5 + i] = (s16)(cd / 5);
  
 -      codes[6 + i] = (s16)-127 << prc;
 -      codes[7 + i] = (s16) 127 << prc;
-+      // Negative number doesn't support shift. Need to convert it to unsigned first
-+      codes[6 + i] = (s16) (((u16)(-127)) << prc);
-+      codes[7 + i] = (s16) (127 << prc);
++      // -127 * 2^prc without shifting a negative value (undefined behaviour before C++20)
++      codes[6 + i] = (s16)(-127 * (1 << prc));
++      codes[7 + i] = (s16)(127 * (1 << prc));
  
        assert(s16(codes[2]) == (((s16(4) * s16(codes[0])) + (s16(1) * s16(codes[1]))) / 5));
        assert(s16(codes[3]) == (((s16(3) * s16(codes[0])) + (s16(2) * s16(codes[1]))) / 5));
@@ -102,11 +154,25 @@ index f2e0ca1..cdb51bc 100644
        assert(s16(codes[5]) == (((s16(1) * s16(codes[0])) + (s16(4) * s16(codes[1]))) / 5));
 -      assert(s16(codes[6]) == (-127 << prc));
 -      assert(s16(codes[7]) == ( 127 << prc));
-+      assert(s16(codes[6]) == (((u16)(-127)) << prc));
-+      assert(s16(codes[7]) == (127 << prc));
++      assert(s16(codes[6]) == -127 * (1 << prc));
++      assert(s16(codes[7]) == 127 * (1 << prc));
      }
      else {
-       cd = (6 * c + 1 * d); codes[2 + i] = (s16)((cd * 0x4925) >> 17) + (cd < 0);
+-      cd = (6 * c + 1 * d); codes[2 + i] = (s16)((cd * 0x4925) >> 17) + (cd < 0);
+-      cd = (5 * c + 2 * d); codes[3 + i] = (s16)((cd * 0x4925) >> 17) + (cd < 0);
+-      cd = (4 * c + 3 * d); codes[4 + i] = (s16)((cd * 0x4925) >> 17) + (cd < 0);
+-      cd = (3 * c + 4 * d); codes[5 + i] = (s16)((cd * 0x4925) >> 17) + (cd < 0);
+-      cd = (2 * c + 5 * d); codes[6 + i] = (s16)((cd * 0x4925) >> 17) + (cd < 0);
+-      cd = (1 * c + 6 * d); codes[7 + i] = (s16)((cd * 0x4925) >> 17) + (cd < 0);
++      cd = (6 * c + 1 * d); codes[2 + i] = (s16)(cd / 7);
++      cd = (5 * c + 2 * d); codes[3 + i] = (s16)(cd / 7);
++      cd = (4 * c + 3 * d); codes[4 + i] = (s16)(cd / 7);
++      cd = (3 * c + 4 * d); codes[5 + i] = (s16)(cd / 7);
++      cd = (2 * c + 5 * d); codes[6 + i] = (s16)(cd / 7);
++      cd = (1 * c + 6 * d); codes[7 + i] = (s16)(cd / 7);
+   
+       assert(s16(codes[2]) == (((s16(6) * s16(codes[0])) + (s16(1) * s16(codes[1]))) / 7));
+       assert(s16(codes[3]) == (((s16(5) * s16(codes[0])) + (s16(2) * s16(codes[1]))) / 7));
 @@ -1063,7 +1066,8 @@ static doinline void passreg Codebook6(Col8 &codes, Col8::Arg start, Col8::Arg e
    // max   signed: (5 * 127) << 5 = 20320 / 0x4F60 fits   signed short
    const Col8 smul = Col8(0x05 << pb, 0x00 << pb, 0x04 << pb, 0x03 << pb, 0x02 << pb, 0x01 << pb, 0x00 << pb, 0x00 << pb);
@@ -2583,3 +2649,31 @@ index f959e20..542fbba 100644
  {
  	Vec4 f;
  
+diff --git a/alpha.cpp b/alpha.cpp
+index 9d4566f..c492e26 100644
+--- a/alpha.cpp
++++ b/alpha.cpp
+@@ -668,6 +668,7 @@ static void CompressAlphaBtc3i(dtyp const* rgba, int mask, void* block, int flag
+       {
+         // create 8bit integer value, do round() with truncate() fudged
+         int value = (rgba[4 * i + 3] + ((min < 0) && (rgba[4 * i + 3] < 0) ? -fudge : fudge)) >> compress;
++        value = value < min ? min : (value > max ? max : value);  // saturate: '>>' already floors negatives
+         
+         if (value < min7)
+           min7 = value;
+@@ -694,6 +695,7 @@ static void CompressAlphaBtc3i(dtyp const* rgba, int mask, void* block, int flag
+       {
+         // create 8bit integer value, do floor() with truncate() fudged
+         int value = (rgba[4 * i + 3] - ((min < 0) && (rgba[4 * i + 3] < 0) ? fudge : 0)) >> compress;
++        value = value < min ? min : (value > max ? max : value);  // saturate: '>>' already floors negatives
+     
+         if (value < min7)
+           min7 = value;
+@@ -704,6 +706,7 @@ static void CompressAlphaBtc3i(dtyp const* rgba, int mask, void* block, int flag
+       {
+         // create 8bit integer value, do ceil() with truncate() fudged
+         int value = (rgba[4 * i + 3] + ((min < 0) && (rgba[4 * i + 3] < 0) ? 0 : fudge)) >> compress;
++        value = value < min ? min : (value > max ? max : value);  // saturate: '>>' already floors negatives
+     
+         if (value > max7)
+           max7 = value;
