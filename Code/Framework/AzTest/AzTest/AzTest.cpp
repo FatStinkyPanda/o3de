@@ -8,6 +8,7 @@
 
 #include <AzTest/AzTest.h>
 #include <AzTest/Platform.h>
+#include <AzTest/Utils.h>
 #include <AzCore/UnitTest/UnitTest.h>
 
 namespace AZ

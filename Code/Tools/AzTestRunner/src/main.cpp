@@ -6,8 +6,15 @@
  *
  */
 
-#include <AzTest/AzTest.h>
+#include <AzCore/Debug/Trace.h>
 #include <AzTest/Platform.h>
+#include <iostream>
+#include <iterator>
+#include <memory>
+#include <sstream>
+#include <string>
+#include <string_view>
+#include <vector>
 
 #include "aztestrunner.h"
 

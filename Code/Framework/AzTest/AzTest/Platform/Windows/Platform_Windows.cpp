@@ -9,6 +9,7 @@
 #include <string>
 #include <iostream>
 #include <AzTest/Platform.h>
+#include <AzCore/StringFunc/StringFunc.h>
 #include <AzCore/std/string/conversions.h>
 
 //-------------------------------------------------------------------------------------------------
@@ -20,7 +21,7 @@ public:
         : m_libHandle(nullptr)
     {
         std::string libext = lib;
-        if (!AZ::Test::EndsWith(libext, ".dll"))
+        if (!AZ::StringFunc::EndsWith(AZStd::string_view(libext.data(), libext.size()), ".dll", true))
         {
             libext += ".dll";
         }

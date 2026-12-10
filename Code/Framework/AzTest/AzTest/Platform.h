@@ -6,10 +6,11 @@
  *
  */
 #pragma once
-#include <AzTest/AzTest.h>
 #include <memory>
 #include <string>
-#include "Utils.h"
+// Not used here: kept because users of this header (through AzCore/UnitTest/UnitTest.h) rely on it for
+// AZ::Test::ScopedAutoTempDirectory and the other test utilities. Utils.h includes no test framework.
+#include <AzTest/Utils.h>
 
 namespace AZ
 {

@@ -35,7 +35,7 @@ if(PAL_TRAIT_AZTESTRUNNER_SUPPORTED)
         BUILD_DEPENDENCIES
             PRIVATE
                 AZ::AzCore
-                AZ::AzTest
+                AZ::AzTest.Platform
     )
     
     if(PAL_TRAIT_BUILD_TESTS_SUPPORTED)

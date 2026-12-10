@@ -7,6 +7,7 @@
  */
 #include <stdlib.h>
 
+#include <AzTest/AzTest.h>
 #include <AzTest/Platform.h>
 namespace AZ
 {

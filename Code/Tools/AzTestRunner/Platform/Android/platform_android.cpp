@@ -9,7 +9,6 @@
 #include <chrono>
 #include <thread>
 
-#include <AzTest/AzTest.h>
 #include <AzTest/Platform.h>
 #include <AzCore/IO/SystemFile.h>   // for AZ_MAX_PATH_LEN
 #include <AzCore/StringFunc/StringFunc.h>

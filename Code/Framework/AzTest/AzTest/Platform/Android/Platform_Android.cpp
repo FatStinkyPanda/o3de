@@ -9,6 +9,7 @@
 #include <dlfcn.h>
 #include <iostream>
 #include <AzTest/Platform.h>
+#include <AzCore/StringFunc/StringFunc.h>
 #include <AzCore/Android/AndroidEnv.h>
 
 #include <unistd.h>
@@ -30,7 +31,7 @@ public:
         : m_libHandle(nullptr)
     {
         std::string libext = lib;
-        if (!AZ::Test::EndsWith(libext, ".so"))
+        if (!AZ::StringFunc::EndsWith(AZStd::string_view(libext.data(), libext.size()), ".so", true))
         {
             libext += ".so";
         }

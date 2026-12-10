@@ -10,7 +10,6 @@ set(FILES
     AzTest.h
     AzTest.cpp
     ColorizedOutput.cpp
-    Platform.h
     Printers.h
     Printers.inl
     Printers.cpp
