@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Math/Transform.h>
 #include <AzCore/Component/EntityBus.h>
 #include <AzCore/Component/Component.h>
@@ -33,8 +35,8 @@ namespace LmbrCentral
         {}
 
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
         
         // ShapeComponent::Handler implementation
         AZ::Crc32 GetShapeType() const override
@@ -42,11 +44,11 @@ namespace LmbrCentral
             return AZ::Crc32("Compound");
         }
 
-        AZ::Aabb GetEncompassingAabb() const override;
-        void GetTransformAndLocalBounds(AZ::Transform& transform, AZ::Aabb& bounds) const override;
-        bool IsPointInside(const AZ::Vector3& point) const override;
-        float DistanceSquaredFromPoint(const AZ::Vector3& point) const override;
-        bool IntersectRay(const AZ::Vector3& src, const AZ::Vector3& dir, float& distance) const override;
+        LMBRCENTRAL_API AZ::Aabb GetEncompassingAabb() const override;
+        LMBRCENTRAL_API void GetTransformAndLocalBounds(AZ::Transform& transform, AZ::Aabb& bounds) const override;
+        LMBRCENTRAL_API bool IsPointInside(const AZ::Vector3& point) const override;
+        LMBRCENTRAL_API float DistanceSquaredFromPoint(const AZ::Vector3& point) const override;
+        LMBRCENTRAL_API bool IntersectRay(const AZ::Vector3& src, const AZ::Vector3& dir, float& distance) const override;
         
         // CompoundShapeComponentRequestsBus::Handler implementation
         const CompoundShapeConfiguration& GetCompoundShapeConfiguration() const override
@@ -55,11 +57,11 @@ namespace LmbrCentral
         }
 
         // EntityEvents
-        void OnEntityActivated(const AZ::EntityId&) override;
-        void OnEntityDeactivated(const AZ::EntityId&) override;
+        LMBRCENTRAL_API void OnEntityActivated(const AZ::EntityId&) override;
+        LMBRCENTRAL_API void OnEntityDeactivated(const AZ::EntityId&) override;
 
         // ShapeComponentNotificationsBus::MultiHandler
-        void OnShapeChanged(ShapeComponentNotifications::ShapeChangeReasons) override;
+        LMBRCENTRAL_API void OnShapeChanged(ShapeComponentNotifications::ShapeChangeReasons) override;
     
     protected:
         static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
@@ -75,7 +77,7 @@ namespace LmbrCentral
             incompatible.push_back(AZ_CRC_CE("NonUniformScaleService"));
         }
 
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
     private:
         CompoundShapeConfiguration m_configuration; ///< Stores configuration for this component.

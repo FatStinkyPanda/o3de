@@ -9,6 +9,4 @@
 set(FILES
     Source/LmbrCentral.h
     Source/LmbrCentral.cpp
-    Source/Shape/TubeShape.h
-    Source/Shape/TubeShape.cpp
 )

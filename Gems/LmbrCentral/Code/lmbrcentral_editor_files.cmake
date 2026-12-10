@@ -74,8 +74,6 @@ set(FILES
     Source/Shape/EditorShapeComponentConverters.cpp
     Source/Editor/EditorCommentComponent.h
     Source/Editor/EditorCommentComponent.cpp
-    Source/Shape/TubeShape.h
-    Source/Shape/TubeShape.cpp
     Source/Builders/CopyDependencyBuilder/CopyDependencyBuilderComponent.cpp
     Source/Builders/CopyDependencyBuilder/CopyDependencyBuilderComponent.h
     Source/Builders/CopyDependencyBuilder/CopyDependencyBuilderWorker.cpp

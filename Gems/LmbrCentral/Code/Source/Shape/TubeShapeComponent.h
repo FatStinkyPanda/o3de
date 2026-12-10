@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include "Rendering/EntityDebugDisplayComponent.h"
 #include "TubeShape.h"
@@ -20,19 +22,19 @@ namespace LmbrCentral
     {
     public:
         AZ_COMPONENT(TubeShapeComponent, TubeShapeComponentTypeId);
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
         TubeShapeComponent() = default;
-        explicit TubeShapeComponent(const TubeShape& tubeShape);
+        LMBRCENTRAL_API explicit TubeShapeComponent(const TubeShape& tubeShape);
 
         // AZ::Component
-        void Activate() override;
-        void Deactivate() override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
 
     private:
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        LMBRCENTRAL_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        LMBRCENTRAL_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        LMBRCENTRAL_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
 
         TubeShape m_tubeShape;
     };
@@ -44,24 +46,24 @@ namespace LmbrCentral
     {
     public:
         AZ_COMPONENT(TubeShapeDebugDisplayComponent, "{FC8D0C5A-FEED-4C79-A4C6-E18A966EE8CE}", EntityDebugDisplayComponent)
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
         TubeShapeDebugDisplayComponent() = default;
         explicit TubeShapeDebugDisplayComponent(const TubeShapeMeshConfig& tubeShapeMeshConfig)
             : m_tubeShapeMeshConfig(tubeShapeMeshConfig) {}
 
         // AZ::Component
-        void Activate() override;
-        void Deactivate() override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
 
         // EntityDebugDisplayComponent
-        void Draw(AzFramework::DebugDisplayRequests& debugDisplay) override;
+        LMBRCENTRAL_API void Draw(AzFramework::DebugDisplayRequests& debugDisplay) override;
 
     private:
         AZ_DISABLE_COPY_MOVE(TubeShapeDebugDisplayComponent)
 
         // ShapeComponentNotificationsBus
-        void OnShapeChanged(ShapeChangeReasons changeReason) override;
+        LMBRCENTRAL_API void OnShapeChanged(ShapeChangeReasons changeReason) override;
 
         void GenerateVertices();
 

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Component/Component.h>
 
 #include <LmbrCentral/Audio/AudioSystemComponentBus.h>
@@ -28,10 +30,10 @@ namespace LmbrCentral
     public:
         AZ_COMPONENT(AudioSystemComponent, "{666E28D2-FC99-4D41-861D-3758C5070653}");
 
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        LMBRCENTRAL_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        LMBRCENTRAL_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
 
         AudioSystemComponent() = default;
         ~AudioSystemComponent() override = default;
@@ -40,30 +42,30 @@ namespace LmbrCentral
 
         ////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Init() override;
-        void Activate() override;
-        void Deactivate() override;
+        LMBRCENTRAL_API void Init() override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
         ////////////////////////////////////////////////////////////////////////
 
         ////////////////////////////////////////////////////////////////////////
         // AudioSystemComponentRequestBus::Handler interface implementation
-        bool IsAudioSystemInitialized() override;
-        void GlobalStopAllSounds() override;
-        void GlobalMuteAudio() override;
-        void GlobalUnmuteAudio() override;
-        void GlobalRefreshAudio(AZStd::string_view levelName) override;
-        void GlobalExecuteAudioTrigger(const char* triggerName, AZ::EntityId callbackOwnerEntityId) override;
-        void GlobalKillAudioTrigger(const char* triggerName, AZ::EntityId callbackOwnerEntityId) override;
-        void GlobalSetAudioRtpc(const char* rtpcName, float value) override;
-        void GlobalResetAudioRtpcs() override;
-        void GlobalSetAudioSwitchState(const char* switchName, const char* stateName) override;
-        void LevelLoadAudio(AZStd::string_view levelName) override;
-        void LevelUnloadAudio() override;
+        LMBRCENTRAL_API bool IsAudioSystemInitialized() override;
+        LMBRCENTRAL_API void GlobalStopAllSounds() override;
+        LMBRCENTRAL_API void GlobalMuteAudio() override;
+        LMBRCENTRAL_API void GlobalUnmuteAudio() override;
+        LMBRCENTRAL_API void GlobalRefreshAudio(AZStd::string_view levelName) override;
+        LMBRCENTRAL_API void GlobalExecuteAudioTrigger(const char* triggerName, AZ::EntityId callbackOwnerEntityId) override;
+        LMBRCENTRAL_API void GlobalKillAudioTrigger(const char* triggerName, AZ::EntityId callbackOwnerEntityId) override;
+        LMBRCENTRAL_API void GlobalSetAudioRtpc(const char* rtpcName, float value) override;
+        LMBRCENTRAL_API void GlobalResetAudioRtpcs() override;
+        LMBRCENTRAL_API void GlobalSetAudioSwitchState(const char* switchName, const char* stateName) override;
+        LMBRCENTRAL_API void LevelLoadAudio(AZStd::string_view levelName) override;
+        LMBRCENTRAL_API void LevelUnloadAudio() override;
 
         ////////////////////////////////////////////////////////////////////////
         // AzFramework::LevelSystemLifecycleNotificationBus::Handler implementation
-        void OnLoadingStart(const char* levelName) override;
-        void OnUnloadComplete(const char* levelName) override;
+        LMBRCENTRAL_API void OnLoadingStart(const char* levelName) override;
+        LMBRCENTRAL_API void OnUnloadComplete(const char* levelName) override;
     };
 
 } // namespace LmbrCentral

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Component/TransformBus.h>
 #include <AzCore/Component/NonUniformScaleBus.h>
 #include <AzCore/std/parallel/shared_mutex.h>
@@ -33,13 +35,13 @@ namespace LmbrCentral
         AZ_CLASS_ALLOCATOR(QuadShape, AZ::SystemAllocator);
         AZ_RTTI(LmbrCentral::QuadShape, "{4DCA67DA-5CBB-4E6C-8DA2-2B8CB177A301}");
 
-        QuadShape();
+        LMBRCENTRAL_API QuadShape();
 
         static void Reflect(AZ::ReflectContext* context);
 
-        void Activate(AZ::EntityId entityId);
-        void Deactivate();
-        void InvalidateCache(InvalidateShapeCacheReason reason);
+        LMBRCENTRAL_API void Activate(AZ::EntityId entityId);
+        LMBRCENTRAL_API void Deactivate();
+        LMBRCENTRAL_API void InvalidateCache(InvalidateShapeCacheReason reason);
 
         //! ShapeComponentRequestsBus overrides...
         AZ::Crc32 GetShapeType() const override { return AZ_CRC_CE("QuadShape"); }
@@ -64,14 +66,14 @@ namespace LmbrCentral
         const AZ::Vector3& GetCurrentNonUniformScale() const { return m_currentNonUniformScale; }
 
         void SetQuadConfiguration(const QuadShapeConfig& quadShapeConfig);
-        const AZ::Transform& GetCurrentTransform() const;
+        LMBRCENTRAL_API const AZ::Transform& GetCurrentTransform() const;
 
         AZStd::array<AZ::Vector3, 4> GetLocalSpaceCorners();
 
     protected:
 
         friend class EditorQuadShapeComponent;
-        ShapeComponentConfig& ModifyShapeComponent();
+        LMBRCENTRAL_API ShapeComponentConfig& ModifyShapeComponent();
 
     private:
         //! Runtime data - cache potentially expensive operations.
@@ -99,7 +101,7 @@ namespace LmbrCentral
         mutable AZStd::shared_mutex m_mutex; ///< Mutex to allow multiple readers but single writer for efficient thread safety
     };
 
-    void DrawQuadShape(
+    LMBRCENTRAL_API void DrawQuadShape(
         const ShapeDrawParams& shapeDrawParams, const QuadShapeConfig& quadShapeConfig,
         AzFramework::DebugDisplayRequests& debugDisplay, const AZ::Vector3& nonUniformScale = AZ::Vector3::CreateOne());
 

@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
 #include <AzFramework/Physics/RigidBodyBus.h>
@@ -35,7 +37,7 @@ namespace LmbrCentral
         friend class EditorAudioAreaEnvironmentComponent;
 
     public:
-        AudioAreaEnvironmentComponent();
+        LMBRCENTRAL_API AudioAreaEnvironmentComponent();
 
         /*!
          * AZ::Component
@@ -70,7 +72,7 @@ namespace LmbrCentral
             incompatible.push_back(AZ_CRC_CE("AudioAreaEnvironmentService"));
         }
 
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
         // Physics::RigidBodyNotifications overrides ...
         void OnPhysicsEnabled(const AZ::EntityId& entityId) override;

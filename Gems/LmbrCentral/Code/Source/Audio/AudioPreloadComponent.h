@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/std/containers/unordered_set.h>
 #include <AzCore/std/string/string.h>
 #include <AzCore/Component/Component.h>
@@ -38,26 +40,26 @@ namespace LmbrCentral
          * AZ::Component
          */
         AZ_COMPONENT(AudioPreloadComponent, "{CBBB1234-4DCA-427E-80FF-E2BB0866EEB1}");
-        void Activate() override;
-        void Deactivate() override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
 
         AudioPreloadComponent() = default;
-        AudioPreloadComponent(AudioPreloadComponent::LoadType loadType, const AZStd::string& preloadName);
+        LMBRCENTRAL_API AudioPreloadComponent(AudioPreloadComponent::LoadType loadType, const AZStd::string& preloadName);
 
         /*!
          * AudioPreloadComponentRequestBus::Handler Required Interface
          */
-        void Load() override;
-        void Unload() override;
-        void LoadPreload(const char* preloadName) override;
-        void UnloadPreload(const char* preloadName) override;
-        bool IsLoaded(const char* preloadName) override;
+        LMBRCENTRAL_API void Load() override;
+        LMBRCENTRAL_API void Unload() override;
+        LMBRCENTRAL_API void LoadPreload(const char* preloadName) override;
+        LMBRCENTRAL_API void UnloadPreload(const char* preloadName) override;
+        LMBRCENTRAL_API bool IsLoaded(const char* preloadName) override;
 
         /*!
          * Audio::AudioPreloadNotificationBus::Handler interface
          */
-        void OnAudioPreloadCached() override;
-        void OnAudioPreloadUncached() override;
+        LMBRCENTRAL_API void OnAudioPreloadCached() override;
+        LMBRCENTRAL_API void OnAudioPreloadUncached() override;
 
         static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
         {
@@ -78,7 +80,7 @@ namespace LmbrCentral
             incompatible.push_back(AZ_CRC_CE("AudioPreloadService"));
         }
 
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
     private:
         //! Utility functions

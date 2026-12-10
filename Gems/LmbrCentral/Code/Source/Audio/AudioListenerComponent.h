@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/EntityBus.h>
 #include <AzCore/Component/TransformBus.h>
@@ -43,27 +45,27 @@ namespace LmbrCentral
          * AZ::Component
          */
         AZ_COMPONENT(AudioListenerComponent, "{00B5358C-3EEE-4012-93FC-6222B0004404}");
-        void Activate() override;
-        void Deactivate() override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
 
         /*!
          * AudioListenerRequestBus::Handler
          * Required Interface
          */
-        void SetRotationEntity(const AZ::EntityId entityId) override;
-        void SetPositionEntity(const AZ::EntityId entityId) override;
-        void SetListenerEnabled(bool enabled) override;
+        LMBRCENTRAL_API void SetRotationEntity(const AZ::EntityId entityId) override;
+        LMBRCENTRAL_API void SetPositionEntity(const AZ::EntityId entityId) override;
+        LMBRCENTRAL_API void SetListenerEnabled(bool enabled) override;
 
         /*!
          * AZ::TransformNotificationBus::MultiHandler
          */
-        void OnTransformChanged(const AZ::Transform&, const AZ::Transform&) override;
+        LMBRCENTRAL_API void OnTransformChanged(const AZ::Transform&, const AZ::Transform&) override;
 
         /*!
          * AZ::EntityBus::Handler
          */
-        void OnEntityActivated(const AZ::EntityId&) override;
-        void OnEntityDeactivated(const AZ::EntityId&) override;
+        LMBRCENTRAL_API void OnEntityActivated(const AZ::EntityId&) override;
+        LMBRCENTRAL_API void OnEntityDeactivated(const AZ::EntityId&) override;
 
     protected:
         static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
@@ -81,7 +83,7 @@ namespace LmbrCentral
             incompatible.push_back(AZ_CRC_CE("AudioListenerService"));
         }
 
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
     private:
         void SendListenerPosition();

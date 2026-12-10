@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Component/TransformBus.h>
 #include <AzCore/std/parallel/shared_mutex.h>
 #include <LmbrCentral/Shape/ShapeComponentBus.h>
@@ -15,8 +17,8 @@
 
 namespace LmbrCentral
 {
-    extern const AZ::u32 g_capsuleDebugShapeSides;
-    extern const AZ::u32 g_capsuleDebugShapeCapSegments;
+    extern LMBRCENTRAL_API const AZ::u32 g_capsuleDebugShapeSides;
+    extern LMBRCENTRAL_API const AZ::u32 g_capsuleDebugShapeCapSegments;
 
     class CapsuleShape
         : public ShapeComponentRequestsBus::Handler
@@ -27,32 +29,32 @@ namespace LmbrCentral
         AZ_CLASS_ALLOCATOR(CapsuleShape, AZ::SystemAllocator)
         AZ_RTTI(CapsuleShape, "{5184EF7A-CD81-4A04-BBF3-86BDAB726E67}")
 
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
-        void Activate(AZ::EntityId entityId);
-        void Deactivate();
-        void InvalidateCache(InvalidateShapeCacheReason reason);
+        LMBRCENTRAL_API void Activate(AZ::EntityId entityId);
+        LMBRCENTRAL_API void Deactivate();
+        LMBRCENTRAL_API void InvalidateCache(InvalidateShapeCacheReason reason);
 
         // ShapeComponentRequestsBus::Handler
         AZ::Crc32 GetShapeType() const override { return AZ_CRC_CE("Capsule"); }
-        AZ::Aabb GetEncompassingAabb() const override;
-        void GetTransformAndLocalBounds(AZ::Transform& transform, AZ::Aabb& bounds) const override;
-        bool IsPointInside(const AZ::Vector3& point) const override;
-        float DistanceSquaredFromPoint(const AZ::Vector3& point) const override;
-        bool IntersectRay(const AZ::Vector3& src, const AZ::Vector3& dir, float& distance) const override;
-        AZ::Vector3 GetTranslationOffset() const override;
-        void SetTranslationOffset(const AZ::Vector3& translationOffset) override;
+        LMBRCENTRAL_API AZ::Aabb GetEncompassingAabb() const override;
+        LMBRCENTRAL_API void GetTransformAndLocalBounds(AZ::Transform& transform, AZ::Aabb& bounds) const override;
+        LMBRCENTRAL_API bool IsPointInside(const AZ::Vector3& point) const override;
+        LMBRCENTRAL_API float DistanceSquaredFromPoint(const AZ::Vector3& point) const override;
+        LMBRCENTRAL_API bool IntersectRay(const AZ::Vector3& src, const AZ::Vector3& dir, float& distance) const override;
+        LMBRCENTRAL_API AZ::Vector3 GetTranslationOffset() const override;
+        LMBRCENTRAL_API void SetTranslationOffset(const AZ::Vector3& translationOffset) override;
 
         // CapsuleShapeComponentRequestsBus::Handler
         const CapsuleShapeConfig& GetCapsuleConfiguration() const override { return m_capsuleShapeConfig; }
-        void SetHeight(float height) override;
-        void SetRadius(float radius) override;
-        CapsuleInternalEndPoints GetCapsulePoints() const override;
-        float GetHeight() const override;
-        float GetRadius() const override;
+        LMBRCENTRAL_API void SetHeight(float height) override;
+        LMBRCENTRAL_API void SetRadius(float radius) override;
+        LMBRCENTRAL_API CapsuleInternalEndPoints GetCapsulePoints() const override;
+        LMBRCENTRAL_API float GetHeight() const override;
+        LMBRCENTRAL_API float GetRadius() const override;
 
         // AZ::TransformNotificationBus::Handler
-        void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+        LMBRCENTRAL_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
 
         void SetCapsuleConfiguration(const CapsuleShapeConfig& capsuleShapeConfig) { m_capsuleShapeConfig = capsuleShapeConfig; }
         const AZ::Transform& GetCurrentTransform() const { return m_currentTransform; }
@@ -66,7 +68,7 @@ namespace LmbrCentral
         /// Runtime data - cache potentially expensive operations.
         class CapsuleIntersectionDataCache : public IntersectionTestDataCache<CapsuleShapeConfig>
         {
-            void UpdateIntersectionParamsImpl(
+            LMBRCENTRAL_API void UpdateIntersectionParamsImpl(
                 const AZ::Transform& currentTransform, const CapsuleShapeConfig& configuration,
                 const AZ::Vector3& currentNonUniformScale = AZ::Vector3::CreateOne()) override;
 

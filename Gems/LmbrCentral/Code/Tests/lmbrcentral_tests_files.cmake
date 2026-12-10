@@ -28,5 +28,4 @@ set(FILES
     ShapeTestUtils.cpp
     ShapeTestUtils.h
     ../Source/LmbrCentral.cpp
-    ../Source/Shape/TubeShape.cpp
 )

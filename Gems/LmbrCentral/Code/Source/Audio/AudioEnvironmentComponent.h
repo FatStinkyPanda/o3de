@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/std/string/string.h>
 #include <AzCore/Component/Component.h>
 
@@ -35,17 +37,17 @@ namespace LmbrCentral
          * AZ::Component
          */
         AZ_COMPONENT(AudioEnvironmentComponent, "{D5085D04-2522-4585-9E65-D337C5BBB8A7}");
-        void Activate() override;
-        void Deactivate() override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
 
         AudioEnvironmentComponent() = default;
-        AudioEnvironmentComponent(const AZStd::string& environmentName);
+        LMBRCENTRAL_API AudioEnvironmentComponent(const AZStd::string& environmentName);
 
         /*!
          * AudioEnvironmentComponentRequestBus::Handler Interface
          */
-        void SetAmount(float amount) override;
-        void SetEnvironmentAmount(const char* environmentName, float amount) override;
+        LMBRCENTRAL_API void SetAmount(float amount) override;
+        LMBRCENTRAL_API void SetEnvironmentAmount(const char* environmentName, float amount) override;
 
         static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
         {
@@ -67,7 +69,7 @@ namespace LmbrCentral
             incompatible.push_back(AZ_CRC_CE("AudioEnvironmentService"));
         }
 
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
     private:
         //! Editor callbacks

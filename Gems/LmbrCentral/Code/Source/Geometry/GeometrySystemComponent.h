@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <LmbrCentral/Geometry/GeometrySystemComponentBus.h>
 
@@ -22,7 +24,7 @@ namespace LmbrCentral
     {
     public:
         AZ_COMPONENT(GeometrySystemComponent, "{53D0A293-63C8-420A-8FEE-B6BFBB804D7A}");
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
         GeometrySystemComponent() = default;
 
@@ -33,11 +35,11 @@ namespace LmbrCentral
         }
 
         // AZ::Component
-        void Activate() override;
-        void Deactivate() override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
 
         // CapsuleGeometrySystemRequests
-        void GenerateCapsuleMesh(
+        LMBRCENTRAL_API void GenerateCapsuleMesh(
             float radius,
             float height,
             AZ::u32 sides,

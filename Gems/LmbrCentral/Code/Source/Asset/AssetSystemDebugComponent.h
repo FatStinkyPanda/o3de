@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzFramework/Entity/EntityDebugDisplayBus.h>
 #include <AzCore/Asset/AssetCommon.h>
@@ -27,27 +29,27 @@ namespace LmbrCentral
     protected:
         //////////////////////////////////////////////////////////////////////////
         // Component base
-        void Activate() override;
-        void Deactivate() override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
         //////////////////////////////////////////////////////////////////////////
 
         //////////////////////////////////////////////////////////////////////////
         // DebugDisplayEventBus
-        void DrawGlobalDebugInfo() override;
+        LMBRCENTRAL_API void DrawGlobalDebugInfo() override;
         //////////////////////////////////////////////////////////////////////////
 
         //////////////////////////////////////////////////////////////////////////
         // IDebugAssetEvent
-        void AssetStatusUpdate(AZ::Data::AssetId id, AZ::Data::AssetData::AssetStatus status) override;
-        void ReleaseAsset(AZ::Data::AssetId id) override;
+        LMBRCENTRAL_API void AssetStatusUpdate(AZ::Data::AssetId id, AZ::Data::AssetData::AssetStatus status) override;
+        LMBRCENTRAL_API void ReleaseAsset(AZ::Data::AssetId id) override;
         //////////////////////////////////////////////////////////////////////////
 
         /// \ref ComponentDescriptor::GetProvidedServices
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        LMBRCENTRAL_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
         /// \ref ComponentDescriptor::GetIncompatibleServices
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        LMBRCENTRAL_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
         /// \ref ComponentDescriptor::Reflect
-        static void Reflect(AZ::ReflectContext* reflection);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* reflection);
 
         struct EventInfo
         {

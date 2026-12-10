@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/std/containers/map.h>
 #include <AzCore/Math/Transform.h>
 
@@ -33,42 +35,42 @@ namespace LmbrCentral
          * AZ::Component
          */
         AZ_COMPONENT(AudioProxyComponent, "{0EE6EE0F-7939-4AB8-B0E3-F9B3925D61EE}");
-        void Activate() override;
-        void Deactivate() override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
 
         /*!
          * AZ::TransformNotificationBus::Handler
          * Required Interface
          */
-        void OnTransformChanged(const AZ::Transform&, const AZ::Transform&) override;
+        LMBRCENTRAL_API void OnTransformChanged(const AZ::Transform&, const AZ::Transform&) override;
 
 
         /*!
          * AudioProxyComponentRequestBus::Handler
          * Required Interface
          */
-        bool ExecuteTrigger(
+        LMBRCENTRAL_API bool ExecuteTrigger(
             const Audio::TAudioControlID triggerID
         ) override;
 
-        bool ExecuteSourceTrigger(
+        LMBRCENTRAL_API bool ExecuteSourceTrigger(
             const Audio::TAudioControlID triggerID,
             const Audio::SAudioSourceInfo& sourceInfo
         ) override;
 
-        void KillTrigger(const Audio::TAudioControlID triggerID) override;
-        void KillAllTriggers() override;
+        LMBRCENTRAL_API void KillTrigger(const Audio::TAudioControlID triggerID) override;
+        LMBRCENTRAL_API void KillAllTriggers() override;
 
-        void SetRtpcValue(const Audio::TAudioControlID rtpcID, float value) override;
-        void SetSwitchState(const Audio::TAudioControlID switchID, const Audio::TAudioSwitchStateID stateID) override;
-        void SetEnvironmentAmount(const Audio::TAudioEnvironmentID environmentID, float amount) override;
+        LMBRCENTRAL_API void SetRtpcValue(const Audio::TAudioControlID rtpcID, float value) override;
+        LMBRCENTRAL_API void SetSwitchState(const Audio::TAudioControlID switchID, const Audio::TAudioSwitchStateID stateID) override;
+        LMBRCENTRAL_API void SetEnvironmentAmount(const Audio::TAudioEnvironmentID environmentID, float amount) override;
         void SetMovesWithEntity(bool shouldTrackEntity) override
         {
             m_tracksEntityPosition = shouldTrackEntity;
         }
-        void SetObstructionCalcType(const Audio::ObstructionType type) override;
-        void SetPosition(const Audio::SATLWorldPosition& position) override;
-        void SetMultiplePositions(const Audio::MultiPositionParams& params) override;
+        LMBRCENTRAL_API void SetObstructionCalcType(const Audio::ObstructionType type) override;
+        LMBRCENTRAL_API void SetPosition(const Audio::SATLWorldPosition& position) override;
+        LMBRCENTRAL_API void SetMultiplePositions(const Audio::MultiPositionParams& params) override;
 
     protected:
         static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
@@ -86,7 +88,7 @@ namespace LmbrCentral
             incompatible.push_back(AZ_CRC_CE("AudioProxyService"));
         }
 
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
     private:
         //! Transient data

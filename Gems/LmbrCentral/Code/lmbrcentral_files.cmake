@@ -81,6 +81,8 @@ set(FILES
     Source/Shape/PolygonPrismShape.cpp
     Source/Shape/PolygonPrismShapeComponent.h
     Source/Shape/PolygonPrismShapeComponent.cpp
+    Source/Shape/TubeShape.h
+    Source/Shape/TubeShape.cpp
     Source/Shape/TubeShapeComponent.h
     Source/Shape/TubeShapeComponent.cpp
     Source/Shape/ReferenceShapeComponent.h

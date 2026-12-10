@@ -10,7 +10,7 @@ o3de_pal_dir(pal_dir ${CMAKE_CURRENT_LIST_DIR}/Platform/${PAL_PLATFORM_NAME} "${
 set(common_dir ${CMAKE_CURRENT_LIST_DIR}/Platform/Common)
 
 ly_add_target(
-    NAME ${gem_name}.Static STATIC
+    NAME ${gem_name}.Static ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
     NAMESPACE Gem
     FILES_CMAKE
         lmbrcentral_headers_files.cmake
@@ -22,6 +22,9 @@ ly_add_target(
             ${pal_dir}
         PUBLIC
             include
+    COMPILE_DEFINITIONS
+        PRIVATE
+            LMBRCENTRAL_EXPORTS
     BUILD_DEPENDENCIES
         PRIVATE
             Legacy::CryCommon

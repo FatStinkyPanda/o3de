@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/EntityBus.h>
 
@@ -43,20 +45,20 @@ namespace LmbrCentral
     public:
         //! AZ::Component interface
         AZ_COMPONENT(AudioMultiPositionComponent, "{CF3B3C77-746C-4EB0-83C6-FE4AAA4203B0}");
-        void Activate() override;
-        void Deactivate() override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
 
         AudioMultiPositionComponent() = default;
-        AudioMultiPositionComponent(const AZStd::vector<AZ::EntityId>& entities, Audio::MultiPositionBehaviorType type);
+        LMBRCENTRAL_API AudioMultiPositionComponent(const AZStd::vector<AZ::EntityId>& entities, Audio::MultiPositionBehaviorType type);
 
         //! AudioMultiPositionComponentRequestBus interface
-        void AddEntity(const AZ::EntityId& entityId) override;
-        void RemoveEntity(const AZ::EntityId& entityId) override;
-        void SetBehaviorType(Audio::MultiPositionBehaviorType type) override;
+        LMBRCENTRAL_API void AddEntity(const AZ::EntityId& entityId) override;
+        LMBRCENTRAL_API void RemoveEntity(const AZ::EntityId& entityId) override;
+        LMBRCENTRAL_API void SetBehaviorType(Audio::MultiPositionBehaviorType type) override;
 
         //! AZ::EntityBus interface
-        void OnEntityActivated(const AZ::EntityId& entityId) override;
-        void OnEntityDeactivated(const AZ::EntityId& entityId) override;
+        LMBRCENTRAL_API void OnEntityActivated(const AZ::EntityId& entityId) override;
+        LMBRCENTRAL_API void OnEntityDeactivated(const AZ::EntityId& entityId) override;
 
         static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent)
         {
@@ -78,7 +80,7 @@ namespace LmbrCentral
             incompatible.push_back(AZ_CRC_CE("AudioMultiPositionService"));
         }
 
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
     private:
         AZStd::size_t GetNumEntityRefs() const

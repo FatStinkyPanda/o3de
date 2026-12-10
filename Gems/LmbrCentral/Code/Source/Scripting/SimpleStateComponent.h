@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/EntityBus.h>
@@ -77,7 +79,7 @@ namespace LmbrCentral
     public:
         AZ_COMPONENT(SimpleStateComponent, "{242D4707-BC72-4245-AC96-BCEE38BBC1B7}");
 
-        SimpleStateComponent();
+        LMBRCENTRAL_API SimpleStateComponent();
         ~SimpleStateComponent() override {}
 
         //////////////////////////////////////////////////////////////////////////
@@ -103,7 +105,7 @@ namespace LmbrCentral
 
         //////////////////////////////////////////////////////////////////////////
         // Component descriptor
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
         static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
         {

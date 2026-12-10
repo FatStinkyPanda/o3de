@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/std/string/string.h>
 #include <AzCore/Component/Component.h>
 
@@ -32,17 +34,17 @@ namespace LmbrCentral
          * AZ::Component
          */
         AZ_COMPONENT(AudioSwitchComponent, "{85FD9037-A5EA-4783-B49A-7959BBB34011}");
-        void Activate() override;
-        void Deactivate() override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
 
         AudioSwitchComponent() = default;
-        AudioSwitchComponent(const AZStd::string& switchName, const AZStd::string& stateName);
+        LMBRCENTRAL_API AudioSwitchComponent(const AZStd::string& switchName, const AZStd::string& stateName);
 
         /*!
          * AudioSwitchComponentRequestBus::Handler Interface
          */
-        void SetState(const char* stateName) override;
-        void SetSwitchState(const char* switchName, const char* stateName) override;
+        LMBRCENTRAL_API void SetState(const char* stateName) override;
+        LMBRCENTRAL_API void SetSwitchState(const char* switchName, const char* stateName) override;
 
         static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
         {
@@ -64,7 +66,7 @@ namespace LmbrCentral
             incompatible.push_back(AZ_CRC_CE("AudioSwitchService"));
         }
 
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
     private:
         //! Editor callbacks

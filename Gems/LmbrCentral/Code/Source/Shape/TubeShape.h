@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Component/TransformBus.h>
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/std/parallel/shared_mutex.h>
@@ -32,40 +34,40 @@ namespace LmbrCentral
         AZ_CLASS_ALLOCATOR(TubeShape, AZ::SystemAllocator)
 
         TubeShape() = default;
-        TubeShape(const TubeShape& rhs);
+        LMBRCENTRAL_API TubeShape(const TubeShape& rhs);
         static void Reflect(AZ::SerializeContext& context);
 
-        void Activate(AZ::EntityId entityId);
-        void Deactivate();
+        LMBRCENTRAL_API void Activate(AZ::EntityId entityId);
+        LMBRCENTRAL_API void Deactivate();
 
         // ShapeComponentRequestsBus
         AZ::Crc32 GetShapeType() const override { return AZ_CRC_CE("Tube"); }
-        AZ::Aabb GetEncompassingAabb() const override;
-        void GetTransformAndLocalBounds(AZ::Transform& transform, AZ::Aabb& bounds) const override;
-        bool IsPointInside(const AZ::Vector3& point) const  override;
-        float DistanceFromPoint(const AZ::Vector3& point) const override;
-        float DistanceSquaredFromPoint(const AZ::Vector3& point) const override;
-        bool IntersectRay(const AZ::Vector3& src, const AZ::Vector3& dir, float& distance) const override;
+        LMBRCENTRAL_API AZ::Aabb GetEncompassingAabb() const override;
+        LMBRCENTRAL_API void GetTransformAndLocalBounds(AZ::Transform& transform, AZ::Aabb& bounds) const override;
+        LMBRCENTRAL_API bool IsPointInside(const AZ::Vector3& point) const  override;
+        LMBRCENTRAL_API float DistanceFromPoint(const AZ::Vector3& point) const override;
+        LMBRCENTRAL_API float DistanceSquaredFromPoint(const AZ::Vector3& point) const override;
+        LMBRCENTRAL_API bool IntersectRay(const AZ::Vector3& src, const AZ::Vector3& dir, float& distance) const override;
 
         // TubeShapeComponentRequestsBus
-        void SetRadius(float radius) override;
-        float GetRadius() const override;
-        float GetVariableRadius(int vertIndex) const override;
-        void SetVariableRadius(int vertIndex, float radius) override;
-        void SetAllVariableRadii(float radius) override;
-        float GetTotalRadius(const AZ::SplineAddress& address) const override;
-        const SplineAttribute<float>& GetRadiusAttribute() const override;
+        LMBRCENTRAL_API void SetRadius(float radius) override;
+        LMBRCENTRAL_API float GetRadius() const override;
+        LMBRCENTRAL_API float GetVariableRadius(int vertIndex) const override;
+        LMBRCENTRAL_API void SetVariableRadius(int vertIndex, float radius) override;
+        LMBRCENTRAL_API void SetAllVariableRadii(float radius) override;
+        LMBRCENTRAL_API float GetTotalRadius(const AZ::SplineAddress& address) const override;
+        LMBRCENTRAL_API const SplineAttribute<float>& GetRadiusAttribute() const override;
 
-        AZ::SplinePtr GetSpline();
+        LMBRCENTRAL_API AZ::SplinePtr GetSpline();
         AZ::ConstSplinePtr GetConstSpline() const;
         const AZ::Transform& GetCurrentTransform() const { return m_currentTransform; }
 
     private:
         // TransformNotificationBus
-        void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+        LMBRCENTRAL_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
 
         // SplineComponentNotificationBus
-        void OnSplineChanged() override;
+        LMBRCENTRAL_API void OnSplineChanged() override;
 
         // Helpers to ensure that a negative radius cannot be set
         void BaseRadiusChanged();
@@ -82,7 +84,7 @@ namespace LmbrCentral
     };
 
     /// Generates a Tube mesh with filled surface and outlines.
-    void GenerateTubeMesh(
+    LMBRCENTRAL_API void GenerateTubeMesh(
         const AZ::SplinePtr& spline, const SplineAttribute<float>& variableRadius,
         float radius, AZ::u32 capSegments, AZ::u32 sides, AZStd::vector<AZ::Vector3>& vertexBufferOut,
         AZStd::vector<AZ::u32>& indexBufferOut, AZStd::vector<AZ::Vector3>& lineBufferOut);

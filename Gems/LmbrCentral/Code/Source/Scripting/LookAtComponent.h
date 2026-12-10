@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Math/Transform.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/EntityBus.h>
@@ -111,51 +113,51 @@ namespace LmbrCentral
 
         //=====================================================================
         // AZ::Component
-        void Activate() override;
-        void Deactivate() override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
         //=====================================================================
 
         //=====================================================================
         // TransformBus
-        void OnTransformChanged(const AZ::Transform& /*local*/, const AZ::Transform& /*world*/) override;
+        LMBRCENTRAL_API void OnTransformChanged(const AZ::Transform& /*local*/, const AZ::Transform& /*world*/) override;
         //=====================================================================
 
         //=====================================================================
         // TickBus
-        void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
+        LMBRCENTRAL_API void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
         //=====================================================================
 
         //=====================================================================
         // EntityBus
-        void OnEntityActivated(const AZ::EntityId& entityId) override;
-        void OnEntityDeactivated(const AZ::EntityId& entityId) override;
+        LMBRCENTRAL_API void OnEntityActivated(const AZ::EntityId& entityId) override;
+        LMBRCENTRAL_API void OnEntityDeactivated(const AZ::EntityId& entityId) override;
         //=====================================================================
 
         //=====================================================================
         // LookAtComponentRequestBus
-        AZ::EntityId GetTarget() const;
-        void SetTarget(const AZ::EntityId& targetEntity) override;
-        AZ::Vector3 GetTargetPosition() const override;
-        void SetTargetPosition(const AZ::Vector3& targetPosition) override;
-        AZ::Transform GetLookAtTransform() const override;
-        AZ::Transform::Axis GetAxis() const override;
-        void SetAxis(AZ::Transform::Axis axis) override;
-        float GetStrength() const override;
-        void SetStrength(const float strength) override;
-        bool GetFixatePitch() const override;
-        void SetFixatePitch(const bool fixatePitch) override;
-        bool GetFixateRoll() const override;
-        void SetFixateRoll(const bool fixateRoll) override;
-        bool GetFixateYaw() const override;
-        void SetFixateYaw(const bool fixateYaw) override;
-        bool GetEnabled() const override;
-        void SetEnabled(const bool enabled) override;
-        bool GetApplyLookAtTransform() const override;
-        void SetApplyLookAtTransform(const bool applyLookAtTransform) override;
+        LMBRCENTRAL_API AZ::EntityId GetTarget() const;
+        LMBRCENTRAL_API void SetTarget(const AZ::EntityId& targetEntity) override;
+        LMBRCENTRAL_API AZ::Vector3 GetTargetPosition() const override;
+        LMBRCENTRAL_API void SetTargetPosition(const AZ::Vector3& targetPosition) override;
+        LMBRCENTRAL_API AZ::Transform GetLookAtTransform() const override;
+        LMBRCENTRAL_API AZ::Transform::Axis GetAxis() const override;
+        LMBRCENTRAL_API void SetAxis(AZ::Transform::Axis axis) override;
+        LMBRCENTRAL_API float GetStrength() const override;
+        LMBRCENTRAL_API void SetStrength(const float strength) override;
+        LMBRCENTRAL_API bool GetFixatePitch() const override;
+        LMBRCENTRAL_API void SetFixatePitch(const bool fixatePitch) override;
+        LMBRCENTRAL_API bool GetFixateRoll() const override;
+        LMBRCENTRAL_API void SetFixateRoll(const bool fixateRoll) override;
+        LMBRCENTRAL_API bool GetFixateYaw() const override;
+        LMBRCENTRAL_API void SetFixateYaw(const bool fixateYaw) override;
+        LMBRCENTRAL_API bool GetEnabled() const override;
+        LMBRCENTRAL_API void SetEnabled(const bool enabled) override;
+        LMBRCENTRAL_API bool GetApplyLookAtTransform() const override;
+        LMBRCENTRAL_API void SetApplyLookAtTransform(const bool applyLookAtTransform) override;
         //=====================================================================
 
     protected:
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
         static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
         {

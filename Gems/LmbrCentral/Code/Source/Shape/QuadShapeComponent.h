@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include "Rendering/EntityDebugDisplayComponent.h"
 #include "QuadShape.h"
@@ -20,19 +22,19 @@ namespace LmbrCentral
     {
     public:
         AZ_COMPONENT(LmbrCentral::QuadShapeComponent, QuadShapeComponentTypeId);
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
         //! AZ::Component overrides...
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
+        LMBRCENTRAL_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        LMBRCENTRAL_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
     private:
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-        static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+        LMBRCENTRAL_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        LMBRCENTRAL_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        LMBRCENTRAL_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        LMBRCENTRAL_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
 
         QuadShape m_quadShape; ///< Stores underlying quad type for this component.
     };
@@ -44,24 +46,24 @@ namespace LmbrCentral
     {
     public:
         AZ_COMPONENT(LmbrCentral::QuadShapeDebugDisplayComponent, "{77B1AD7C-445C-46C1-8A90-6F86F307B7CD}", EntityDebugDisplayComponent);
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
         QuadShapeDebugDisplayComponent() = default;
 
         //! AZ::Component Overrides...
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
+        LMBRCENTRAL_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        LMBRCENTRAL_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //! EntityDebugDisplayComponent Overrides...
-        void Draw(AzFramework::DebugDisplayRequests& debugDisplay) override;
+        LMBRCENTRAL_API void Draw(AzFramework::DebugDisplayRequests& debugDisplay) override;
 
     private:
         AZ_DISABLE_COPY_MOVE(QuadShapeDebugDisplayComponent);
 
         // ShapeComponentNotificationsBus
-        void OnShapeChanged(ShapeChangeReasons changeReason) override;
+        LMBRCENTRAL_API void OnShapeChanged(ShapeChangeReasons changeReason) override;
 
         QuadShapeConfig m_quadShapeConfig; ///< Stores configuration data for quad shape.
         AZ::Vector3 m_nonUniformScale = AZ::Vector3::CreateOne(); ///< Caches non-uniform scale for this entity.

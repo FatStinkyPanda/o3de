@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Component/ComponentBus.h>
 #include <AzCore/EBus/EBusSharedDispatchTraits.h>
 #include <AzCore/Math/Aabb.h>
@@ -230,7 +232,7 @@ namespace LmbrCentral
         AZ_CLASS_ALLOCATOR(ShapeComponentConfig, AZ::SystemAllocator);
         AZ_RTTI(ShapeComponentConfig, "{32683353-0EF5-4FBC-ACA7-E220C58F60F5}", AZ::ComponentConfig);
 
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
         ShapeComponentConfig() = default;
         virtual ~ShapeComponentConfig() = default;

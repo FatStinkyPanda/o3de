@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 namespace AZ
 {
     class ReflectContext;
@@ -16,6 +18,6 @@ namespace LmbrCentral
 {
     struct ReflectScriptableEvents
     {
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
     };
 }

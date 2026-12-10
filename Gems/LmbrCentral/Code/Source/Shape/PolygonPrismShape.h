@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Component/TransformBus.h>
 #include <AzCore/Component/NonUniformScaleBus.h>
 #include <AzCore/std/parallel/shared_mutex.h>
@@ -45,16 +47,16 @@ namespace LmbrCentral
         AZ_CLASS_ALLOCATOR(PolygonPrismShape, AZ::SystemAllocator)
         AZ_RTTI(PolygonPrismShape, "{BDB453DE-8A51-42D0-9237-13A9193BE724}")
 
-        PolygonPrismShape();
+        LMBRCENTRAL_API PolygonPrismShape();
         virtual ~PolygonPrismShape() = default;
 
-        PolygonPrismShape(const PolygonPrismShape& other);
-        PolygonPrismShape& operator=(const PolygonPrismShape& other);
+        LMBRCENTRAL_API PolygonPrismShape(const PolygonPrismShape& other);
+        LMBRCENTRAL_API PolygonPrismShape& operator=(const PolygonPrismShape& other);
 
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
-        void Activate(AZ::EntityId entityId);
-        void Deactivate();
+        LMBRCENTRAL_API void Activate(AZ::EntityId entityId);
+        LMBRCENTRAL_API void Deactivate();
         void InvalidateCache(InvalidateShapeCacheReason reason);
 
         // ShapeComponent::Handler
@@ -84,7 +86,7 @@ namespace LmbrCentral
         void OnNonUniformScaleChanged(const AZ::Vector3& scale);
         const AZ::Vector3& GetCurrentNonUniformScale() const { return m_currentNonUniformScale; }
 
-        void ShapeChanged();
+        LMBRCENTRAL_API void ShapeChanged();
 
         AZ::PolygonPrismPtr GetPolygonPrism() const { return m_polygonPrism;  }
         const AZ::Transform& GetCurrentTransform() const { return m_currentTransform; }
@@ -191,11 +193,11 @@ namespace LmbrCentral
     };
 
     /// Generate mesh used for rendering top and bottom of PolygonPrism shape.
-    void GeneratePolygonPrismMesh(
+    LMBRCENTRAL_API void GeneratePolygonPrismMesh(
         const AZStd::vector<AZ::Vector2>& vertices, float height, const AZ::Vector3& nonUniformScale,
         PolygonPrismMesh& polygonPrismMeshOut);
 
-    void DrawPolygonPrismShape(
+    LMBRCENTRAL_API void DrawPolygonPrismShape(
         const ShapeDrawParams& shapeDrawParams, const PolygonPrismMesh& polygonPrismMesh,
         AzFramework::DebugDisplayRequests& debugDisplay);
 

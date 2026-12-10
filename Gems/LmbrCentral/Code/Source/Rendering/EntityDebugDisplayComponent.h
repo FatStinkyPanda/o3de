@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
 #include <AzFramework/Entity/EntityDebugDisplayBus.h>
@@ -29,8 +31,8 @@ namespace LmbrCentral
         EntityDebugDisplayComponent() = default;
 
         // AZ::Component
-        void Activate() override;
-        void Deactivate() override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
 
         static void Reflect(AZ::ReflectContext* context);
 
@@ -41,7 +43,7 @@ namespace LmbrCentral
         }
 
         // AZ::TransformNotificationBus::Handler
-        void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+        LMBRCENTRAL_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
         
         /**
          * Interface to draw using DebugDisplayRequests API.
@@ -54,7 +56,7 @@ namespace LmbrCentral
         AZ_DISABLE_COPY_MOVE(EntityDebugDisplayComponent)
 
         // AzFramework::EntityDebugDisplayEventBus
-        void DisplayEntityViewport(
+        LMBRCENTRAL_API void DisplayEntityViewport(
             const AzFramework::ViewportInfo& viewportInfo,
             AzFramework::DebugDisplayRequests& debugDisplay) override;
 

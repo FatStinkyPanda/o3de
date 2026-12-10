@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/std/string/string.h>
@@ -45,7 +47,7 @@ namespace LmbrCentral
     {
     public:
         AZ_COMPONENT(BundlingSystemComponent, "{0FB7153D-EE80-4B1C-9584-134270401AAF}");
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
         BundlingSystemComponent() = default;
 
@@ -56,15 +58,15 @@ namespace LmbrCentral
         }
 
         // AZ::Component
-        void Activate() override;
-        void Deactivate() override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
 
         // BundlingSystemRequestBus
-        void LoadBundles(const char* baseFolder, const char* fileExtension) override;
-        void UnloadBundles() override;
+        LMBRCENTRAL_API void LoadBundles(const char* baseFolder, const char* fileExtension) override;
+        LMBRCENTRAL_API void UnloadBundles() override;
 
-        void BundleOpened(const char* bundleName, AZStd::shared_ptr<AzFramework::AssetBundleManifest> bundleManifest, const char* nextBundle, AZStd::shared_ptr<AzFramework::AssetRegistry> bundleCatalog) override;
-        void BundleClosed(const char* bundleName) override;
+        LMBRCENTRAL_API void BundleOpened(const char* bundleName, AZStd::shared_ptr<AzFramework::AssetBundleManifest> bundleManifest, const char* nextBundle, AZStd::shared_ptr<AzFramework::AssetRegistry> bundleCatalog) override;
+        LMBRCENTRAL_API void BundleClosed(const char* bundleName) override;
 
 
         AZStd::vector<AZStd::string> GetBundleList(const char* bundlePath, const char* bundleExtension) const;
@@ -76,7 +78,7 @@ namespace LmbrCentral
         //! of the main bundle.  This method manages closing the dependent bundles.
         void CloseDependentBundles(const char* bundleName, AZStd::shared_ptr<AzFramework::AssetBundleManifest> bundleManifest);
 
-        size_t GetOpenedBundleCount() const override;
+        LMBRCENTRAL_API size_t GetOpenedBundleCount() const override;
     private:
         // Maintain a list of all opened bundles as reported through the BundleOpened ebus
         AZStd::unordered_map<AZStd::string, AZStd::unique_ptr<OpenBundleInfo>> m_openedBundles;

@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Asset/AssetTypeInfoBus.h>
 
 namespace LmbrCentral
@@ -18,16 +20,16 @@ namespace LmbrCentral
 
         AZ_CLASS_ALLOCATOR(GroupAssetTypeInfo, AZ::SystemAllocator);
 
-        ~GroupAssetTypeInfo() override;
+        LMBRCENTRAL_API ~GroupAssetTypeInfo() override;
 
         //////////////////////////////////////////////////////////////////////////////////////////////
         // AZ::AssetTypeInfoBus::Handler
-        AZ::Data::AssetType GetAssetType() const override;
-        const char* GetAssetTypeDisplayName() const override;
-        const char* GetGroup() const override;
+        LMBRCENTRAL_API AZ::Data::AssetType GetAssetType() const override;
+        LMBRCENTRAL_API const char* GetAssetTypeDisplayName() const override;
+        LMBRCENTRAL_API const char* GetGroup() const override;
         //////////////////////////////////////////////////////////////////////////////////////////////
 
-        void Register();
+        LMBRCENTRAL_API void Register();
         void Unregister();
     };
 } // namespace LmbrCentral

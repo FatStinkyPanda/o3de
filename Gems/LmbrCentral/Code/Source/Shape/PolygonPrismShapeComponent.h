@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Math/PolygonPrism.h>
 
@@ -31,8 +33,8 @@ namespace LmbrCentral
         PolygonPrismShapeComponent() = default;
 
         // AZ::Component
-        void Activate() override;
-        void Deactivate() override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
 
     protected:
         static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
@@ -61,7 +63,7 @@ namespace LmbrCentral
             required.push_back(AZ_CRC_CE("TransformService"));
         }
 
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
     private:
         PolygonPrismShape m_polygonPrismShape; ///< Stores configuration of a Polygon Prism Shape for this component
@@ -79,18 +81,18 @@ namespace LmbrCentral
         explicit PolygonPrismShapeDebugDisplayComponent(const AZ::PolygonPrism& polygonPrism)
             : m_polygonPrism(polygonPrism) {}
 
-        void SetShapeConfig(const PolygonPrismShapeConfig& shapeConfig);
+        LMBRCENTRAL_API void SetShapeConfig(const PolygonPrismShapeConfig& shapeConfig);
 
         // AZ::Component
-        void Activate() override;
-        void Deactivate() override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
 
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
-        void Draw(AzFramework::DebugDisplayRequests& debugDisplay) override;
+        LMBRCENTRAL_API void Draw(AzFramework::DebugDisplayRequests& debugDisplay) override;
 
         // ShapeComponentNotificationsBus
-        void OnShapeChanged(ShapeChangeReasons changeReason) override;
+        LMBRCENTRAL_API void OnShapeChanged(ShapeChangeReasons changeReason) override;
 
     private:
         AZ_DISABLE_COPY_MOVE(PolygonPrismShapeDebugDisplayComponent)

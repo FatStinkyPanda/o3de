@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/Component/Component.h>
 #include <LmbrCentral/Scripting/TagComponentBus.h>
@@ -31,15 +33,15 @@ namespace LmbrCentral
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component
-        void Activate() override;
-        void Deactivate() override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
         //////////////////////////////////////////////////////////////////////////
 
     private:
         //////////////////////////////////////////////////////////////////////////
         /// EditorTagComponent will call this
         friend EditorTagComponent;
-        void EditorSetTags(Tags&& editorTagList);
+        LMBRCENTRAL_API void EditorSetTags(Tags&& editorTagList);
 
         //////////////////////////////////////////////////////////////////////////
         // TagGlobalRequestBus::MultiHandler
@@ -47,17 +49,17 @@ namespace LmbrCentral
 
         //////////////////////////////////////////////////////////////////////////
         // TagComponentRequestBusRequestBus::Handler
-        bool HasTag(const Tag&) override;
-        void AddTag(const Tag&) override;
-        void AddTags(const Tags&) override;
-        void RemoveTag(const Tag&) override;
-        void RemoveTags(const Tags&) override;
+        LMBRCENTRAL_API bool HasTag(const Tag&) override;
+        LMBRCENTRAL_API void AddTag(const Tag&) override;
+        LMBRCENTRAL_API void AddTags(const Tags&) override;
+        LMBRCENTRAL_API void RemoveTag(const Tag&) override;
+        LMBRCENTRAL_API void RemoveTags(const Tags&) override;
         const Tags& GetTags() override { return m_tags; }
 
         //////////////////////////////////////////////////////////////////////////
         // Component descriptor
 
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
         static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
         {

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/EntityBus.h>
 #include <AzCore/Component/TransformBus.h>
@@ -47,51 +49,51 @@ namespace LmbrCentral
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(ReferenceShapeComponent, ReferenceShapeComponentTypeId);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        LMBRCENTRAL_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        LMBRCENTRAL_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
-        ReferenceShapeComponent(const ReferenceShapeConfig& configuration);
+        LMBRCENTRAL_API ReferenceShapeComponent(const ReferenceShapeConfig& configuration);
         ReferenceShapeComponent() = default;
         ~ReferenceShapeComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
+        LMBRCENTRAL_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        LMBRCENTRAL_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         ////////////////////////////////////////////////////////////////////////
         // EntityEvents
-        void OnEntityActivated(const AZ::EntityId& entityId) override;
-        void OnEntityDeactivated(const AZ::EntityId& entityId) override;
+        LMBRCENTRAL_API void OnEntityActivated(const AZ::EntityId& entityId) override;
+        LMBRCENTRAL_API void OnEntityDeactivated(const AZ::EntityId& entityId) override;
 
         //////////////////////////////////////////////////////////////////////////
         // TransformNotificationBus
-        void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+        LMBRCENTRAL_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
 
         ////////////////////////////////////////////////////////////////////////
         // LmbrCentral::ShapeComponentNotificationsBus
-        void OnShapeChanged(LmbrCentral::ShapeComponentNotifications::ShapeChangeReasons reasons) override;
+        LMBRCENTRAL_API void OnShapeChanged(LmbrCentral::ShapeComponentNotifications::ShapeChangeReasons reasons) override;
 
         //////////////////////////////////////////////////////////////////////////
         // ShapeComponentRequestsBus
-        AZ::Crc32 GetShapeType() const override;
-        AZ::Aabb GetEncompassingAabb() const override;
-        void GetTransformAndLocalBounds(AZ::Transform& transform, AZ::Aabb& bounds) const override;
-        bool IsPointInside(const AZ::Vector3& point) const override;
-        float DistanceFromPoint(const AZ::Vector3& point) const override;
-        float DistanceSquaredFromPoint(const AZ::Vector3& point) const override;
-        AZ::Vector3 GenerateRandomPointInside(AZ::RandomDistributionType randomDistribution) const override;
-        bool IntersectRay(const AZ::Vector3& src, const AZ::Vector3& dir, float& distance) const override;
+        LMBRCENTRAL_API AZ::Crc32 GetShapeType() const override;
+        LMBRCENTRAL_API AZ::Aabb GetEncompassingAabb() const override;
+        LMBRCENTRAL_API void GetTransformAndLocalBounds(AZ::Transform& transform, AZ::Aabb& bounds) const override;
+        LMBRCENTRAL_API bool IsPointInside(const AZ::Vector3& point) const override;
+        LMBRCENTRAL_API float DistanceFromPoint(const AZ::Vector3& point) const override;
+        LMBRCENTRAL_API float DistanceSquaredFromPoint(const AZ::Vector3& point) const override;
+        LMBRCENTRAL_API AZ::Vector3 GenerateRandomPointInside(AZ::RandomDistributionType randomDistribution) const override;
+        LMBRCENTRAL_API bool IntersectRay(const AZ::Vector3& src, const AZ::Vector3& dir, float& distance) const override;
 
     protected:
         //////////////////////////////////////////////////////////////////////////
         // ReferenceShapeRequestsBus
-        AZ::EntityId GetShapeEntityId() const override;
-        void SetShapeEntityId(AZ::EntityId entityId) override;
+        LMBRCENTRAL_API AZ::EntityId GetShapeEntityId() const override;
+        LMBRCENTRAL_API void SetShapeEntityId(AZ::EntityId entityId) override;
 
     private:
         ReferenceShapeConfig m_configuration;

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/std/smart_ptr/unique_ptr.h>
 #include <AzCore/std/string/string.h>
@@ -33,11 +35,11 @@ namespace LmbrCentral
          * AZ::Component
          */
         AZ_COMPONENT(AudioTriggerComponent, "{8CBBB54B-7435-4D33-844D-E7F201BD581A}");
-        void Activate() override;
-        void Deactivate() override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
 
         AudioTriggerComponent() = default;
-        AudioTriggerComponent(const AZStd::string& playTriggerName, const AZStd::string& stopTriggerName,
+        LMBRCENTRAL_API AudioTriggerComponent(const AZStd::string& playTriggerName, const AZStd::string& stopTriggerName,
             Audio::ObstructionType obstructionType, bool playsImmediately);
         ~AudioTriggerComponent() = default;
         AZ_DISABLE_COPY(AudioTriggerComponent);
@@ -45,17 +47,17 @@ namespace LmbrCentral
         /*!
          * AudioTriggerComponentRequestBus::Handler Interface
          */
-        void Play() override;
-        void Stop() override;
+        LMBRCENTRAL_API void Play() override;
+        LMBRCENTRAL_API void Stop() override;
 
-        void ExecuteTrigger(const char* triggerName) override;
-        void KillTrigger(const char* triggerName) override;
+        LMBRCENTRAL_API void ExecuteTrigger(const char* triggerName) override;
+        LMBRCENTRAL_API void KillTrigger(const char* triggerName) override;
 
-        void KillAllTriggers() override;
+        LMBRCENTRAL_API void KillAllTriggers() override;
 
-        void SetMovesWithEntity(bool shouldTrackEntity) override;
+        LMBRCENTRAL_API void SetMovesWithEntity(bool shouldTrackEntity) override;
 
-        void SetObstructionType(Audio::ObstructionType obstructionType) override;
+        LMBRCENTRAL_API void SetObstructionType(Audio::ObstructionType obstructionType) override;
 
         static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent)
         {
@@ -77,7 +79,7 @@ namespace LmbrCentral
             incompatible.push_back(AZ_CRC_CE("AudioTriggerService"));
         }
 
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
     private:
         //! Editor callbacks

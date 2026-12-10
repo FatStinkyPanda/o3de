@@ -7,6 +7,7 @@
 #
 
 set(FILES
+    include/LmbrCentral/LmbrCentralAPI.h
     include/LmbrCentral/Animation/AttachmentComponentBus.h
     include/LmbrCentral/Animation/SkeletalHierarchyRequestBus.h
     include/LmbrCentral/Audio/AudioEnvironmentComponentBus.h

@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/std/string/string.h>
 #include <AzCore/Component/Component.h>
 #include <LmbrCentral/Audio/AudioRtpcComponentBus.h>
@@ -30,17 +32,17 @@ namespace LmbrCentral
          * AZ::Component
          */
         AZ_COMPONENT(AudioRtpcComponent, "{C54C7AE6-08AA-49E0-B6CD-E1BBB4950DAF}");
-        void Activate() override;
-        void Deactivate() override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
 
         AudioRtpcComponent() = default;
-        AudioRtpcComponent(const AZStd::string& rtpcName);
+        LMBRCENTRAL_API AudioRtpcComponent(const AZStd::string& rtpcName);
 
         /*!
          * AudioRtpcComponentRequestBus::Handler Required Interface
          */
-        void SetValue(float value) override;
-        void SetRtpcValue(const char* rtpcName, float value) override;
+        LMBRCENTRAL_API void SetValue(float value) override;
+        LMBRCENTRAL_API void SetRtpcValue(const char* rtpcName, float value) override;
 
         static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
         {
@@ -62,7 +64,7 @@ namespace LmbrCentral
             incompatible.push_back(AZ_CRC_CE("AudioRtpcService"));
         }
 
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
     private:
         //! Editor callback

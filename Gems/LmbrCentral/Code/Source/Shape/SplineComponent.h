@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
 #include <AzCore/std/smart_ptr/shared_ptr.h>
@@ -22,15 +24,15 @@ namespace LmbrCentral
         AZ_CLASS_ALLOCATOR(SplineCommon, AZ::SystemAllocator);
         AZ_RTTI(SplineCommon, "{91A31D7E-F63A-4AA8-BC50-909B37F0AD8B}");
 
-        SplineCommon();
+        LMBRCENTRAL_API SplineCommon();
         virtual ~SplineCommon() = default;
 
         static void Reflect(AZ::ReflectContext* context);
 
-        void ChangeSplineType(SplineType splineType);
+        LMBRCENTRAL_API void ChangeSplineType(SplineType splineType);
 
         /// Override callbacks to be used when spline changes/is modified.
-        void SetCallbacks(
+        LMBRCENTRAL_API void SetCallbacks(
             const AZ::IndexFunction& OnAddVertex, const AZ::IndexFunction& OnRemoveVertex,
             const AZ::IndexFunction& OnUpdateVertex, const AZ::VoidFunction& OnSetVertices,
             const AZ::VoidFunction& OnClearVertices, const AZ::VoidFunction& OnChangeType,
@@ -64,27 +66,27 @@ namespace LmbrCentral
         AZ_COMPONENT(SplineComponent, "{F0905297-1E24-4044-BFDA-BDE3583F1E57}");
 
         // AZ::Component
-        void Activate() override;
-        void Deactivate() override;
+        LMBRCENTRAL_API void Activate() override;
+        LMBRCENTRAL_API void Deactivate() override;
 
         // SplineComponentRequestBus
-        AZ::SplinePtr GetSpline() override;
-        void ChangeSplineType(SplineType splineType) override;
-        void SetClosed(bool closed) override;
+        LMBRCENTRAL_API AZ::SplinePtr GetSpline() override;
+        LMBRCENTRAL_API void ChangeSplineType(SplineType splineType) override;
+        LMBRCENTRAL_API void SetClosed(bool closed) override;
 
         // SplineComponentRequestBus/VertexContainerInterface
-        bool GetVertex(size_t index, AZ::Vector3& vertex) const override;
-        void AddVertex(const AZ::Vector3& vertex) override;
-        bool UpdateVertex(size_t index, const AZ::Vector3& vertex) override;
-        bool InsertVertex(size_t index, const AZ::Vector3& vertex) override;
-        bool RemoveVertex(size_t index) override;
-        void SetVertices(const AZStd::vector<AZ::Vector3>& vertices) override;
-        void ClearVertices() override;
-        size_t Size() const override;
-        bool Empty() const override;
+        LMBRCENTRAL_API bool GetVertex(size_t index, AZ::Vector3& vertex) const override;
+        LMBRCENTRAL_API void AddVertex(const AZ::Vector3& vertex) override;
+        LMBRCENTRAL_API bool UpdateVertex(size_t index, const AZ::Vector3& vertex) override;
+        LMBRCENTRAL_API bool InsertVertex(size_t index, const AZ::Vector3& vertex) override;
+        LMBRCENTRAL_API bool RemoveVertex(size_t index) override;
+        LMBRCENTRAL_API void SetVertices(const AZStd::vector<AZ::Vector3>& vertices) override;
+        LMBRCENTRAL_API void ClearVertices() override;
+        LMBRCENTRAL_API size_t Size() const override;
+        LMBRCENTRAL_API bool Empty() const override;
 
         // TransformNotificationBus
-        void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+        LMBRCENTRAL_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
 
     protected:
         static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
@@ -107,7 +109,7 @@ namespace LmbrCentral
             required.push_back(AZ_CRC_CE("TransformService"));
         }
 
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
     private:
         SplineCommon m_splineCommon; ///< Stores common spline functionality and properties.

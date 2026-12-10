@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Component/TransformBus.h>
 #include <AzCore/Math/Aabb.h>
 #include <AzCore/Math/Obb.h>
@@ -34,13 +36,13 @@ namespace LmbrCentral
         AZ_CLASS_ALLOCATOR(BoxShape, AZ::SystemAllocator)
         AZ_RTTI(BoxShape, "{36D1BA94-13CF-433F-B1FE-28BEBBFE20AA}")
 
-        BoxShape();
+        LMBRCENTRAL_API BoxShape();
 
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
         virtual void Activate(AZ::EntityId entityId);
-        void Deactivate();
-        void InvalidateCache(InvalidateShapeCacheReason reason);
+        LMBRCENTRAL_API void Deactivate();
+        LMBRCENTRAL_API void InvalidateCache(InvalidateShapeCacheReason reason);
 
         // ShapeComponentRequestsBus::Handler
         AZ::Crc32 GetShapeType() const override { return AZ_CRC_CE("Box"); }
@@ -100,7 +102,7 @@ namespace LmbrCentral
         mutable AZStd::shared_mutex m_mutex; ///< Mutex to allow multiple readers but single writer for efficient thread safety
     };
 
-    void DrawBoxShape(
+    LMBRCENTRAL_API void DrawBoxShape(
         const ShapeDrawParams& shapeDrawParams, const BoxShapeConfig& boxShapeConfig,
         AzFramework::DebugDisplayRequests& debugDisplay, const AZ::Vector3& nonUniformScale = AZ::Vector3::CreateOne());
 

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <LmbrCentral/LmbrCentralAPI.h>
+
 #include <AzCore/Component/TransformBus.h>
 #include <AzCore/Math/Aabb.h>
 #include <AzCore/Math/Obb.h>
@@ -32,9 +34,9 @@ namespace LmbrCentral
         AZ_CLASS_ALLOCATOR(AxisAlignedBoxShape, AZ::SystemAllocator)
         AZ_RTTI(AxisAlignedBoxShape, "{CFDC96C5-287A-4033-8D7D-BA9331C13F25}", BoxShape)
 
-        AxisAlignedBoxShape();
+        LMBRCENTRAL_API AxisAlignedBoxShape();
 
-        static void Reflect(AZ::ReflectContext* context);
+        LMBRCENTRAL_API static void Reflect(AZ::ReflectContext* context);
 
         void Activate(AZ::EntityId entityId) override;
 
