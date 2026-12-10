@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Atom/Feature/Base.h>
+
 #include <AzCore/std/parallel/mutex.h>
 #include <Mesh/MeshInstanceGroupKey.h>
 #include <Mesh/MeshInstanceGroupList.h>
@@ -24,20 +26,20 @@ namespace AZ::Render
 
         //! Increase the ref-count for an instance group if one already exists for the given key, or add a new instance group if it doesn't exist.
         //! Returns an InsertResult with a weak handle to the data and the ref-count for the instance group after adding this instance.
-        InsertResult AddInstance(MeshInstanceGroupKey meshInstanceGroupData);
+        ATOM_FEATURE_COMMON_API InsertResult AddInstance(MeshInstanceGroupKey meshInstanceGroupData);
 
         //! Decrease the ref-count for an instance group, and remove it if the ref-count drops to 0.
         //! The MeshInstanceManager keeps a copy of the MeshInstanceGroupKey alongside the data, so
         //! removing by handle is just as performance as removing by key.
-        void RemoveInstance(MeshInstanceGroupKey meshInstanceGroupData);
+        ATOM_FEATURE_COMMON_API void RemoveInstance(MeshInstanceGroupKey meshInstanceGroupData);
 
         //! Decrease the ref-count for an instance group, and remove it if the ref-count drops to 0.
         //! The MeshInstanceManager keeps a copy of the MeshInstanceGroupKey alongside the data, so
         //! removing by handle is just as performance as removing by key.
-        void RemoveInstance(Handle handle);
+        ATOM_FEATURE_COMMON_API void RemoveInstance(Handle handle);
 
         //! Get the total number of instance groups being managed by the MeshInstanceManager
-        uint32_t GetInstanceGroupCount() const;
+        ATOM_FEATURE_COMMON_API uint32_t GetInstanceGroupCount() const;
 
         //! Constant O(1) access to a MeshInstanceGroup via its handle
         MeshInstanceGroupData& operator[](Handle handle);

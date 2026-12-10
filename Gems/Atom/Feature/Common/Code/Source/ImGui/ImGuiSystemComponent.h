@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Atom/Feature/Base.h>
+
 #include <Atom/Feature/ImGui/SystemBus.h>
 
 #include <AzCore/Component/Component.h>
@@ -31,12 +33,12 @@ namespace AZ
         public:
             AZ_COMPONENT(ImGuiSystemComponent, "1A8549B6-B8CC-4C45-9312-DD8A032DA71F");
 
-            static void Reflect(AZ::ReflectContext* context);
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatbile);
+            ATOM_FEATURE_COMMON_API static void Reflect(AZ::ReflectContext* context);
+            ATOM_FEATURE_COMMON_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            ATOM_FEATURE_COMMON_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+            ATOM_FEATURE_COMMON_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatbile);
 
-            ImGuiSystemComponent();
+            ATOM_FEATURE_COMMON_API ImGuiSystemComponent();
             ~ImGuiSystemComponent() override = default;
 
             /// AZ::Component

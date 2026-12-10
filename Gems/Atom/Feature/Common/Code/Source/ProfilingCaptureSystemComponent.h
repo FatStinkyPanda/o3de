@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Atom/Feature/Base.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TickBus.h>
 
@@ -61,19 +63,19 @@ namespace AZ
         public:
             AZ_COMPONENT(ProfilingCaptureSystemComponent, "{B715C113-E697-41D3-87BF-27D0ED1055BA}");
 
-            static void Reflect(AZ::ReflectContext* context);
+            ATOM_FEATURE_COMMON_API static void Reflect(AZ::ReflectContext* context);
 
-            void Activate() override;
-            void Deactivate() override;
+            ATOM_FEATURE_COMMON_API void Activate() override;
+            ATOM_FEATURE_COMMON_API void Deactivate() override;
 
             // ProfilingCaptureRequestBus overrides...
-            bool CapturePassTimestamp(const AZStd::string& outputFilePath) override;
-            bool CaptureCpuFrameTime(const AZStd::string& outputFilePath) override;
-            bool CapturePassPipelineStatistics(const AZStd::string& outputFilePath) override;
-            bool CaptureBenchmarkMetadata(const AZStd::string& benchmarkName, const AZStd::string& outputFilePath) override;
+            ATOM_FEATURE_COMMON_API bool CapturePassTimestamp(const AZStd::string& outputFilePath) override;
+            ATOM_FEATURE_COMMON_API bool CaptureCpuFrameTime(const AZStd::string& outputFilePath) override;
+            ATOM_FEATURE_COMMON_API bool CapturePassPipelineStatistics(const AZStd::string& outputFilePath) override;
+            ATOM_FEATURE_COMMON_API bool CaptureBenchmarkMetadata(const AZStd::string& benchmarkName, const AZStd::string& outputFilePath) override;
 
         private:
-            void OnTick(float deltaTime, ScriptTimePoint time) override;
+            ATOM_FEATURE_COMMON_API void OnTick(float deltaTime, ScriptTimePoint time) override;
 
             // Recursively collect all the passes from the root pass.
             AZStd::vector<const RPI::Pass*> CollectPassesRecursively(const RPI::Pass* root) const;

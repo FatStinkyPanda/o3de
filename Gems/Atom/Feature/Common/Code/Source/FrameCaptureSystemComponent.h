@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Atom/Feature/Base.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TickBus.h>
 #include <AzCore/std/containers/deque.h>
@@ -34,43 +36,43 @@ namespace AZ
         public:
             AZ_COMPONENT(FrameCaptureSystemComponent, "{53931220-19E7-4DE4-AF29-C4BB16E251D1}");
 
-            static void Reflect(AZ::ReflectContext* context);
+            ATOM_FEATURE_COMMON_API static void Reflect(AZ::ReflectContext* context);
 
-            void Activate() override;
-            void Deactivate() override;
+            ATOM_FEATURE_COMMON_API void Activate() override;
+            ATOM_FEATURE_COMMON_API void Deactivate() override;
 
             // FrameCaptureRequestBus overrides ...
-            bool CanCapture() const override;
-            FrameCaptureOutcome CaptureScreenshot(const AZStd::string& imagePath) override;
-            FrameCaptureOutcome CaptureScreenshotForWindow(const AZStd::string& imagePath, AzFramework::NativeWindowHandle windowHandle) override;
-            FrameCaptureOutcome CaptureScreenshotWithPreview(const AZStd::string& imagePath) override;
-            FrameCaptureOutcome CapturePassAttachment(
+            ATOM_FEATURE_COMMON_API bool CanCapture() const override;
+            ATOM_FEATURE_COMMON_API FrameCaptureOutcome CaptureScreenshot(const AZStd::string& imagePath) override;
+            ATOM_FEATURE_COMMON_API FrameCaptureOutcome CaptureScreenshotForWindow(const AZStd::string& imagePath, AzFramework::NativeWindowHandle windowHandle) override;
+            ATOM_FEATURE_COMMON_API FrameCaptureOutcome CaptureScreenshotWithPreview(const AZStd::string& imagePath) override;
+            ATOM_FEATURE_COMMON_API FrameCaptureOutcome CapturePassAttachment(
                 const AZStd::string& imagePath,
                 const AZStd::vector<AZStd::string>& passHierarchy,
                 const AZStd::string& slotName,
                 RPI::PassAttachmentReadbackOption option) override;
 
-            FrameCaptureOutcome CapturePassAttachmentWithCallback(
+            ATOM_FEATURE_COMMON_API FrameCaptureOutcome CapturePassAttachmentWithCallback(
                 RPI::AttachmentReadback::CallbackFunction callback,
                 const AZStd::vector<AZStd::string>& passHierarchy,
                 const AZStd::string& slotName,
                 RPI::PassAttachmentReadbackOption option) override;
 
             // FrameCaptureTestRequestBus overrides ...
-            void SetScreenshotFolder(const AZStd::string& screenshotFolder) override;
-            void SetTestEnvPath(const AZStd::string& envPath) override;
-            void SetOfficialBaselineImageFolder(const AZStd::string& baselineFolder) override;
-            void SetLocalBaselineImageFolder(const AZStd::string& baselineFolder) override;
-            FrameCapturePathOutcome BuildScreenshotFilePath(
+            ATOM_FEATURE_COMMON_API void SetScreenshotFolder(const AZStd::string& screenshotFolder) override;
+            ATOM_FEATURE_COMMON_API void SetTestEnvPath(const AZStd::string& envPath) override;
+            ATOM_FEATURE_COMMON_API void SetOfficialBaselineImageFolder(const AZStd::string& baselineFolder) override;
+            ATOM_FEATURE_COMMON_API void SetLocalBaselineImageFolder(const AZStd::string& baselineFolder) override;
+            ATOM_FEATURE_COMMON_API FrameCapturePathOutcome BuildScreenshotFilePath(
                 const AZStd::string& imageName, bool useEnvPath) override;
 
-            FrameCapturePathOutcome BuildOfficialBaselineFilePath(
+            ATOM_FEATURE_COMMON_API FrameCapturePathOutcome BuildOfficialBaselineFilePath(
                 const AZStd::string& imageName, bool useEnvPath) override;
 
-            FrameCapturePathOutcome BuildLocalBaselineFilePath(
+            ATOM_FEATURE_COMMON_API FrameCapturePathOutcome BuildLocalBaselineFilePath(
                 const AZStd::string& imageName, bool useEnvPath) override;
 
-            FrameCaptureComparisonOutcome CompareScreenshots(
+            ATOM_FEATURE_COMMON_API FrameCaptureComparisonOutcome CompareScreenshots(
                 const AZStd::string& filePathA,
                 const AZStd::string& filePathB,
                 float minDiffFilter) override;
@@ -135,7 +137,7 @@ namespace AZ
             CaptureHandle InitCapture();
 
             // SystemTickBus overrides ...
-            void OnSystemTick() override;
+            ATOM_FEATURE_COMMON_API void OnSystemTick() override;
 
             AZStd::string ResolvePath(const AZStd::string& filePath);
 

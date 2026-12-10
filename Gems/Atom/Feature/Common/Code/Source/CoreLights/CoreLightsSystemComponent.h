@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Atom/Feature/Base.h>
+
 #include <AzCore/Component/Component.h>
 #include <CoreLights/LtcCommon.h>
 
@@ -20,18 +22,18 @@ namespace AZ
         public:
             AZ_COMPONENT(CoreLightsSystemComponent, "{40EF99C6-3CA1-4F31-89FB-8E4447A3241F}");
 
-            static void Reflect(ReflectContext* context);
+            ATOM_FEATURE_COMMON_API static void Reflect(ReflectContext* context);
 
-            static void GetProvidedServices(ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(ComponentDescriptor::DependencyArrayType& incompatible);
-            static void GetRequiredServices(ComponentDescriptor::DependencyArrayType& required);
+            ATOM_FEATURE_COMMON_API static void GetProvidedServices(ComponentDescriptor::DependencyArrayType& provided);
+            ATOM_FEATURE_COMMON_API static void GetIncompatibleServices(ComponentDescriptor::DependencyArrayType& incompatible);
+            ATOM_FEATURE_COMMON_API static void GetRequiredServices(ComponentDescriptor::DependencyArrayType& required);
 
         protected:
         
             // Component overrides ...
-            void Init() override;
-            void Activate() override;
-            void Deactivate() override;
+            ATOM_FEATURE_COMMON_API void Init() override;
+            ATOM_FEATURE_COMMON_API void Activate() override;
+            ATOM_FEATURE_COMMON_API void Deactivate() override;
 
            AZStd::unique_ptr<LtcCommon> m_ltcCommonInterface;
         };

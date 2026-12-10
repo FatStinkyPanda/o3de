@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Atom/Feature/Base.h>
+
 #include <Atom/Feature/Utils/IndexableList.h>
 #include <Atom/RHI.Reflect/ImageDescriptor.h>
 #include <Atom/RHI.Reflect/ImageSubresource.h>
@@ -73,11 +75,11 @@ namespace AZ
             AZ::Data::AssetId GetMaterialAssetId(const int index) const;
 
             // Packs all the added materials into one texture array per DecalMapType.
-            void Pack();
+            ATOM_FEATURE_COMMON_API void Pack();
 
             // Note that we pack each type into a separate texture array. This is because formats are
             // often different (BC5 for normals, BC7 for diffuse, etc)
-            const Data::Instance<RPI::StreamingImage>& GetPackedTexture(const DecalMapType mapType) const;
+            ATOM_FEATURE_COMMON_API const Data::Instance<RPI::StreamingImage>& GetPackedTexture(const DecalMapType mapType) const;
 
             static bool IsValidDecalMaterial(RPI::MaterialAsset& materialAsset);
 
@@ -90,7 +92,7 @@ namespace AZ
                 AZ::Data::Asset<Data::AssetData> m_materialAssetData;
             };
 
-            void OnAssetReady(Data::Asset<Data::AssetData> asset) override;
+            ATOM_FEATURE_COMMON_API void OnAssetReady(Data::Asset<Data::AssetData> asset) override;
 
             // Returns the index of the material in the m_materials container. -1 if not present.
             int FindMaterial(const AZ::Data::AssetId materialAssetId) const;

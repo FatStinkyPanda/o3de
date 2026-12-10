@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Atom/Feature/Base.h>
+
 #include <AzCore/Component/Component.h>
 #include <Atom_Feature_Traits_Platform.h>
 
@@ -24,15 +26,15 @@ namespace AZ
         public:
             AZ_COMPONENT(CommonSystemComponent, "{BFB8FE2B-C952-4D0C-8E32-4FE7C7A97757}");
 
-            CommonSystemComponent();
+            ATOM_FEATURE_COMMON_API CommonSystemComponent();
             ~CommonSystemComponent();
 
-            static void Reflect(AZ::ReflectContext* context);
+            ATOM_FEATURE_COMMON_API static void Reflect(AZ::ReflectContext* context);
 
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-            static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-            static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+            ATOM_FEATURE_COMMON_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            ATOM_FEATURE_COMMON_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+            ATOM_FEATURE_COMMON_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+            ATOM_FEATURE_COMMON_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
 
         protected:
             // AZ::Component interface overrides...

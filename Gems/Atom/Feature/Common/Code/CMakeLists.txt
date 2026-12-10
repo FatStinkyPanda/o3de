@@ -9,9 +9,10 @@
 o3de_pal_dir(pal_source_dir ${CMAKE_CURRENT_LIST_DIR}/Source/Platform/${PAL_PLATFORM_NAME} "${gem_restricted_path}" "${gem_path}" "${gem_parent_relative_path}")
 set(common_source_dir ${CMAKE_CURRENT_LIST_DIR}/Source/Platform/Common)
 
-# TODO(OBJECT-library): Change this target to an object library after Gradle was updated
+# The gem's implementation, compiled once into Atom_Feature_Common.Public (an object library; its code used to be
+# linked into each of the gem's modules as well). The modules use it through Public's exports (ATOM_FEATURE_COMMON_API).
 ly_add_target(
-    NAME ${gem_name}.Private.Object STATIC
+    NAME ${gem_name}.Private.Object OBJECT
     NAMESPACE Gem
     FILES_CMAKE
         atom_feature_common_files.cmake
@@ -28,6 +29,7 @@ ly_add_target(
     COMPILE_DEFINITIONS
         PRIVATE
             IMGUI_DISABLE_OBSOLETE_FUNCTIONS
+            ATOM_FEATURE_COMMON_EXPORTS   # part of Atom_Feature_Common.Public
     BUILD_DEPENDENCIES
         PUBLIC
             AZ::AzCore
@@ -83,7 +85,8 @@ ly_add_target(
         PUBLIC
             Gem::${gem_name}.Public
         PRIVATE
-            Gem::${gem_name}.Private.Object
+            AZ::AzCore
+            AZ::AzFramework
 )
 
 ly_add_target(
@@ -108,7 +111,6 @@ ly_add_target(
         PRIVATE
             AZ::AzCore
             AZ::AzFramework
-            Gem::${gem_name}.Private.Object
 )
 
 # Inject the gem name into the Module source file
@@ -156,7 +158,6 @@ if(PAL_TRAIT_BUILD_HOST_TOOLS)
                 Gem::Atom_RPI.Edit
                 Gem::Atom_RPI.Public
                 Gem::Atom_Utils.Static
-                Gem::${gem_name}.Private.Object
                 Gem::${gem_name}.Public
     )
 
@@ -208,7 +209,6 @@ if(PAL_TRAIT_BUILD_TESTS_SUPPORTED)
             PRIVATE
                 AZ::AzFramework
                 AZ::AzTest
-                Gem::${gem_name}.Private.Object
                 Gem::${gem_name}.Public
     )
     ly_add_googletest(

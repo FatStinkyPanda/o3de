@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Atom/Feature/Base.h>
+
 #include <Atom/RPI.Reflect/Material/MaterialFunctor.h>
 #include <Atom/RPI.Reflect/Material/MaterialPropertyDescriptor.h>
 #include <Atom/RHI.Reflect/Limits.h>
@@ -28,8 +30,8 @@ namespace AZ
             static void Reflect(ReflectContext* context);
 
             using RPI::MaterialFunctor::Process;
-            void Process(RPI::MaterialFunctorAPI::RuntimeContext& context) override;
-            bool UpdateShaderParameterConnections(const RPI::MaterialShaderParameterLayout* layout) override;
+            ATOM_FEATURE_COMMON_API void Process(RPI::MaterialFunctorAPI::RuntimeContext& context) override;
+            ATOM_FEATURE_COMMON_API bool UpdateShaderParameterConnections(const RPI::MaterialShaderParameterLayout* layout) override;
 
         private:
 

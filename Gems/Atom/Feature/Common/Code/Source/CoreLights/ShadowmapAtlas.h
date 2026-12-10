@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Atom/Feature/Base.h>
+
 #include <Atom/Feature/CoreLights/CoreLightsConstants.h>
 #include <Atom/RPI.Public/Buffer/BufferSystemInterface.h>
 #include <AzCore/Instance/Instance.h>
@@ -57,12 +59,12 @@ namespace AZ
             };
 
             //! This initializes the packing of shadowmap sizes.
-            void Initialize();
+            ATOM_FEATURE_COMMON_API void Initialize();
 
             //! This sets shadowmap size.
             //! @param index light index of shadowmap.
             //! @param size shadowmap size (width/height).
-            void SetShadowmapSize(size_t index, ShadowmapSize size);
+            ATOM_FEATURE_COMMON_API void SetShadowmapSize(size_t index, ShadowmapSize size);
 
             //! This decides shadowmap locations in the atlas.
             //! As we describe below (above of definition of Location), a location is
@@ -70,23 +72,23 @@ namespace AZ
             //! This determines the locations from the largest shadowmaps to smaller ones,
             //! and the locations of the same size are occupied in the lexicographical order,
             //! e.g., [0,1,1] is occupied before [0,1,2].
-            void Finalize();
+            ATOM_FEATURE_COMMON_API void Finalize();
 
             //! This returns array slice count of the atlas.
             //! This has to be called after execution of Finalize().
             //! @return array slice count of the atlas.
-            uint16_t GetArraySliceCount() const;
+            ATOM_FEATURE_COMMON_API uint16_t GetArraySliceCount() const;
 
             //! This returns image size of the atlas.
             //! This has to be called after execution of Finalize().
             //! @return image size of the atlas.
-            ShadowmapSize GetBaseShadowmapSize() const;
+            ATOM_FEATURE_COMMON_API ShadowmapSize GetBaseShadowmapSize() const;
 
             //! This returns shadowmap origin in the atlas.
             //! This has to be called after execution of Finalize().
             //! @param index shadowmap index.
             //! @return shadowmap origin in the atlas.
-            Origin GetOrigin(size_t index) const;
+            ATOM_FEATURE_COMMON_API Origin GetOrigin(size_t index) const;
 
             //! This returns a buffer by which a shader finds the shadowmap index in the atlas.
             //! @param bufferName name of the buffer
@@ -126,7 +128,7 @@ namespace AZ
             //! For the way to extract shadowmap specific parameter, refer ShadowmapAtlasLib.azsli.
             Data::Instance<RPI::Buffer> CreateShadowmapIndexTableBuffer(const AZStd::string& bufferName) const;
 
-            const AZStd::vector<ShadowmapIndexNode>& GetShadowmapIndexTable() const;
+            ATOM_FEATURE_COMMON_API const AZStd::vector<ShadowmapIndexNode>& GetShadowmapIndexTable() const;
 
         private:
             //! Location indicates the position of a shadowmap in the image array resource,

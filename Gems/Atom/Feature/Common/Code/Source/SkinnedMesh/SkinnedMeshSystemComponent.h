@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Atom/Feature/Base.h>
+
 #include <AzCore/Component/Component.h>
 
 namespace AZ
@@ -22,14 +24,14 @@ namespace AZ
         public:
             AZ_COMPONENT(SkinnedMeshSystemComponent, "{5B36DCDC-9120-4C12-8594-8D0F8E9A7197}");
 
-            SkinnedMeshSystemComponent();
+            ATOM_FEATURE_COMMON_API SkinnedMeshSystemComponent();
             ~SkinnedMeshSystemComponent();
 
-            static void Reflect(ReflectContext* context);
+            ATOM_FEATURE_COMMON_API static void Reflect(ReflectContext* context);
 
-            static void GetProvidedServices(ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(ComponentDescriptor::DependencyArrayType& incompatible);
-            static void GetRequiredServices(ComponentDescriptor::DependencyArrayType& required);
+            ATOM_FEATURE_COMMON_API static void GetProvidedServices(ComponentDescriptor::DependencyArrayType& provided);
+            ATOM_FEATURE_COMMON_API static void GetIncompatibleServices(ComponentDescriptor::DependencyArrayType& incompatible);
+            ATOM_FEATURE_COMMON_API static void GetRequiredServices(ComponentDescriptor::DependencyArrayType& required);
 
         protected:
         
