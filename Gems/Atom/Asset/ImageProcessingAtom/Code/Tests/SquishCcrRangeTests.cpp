@@ -54,4 +54,93 @@ namespace UnitTest
         SquishCcr,
         SquishCcrRangeTest,
         ::testing::Values(static_cast<int>(squish::kBtc3), static_cast<int>(squish::kBtc4), static_cast<int>(squish::kBtc5)));
+
+    // BC3 alpha, BC4 and BC5 have a 6-interpolant mode whose palette holds the two end points, four values between
+    // them, and the fixed values 0 and 255. A block of values in a narrow range plus an exact 0 and an exact 255 is
+    // encoded best in that mode, with 0 and 255 exact. The encoder must find it: the decoded 0 and 255 are exact, and
+    // the squared error is no worse than the best 8-interpolant encoding (found here by trying every end-point pair).
+    struct SquishCcrSixInterpolantCase
+    {
+        int m_flags;
+        AZStd::array<int, 2> m_channels; // decoded channels that carry the encoded value; -1 = unused
+    };
+
+    class SquishCcrSixInterpolantTest : public ::testing::TestWithParam<SquishCcrSixInterpolantCase>
+    {
+    };
+
+    TEST_P(SquishCcrSixInterpolantTest, Compress_ExactEndsBesideNarrowRange_EncodesThemExactly)
+    {
+        const SquishCcrSixInterpolantCase& testCase = GetParam();
+        const AZStd::array<int, 16> values = { 0, 255, 100, 104, 108, 112, 116, 120, 124, 128, 132, 136, 140, 110, 130, 120 };
+
+        // the best squared error any 8-interpolant encoding (end point 0 > end point 1) can reach for these values
+        long long best8 = -1;
+        for (int e0 = 1; e0 < 256; ++e0)
+        {
+            for (int e1 = 0; e1 < e0; ++e1)
+            {
+                AZStd::array<int, 8> palette = { e0, e1 };
+                for (int k = 1; k < 7; ++k)
+                {
+                    palette[k + 1] = ((7 - k) * e0 + k * e1) / 7;
+                }
+                long long error = 0;
+                for (const int value : values)
+                {
+                    int nearest = 1 << 30;
+                    for (const int entry : palette)
+                    {
+                        nearest = AZStd::min(nearest, (value - entry) * (value - entry));
+                    }
+                    error += nearest;
+                }
+                if (best8 < 0 || error < best8)
+                {
+                    best8 = error;
+                }
+            }
+        }
+
+        AZStd::array<squish::u8, 64> rgba;
+        for (size_t i = 0; i < values.size(); ++i)
+        {
+            for (size_t c = 0; c < 4; ++c)
+            {
+                rgba[4 * i + c] = static_cast<squish::u8>(values[i]);
+            }
+        }
+        AZStd::array<squish::u8, 16> block = {};
+        AZStd::array<squish::u8, 64> decoded = {};
+        squish::Compress(rgba.data(), block.data(), testCase.m_flags);
+        squish::Decompress(decoded.data(), block.data(), testCase.m_flags);
+
+        for (const int channel : testCase.m_channels)
+        {
+            if (channel < 0)
+            {
+                continue;
+            }
+            EXPECT_EQ(decoded[0 * 4 + channel], 0) << "flags " << testCase.m_flags << ", channel " << channel;
+            EXPECT_EQ(decoded[1 * 4 + channel], 255) << "flags " << testCase.m_flags << ", channel " << channel;
+            long long error = 0;
+            for (size_t i = 0; i < values.size(); ++i)
+            {
+                const int difference = values[i] - decoded[4 * i + channel];
+                error += difference * difference;
+            }
+            EXPECT_LE(error, best8) << "flags " << testCase.m_flags << ", channel " << channel;
+        }
+    }
+
+    INSTANTIATE_TEST_SUITE_P(
+        SquishCcr,
+        SquishCcrSixInterpolantTest,
+        ::testing::Values(
+            SquishCcrSixInterpolantCase{ static_cast<int>(squish::kBtc3), { 3, -1 } },
+            SquishCcrSixInterpolantCase{ static_cast<int>(squish::kBtc3 | squish::kAlphaIterativeFit), { 3, -1 } },
+            SquishCcrSixInterpolantCase{ static_cast<int>(squish::kBtc4), { 0, -1 } },
+            SquishCcrSixInterpolantCase{ static_cast<int>(squish::kBtc4 | squish::kAlphaIterativeFit), { 0, -1 } },
+            SquishCcrSixInterpolantCase{ static_cast<int>(squish::kBtc5), { 0, 1 } },
+            SquishCcrSixInterpolantCase{ static_cast<int>(squish::kBtc5 | squish::kAlphaIterativeFit), { 0, 1 } }));
 } // namespace UnitTest
