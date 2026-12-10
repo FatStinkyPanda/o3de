@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzCore/Asset/AssetManager.h>
 #include <AzCore/Asset/AssetTypeInfoBus.h>
 #include <AzCore/RTTI/ReflectContext.h>
@@ -23,7 +25,7 @@ namespace PhysX
             , private AZ::AssetTypeInfoBus::Handler
         {
         public:
-            static const char* s_assetFileExtension;
+            PHYSX5_API static const char* s_assetFileExtension;
 
             AZ_CLASS_ALLOCATOR(MeshAssetHandler, AZ::SystemAllocator);
 

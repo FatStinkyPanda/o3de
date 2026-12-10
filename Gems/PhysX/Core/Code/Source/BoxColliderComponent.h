@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <BaseColliderComponent.h>
 #include <AzCore/Component/Component.h>
 #include <AzFramework/Physics/ShapeConfiguration.h>
@@ -23,11 +25,11 @@ namespace PhysX
     public:
         using Configuration = Physics::BoxShapeConfiguration;
         AZ_COMPONENT(BoxColliderComponent, "{881D85FC-7D85-4E4F-B58C-80BD4C94A51A}", BaseColliderComponent);
-        static void Reflect(AZ::ReflectContext* context);
+        PHYSX5_API static void Reflect(AZ::ReflectContext* context);
 
         BoxColliderComponent() = default;
 
         // BaseColliderComponent
-        void UpdateScaleForShapeConfigs() override;
+        PHYSX5_API void UpdateScaleForShapeConfigs() override;
     };
 }

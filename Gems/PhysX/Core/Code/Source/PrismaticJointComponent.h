@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <PhysX/Joint/PhysXJointRequestsBus.h>
 #include <Source/JointComponent.h>
@@ -23,10 +25,10 @@ namespace PhysX
     public:
         AZ_COMPONENT(PrismaticJointComponent, "{9B34CA1B-C063-4D42-A15B-CE6CD7C828DC}", JointComponent);
 
-        static void Reflect(AZ::ReflectContext* context);
+        PHYSX5_API static void Reflect(AZ::ReflectContext* context);
 
         PrismaticJointComponent() = default;
-        PrismaticJointComponent(
+        PHYSX5_API PrismaticJointComponent(
             const JointComponentConfiguration& configuration,
             const JointGenericProperties& genericProperties,
             const JointLimitProperties& limitProperties,
@@ -35,16 +37,16 @@ namespace PhysX
 
     protected:
         // JointComponent overrides ...
-        void InitNativeJoint() override;
-        void DeinitNativeJoint() override;
+        PHYSX5_API void InitNativeJoint() override;
+        PHYSX5_API void DeinitNativeJoint() override;
 
         // JointRequestBus::Handler overrides ...
-        float GetPosition() const override;
-        float GetVelocity() const override;
-        AZ::Transform GetTransform() const override;
-        void SetVelocity(float velocity) override;
-        void SetMaximumForce(float force) override;
-        AZStd::pair<float, float> GetLimits() const override;
+        PHYSX5_API float GetPosition() const override;
+        PHYSX5_API float GetVelocity() const override;
+        PHYSX5_API AZ::Transform GetTransform() const override;
+        PHYSX5_API void SetVelocity(float velocity) override;
+        PHYSX5_API void SetMaximumForce(float force) override;
+        PHYSX5_API AZStd::pair<float, float> GetLimits() const override;
 
     private:
         bool TryCachePhysXD6Joint();

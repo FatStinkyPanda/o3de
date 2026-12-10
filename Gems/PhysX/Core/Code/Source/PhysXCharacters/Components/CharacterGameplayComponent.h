@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <PhysXCharacters/Components/CharacterControllerComponent.h>
 #include <PhysX/CharacterGameplayBus.h>
@@ -40,31 +42,31 @@ namespace PhysX
     public:
         AZ_COMPONENT(CharacterGameplayComponent, "{7F17120F-B9E7-4E50-AC6B-C84491DC7508}");
 
-        static void Reflect(AZ::ReflectContext* context);
+        PHYSX5_API static void Reflect(AZ::ReflectContext* context);
 
         CharacterGameplayComponent() = default;
-        CharacterGameplayComponent(const CharacterGameplayConfiguration& config);
+        PHYSX5_API CharacterGameplayComponent(const CharacterGameplayConfiguration& config);
         ~CharacterGameplayComponent() = default;
 
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-        static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+        PHYSX5_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        PHYSX5_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        PHYSX5_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        PHYSX5_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
 
         // CharacterGameplayRequestBus
-        bool IsOnGround() const override;
-        float GetGravityMultiplier() const override;
-        void SetGravityMultiplier(float gravityMultiplier) override;
-        float GetGroundDetectionBoxHeight() const override;
-        void SetGroundDetectionBoxHeight(float groundDetectionBoxHeight) override;
-        AZ::Vector3 GetFallingVelocity() const override;
-        void SetFallingVelocity(const AZ::Vector3& fallingVelocity) override;
+        PHYSX5_API bool IsOnGround() const override;
+        PHYSX5_API float GetGravityMultiplier() const override;
+        PHYSX5_API void SetGravityMultiplier(float gravityMultiplier) override;
+        PHYSX5_API float GetGroundDetectionBoxHeight() const override;
+        PHYSX5_API void SetGroundDetectionBoxHeight(float groundDetectionBoxHeight) override;
+        PHYSX5_API AZ::Vector3 GetFallingVelocity() const override;
+        PHYSX5_API void SetFallingVelocity(const AZ::Vector3& fallingVelocity) override;
 
     protected:
         // AZ::Component
-        void Init() override;
-        void Activate() override;
-        void Deactivate() override;
+        PHYSX5_API void Init() override;
+        PHYSX5_API void Activate() override;
+        PHYSX5_API void Deactivate() override;
 
     private:
         void OnSceneSimulationStart(float physicsTimestep);

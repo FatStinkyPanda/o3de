@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/std/smart_ptr/enable_shared_from_this.h>
 #include <AzCore/Math/Color.h>
@@ -72,7 +74,7 @@ namespace PhysX
         //! If the material id is found in the manager it returns the existing material instance.
         //! @param materialAsset Material asset to create the material instance from.
         //! @return Material instance created or found. It can return nullptr if the creation failed or if the asset passed is invalid.
-        static AZStd::shared_ptr<Material> FindOrCreateMaterial(const AZ::Data::Asset<Physics::MaterialAsset>& materialAsset);
+        PHYSX5_API static AZStd::shared_ptr<Material> FindOrCreateMaterial(const AZ::Data::Asset<Physics::MaterialAsset>& materialAsset);
 
         //! Function to create material instances from material slots.
         //! The material ids will be constructed from the asset ids of the assets assigned to the slots.
@@ -80,13 +82,13 @@ namespace PhysX
         //! the default material instance.
         //! @param materialSlots Material slots with the list of material assets to create the material instances from.
         //! @return List of material instances created. It will always return a valid list.
-        static AZStd::vector<AZStd::shared_ptr<Material>> FindOrCreateMaterials(const Physics::MaterialSlots& materialSlots);
+        PHYSX5_API static AZStd::vector<AZStd::shared_ptr<Material>> FindOrCreateMaterials(const Physics::MaterialSlots& materialSlots);
 
         //! Function to create a material instance from an asset.
         //! A random material will be used. This function is useful to create several instances from the same asset.
         //! @param materialAsset Material asset to create the material instance from.
         //! @return Material instance created. It can return nullptr if the creation failed or if the asset passed is invalid.
-        static AZStd::shared_ptr<Material> CreateMaterialWithRandomId(const AZ::Data::Asset<Physics::MaterialAsset>& materialAsset);
+        PHYSX5_API static AZStd::shared_ptr<Material> CreateMaterialWithRandomId(const AZ::Data::Asset<Physics::MaterialAsset>& materialAsset);
 
         ~Material() override;
 
@@ -94,37 +96,37 @@ namespace PhysX
         Physics::MaterialPropertyValue GetProperty(AZStd::string_view propertyName) const override;
         void SetProperty(AZStd::string_view propertyName, Physics::MaterialPropertyValue value) override;
 
-        float GetDynamicFriction() const;
-        void SetDynamicFriction(float dynamicFriction);
+        PHYSX5_API float GetDynamicFriction() const;
+        PHYSX5_API void SetDynamicFriction(float dynamicFriction);
 
-        float GetStaticFriction() const;
-        void SetStaticFriction(float staticFriction);
+        PHYSX5_API float GetStaticFriction() const;
+        PHYSX5_API void SetStaticFriction(float staticFriction);
 
-        float GetRestitution() const;
-        void SetRestitution(float restitution);
+        PHYSX5_API float GetRestitution() const;
+        PHYSX5_API void SetRestitution(float restitution);
 
-        CombineMode GetFrictionCombineMode() const;
-        void SetFrictionCombineMode(CombineMode mode);
+        PHYSX5_API CombineMode GetFrictionCombineMode() const;
+        PHYSX5_API void SetFrictionCombineMode(CombineMode mode);
 
-        CombineMode GetRestitutionCombineMode() const;
-        void SetRestitutionCombineMode(CombineMode mode);
+        PHYSX5_API CombineMode GetRestitutionCombineMode() const;
+        PHYSX5_API void SetRestitutionCombineMode(CombineMode mode);
 
-        float GetDensity() const;
-        void SetDensity(float density);
+        PHYSX5_API float GetDensity() const;
+        PHYSX5_API void SetDensity(float density);
 
-        bool IsCompliantContactModeEnabled() const;
-        void EnableCompliantContactMode(bool enabled);
+        PHYSX5_API bool IsCompliantContactModeEnabled() const;
+        PHYSX5_API void EnableCompliantContactMode(bool enabled);
 
-        float GetCompliantContactModeDamping() const;
-        void SetCompliantContactModeDamping(float damping);
+        PHYSX5_API float GetCompliantContactModeDamping() const;
+        PHYSX5_API void SetCompliantContactModeDamping(float damping);
 
-        float GetCompliantContactModeStiffness() const;
-        void SetCompliantContactModeStiffness(float stiffness);
+        PHYSX5_API float GetCompliantContactModeStiffness() const;
+        PHYSX5_API void SetCompliantContactModeStiffness(float stiffness);
 
-        const AZ::Color& GetDebugColor() const;
-        void SetDebugColor(const AZ::Color& debugColor);
+        PHYSX5_API const AZ::Color& GetDebugColor() const;
+        PHYSX5_API void SetDebugColor(const AZ::Color& debugColor);
 
-        const physx::PxMaterial* GetPxMaterial() const;
+        PHYSX5_API const physx::PxMaterial* GetPxMaterial() const;
 
     protected:
         // AssetBus overrides...

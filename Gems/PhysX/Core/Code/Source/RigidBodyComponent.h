@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/EntityBus.h>
 #include <AzCore/Component/TickBus.h>
@@ -41,11 +43,11 @@ namespace PhysX
     public:
         AZ_COMPONENT(RigidBodyComponent, "{D4E52A70-BDE1-4819-BD3C-93AB3F4F3BE3}");
 
-        static void Reflect(AZ::ReflectContext* context);
+        PHYSX5_API static void Reflect(AZ::ReflectContext* context);
 
-        RigidBodyComponent();
-        explicit RigidBodyComponent(const AzPhysics::RigidBodyConfiguration& config, AzPhysics::SceneHandle sceneHandle);
-        RigidBodyComponent(
+        PHYSX5_API RigidBodyComponent();
+        PHYSX5_API explicit RigidBodyComponent(const AzPhysics::RigidBodyConfiguration& config, AzPhysics::SceneHandle sceneHandle);
+        PHYSX5_API RigidBodyComponent(
             const AzPhysics::RigidBodyConfiguration& baseConfig,
             const RigidBodyConfiguration& physxSpecificConfig,
             AzPhysics::SceneHandle sceneHandle);

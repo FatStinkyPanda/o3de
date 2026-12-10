@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzCore/Math/Color.h>
 #include <AzCore/std/string/string.h>
 
@@ -58,7 +60,7 @@ namespace PhysX
             AZStd::string m_fileName = "physxDebugInfo.pxd2"; //!< PhysX Visual Debugger output filename.
             AZStd::string m_host = "127.0.0.1"; //!< PhysX Visual Debugger hostname.
 
-            bool operator==(const PvdConfiguration& other) const;
+            PHYSX5_API bool operator==(const PvdConfiguration& other) const;
             bool operator!=(const PvdConfiguration& other) const;
         };
 
@@ -139,8 +141,8 @@ namespace PhysX
                 Red
             };
 
-            AZ::Color GetJointLeadColor() const;
-            AZ::Color GetJointFollowerColor() const;
+            PHYSX5_API AZ::Color GetJointLeadColor() const;
+            PHYSX5_API AZ::Color GetJointFollowerColor() const;
 
             bool m_showJointHierarchy = true; //!< Flag to switch on/off the display of joints' lead-follower connections in the viewport.
             JointLeadColor m_jointHierarchyLeadColor = JointLeadColor::Aquamarine; //!< Color of the lead half of a lead-follower joint connection line.
@@ -149,7 +151,7 @@ namespace PhysX
 
             ColliderProximityVisualization m_colliderProximityVisualization;
 
-            bool operator==(const DebugDisplayData& other) const;
+            PHYSX5_API bool operator==(const DebugDisplayData& other) const;
             bool operator!=(const DebugDisplayData& other) const;
         };
 
@@ -163,8 +165,8 @@ namespace PhysX
             DebugDisplayData m_debugDisplayData;
             PvdConfiguration m_pvdConfigurationData;
 
-            bool operator==(const DebugConfiguration& other) const;
-            bool operator!=(const DebugConfiguration& other) const;
+            PHYSX5_API bool operator==(const DebugConfiguration& other) const;
+            PHYSX5_API bool operator!=(const DebugConfiguration& other) const;
         };
     } // namespace Debug
 }

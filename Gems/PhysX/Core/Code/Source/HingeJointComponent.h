@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <PhysX/Joint/PhysXJointRequestsBus.h>
 #include <Source/JointComponent.h>
@@ -20,10 +22,10 @@ namespace PhysX
     public:
         AZ_COMPONENT(HingeJointComponent, "{A5CA0031-72E4-4908-B764-EDECD3091882}", JointComponent);
 
-        static void Reflect(AZ::ReflectContext* context);
+        PHYSX5_API static void Reflect(AZ::ReflectContext* context);
 
         HingeJointComponent() = default;
-        HingeJointComponent(
+        PHYSX5_API HingeJointComponent(
             const JointComponentConfiguration& configuration,
             const JointGenericProperties& genericProperties,
             const JointLimitProperties& limitProperties,
@@ -31,17 +33,17 @@ namespace PhysX
         ~HingeJointComponent() = default;
 
         // JointRequestBus::Handler overrides ...
-        float GetPosition() const override;
-        float GetVelocity() const override;
-        AZ::Transform GetTransform() const override;
-        void SetVelocity(float velocity) override;
-        void SetMaximumForce(float force) override;
-        AZStd::pair<float, float> GetLimits() const override;
+        PHYSX5_API float GetPosition() const override;
+        PHYSX5_API float GetVelocity() const override;
+        PHYSX5_API AZ::Transform GetTransform() const override;
+        PHYSX5_API void SetVelocity(float velocity) override;
+        PHYSX5_API void SetMaximumForce(float force) override;
+        PHYSX5_API AZStd::pair<float, float> GetLimits() const override;
 
     protected:
         // JointComponent overrides ...
-        void InitNativeJoint() override;
-        void DeinitNativeJoint() override;
+        PHYSX5_API void InitNativeJoint() override;
+        PHYSX5_API void DeinitNativeJoint() override;
 
     private:
         void CachePhysXNativeRevoluteJoint();

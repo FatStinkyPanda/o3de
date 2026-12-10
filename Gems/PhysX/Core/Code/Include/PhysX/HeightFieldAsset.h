@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Asset/AssetSerializer.h>
 #include <AzFramework/Asset/GenericAssetHandler.h>
@@ -38,12 +40,12 @@ namespace PhysX
 
             const physx::PxHeightField* GetHeightField() const;
 
-            void SetHeightField(physx::PxHeightField* heightField);
+            PHYSX5_API void SetHeightField(physx::PxHeightField* heightField);
 
             float GetMinHeight() const;
-            void SetMinHeight(float height);
+            PHYSX5_API void SetMinHeight(float height);
             float GetMaxHeight() const;
-            void SetMaxHeight(float height);
+            PHYSX5_API void SetMaxHeight(float height);
 
         private:
             void ReleaseMemory();

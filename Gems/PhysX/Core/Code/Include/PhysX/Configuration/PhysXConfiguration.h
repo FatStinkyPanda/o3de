@@ -7,6 +7,8 @@
  */
 
 #pragma once
+
+#include <PhysX/PhysXAPI.h>
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/RTTI/RTTI.h>
 #include <AzFramework/Physics/Configuration/SystemConfiguration.h>
@@ -43,15 +45,15 @@ namespace PhysX
     //! Used to initialize the Physics System.
     struct PhysXSystemConfiguration : public AzPhysics::SystemConfiguration
     {
-        AZ_CLASS_ALLOCATOR_DECL;
+        AZ_CLASS_ALLOCATOR_DECL_API(PHYSX5_API);
         AZ_RTTI(PhysX::PhysXSystemConfiguration, "{6E25A37B-2109-452C-97C9-B737CC72704F}");
         static void Reflect(AZ::ReflectContext* context);
 
-        static PhysXSystemConfiguration CreateDefault();
+        PHYSX5_API static PhysXSystemConfiguration CreateDefault();
 
         WindConfiguration m_windConfiguration; //!< Wind configuration for PhysX.
 
-        bool operator==(const PhysXSystemConfiguration& other) const;
-        bool operator!=(const PhysXSystemConfiguration& other) const;
+        PHYSX5_API bool operator==(const PhysXSystemConfiguration& other) const;
+        PHYSX5_API bool operator!=(const PhysXSystemConfiguration& other) const;
     };
 }

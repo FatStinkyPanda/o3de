@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <PhysX/MeshColliderComponentBus.h>
 #include <Source/BaseColliderComponent.h>
 
@@ -19,25 +21,25 @@ namespace PhysX
     {
     public:
         AZ_COMPONENT(MeshColliderComponent, "{F3C7996A-F9B8-4AFD-B2A1-6DE971EFDA11}", BaseColliderComponent);
-        static void Reflect(AZ::ReflectContext* context);
+        PHYSX5_API static void Reflect(AZ::ReflectContext* context);
 
         MeshColliderComponent() = default;
         ~MeshColliderComponent() override = default;
 
         // AZ::Component
-        void Activate() override;
-        void Deactivate() override;
+        PHYSX5_API void Activate() override;
+        PHYSX5_API void Deactivate() override;
 
         // AZ::Data::AssetBus::Handler
-        void OnAssetReady(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
-        void OnAssetReloaded(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
+        PHYSX5_API void OnAssetReady(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
+        PHYSX5_API void OnAssetReloaded(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
 
         // MeshColliderComponentRequestsBus
-        AZ::Data::Asset<Pipeline::MeshAsset> GetMeshAsset() const override;
-        void SetMeshAsset(const AZ::Data::AssetId& id) override;
+        PHYSX5_API AZ::Data::Asset<Pipeline::MeshAsset> GetMeshAsset() const override;
+        PHYSX5_API void SetMeshAsset(const AZ::Data::AssetId& id) override;
 
         // BaseColliderComponent
-        void UpdateScaleForShapeConfigs() override;
+        PHYSX5_API void UpdateScaleForShapeConfigs() override;
 
     protected:
         void UpdateMeshAsset();

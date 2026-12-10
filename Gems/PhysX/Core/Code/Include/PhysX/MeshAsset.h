@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzCore/Asset/AssetManager.h>
 #include <AzCore/Asset/AssetTypeInfoBus.h>
 #include <AzFramework/Physics/Material/PhysicsMaterialSlots.h>
@@ -53,7 +55,7 @@ namespace PhysX
 
             //! Creates a Mesh Asset with random Id from the
             //! properties of this mesh asset data.
-            AZ::Data::Asset<MeshAsset> CreateMeshAsset() const;
+            PHYSX5_API AZ::Data::Asset<MeshAsset> CreateMeshAsset() const;
 
             // Reserved material index indicating that cooked mesh itself stores the indices.
             // Wrapping the numeric_limits<AZ::u16>::max function in parenthesis to get around the issue with windows.h defining max as a macro.

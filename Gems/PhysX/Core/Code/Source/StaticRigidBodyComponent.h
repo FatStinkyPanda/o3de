@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/EntityBus.h>
 #include <AzCore/Component/TransformBus.h>
@@ -33,16 +35,16 @@ namespace PhysX
     public:
         AZ_COMPONENT(StaticRigidBodyComponent, StaticRigidBodyComponentTypeId);
 
-        StaticRigidBodyComponent();
-        explicit StaticRigidBodyComponent(AzPhysics::SceneHandle sceneHandle);
-        ~StaticRigidBodyComponent();
+        PHYSX5_API StaticRigidBodyComponent();
+        PHYSX5_API explicit StaticRigidBodyComponent(AzPhysics::SceneHandle sceneHandle);
+        PHYSX5_API ~StaticRigidBodyComponent();
 
-        static void Reflect(AZ::ReflectContext* context);
+        PHYSX5_API static void Reflect(AZ::ReflectContext* context);
 
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-        static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+        PHYSX5_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        PHYSX5_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        PHYSX5_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        PHYSX5_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
 
         // RigidBodyRequests + SimulatedBodyComponentRequests overrides ...
         void EnablePhysics() override;
@@ -50,11 +52,11 @@ namespace PhysX
         bool IsPhysicsEnabled() const override;
 
         AzPhysics::SceneQueryHit RayCast(const AzPhysics::RayCastRequest& request) override;
-        AZ::Aabb GetAabb() const override;
+        PHYSX5_API AZ::Aabb GetAabb() const override;
 
         // AzPhysics::SimulatedBodyComponentRequests overrides ...
         AzPhysics::SimulatedBodyHandle GetSimulatedBodyHandle() const override;
-        AzPhysics::SimulatedBody* GetSimulatedBody() override;
+        PHYSX5_API AzPhysics::SimulatedBody* GetSimulatedBody() override;
 
     private:
         void CreateRigidBody();

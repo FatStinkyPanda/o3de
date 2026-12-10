@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <ForceRegionForces.h>
 
 #include <PhysX/ColliderComponentBus.h>
@@ -44,7 +46,7 @@ namespace PhysX
         void Deactivate();
 
         //! Add a force to this force region and activate it.
-        void AddAndActivateForce(AZStd::unique_ptr<BaseForce> force);
+        PHYSX5_API void AddAndActivateForce(AZStd::unique_ptr<BaseForce> force);
 
         //! Computes net force exerted on an entity.
         AZ::Vector3 CalculateNetForce(const EntityParams& entity) const;
@@ -57,21 +59,21 @@ namespace PhysX
 
     private:
         // ForceRegionRequestBus
-        void AddForceWorldSpace(const AZ::Vector3& direction, float magnitude) override;
-        void AddForceLocalSpace(const AZ::Vector3& direction, float magnitude) override;
-        void AddForcePoint(float magnitude) override;
-        void AddForceSplineFollow(float dampingRatio, float frequency, float targetSpeed, float lookAhead) override;
-        void AddForceSimpleDrag(float dragCoefficient, float volumeDensity) override;
-        void AddForceLinearDamping(float damping) override;
+        PHYSX5_API void AddForceWorldSpace(const AZ::Vector3& direction, float magnitude) override;
+        PHYSX5_API void AddForceLocalSpace(const AZ::Vector3& direction, float magnitude) override;
+        PHYSX5_API void AddForcePoint(float magnitude) override;
+        PHYSX5_API void AddForceSplineFollow(float dampingRatio, float frequency, float targetSpeed, float lookAhead) override;
+        PHYSX5_API void AddForceSimpleDrag(float dragCoefficient, float volumeDensity) override;
+        PHYSX5_API void AddForceLinearDamping(float damping) override;
 
         // SplineComponentNotificationBus
-        void OnSplineChanged() override;
+        PHYSX5_API void OnSplineChanged() override;
 
         // TransformNotificationBus
-        void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+        PHYSX5_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
 
         // Physics::ColliderComponentEventBus
-        void OnColliderChanged() override;
+        PHYSX5_API void OnColliderChanged() override;
 
         AZ::EntityId m_entityId; ///< Entity id of the volume.
         AZ::Transform m_worldTransform; ///< The world transform of the volume.
@@ -82,7 +84,7 @@ namespace PhysX
     namespace ForceRegionUtil
     {
         //! Creates a structure with params about the force region used to calculate a resulting force.
-        RegionParams CreateRegionParams(AZ::EntityId entityId);
+        PHYSX5_API RegionParams CreateRegionParams(AZ::EntityId entityId);
 
         //! Creates a structure with params about en entity used to calculate a resulting force.
         EntityParams CreateEntityParams(AZ::EntityId entityId);

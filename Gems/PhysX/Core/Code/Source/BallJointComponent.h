@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <Source/JointComponent.h>
 
@@ -18,10 +20,10 @@ namespace PhysX
     public:
         AZ_COMPONENT(BallJointComponent, "{914036AC-195E-4517-B58E-D29E42A560B9}", JointComponent);
 
-        static void Reflect(AZ::ReflectContext* context);
+        PHYSX5_API static void Reflect(AZ::ReflectContext* context);
 
         BallJointComponent() = default;
-        BallJointComponent(
+        PHYSX5_API BallJointComponent(
             const JointComponentConfiguration& configuration, 
             const JointGenericProperties& genericProperties,
             const JointLimitProperties& limitProperties);
@@ -29,6 +31,6 @@ namespace PhysX
 
     protected:
         // JointComponent
-        void InitNativeJoint() override;
+        PHYSX5_API void InitNativeJoint() override;
     };
 } // namespace PhysX

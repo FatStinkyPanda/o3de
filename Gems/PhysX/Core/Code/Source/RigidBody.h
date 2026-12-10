@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <PxPhysicsAPI.h>
 #include <Utils.h>
 #include <AzFramework/Physics/SimulatedBodies/RigidBody.h>
@@ -54,80 +56,80 @@ namespace PhysX
 
         RigidBody() = default;
         RigidBody(const AzPhysics::RigidBodyConfiguration& configuration);
-        ~RigidBody();
+        PHYSX5_API ~RigidBody();
 
         static void Reflect(AZ::ReflectContext* context);
 
-        AZ::u32 GetShapeCount() const override;
-        AZStd::shared_ptr<Physics::Shape> GetShape(AZ::u32 index) override;
-        AZStd::shared_ptr<const Physics::Shape> GetShape(AZ::u32 index) const override;
+        PHYSX5_API AZ::u32 GetShapeCount() const override;
+        PHYSX5_API AZStd::shared_ptr<Physics::Shape> GetShape(AZ::u32 index) override;
+        PHYSX5_API AZStd::shared_ptr<const Physics::Shape> GetShape(AZ::u32 index) const override;
 
-        AZ::Vector3 GetCenterOfMassWorld() const override;
-        AZ::Vector3 GetCenterOfMassLocal() const override;
+        PHYSX5_API AZ::Vector3 GetCenterOfMassWorld() const override;
+        PHYSX5_API AZ::Vector3 GetCenterOfMassLocal() const override;
 
-        AZ::Matrix3x3 GetInertiaWorld() const override;
-        AZ::Matrix3x3 GetInertiaLocal() const override;
-        AZ::Matrix3x3 GetInverseInertiaWorld() const override;
-        AZ::Matrix3x3 GetInverseInertiaLocal() const override;
+        PHYSX5_API AZ::Matrix3x3 GetInertiaWorld() const override;
+        PHYSX5_API AZ::Matrix3x3 GetInertiaLocal() const override;
+        PHYSX5_API AZ::Matrix3x3 GetInverseInertiaWorld() const override;
+        PHYSX5_API AZ::Matrix3x3 GetInverseInertiaLocal() const override;
 
-        float GetMass() const override;
-        float GetInverseMass() const override;
-        void SetMass(float mass) override;
-        void SetCenterOfMassOffset(const AZ::Vector3& comOffset) override;
-        AZ::Vector3 GetLinearVelocity() const override;
-        void SetLinearVelocity(const AZ::Vector3& velocity) override;
-        AZ::Vector3 GetAngularVelocity() const override;
-        void SetAngularVelocity(const AZ::Vector3& angularVelocity) override;
-        AZ::Vector3 GetLinearVelocityAtWorldPoint(const AZ::Vector3& worldPoint) const override;
-        void ApplyLinearImpulse(const AZ::Vector3& impulse) override;
-        void ApplyLinearImpulseAtWorldPoint(const AZ::Vector3& impulse, const AZ::Vector3& worldPoint) override;
-        void ApplyAngularImpulse(const AZ::Vector3& angularImpulse) override;
+        PHYSX5_API float GetMass() const override;
+        PHYSX5_API float GetInverseMass() const override;
+        PHYSX5_API void SetMass(float mass) override;
+        PHYSX5_API void SetCenterOfMassOffset(const AZ::Vector3& comOffset) override;
+        PHYSX5_API AZ::Vector3 GetLinearVelocity() const override;
+        PHYSX5_API void SetLinearVelocity(const AZ::Vector3& velocity) override;
+        PHYSX5_API AZ::Vector3 GetAngularVelocity() const override;
+        PHYSX5_API void SetAngularVelocity(const AZ::Vector3& angularVelocity) override;
+        PHYSX5_API AZ::Vector3 GetLinearVelocityAtWorldPoint(const AZ::Vector3& worldPoint) const override;
+        PHYSX5_API void ApplyLinearImpulse(const AZ::Vector3& impulse) override;
+        PHYSX5_API void ApplyLinearImpulseAtWorldPoint(const AZ::Vector3& impulse, const AZ::Vector3& worldPoint) override;
+        PHYSX5_API void ApplyAngularImpulse(const AZ::Vector3& angularImpulse) override;
 
-        bool IsKinematic() const override;
-        void SetKinematic(bool isKinematic) override;
-        void SetKinematicTarget(const AZ::Transform& targetPosition) override;
+        PHYSX5_API bool IsKinematic() const override;
+        PHYSX5_API void SetKinematic(bool isKinematic) override;
+        PHYSX5_API void SetKinematicTarget(const AZ::Transform& targetPosition) override;
 
-        bool IsGravityEnabled() const override;
-        void SetGravityEnabled(bool enabled) override;
-        void SetSimulationEnabled(bool enabled) override;
-        void SetCCDEnabled(bool enabled) override;
+        PHYSX5_API bool IsGravityEnabled() const override;
+        PHYSX5_API void SetGravityEnabled(bool enabled) override;
+        PHYSX5_API void SetSimulationEnabled(bool enabled) override;
+        PHYSX5_API void SetCCDEnabled(bool enabled) override;
 
         // AzPhysics::SimulatedBody
-        AZ::Transform GetTransform() const override;
-        void SetTransform(const AZ::Transform& transform) override;
-        AZ::Vector3 GetPosition() const override;
-        AZ::Quaternion GetOrientation() const override;
-        AZ::Aabb GetAabb() const override;
-        AZ::EntityId GetEntityId() const override;
+        PHYSX5_API AZ::Transform GetTransform() const override;
+        PHYSX5_API void SetTransform(const AZ::Transform& transform) override;
+        PHYSX5_API AZ::Vector3 GetPosition() const override;
+        PHYSX5_API AZ::Quaternion GetOrientation() const override;
+        PHYSX5_API AZ::Aabb GetAabb() const override;
+        PHYSX5_API AZ::EntityId GetEntityId() const override;
 
-        AzPhysics::SceneQueryHit RayCast(const AzPhysics::RayCastRequest& request) override;
+        PHYSX5_API AzPhysics::SceneQueryHit RayCast(const AzPhysics::RayCastRequest& request) override;
 
         // Physics::ReferenceBase
-        AZ::Crc32 GetNativeType() const override;
-        void* GetNativePointer() const override;
+        PHYSX5_API AZ::Crc32 GetNativeType() const override;
+        PHYSX5_API void* GetNativePointer() const override;
 
         // Not in API but needed to support PhysicsComponentBus
-        float GetLinearDamping() const override;
-        void SetLinearDamping(float damping) override;
-        float GetAngularDamping() const override;
-        void SetAngularDamping(float damping) override;
+        PHYSX5_API float GetLinearDamping() const override;
+        PHYSX5_API void SetLinearDamping(float damping) override;
+        PHYSX5_API float GetAngularDamping() const override;
+        PHYSX5_API void SetAngularDamping(float damping) override;
 
         //sleeping
-        bool IsAwake() const override;
-        void ForceAsleep() override;
-        void ForceAwake() override;
-        float GetSleepThreshold() const override;
-        void SetSleepThreshold(float threshold) override;
+        PHYSX5_API bool IsAwake() const override;
+        PHYSX5_API void ForceAsleep() override;
+        PHYSX5_API void ForceAwake() override;
+        PHYSX5_API float GetSleepThreshold() const override;
+        PHYSX5_API void SetSleepThreshold(float threshold) override;
 
         bool ShouldStartAsleep() const { return m_startAsleep; }
 
         void SetName(const AZStd::string& entityName);
         const AZStd::string& GetName() const;
 
-        void AddShape(AZStd::shared_ptr<Physics::Shape> shape) override;
-        void RemoveShape(AZStd::shared_ptr<Physics::Shape> shape) override;
+        PHYSX5_API void AddShape(AZStd::shared_ptr<Physics::Shape> shape) override;
+        PHYSX5_API void RemoveShape(AZStd::shared_ptr<Physics::Shape> shape) override;
 
-        void UpdateMassProperties(AzPhysics::MassComputeFlags flags = AzPhysics::MassComputeFlags::DEFAULT,
+        PHYSX5_API void UpdateMassProperties(AzPhysics::MassComputeFlags flags = AzPhysics::MassComputeFlags::DEFAULT,
             const AZ::Vector3& centerOfMassOffsetOverride = AZ::Vector3::CreateZero(),
             const AZ::Matrix3x3& inertiaTensorOverride = AZ::Matrix3x3::CreateIdentity(),
             const float massOverride = 1.0f) override;

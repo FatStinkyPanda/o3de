@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <PxPhysicsAPI.h>
 
 #include <AzCore/Component/Component.h>
@@ -33,7 +35,7 @@ namespace PhysX
         static void Reflect(AZ::ReflectContext* context);
 
         JointComponentConfiguration() = default;
-        JointComponentConfiguration(
+        PHYSX5_API JointComponentConfiguration(
             AZ::Transform localTransformFromFollower,
             AZ::EntityId leadEntity,
             AZ::EntityId followerEntity);
@@ -51,17 +53,17 @@ namespace PhysX
     {
     public:
         AZ_COMPONENT(JointComponent, "{B01FD1D2-1D91-438D-874A-BF5EB7E919A8}");
-        static void Reflect(AZ::ReflectContext* context);
+        PHYSX5_API static void Reflect(AZ::ReflectContext* context);
 
         JointComponent() = default;
-        JointComponent(
+        PHYSX5_API JointComponent(
             const JointComponentConfiguration& configuration,
             const JointGenericProperties& genericProperties);
-        JointComponent(
+        PHYSX5_API JointComponent(
             const JointComponentConfiguration& configuration,
             const JointGenericProperties& genericProperties,
             const JointLimitProperties& limitProperties);
-        JointComponent(
+        PHYSX5_API JointComponent(
             const JointComponentConfiguration& configuration,
             const JointGenericProperties& genericProperties,
             const JointLimitProperties& limitProperties,
@@ -81,12 +83,12 @@ namespace PhysX
         };
 
         // AZ::Component overrides ...
-        void Activate() override;
-        void Deactivate() override;
+        PHYSX5_API void Activate() override;
+        PHYSX5_API void Deactivate() override;
 
         // Physics::RigidBodyNotifications overrides ...
-        void OnPhysicsEnabled(const AZ::EntityId& entityId) override;
-        void OnPhysicsDisabled(const AZ::EntityId& entityId) override;
+        PHYSX5_API void OnPhysicsEnabled(const AZ::EntityId& entityId) override;
+        PHYSX5_API void OnPhysicsDisabled(const AZ::EntityId& entityId) override;
 
         // Invoked when all the involved rigid bodies are enabled.
         void CreateNativeJoint();
@@ -99,7 +101,7 @@ namespace PhysX
         virtual void DeinitNativeJoint(){};
 
         // AZ::TickEvents overrides ...
-        void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
+        PHYSX5_API void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
 
         AZ::Transform GetJointLocalPose(const physx::PxRigidActor* actor, const AZ::Transform& jointPose);
 

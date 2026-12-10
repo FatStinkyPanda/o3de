@@ -25,19 +25,21 @@ if(PAL_TRAIT_PHYSX_SUPPORTED)
     endif()
     ly_add_target(NAME physx_5_dependency NAMESPACE Gem INTERFACE BUILD_DEPENDENCIES INTERFACE ciso646-include ${physx_5_link_group_start} 3rdParty::PhysX5 ${physx_5_link_group_end})
     set(physx_dependency physx_5_dependency)
+    set(physx_static_library_type ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE})
     set(physx_files ../Code/physx_files.cmake)
     set(physx_module_files physx_module_files.cmake)
     set(physx_shared_files ../Code/physx_shared_files.cmake)
     set(physx_editor_files ../Code/physx_editor_files.cmake)
 else()
     set(physx_files ../Code/physx_unsupported_files.cmake)
+    set(physx_static_library_type STATIC)
     set(physx_module_files physx_unsupported_module_files.cmake)
     set(physx_shared_files ../Code/physx_unsupported_shared_files.cmake)
     set(physx_editor_files ../Code/physx_unsupported_files.cmake)
 endif()
 
 ly_add_target(
-    NAME ${gem_name}.Static STATIC
+    NAME ${gem_name}.Static ${physx_static_library_type}
     NAMESPACE Gem
     FILES_CMAKE
         ${physx_files}
@@ -46,6 +48,8 @@ ly_add_target(
             PHYSX_ENABLE_MULTI_THREADING
             PHYSX_SETREG_GEM_NAME="PhysX5"
             $<$<NOT:$<CONFIG:release>>:AZ_PHYSICS_DEBUG_ENABLED>
+        PRIVATE
+            PHYSX5_EXPORTS
     INCLUDE_DIRECTORIES
         PUBLIC
             ../Code/.

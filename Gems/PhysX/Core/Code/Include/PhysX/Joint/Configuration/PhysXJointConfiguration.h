@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzFramework/Physics/Configuration/JointConfiguration.h>
 #include <AzCore/Memory/SystemAllocator.h>
 
@@ -21,8 +23,8 @@ namespace PhysX
         static void Reflect(AZ::ReflectContext* context);
 
         // AzPhysics::JointConfiguration overrides ...
-        AZStd::optional<float> GetPropertyValue([[maybe_unused]] const AZ::Name& propertyName) override;
-        void SetPropertyValue([[maybe_unused]] const AZ::Name& propertyName, [[maybe_unused]] float value) override;
+        PHYSX5_API AZStd::optional<float> GetPropertyValue([[maybe_unused]] const AZ::Name& propertyName) override;
+        PHYSX5_API void SetPropertyValue([[maybe_unused]] const AZ::Name& propertyName, [[maybe_unused]] float value) override;
 
         //! Ensure limit settings are valid.
         //! @{
@@ -52,7 +54,7 @@ namespace PhysX
         static void Reflect(AZ::ReflectContext* context);
 
         JointGenericProperties() = default;
-        JointGenericProperties(GenericJointFlag flags, float forceMax, float torqueMax);
+        PHYSX5_API JointGenericProperties(GenericJointFlag flags, float forceMax, float torqueMax);
 
         bool IsFlagSet(GenericJointFlag flag) const; ///< Returns if a particular flag is set as a bool.
 
@@ -71,7 +73,7 @@ namespace PhysX
         static void Reflect(AZ::ReflectContext* context);
 
         JointLimitProperties() = default;
-        JointLimitProperties(
+        PHYSX5_API JointLimitProperties(
             bool isLimited, bool isSoftLimit, 
             float damping, float limitFirst, float limitSecond, float stiffness, float tolerance);
 

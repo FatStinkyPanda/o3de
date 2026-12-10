@@ -26,6 +26,7 @@
 #include <Source/Pipeline/PrimitiveShapeFitter/PrimitiveShapeFitter.h>
 #include <Source/Pipeline/MeshGroup.h>
 #include <Source/Utils.h>
+#include <System/PhysXSdkModuleInstance.h>
 
 #include <PxPhysicsAPI.h>
 
@@ -251,7 +252,7 @@ namespace PhysX
             bool ValidateCookedTriangleMesh(void* assetData, AZ::u32 assetDataSize)
             {
                 physx::PxDefaultMemoryInputData inpStream(static_cast<physx::PxU8*>(assetData), assetDataSize);
-                physx::PxTriangleMesh* triangleMesh = PxGetPhysics().createTriangleMesh(inpStream);
+                physx::PxTriangleMesh* triangleMesh = GetPhysXSystem()->GetPxPhysics()->createTriangleMesh(inpStream);
 
                 bool success = triangleMesh != nullptr;
                 triangleMesh->release();
@@ -261,7 +262,7 @@ namespace PhysX
             bool ValidateCookedConvexMesh(void* assetData, AZ::u32 assetDataSize)
             {
                 physx::PxDefaultMemoryInputData inpStream(static_cast<physx::PxU8*>(assetData), assetDataSize);
-                physx::PxConvexMesh* convexMesh = PxGetPhysics().createConvexMesh(inpStream);
+                physx::PxConvexMesh* convexMesh = GetPhysXSystem()->GetPxPhysics()->createConvexMesh(inpStream);
 
                 bool success = convexMesh != nullptr;
                 convexMesh->release();
@@ -480,7 +481,7 @@ namespace PhysX
                 }
             }
 
-            physx::PxCooking* pxCooking = PxCreateCooking(PX_PHYSICS_VERSION, PxGetFoundation(), pxCookingParams);
+            physx::PxCooking* pxCooking = PxCreateCooking(PX_PHYSICS_VERSION, UseSystemFoundationInThisModule(), pxCookingParams);
             AZ_Assert(pxCooking, "Failed to create PxCooking");
 
             physx::PxBoundedData strideData;

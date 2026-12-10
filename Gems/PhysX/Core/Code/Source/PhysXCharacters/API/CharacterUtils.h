@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzFramework/Physics/Ragdoll.h>
 #include <AzFramework/Physics/Common/PhysicsTypes.h>
 #include <PhysXCharacters/API/Ragdoll.h>
@@ -60,7 +62,7 @@ namespace PhysX
             //! Given information about the parent nodes for each node in a hierarchy, computes how deep each node is in the
             //! hierarchy relative to the root level. Assumes that the input parent index data corresponds to a tree structure, i.e.
             //! does not contain any cycles.
-            AZStd::vector<DepthData> ComputeHierarchyDepths(const AZStd::vector<size_t>& parentIndices);
+            PHYSX5_API AZStd::vector<DepthData> ComputeHierarchyDepths(const AZStd::vector<size_t>& parentIndices);
         } // namespace Characters
     } // namespace Utils
 } // namespace PhysX

@@ -7,6 +7,8 @@
  */
 
 #pragma once
+
+#include <PhysX/PhysXAPI.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/EntityBus.h>
 #include <AzFramework/Physics/CharacterBus.h>
@@ -41,10 +43,10 @@ namespace PhysX
     public:
         AZ_COMPONENT(CharacterControllerComponent, "{BCBD8448-2FFC-450D-B82F-7C297D2F0C8C}");
 
-        static void Reflect(AZ::ReflectContext* context);
+        PHYSX5_API static void Reflect(AZ::ReflectContext* context);
 
-        CharacterControllerComponent();
-        CharacterControllerComponent(AZStd::unique_ptr<Physics::CharacterConfiguration> characterConfig,
+        PHYSX5_API CharacterControllerComponent();
+        PHYSX5_API CharacterControllerComponent(AZStd::unique_ptr<Physics::CharacterConfiguration> characterConfig,
             AZStd::shared_ptr<Physics::ShapeConfiguration> shapeConfig);
         ~CharacterControllerComponent();
 

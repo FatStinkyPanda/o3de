@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzCore/std/optional.h>
 #include <AzFramework/Physics/Configuration/SceneConfiguration.h>
 #include <PhysX/Configuration/PhysXConfiguration.h>
@@ -27,32 +29,32 @@ namespace PhysX
         using OnDefaultSceneConfigSaveComplete = AZStd::function<void(const AzPhysics::SceneConfiguration&, Result)>;
         using OnPhysXDebugConfigSaveComplete = AZStd::function<void(const Debug::DebugConfiguration&, Result)>;
 
-        PhysXSettingsRegistryManager();
+        PHYSX5_API PhysXSettingsRegistryManager();
         virtual ~PhysXSettingsRegistryManager() = default;
 
         //! Load the PhysX Configuration from the Settings Registry
         //! @return Returns true if successful.
-        virtual AZStd::optional<PhysXSystemConfiguration> LoadSystemConfiguration() const;
+        PHYSX5_API virtual AZStd::optional<PhysXSystemConfiguration> LoadSystemConfiguration() const;
 
         //! Load the Default Scene Configuration from the Settings Registry
         //! @return Returns true if successful.
-        virtual AZStd::optional<AzPhysics::SceneConfiguration> LoadDefaultSceneConfiguration() const;
+        PHYSX5_API virtual AZStd::optional<AzPhysics::SceneConfiguration> LoadDefaultSceneConfiguration() const;
 
         //! Load the PhysX Debug Configuration from the Settings Registry
         //! @return Returns true if successful.
-        virtual AZStd::optional<Debug::DebugConfiguration> LoadDebugConfiguration() const;
+        PHYSX5_API virtual AZStd::optional<Debug::DebugConfiguration> LoadDebugConfiguration() const;
 
         //! Save the PhysX Configuration from the Settings Registry
         //! @return Returns true if successful. When not in Editor, always returns false.
-        virtual void SaveSystemConfiguration(const PhysXSystemConfiguration& config, const OnPhysXConfigSaveComplete& saveCallback) const;
+        PHYSX5_API virtual void SaveSystemConfiguration(const PhysXSystemConfiguration& config, const OnPhysXConfigSaveComplete& saveCallback) const;
 
         //! Save the Default Scene Configuration  from the Settings Registry
         //! @return Returns true if successful. When not in Editor, always returns false.
-        virtual void SaveDefaultSceneConfiguration(const AzPhysics::SceneConfiguration& config, const OnDefaultSceneConfigSaveComplete& saveCallback) const;
+        PHYSX5_API virtual void SaveDefaultSceneConfiguration(const AzPhysics::SceneConfiguration& config, const OnDefaultSceneConfigSaveComplete& saveCallback) const;
 
         //! Save the PhysX Debug Configuration from the Settings Registry
         //! @return Returns true if successful. When not in Editor, always returns false.
-        virtual void SaveDebugConfiguration(const Debug::DebugConfiguration& config, const OnPhysXDebugConfigSaveComplete& saveCallback) const;
+        PHYSX5_API virtual void SaveDebugConfiguration(const Debug::DebugConfiguration& config, const OnPhysXDebugConfigSaveComplete& saveCallback) const;
 
     protected:
         AZStd::vector<AZStd::string> m_settingsRegistryPath;

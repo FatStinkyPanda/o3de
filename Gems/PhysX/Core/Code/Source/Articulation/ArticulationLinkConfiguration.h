@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzCore/Math/Matrix3x3.h>
 #include <AzCore/Math/Vector3.h>
 #include <AzCore/Memory/Memory.h>
@@ -60,7 +62,7 @@ namespace PhysX
     struct ArticulationLinkConfiguration : public AzPhysics::SimulatedBodyConfiguration
     {
     public:
-        AZ_CLASS_ALLOCATOR_DECL;
+        AZ_CLASS_ALLOCATOR_DECL_API(PHYSX5_API);
         AZ_RTTI(ArticulationLinkConfiguration, "{56268154-037A-4BB2-A7EE-E1E76B7D2F8E}", AzPhysics::SimulatedBodyConfiguration);
         static void Reflect(AZ::ReflectContext* context);
 
@@ -99,7 +101,7 @@ namespace PhysX
         AZ::Matrix3x3 m_inertiaTensor = AZ::Matrix3x3::CreateIdentity();
 
         // Edit context visibility helper.
-        AZ::Crc32 GetInertiaVisibility() const;
+        PHYSX5_API AZ::Crc32 GetInertiaVisibility() const;
 
         // PhysX specific Rigid Body configuration
 
@@ -145,9 +147,9 @@ namespace PhysX
         // This is only used to control the visibility attribute in the edit context. This is not part of the edit context.
         bool m_isRootArticulation = false;
 
-        bool IsNotRootArticulation() const;
-        bool HingePropertiesVisible() const;
-        bool PrismaticPropertiesVisible() const;
-        bool IsSingleDofJointType() const;
+        PHYSX5_API bool IsNotRootArticulation() const;
+        PHYSX5_API bool HingePropertiesVisible() const;
+        PHYSX5_API bool PrismaticPropertiesVisible() const;
+        PHYSX5_API bool IsSingleDofJointType() const;
     };
 } // namespace PhysX

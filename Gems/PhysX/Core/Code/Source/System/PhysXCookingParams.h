@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <PxPhysicsAPI.h>
 
 namespace PhysX
@@ -15,10 +17,10 @@ namespace PhysX
     {
         //! Return PxCookingParams better suited for use at run-time, these parameters will improve cooking time.
         //! Reference: https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/Geometry.html#triangle-meshes
-        physx::PxCookingParams GetRealTimeCookingParams();
+        PHYSX5_API physx::PxCookingParams GetRealTimeCookingParams();
 
         //! Return PxCookingParams better suited for use at edit-time, these parameters will
         //! increase cooking time but improve accuracy/precision.
-        physx::PxCookingParams GetEditTimeCookingParams();
+        PHYSX5_API physx::PxCookingParams GetEditTimeCookingParams();
     }
 }

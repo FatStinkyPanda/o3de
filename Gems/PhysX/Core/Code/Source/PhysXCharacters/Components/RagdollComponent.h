@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <PhysXCharacters/API/Ragdoll.h>
 #include <AzCore/Component/Component.h>
 #include <AzFramework/Physics/CharacterPhysicsDataBus.h>
@@ -30,7 +32,7 @@ namespace PhysX
     public:
         AZ_COMPONENT(PhysX::RagdollComponent, "{B89498F8-4718-42FE-A457-A377DD0D61A0}");
 
-        static void Reflect(AZ::ReflectContext* context);
+        PHYSX5_API static void Reflect(AZ::ReflectContext* context);
 
         RagdollComponent() = default;
         ~RagdollComponent() override = default;
@@ -63,38 +65,38 @@ namespace PhysX
 
     protected:
         // AZ::Component
-        void Init() override;
-        void Activate() override;
-        void Deactivate() override;
+        PHYSX5_API void Init() override;
+        PHYSX5_API void Activate() override;
+        PHYSX5_API void Deactivate() override;
 
         // RagdollPhysicsBus
-        void EnableSimulation(const Physics::RagdollState& initialState) override;
-        void EnableSimulationQueued(const Physics::RagdollState& initialState) override;
-        void DisableSimulation() override;
-        void DisableSimulationQueued() override;
-        Physics::Ragdoll* GetRagdoll() override;
-        void GetState(Physics::RagdollState& ragdollState) const override;
-        void SetState(const Physics::RagdollState& ragdollState) override;
-        void SetStateQueued(const Physics::RagdollState& ragdollState) override;
-        void GetNodeState(size_t nodeIndex, Physics::RagdollNodeState& nodeState) const override;
-        void SetNodeState(size_t nodeIndex, const Physics::RagdollNodeState& nodeState) override;
-        Physics::RagdollNode* GetNode(size_t nodeIndex) const override;
+        PHYSX5_API void EnableSimulation(const Physics::RagdollState& initialState) override;
+        PHYSX5_API void EnableSimulationQueued(const Physics::RagdollState& initialState) override;
+        PHYSX5_API void DisableSimulation() override;
+        PHYSX5_API void DisableSimulationQueued() override;
+        PHYSX5_API Physics::Ragdoll* GetRagdoll() override;
+        PHYSX5_API void GetState(Physics::RagdollState& ragdollState) const override;
+        PHYSX5_API void SetState(const Physics::RagdollState& ragdollState) override;
+        PHYSX5_API void SetStateQueued(const Physics::RagdollState& ragdollState) override;
+        PHYSX5_API void GetNodeState(size_t nodeIndex, Physics::RagdollNodeState& nodeState) const override;
+        PHYSX5_API void SetNodeState(size_t nodeIndex, const Physics::RagdollNodeState& nodeState) override;
+        PHYSX5_API Physics::RagdollNode* GetNode(size_t nodeIndex) const override;
 
         // AzPhysics::SimulatedBodyComponentRequestsBus::Handler overrides ...
-        void EnablePhysics() override;
-        void DisablePhysics() override;
-        bool IsPhysicsEnabled() const override;
-        AZ::Aabb GetAabb() const override;
-        AzPhysics::SimulatedBody* GetSimulatedBody() override;
-        AzPhysics::SimulatedBodyHandle GetSimulatedBodyHandle() const override;
-        AzPhysics::SceneQueryHit RayCast(const AzPhysics::RayCastRequest& request) override;
+        PHYSX5_API void EnablePhysics() override;
+        PHYSX5_API void DisablePhysics() override;
+        PHYSX5_API bool IsPhysicsEnabled() const override;
+        PHYSX5_API AZ::Aabb GetAabb() const override;
+        PHYSX5_API AzPhysics::SimulatedBody* GetSimulatedBody() override;
+        PHYSX5_API AzPhysics::SimulatedBodyHandle GetSimulatedBodyHandle() const override;
+        PHYSX5_API AzPhysics::SceneQueryHit RayCast(const AzPhysics::RayCastRequest& request) override;
 
         // CharacterPhysicsDataNotificationBus
-        void OnRagdollConfigurationReady(const Physics::RagdollConfiguration& ragdollConfiguration) override;
+        PHYSX5_API void OnRagdollConfigurationReady(const Physics::RagdollConfiguration& ragdollConfiguration) override;
 
         // deprecated Cry functions
-        void EnterRagdoll() override;
-        void ExitRagdoll() override;
+        PHYSX5_API void EnterRagdoll() override;
+        PHYSX5_API void ExitRagdoll() override;
 
     private:
         void CreateRagdoll(const Physics::RagdollConfiguration& ragdollConfiguration);

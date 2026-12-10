@@ -6,6 +6,8 @@
  *
  */
 #pragma once
+
+#include <PhysX/PhysXAPI.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Settings/SettingsRegistry.h>
 #include <PhysX/Joint/PhysXJointRequestsBus.h>
@@ -124,10 +126,10 @@ namespace PhysX
     public:
         AZ_COMPONENT(D6JointComponent, "{F3A4C5D6-E7F8-9A0B-1C2D-3E4F5A6B7C8D}", JointComponent);
 
-        static void Reflect(AZ::ReflectContext* context);
+        PHYSX5_API static void Reflect(AZ::ReflectContext* context);
 
         D6JointComponent() = default;
-        D6JointComponent(
+        PHYSX5_API D6JointComponent(
             const JointComponentConfiguration& configuration,
             const JointGenericProperties& genericProperties,
             const D6JointComponentConfiguration& d6Configuration);
@@ -135,24 +137,24 @@ namespace PhysX
 
     protected:
         // JointRequestBus::Handler overrides
-        float GetPosition() const override;
-        float GetVelocity() const override;
-        AZStd::pair<AZ::Vector3, AZ::Vector3> GetVelocityGeneral() const override;
-        AZ::Transform GetTransform() const override;
-        void SetVelocity(float velocity) override;
-        void SetVelocityGeneral(const AZ::Vector3& linear, const AZ::Vector3& angular) override;
-        void SetMaximumForce(float force) override;
-        void SetMaximumForceAxis(int id, float force) override;
-        AZStd::pair<float, float> GetLimits() const override;
-        AZStd::pair<float, float> GetLimitsAxis(int id) const override;
+        PHYSX5_API float GetPosition() const override;
+        PHYSX5_API float GetVelocity() const override;
+        PHYSX5_API AZStd::pair<AZ::Vector3, AZ::Vector3> GetVelocityGeneral() const override;
+        PHYSX5_API AZ::Transform GetTransform() const override;
+        PHYSX5_API void SetVelocity(float velocity) override;
+        PHYSX5_API void SetVelocityGeneral(const AZ::Vector3& linear, const AZ::Vector3& angular) override;
+        PHYSX5_API void SetMaximumForce(float force) override;
+        PHYSX5_API void SetMaximumForceAxis(int id, float force) override;
+        PHYSX5_API AZStd::pair<float, float> GetLimits() const override;
+        PHYSX5_API AZStd::pair<float, float> GetLimitsAxis(int id) const override;
         void* GetNativeJointPointer() const override
         {
             return m_nativeD6Joint;
         }
 
         // JointComponent overrides
-        void InitNativeJoint() override;
-        void DeinitNativeJoint() override;
+        PHYSX5_API void InitNativeJoint() override;
+        PHYSX5_API void DeinitNativeJoint() override;
 
     private:
         physx::PxD6Joint* m_nativeD6Joint{ nullptr };

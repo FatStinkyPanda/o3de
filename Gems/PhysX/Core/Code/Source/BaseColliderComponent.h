@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
 
@@ -32,29 +34,29 @@ namespace PhysX
     {
     public:
         AZ_COMPONENT(BaseColliderComponent, "{D0D48233-DCCA-4125-A6AE-4E5AC5E722D3}");
-        static void Reflect(AZ::ReflectContext* context);
+        PHYSX5_API static void Reflect(AZ::ReflectContext* context);
 
         BaseColliderComponent() = default;
 
-        void SetShapeConfigurationList(const AzPhysics::ShapeColliderPairList& shapeConfigList);
+        PHYSX5_API void SetShapeConfigurationList(const AzPhysics::ShapeColliderPairList& shapeConfigList);
 
         // ColliderComponentRequestBus
-        AzPhysics::ShapeColliderPairList GetShapeConfigurations() override;
-        AZStd::vector<AZStd::shared_ptr<Physics::Shape>> GetShapes() override;
+        PHYSX5_API AzPhysics::ShapeColliderPairList GetShapeConfigurations() override;
+        PHYSX5_API AZStd::vector<AZStd::shared_ptr<Physics::Shape>> GetShapes() override;
 
         // TransformNotificationsBus
-        void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+        PHYSX5_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
 
         // PhysX::ColliderShapeBus
-        AZ::Aabb GetColliderShapeAabb() override;
-        bool IsTrigger() override;
+        PHYSX5_API AZ::Aabb GetColliderShapeAabb() override;
+        PHYSX5_API bool IsTrigger() override;
 
         // CollisionFilteringRequestBus
-        void SetCollisionLayer(const AZStd::string& layerName, AZ::Crc32 filterTag) override;
-        AZStd::string GetCollisionLayerName() override;
-        void SetCollisionGroup(const AZStd::string& groupName, AZ::Crc32 filterTag) override;
-        AZStd::string GetCollisionGroupName() override;
-        void ToggleCollisionLayer(const AZStd::string& layerName, AZ::Crc32 filterTag, bool enabled) override;
+        PHYSX5_API void SetCollisionLayer(const AZStd::string& layerName, AZ::Crc32 filterTag) override;
+        PHYSX5_API AZStd::string GetCollisionLayerName() override;
+        PHYSX5_API void SetCollisionGroup(const AZStd::string& groupName, AZ::Crc32 filterTag) override;
+        PHYSX5_API AZStd::string GetCollisionGroupName() override;
+        PHYSX5_API void ToggleCollisionLayer(const AZStd::string& layerName, AZ::Crc32 filterTag, bool enabled) override;
 
     protected:
         /// Class for collider's shape parameters that are cached.
@@ -101,12 +103,12 @@ namespace PhysX
         }
 
         // AZ::Component
-        void Activate() override;
-        void Deactivate() override;
+        PHYSX5_API void Activate() override;
+        PHYSX5_API void Deactivate() override;
 
         /// Updates the scale of shape configurations to reflect the scale from the transform component.
         /// Specific collider components should override this function.
-        virtual void UpdateScaleForShapeConfigs();
+        PHYSX5_API virtual void UpdateScaleForShapeConfigs();
 
         ShapeInfoCache m_shapeInfoCache;
         AzPhysics::ShapeColliderPairList m_shapeConfigList;

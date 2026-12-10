@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <BaseColliderComponent.h>
 
 namespace LmbrCentral
@@ -19,7 +21,7 @@ namespace PhysX
 {
     namespace Utils
     {
-        Physics::CapsuleShapeConfiguration ConvertFromLmbrCentralCapsuleConfig(
+        PHYSX5_API Physics::CapsuleShapeConfiguration ConvertFromLmbrCentralCapsuleConfig(
             const LmbrCentral::CapsuleShapeConfig& inputCapsuleConfig, const AZ::Vector3& scale = Physics::ShapeConstants::DefaultScale);
     } // namespace Utils
 
@@ -39,15 +41,15 @@ namespace PhysX
     {
     public:
         AZ_COMPONENT(ShapeColliderComponent, "{30CC9E77-378C-49DF-9617-6BF191901FE0}", BaseColliderComponent);
-        static void Reflect(AZ::ReflectContext* context);
+        PHYSX5_API static void Reflect(AZ::ReflectContext* context);
 
         ShapeColliderComponent() = default;
 
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        PHYSX5_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        PHYSX5_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        PHYSX5_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
 
         // BaseColliderComponent
-        void UpdateScaleForShapeConfigs() override;
+        PHYSX5_API void UpdateScaleForShapeConfigs() override;
     };
 } // namespace PhysX

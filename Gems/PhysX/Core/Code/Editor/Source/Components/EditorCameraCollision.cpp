@@ -7,6 +7,7 @@
  */
 
 #include <Editor/Source/Components/EditorCameraCollision.h>
+#include <System/PhysXSdkModuleInstance.h>
 
 #include <AzCore/Interface/Interface.h>
 #include <AzCore/std/containers/fixed_vector.h>
@@ -36,6 +37,7 @@ namespace PhysX
                     {
                         const auto* nativeShape = static_cast<const physx::PxShape*>(physxShape->GetNativePointer());
                         const auto* actor = nativeShape->getActor();
+                        PhysX::UseSystemFoundationInThisModule();
                         physx::PxVec3 direction;
                         float depth = 0.0f;
                         // The query invokes this callback under the scene read lock. Compute the actual overlap here

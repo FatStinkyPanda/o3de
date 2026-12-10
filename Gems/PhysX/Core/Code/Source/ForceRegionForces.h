@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzCore/Math/Spline.h>
 #include <PhysX/ForceRegionComponentBus.h>
 #include <AzCore/Math/Aabb.h>
@@ -85,7 +87,7 @@ namespace PhysX
         ForceWorldSpace() = default;
         ForceWorldSpace(const AZ::Vector3& direction, float magnitude);
         static void Reflect(AZ::ReflectContext* context);
-        AZ::Vector3 CalculateForce(const EntityParams& entity, const RegionParams& region) const override;
+        PHYSX5_API AZ::Vector3 CalculateForce(const EntityParams& entity, const RegionParams& region) const override;
 
         // BaseForce
         void Activate(AZ::EntityId entityId) override
@@ -101,10 +103,10 @@ namespace PhysX
 
     private:
         // ForceWorldSpaceRequestBus
-        void SetDirection(const AZ::Vector3& direction) override;
-        AZ::Vector3 GetDirection() const override;
-        void SetMagnitude(float magnitude) override;
-        float GetMagnitude() const override;
+        PHYSX5_API void SetDirection(const AZ::Vector3& direction) override;
+        PHYSX5_API AZ::Vector3 GetDirection() const override;
+        PHYSX5_API void SetMagnitude(float magnitude) override;
+        PHYSX5_API float GetMagnitude() const override;
 
         AZ::Vector3 m_direction = AZ::Vector3::CreateAxisZ();
         float m_magnitude = 10.f;
@@ -121,7 +123,7 @@ namespace PhysX
         ForceLocalSpace() = default;
         ForceLocalSpace(const AZ::Vector3& direction, float magnitude);
         static void Reflect(AZ::ReflectContext* context);
-        AZ::Vector3 CalculateForce(const EntityParams& entity, const RegionParams& region) const override;
+        PHYSX5_API AZ::Vector3 CalculateForce(const EntityParams& entity, const RegionParams& region) const override;
 
         // BaseForce
         void Activate(AZ::EntityId entityId) override
@@ -137,10 +139,10 @@ namespace PhysX
 
     private:
         // ForceLocalSpaceRequestBus
-        void SetDirection(const AZ::Vector3& direction) override;
-        AZ::Vector3 GetDirection() const override;
-        void SetMagnitude(float magnitude) override;
-        float GetMagnitude() const override;
+        PHYSX5_API void SetDirection(const AZ::Vector3& direction) override;
+        PHYSX5_API AZ::Vector3 GetDirection() const override;
+        PHYSX5_API void SetMagnitude(float magnitude) override;
+        PHYSX5_API float GetMagnitude() const override;
 
         AZ::Vector3 m_direction = AZ::Vector3::CreateAxisZ();
         float m_magnitude = 10.0f;
@@ -158,7 +160,7 @@ namespace PhysX
         ForcePoint() = default;
         explicit ForcePoint(float magnitude);
         static void Reflect(AZ::ReflectContext* context);
-        AZ::Vector3 CalculateForce(const EntityParams& entity, const RegionParams& region) const override;
+        PHYSX5_API AZ::Vector3 CalculateForce(const EntityParams& entity, const RegionParams& region) const override;
 
         // BaseForce
         void Activate(AZ::EntityId entityId) override
@@ -174,8 +176,8 @@ namespace PhysX
 
     private:
         // ForcePointRequestBus
-        void SetMagnitude(float magnitude) override;
-        float GetMagnitude() const override;
+        PHYSX5_API void SetMagnitude(float magnitude) override;
+        PHYSX5_API float GetMagnitude() const override;
 
         float m_magnitude = 1.0f;
     };
@@ -195,10 +197,10 @@ namespace PhysX
             , float targetSpeed
             , float lookAhead);
         static void Reflect(AZ::ReflectContext* context);
-        AZ::Vector3 CalculateForce(const EntityParams& entity, const RegionParams& region) const override;
+        PHYSX5_API AZ::Vector3 CalculateForce(const EntityParams& entity, const RegionParams& region) const override;
 
         // BaseForce
-        void Activate(AZ::EntityId entityId) override;
+        PHYSX5_API void Activate(AZ::EntityId entityId) override;
         void Deactivate() override
         {
             ForceSplineFollowRequestBus::Handler::BusDisconnect();
@@ -207,14 +209,14 @@ namespace PhysX
 
     private:
         // ForceSplineFollowRequestBus
-        void SetDampingRatio(float ratio) override;
-        float GetDampingRatio() const override;
-        void SetFrequency(float frequency) override;
-        float GetFrequency() const override;
-        void SetTargetSpeed(float targetSpeed) override;
-        float GetTargetSpeed() const override;
-        void SetLookAhead(float lookAhead) override;
-        float GetLookAhead() const override;
+        PHYSX5_API void SetDampingRatio(float ratio) override;
+        PHYSX5_API float GetDampingRatio() const override;
+        PHYSX5_API void SetFrequency(float frequency) override;
+        PHYSX5_API float GetFrequency() const override;
+        PHYSX5_API void SetTargetSpeed(float targetSpeed) override;
+        PHYSX5_API float GetTargetSpeed() const override;
+        PHYSX5_API void SetLookAhead(float lookAhead) override;
+        PHYSX5_API float GetLookAhead() const override;
 
         float m_dampingRatio = 1.0f;
         float m_frequency = 3.0f;
@@ -234,7 +236,7 @@ namespace PhysX
         ForceSimpleDrag() = default;
         ForceSimpleDrag(float dragCoefficient, float volumeDensity);
         static void Reflect(AZ::ReflectContext* context);
-        AZ::Vector3 CalculateForce(const EntityParams& entity, const RegionParams& region) const override;
+        PHYSX5_API AZ::Vector3 CalculateForce(const EntityParams& entity, const RegionParams& region) const override;
 
         // BaseForce
         void Activate(AZ::EntityId entityId) override
@@ -250,8 +252,8 @@ namespace PhysX
 
     private:
         // ForceSimpleDragRequests
-        void SetDensity(float density) override;
-        float GetDensity() const override;
+        PHYSX5_API void SetDensity(float density) override;
+        PHYSX5_API float GetDensity() const override;
 
         //Wikipedia: https://en.wikipedia.org/wiki/Drag_coefficient
         float m_dragCoefficient = 0.47f;
@@ -269,7 +271,7 @@ namespace PhysX
         ForceLinearDamping() = default;
         explicit ForceLinearDamping(float damping);
         static void Reflect(AZ::ReflectContext* context);
-        AZ::Vector3 CalculateForce(const EntityParams& entity, const RegionParams& region) const override;
+        PHYSX5_API AZ::Vector3 CalculateForce(const EntityParams& entity, const RegionParams& region) const override;
 
         // BaseForce
         void Activate(AZ::EntityId entityId) override
@@ -285,8 +287,8 @@ namespace PhysX
 
     private:
         // ForceLinearDampingRequests
-        void SetDamping(float damping) override;
-        float GetDamping() const override;
+        PHYSX5_API void SetDamping(float damping) override;
+        PHYSX5_API float GetDamping() const override;
 
         float m_damping = 1.0f;
     };

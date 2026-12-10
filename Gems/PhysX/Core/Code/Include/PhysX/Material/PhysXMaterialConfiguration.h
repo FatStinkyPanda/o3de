@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzCore/RTTI/ReflectContext.h>
 #include <AzCore/std/string/string.h>
 #include <AzCore/Math/Color.h>
@@ -52,7 +54,7 @@ namespace PhysX
 
         //! Creates a Physics Material Asset with random Id from the
         //! properties of material configuration.
-        AZ::Data::Asset<Physics::MaterialAsset> CreateMaterialAsset() const;
+        PHYSX5_API AZ::Data::Asset<Physics::MaterialAsset> CreateMaterialAsset() const;
 
         static void ValidateMaterialAsset(AZ::Data::Asset<Physics::MaterialAsset> materialAsset);
 

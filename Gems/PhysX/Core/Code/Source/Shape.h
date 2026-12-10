@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <PxPhysicsAPI.h>
 #include <AzFramework/Physics/Shape.h>
 #include <AzFramework/Physics/ShapeConfiguration.h>
@@ -34,11 +36,11 @@ namespace PhysX
         AZ_CLASS_ALLOCATOR(Shape, AZ::SystemAllocator);
         AZ_RTTI(Shape, "{A84BCCA2-7F29-4E17-830F-911E7BB3E80C}", Physics::Shape);
 
-        Shape(const Physics::ColliderConfiguration& colliderConfiguration, const Physics::ShapeConfiguration& configuration);
-        Shape(physx::PxShape* nativeShape);
+        PHYSX5_API Shape(const Physics::ColliderConfiguration& colliderConfiguration, const Physics::ShapeConfiguration& configuration);
+        PHYSX5_API Shape(physx::PxShape* nativeShape);
         virtual ~Shape();
 
-        Shape(Shape&& shape);
+        PHYSX5_API Shape(Shape&& shape);
         Shape& operator=(Shape&& shape);
         Shape(const Shape& shape) = delete;
         Shape& operator=(const Shape& shape) = delete;
@@ -71,12 +73,12 @@ namespace PhysX
         void GetGeometry(AZStd::vector<AZ::Vector3>& vertices, AZStd::vector<AZ::u32>& indices,
             const AZ::Aabb* optionalBounds = nullptr) const override;
 
-        physx::PxShape* GetPxShape();
+        PHYSX5_API physx::PxShape* GetPxShape();
 
         void SetPhysXMaterials(const AZStd::vector<AZStd::shared_ptr<PhysX::Material>>& materials);
         const AZStd::vector<AZStd::shared_ptr<PhysX::Material>>& GetPhysXMaterials();
 
-        bool IsTrigger() const;
+        PHYSX5_API bool IsTrigger() const;
 
     private:
         void BindMaterialsWithPxShape();

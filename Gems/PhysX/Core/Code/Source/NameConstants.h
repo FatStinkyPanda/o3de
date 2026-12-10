@@ -7,12 +7,14 @@
  */
 
 #pragma once
+
+#include <PhysX/PhysXAPI.h>
 #include <AzCore/std/string/string.h>
 
 namespace PhysX
 {
     namespace UXNameConstants
     {
-        const AZStd::string& GetPhysXDocsRoot();
+        PHYSX5_API const AZStd::string& GetPhysXDocsRoot();
     } // namespace UXNameConstants
 } // namespace PhysX

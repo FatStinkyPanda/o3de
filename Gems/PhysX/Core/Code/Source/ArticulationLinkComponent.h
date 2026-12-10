@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/EntityBus.h>
 #include <AzCore/Component/TransformBus.h>
@@ -45,16 +47,16 @@ namespace PhysX
     public:
         AZ_COMPONENT(ArticulationLinkComponent, ArticulationLinkComponentTypeId);
 
-        ArticulationLinkComponent();
-        explicit ArticulationLinkComponent(ArticulationLinkConfiguration& config);
-        ~ArticulationLinkComponent();
+        PHYSX5_API ArticulationLinkComponent();
+        PHYSX5_API explicit ArticulationLinkComponent(ArticulationLinkConfiguration& config);
+        PHYSX5_API ~ArticulationLinkComponent();
 
-        static void Reflect(AZ::ReflectContext* context);
+        PHYSX5_API static void Reflect(AZ::ReflectContext* context);
 
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-        static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+        PHYSX5_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        PHYSX5_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        PHYSX5_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        PHYSX5_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
 
 #if (PX_PHYSICS_VERSION_MAJOR == 5)
         // ArticulationJointRequestBus overrides ...

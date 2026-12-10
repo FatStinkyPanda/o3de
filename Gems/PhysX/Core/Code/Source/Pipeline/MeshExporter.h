@@ -87,5 +87,14 @@ namespace PhysX
                 const AZStd::vector<AZStd::string>& newMaterials,
                 Physics::MaterialSlots& physicsMaterialSlots);
         } // namespace Utils
+
+        //! Cooks the geometry into a memory buffer based on the rules set in the mesh group (defined in MeshExporter.cpp).
+        bool CookPhysXMesh(
+            const AZStd::vector<AZ::Vector3>& vertices,
+            const AZStd::vector<AZ::u32>& indices,
+            const AZStd::vector<AZ::u16>& faceMaterials,
+            AZStd::vector<AZ::u8>* output,
+            const MeshGroup& meshGroup,
+            const AZStd::string& platformIdentifier);
     } // namespace Pipeline
 } // namespace PhysX

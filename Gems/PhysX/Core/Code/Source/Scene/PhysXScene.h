@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzFramework/Physics/PhysicsScene.h>
 #include <AzFramework/Physics/Common/PhysicsJoint.h>
 #include <AzFramework/Physics/Common/PhysicsEvents.h>
@@ -77,13 +79,13 @@ namespace PhysX
         AzPhysics::SceneHandle GetSceneHandle() const { return m_sceneHandle; }
         const AZStd::vector<AZStd::pair<AZ::Crc32, AzPhysics::SimulatedBody*>>& GetSimulatedBodyList() const { return m_simulatedBodies; }
 
-        void* GetNativePointer() const override;
+        PHYSX5_API void* GetNativePointer() const override;
 
         physx::PxControllerManager* GetOrCreateControllerManager();
 
         //! Apply batched transform sync events for the current simulation pass. 
         //! This will clear the batched data for the next simulation pass.
-        void FlushTransformSync();
+        PHYSX5_API void FlushTransformSync();
         
     private:
 

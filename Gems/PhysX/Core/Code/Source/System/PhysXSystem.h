@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzCore/Component/TickBus.h>
 #include <AzCore/Interface/Interface.h>
 #include <AzCore/Settings/SettingsRegistry.h>
@@ -41,11 +43,11 @@ namespace PhysX
         : public AZ::Interface<AzPhysics::SystemInterface>::Registrar
     {
     public:
-        AZ_CLASS_ALLOCATOR_DECL;
+        AZ_CLASS_ALLOCATOR_DECL_API(PHYSX5_API);
         AZ_RTTI(PhysXSystem, "{B6F4D92A-061B-4CB3-AAB5-984B599A53AE}", AzPhysics::SystemInterface);
 
-        PhysXSystem(AZStd::unique_ptr<PhysXSettingsRegistryManager> registryManager, const physx::PxCookingParams& cookingParams);
-        virtual ~PhysXSystem();
+        PHYSX5_API PhysXSystem(AZStd::unique_ptr<PhysXSettingsRegistryManager> registryManager, const physx::PxCookingParams& cookingParams);
+        PHYSX5_API virtual ~PhysXSystem();
 
         // SystemInterface interface ...
         void Initialize(const AzPhysics::SystemConfiguration* config) override;
@@ -68,14 +70,15 @@ namespace PhysX
         const AzPhysics::SceneConfiguration& GetDefaultSceneConfiguration() const override;
 
         //! Accessor to get the current PhysX configuration data.
-        const PhysXSystemConfiguration& GetPhysXConfiguration() const;
+        PHYSX5_API const PhysXSystemConfiguration& GetPhysXConfiguration() const;
 
         //! Accessor to get the Settings Registry Manager.
-        const PhysXSettingsRegistryManager& GetSettingsRegistryManager() const;
+        PHYSX5_API const PhysXSettingsRegistryManager& GetSettingsRegistryManager() const;
 
         //TEMP -- until these are fully moved over here
         physx::PxPhysics* GetPxPhysics() { return m_physXSdk.m_physics; }
         physx::PxCooking* GetPxCooking() { return m_physXSdk.m_cooking; }
+        physx::PxFoundation* GetPxFoundation() { return m_physXSdk.m_foundation; }
         physx::PxCpuDispatcher* GetPxCpuDispathcher()
         {
             AZ_Assert(m_cpuDispatcher, "PhysX CPU dispatcher was not created");
@@ -136,5 +139,5 @@ namespace PhysX
     };
 
     //! Helper function for getting the PhysX System interface from inside the PhysX gem.
-    PhysXSystem* GetPhysXSystem();
+    PHYSX5_API PhysXSystem* GetPhysXSystem();
 }

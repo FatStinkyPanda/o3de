@@ -33,4 +33,5 @@ set(FILES
     Tests/EditorCharacterControllerTests.cpp
     Tests/EditorGameplayControllerTests.cpp
     Tests/EditorCameraCollisionTests.cpp
+    Tests/MeshCookingTests.cpp
 )

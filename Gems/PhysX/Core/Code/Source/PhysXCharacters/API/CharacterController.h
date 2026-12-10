@@ -7,6 +7,8 @@
  */
 
 #pragma once
+
+#include <PhysX/PhysXAPI.h>
 #include <AzFramework/Physics/Character.h>
 #include <PhysX/UserDataTypes.h>
 #include <PxPhysicsAPI.h>
@@ -88,12 +90,12 @@ namespace PhysX
 
         /// Sets the function which determines whether this controller should be obstructed by other controllers or
         /// able to move through them.
-        void SetControllerFilter(ControllerFilter controllerFilter);
+        PHYSX5_API void SetControllerFilter(ControllerFilter controllerFilter);
 
         /// Sets the function which is called when another object has been identified as potentially obstructing the
         /// controller's path, but before an exact intersection test has been performed.
         /// The function will only be called if the ePREFILTER flag is set in the controller's filter flags.
-        void SetObjectPreFilter(ObjectPreFilter objectPreFilter);
+        PHYSX5_API void SetObjectPreFilter(ObjectPreFilter objectPreFilter);
 
         /// Sets the function which is called after an exact intersection test has identified another object as
         /// obstructing the controller's path.
@@ -179,8 +181,8 @@ namespace PhysX
         void DisablePhysics();
         //! @}
 
-        CharacterControllerCallbackManager* GetCallbackManager();
-        void SetFilterFlags(physx::PxQueryFlags filterFlags);
+        PHYSX5_API CharacterControllerCallbackManager* GetCallbackManager();
+        PHYSX5_API void SetFilterFlags(physx::PxQueryFlags filterFlags);
 
         // Physics::Character
         AZ::Vector3 GetBasePosition() const override;
@@ -222,8 +224,8 @@ namespace PhysX
         void* GetNativePointer() const override;
 
         // CharacterController specific
-        void Resize(float height);
-        float GetHeight() const;
+        PHYSX5_API void Resize(float height);
+        PHYSX5_API float GetHeight() const;
         void SetHeight(float height);
         float GetRadius() const;
         void SetRadius(float radius);
@@ -269,7 +271,7 @@ namespace PhysX
 
     //! Example implementation of controller-object filtering callback.
     //! This example causes static and kinematic bodies to impede the character based on collision layers.
-    physx::PxQueryHitType::Enum CollisionLayerBasedObjectPreFilter(
+    PHYSX5_API physx::PxQueryHitType::Enum CollisionLayerBasedObjectPreFilter(
         const physx::PxFilterData& filterData,
         const physx::PxShape* shape,
         const physx::PxRigidActor* actor,

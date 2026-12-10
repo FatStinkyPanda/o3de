@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzCore/Jobs/Job.h>
 #include <AzCore/std/parallel/condition_variable.h>
 
@@ -50,7 +52,7 @@ namespace PhysX
         //! @param sceneHandler The physics scene to create the collider in (Editor or runtime)
         //! @param colliderConfig The collider configuration to use. Some of its data will get modified based on the heightfield data.
         //! @param shapeConfig The shape configuration to use. All of its data will get modified based on the heightfield data.
-        HeightfieldCollider(
+        PHYSX5_API HeightfieldCollider(
             AZ::EntityId entityId,
             const AZStd::string& entityName,
             AzPhysics::SceneHandle sceneHandle, 
@@ -65,7 +67,7 @@ namespace PhysX
         //! Notify the heightfield that it may need to refresh some or all of its data.
         //! @param changeMask The types of data changes causing the notification.
         //! @param dirtyRegion The area affected by the notification, or a Null Aabb if everything is affected.
-        void RefreshHeightfield(
+        PHYSX5_API void RefreshHeightfield(
             Physics::HeightfieldProviderNotifications::HeightfieldChangeMask changeMask,
             const AZ::Aabb& dirtyRegion = AZ::Aabb::CreateNull());
 
@@ -73,7 +75,7 @@ namespace PhysX
         //! @return Pointer to the simulated body.
         const AzPhysics::SimulatedBody* GetSimulatedBody() const;
 
-        void BlockOnPendingJobs();
+        PHYSX5_API void BlockOnPendingJobs();
 
         // AzPhysics::SimulatedBodyComponentRequestsBus::Handler overrides ...
         void EnablePhysics() override;

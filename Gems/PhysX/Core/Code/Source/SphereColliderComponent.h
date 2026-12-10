@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <BaseColliderComponent.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Math/Vector3.h>
@@ -24,11 +26,11 @@ namespace PhysX
     public:
         using Configuration = Physics::SphereShapeConfiguration;
         AZ_COMPONENT(SphereColliderComponent, "{108CD341-E5C3-4AE1-B712-21E81ED6C277}", BaseColliderComponent);
-        static void Reflect(AZ::ReflectContext* context);
+        PHYSX5_API static void Reflect(AZ::ReflectContext* context);
 
         SphereColliderComponent() = default;
 
         // BaseColliderComponent
-        void UpdateScaleForShapeConfigs() override;
+        PHYSX5_API void UpdateScaleForShapeConfigs() override;
     };
 }

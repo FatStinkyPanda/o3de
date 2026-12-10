@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <Source/ForceRegionForces.h>
 #include <Source/ForceRegion.h>
 
@@ -37,10 +39,10 @@ namespace PhysX
     {
     public:
         AZ_COMPONENT(ForceRegionComponent, ForceRegionComponentTypeId);
-        static void Reflect(AZ::ReflectContext* context);
+        PHYSX5_API static void Reflect(AZ::ReflectContext* context);
 
-        ForceRegionComponent();
-        explicit ForceRegionComponent(ForceRegion&& forceRegion, bool debug);
+        PHYSX5_API ForceRegionComponent();
+        PHYSX5_API explicit ForceRegionComponent(ForceRegion&& forceRegion, bool debug);
         ~ForceRegionComponent() = default;
 
     protected:

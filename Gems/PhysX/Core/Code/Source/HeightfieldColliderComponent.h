@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzCore/Component/Component.h>
 
 #include <AzFramework/Physics/CollisionBus.h>
@@ -46,42 +48,42 @@ namespace PhysX
     public:
         using Configuration = Physics::HeightfieldShapeConfiguration;
         AZ_COMPONENT(HeightfieldColliderComponent, "{9A42672C-281A-4CE8-BFDD-EAA1E0FCED76}");
-        static void Reflect(AZ::ReflectContext* context);
+        PHYSX5_API static void Reflect(AZ::ReflectContext* context);
 
         HeightfieldColliderComponent() = default;
-        ~HeightfieldColliderComponent() override;
+        PHYSX5_API ~HeightfieldColliderComponent() override;
 
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        PHYSX5_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        PHYSX5_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        PHYSX5_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
 
-        void Activate() override;
+        PHYSX5_API void Activate() override;
 
         void InitHeightfieldCollider(HeightfieldCollider::DataSource heightfieldDataSource);
 
-        void Deactivate() override;
+        PHYSX5_API void Deactivate() override;
 
-        void SetColliderConfiguration(const Physics::ColliderConfiguration& colliderConfig);
-        void SetBakedHeightfieldAsset(const AZ::Data::Asset<Pipeline::HeightFieldAsset>& heightfieldAsset);
+        PHYSX5_API void SetColliderConfiguration(const Physics::ColliderConfiguration& colliderConfig);
+        PHYSX5_API void SetBakedHeightfieldAsset(const AZ::Data::Asset<Pipeline::HeightFieldAsset>& heightfieldAsset);
 
-        void BlockOnPendingJobs();
+        PHYSX5_API void BlockOnPendingJobs();
 
     protected:
         // ColliderComponentRequestBus
-        AzPhysics::ShapeColliderPairList GetShapeConfigurations() override;
-        AZStd::vector<AZStd::shared_ptr<Physics::Shape>> GetShapes() override;
+        PHYSX5_API AzPhysics::ShapeColliderPairList GetShapeConfigurations() override;
+        PHYSX5_API AZStd::vector<AZStd::shared_ptr<Physics::Shape>> GetShapes() override;
 
         // CollisionFilteringRequestBus
-        void SetCollisionLayer(const AZStd::string& layerName, AZ::Crc32 filterTag) override;
-        AZStd::string GetCollisionLayerName() override;
-        void SetCollisionGroup(const AZStd::string& groupName, AZ::Crc32 filterTag) override;
-        AZStd::string GetCollisionGroupName() override;
-        void ToggleCollisionLayer(const AZStd::string& layerName, AZ::Crc32 filterTag, bool enabled) override;
+        PHYSX5_API void SetCollisionLayer(const AZStd::string& layerName, AZ::Crc32 filterTag) override;
+        PHYSX5_API AZStd::string GetCollisionLayerName() override;
+        PHYSX5_API void SetCollisionGroup(const AZStd::string& groupName, AZ::Crc32 filterTag) override;
+        PHYSX5_API AZStd::string GetCollisionGroupName() override;
+        PHYSX5_API void ToggleCollisionLayer(const AZStd::string& layerName, AZ::Crc32 filterTag, bool enabled) override;
 
         // AZ::Data::AssetBus::Handler overrides ...
-        void OnAssetReady(AZ::Data::Asset<AZ::Data::AssetData> asset);
+        PHYSX5_API void OnAssetReady(AZ::Data::Asset<AZ::Data::AssetData> asset);
         void OnAssetReload(AZ::Data::Asset<AZ::Data::AssetData> asset);
-        void OnAssetError(AZ::Data::Asset<AZ::Data::AssetData> asset);
+        PHYSX5_API void OnAssetError(AZ::Data::Asset<AZ::Data::AssetData> asset);
 
     private:
         AZStd::shared_ptr<Physics::Shape> GetHeightfieldShape();

@@ -7,6 +7,7 @@
 #
 
 set(FILES
+    Include/PhysX/PhysXAPI.h
     Source/SystemComponent.cpp
     Source/SystemComponent.h
     Include/PhysX/SystemComponentBus.h
@@ -157,5 +158,6 @@ set(FILES
     Source/System/PhysXSdkCallbacks.h
     Source/System/PhysXSdkCallbacks.cpp
     Source/System/PhysXSystem.h
+    Source/System/PhysXSdkModuleInstance.h
     Source/System/PhysXSystem.cpp
 )

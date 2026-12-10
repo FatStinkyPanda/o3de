@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <Source/JointComponent.h>
 
@@ -18,13 +20,13 @@ namespace PhysX
     public:
         AZ_COMPONENT(FixedJointComponent, "{02E6C633-8F44-4CEE-AE94-DCB06DE36422}", JointComponent);
 
-        static void Reflect(AZ::ReflectContext* context);
+        PHYSX5_API static void Reflect(AZ::ReflectContext* context);
 
         FixedJointComponent() = default;
-        FixedJointComponent(
+        PHYSX5_API FixedJointComponent(
             const JointComponentConfiguration& configuration, 
             const JointGenericProperties& genericProperties);
-        FixedJointComponent(
+        PHYSX5_API FixedJointComponent(
             const JointComponentConfiguration& configuration, 
             const JointGenericProperties& genericProperties,
             const JointLimitProperties& limitProperties);
@@ -32,6 +34,6 @@ namespace PhysX
 
     protected:
         // JointComponent
-        void InitNativeJoint() override;
+        PHYSX5_API void InitNativeJoint() override;
     };
 } // namespace PhysX

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXAPI.h>
+
 #include <BaseColliderComponent.h>
 #include <AzCore/Component/Component.h>
 
@@ -22,11 +24,11 @@ namespace PhysX
     public:
         using Configuration = Physics::CapsuleShapeConfiguration;
         AZ_COMPONENT(CapsuleColliderComponent, "{E0622390-4E66-43D5-8F2F-5A928C9D1DCC}", BaseColliderComponent);
-        static void Reflect(AZ::ReflectContext* context);
+        PHYSX5_API static void Reflect(AZ::ReflectContext* context);
 
         CapsuleColliderComponent() = default;
 
         // BaseColliderComponent
-        void UpdateScaleForShapeConfigs() override;
+        PHYSX5_API void UpdateScaleForShapeConfigs() override;
     };
 }
