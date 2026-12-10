@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AzCore/Math/Half.h>
+
 typedef uint16 CryHalf;
 
 typedef union floatint_union
@@ -18,78 +20,12 @@ typedef union floatint_union
 
 AZ_FORCE_INLINE CryHalf CryConvertFloatToHalf(const float Value)
 {
-#if defined(LINUX) || defined(MAC)
-    asm volatile("" ::: "memory");
-#endif
-    unsigned int Result;
-
-    unsigned int IValue = ((unsigned int*)(&Value))[0];
-    unsigned int Sign = (IValue & 0x80000000U) >> 16U;
-    IValue = IValue & 0x7FFFFFFFU;      // Hack off the sign
-
-    if (IValue > 0x47FFEFFFU)
-    {
-        // The number is too large to be represented as a half.  Saturate to infinity.
-        Result = 0x7FFFU;
-    }
-    else
-    {
-        if (IValue < 0x38800000U)
-        {
-            // The number is too small to be represented as a normalized half.
-            // Convert it to a denormalized value.
-            unsigned int Shift = 113U - (IValue >> 23U);
-            IValue = (0x800000U | (IValue & 0x7FFFFFU)) >> Shift;
-        }
-        else
-        {
-            // Rebias the exponent to represent the value as a normalized half.
-            IValue += 0xC8000000U;
-        }
-
-        Result = ((IValue + 0x0FFFU + ((IValue >> 13U) & 1U)) >> 13U) & 0x7FFFU;
-    }
-    return (CryHalf)(Result | Sign);
+    return AZ::FloatToHalfBits(Value);
 }
 
 AZ_FORCE_INLINE float CryConvertHalfToFloat(const CryHalf Value)
 {
-#if defined(LINUX) || defined(MAC)
-    asm volatile("" ::: "memory");
-#endif
-    unsigned int Mantissa;
-    unsigned int Exponent;
-    unsigned int Result;
-
-    Mantissa = (unsigned int)(Value & 0x03FF);
-
-    if ((Value & 0x7C00) != 0)  // The value is normalized
-    {
-        Exponent = (unsigned int)((Value >> 10) & 0x1F);
-    }
-    else if (Mantissa != 0)     // The value is denormalized
-    {
-        // Normalize the value in the resulting float
-        Exponent = 1;
-
-        do
-        {
-            Exponent--;
-            Mantissa <<= 1;
-        } while ((Mantissa & 0x0400) == 0);
-
-        Mantissa &= 0x03FF;
-    }
-    else                        // The value is zero
-    {
-        Exponent = (unsigned int)-112;
-    }
-
-    Result = ((Value & 0x8000) << 16) | // Sign
-        ((Exponent + 112) << 23) | // Exponent
-        (Mantissa << 13);          // Mantissa
-
-    return *(float*)&Result;
+    return AZ::HalfBitsToFloat(Value);
 }
 
 struct CryHalf2
