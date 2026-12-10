@@ -3116,6 +3116,21 @@ namespace UnitTest
         run();
     }
 
+    TEST_F(ScriptContextTest, NewContext_LeavesLuaStackEmpty)
+    {
+        ScriptContext script;
+        EXPECT_EQ(0, lua_gettop(script.NativeContext()));
+
+        // loading the libraries must still remove package.loadlib
+        lua_State* lua = script.NativeContext();
+        lua_getglobal(lua, "package");
+        ASSERT_EQ(LUA_TTABLE, lua_type(lua, -1));
+        lua_getfield(lua, -1, "loadlib");
+        EXPECT_EQ(LUA_TNIL, lua_type(lua, -1));
+        lua_pop(lua, 2);
+        EXPECT_EQ(0, lua_gettop(lua));
+    }
+
     class ScriptDebugTest
         : public LeakDetectionFixture
     {
