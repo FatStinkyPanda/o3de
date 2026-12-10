@@ -125,8 +125,8 @@ namespace ScriptContextCpp
         lua_getfield(m_lua, -1, "loadlib");
         // Lua: package, package.loadlib
         AZ_Assert(lua_type(m_lua, -1) == LUA_TNIL, "package.loadlib was not nil");
-        lua_pop(m_lua, -2);
-        // Lua;
+        lua_pop(m_lua, 2);
+        // Lua:
     }
 }
 
@@ -4441,8 +4441,11 @@ LUA_API const Node* lua_getDummyNode()
                 }
                 else
                 {
-                    // _G already has a metatable
+                    // _G already has a metatable, which lua_getmetatable pushed
+                    lua_pop(m_lua, 1);
                 }
+
+                lua_pop(m_lua, 1); // pop _G
             }
 
             //////////////////////////////////////////////////////////////////////////
