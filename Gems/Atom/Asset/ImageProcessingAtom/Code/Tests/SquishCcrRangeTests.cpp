@@ -143,4 +143,86 @@ namespace UnitTest
             SquishCcrSixInterpolantCase{ static_cast<int>(squish::kBtc4 | squish::kAlphaIterativeFit), { 0, -1 } },
             SquishCcrSixInterpolantCase{ static_cast<int>(squish::kBtc5), { 0, 1 } },
             SquishCcrSixInterpolantCase{ static_cast<int>(squish::kBtc5 | squish::kAlphaIterativeFit), { 0, 1 } }));
+
+    // The range and cluster colour fits start from the block's principal axis, found by power iteration. A block whose
+    // colours lie on a line where red falls as green rises has an axis with a negative red component; the encoder must
+    // use it. Reference: the encoding whose end points are the block's own end colours, each pixel taking its nearest
+    // palette entry (the palette read back through squish's decoder). The encoder must be no worse than that.
+    class SquishCcrPrincipalAxisTest : public ::testing::TestWithParam<int>
+    {
+    };
+
+    TEST_P(SquishCcrPrincipalAxisTest, Compress_AxisWithNegativeRed_NoWorseThanEndColours)
+    {
+        const int flags = squish::kBtc1 | GetParam() | squish::kColourMetricUniform;
+        AZStd::array<squish::u8, 64> rgba;
+        for (int i = 0; i < 16; ++i)
+        {
+            rgba[4 * i + 0] = static_cast<squish::u8>(200 - 10 * i);
+            rgba[4 * i + 1] = static_cast<squish::u8>(50 + 10 * i);
+            rgba[4 * i + 2] = 100;
+            rgba[4 * i + 3] = 255;
+        }
+
+        const auto to565 = [](int r, int g, int b)
+        {
+            return ((r * 31 + 127) / 255) << 11 | ((g * 63 + 127) / 255) << 5 | ((b * 31 + 127) / 255);
+        };
+        int color0 = to565(200, 50, 100);
+        int color1 = to565(50, 200, 100);
+        if (color0 < color1)
+        {
+            AZStd::swap(color0, color1); // color0 > color1 selects BC1's four-colour mode
+        }
+        AZStd::array<AZStd::array<int, 3>, 4> palette;
+        for (int k = 0; k < 4; ++k)
+        {
+            const auto indices = static_cast<squish::u8>(k | k << 2 | k << 4 | k << 6);
+            const AZStd::array<squish::u8, 8> block = { static_cast<squish::u8>(color0 & 255), static_cast<squish::u8>(color0 >> 8),
+                                                        static_cast<squish::u8>(color1 & 255), static_cast<squish::u8>(color1 >> 8),
+                                                        indices, indices, indices, indices };
+            AZStd::array<squish::u8, 64> decoded = {};
+            squish::Decompress(decoded.data(), block.data(), squish::kBtc1);
+            palette[k] = { decoded[0], decoded[1], decoded[2] };
+        }
+        long long bound = 0;
+        for (int i = 0; i < 16; ++i)
+        {
+            long long nearest = -1;
+            for (const auto& entry : palette)
+            {
+                long long error = 0;
+                for (int c = 0; c < 3; ++c)
+                {
+                    const int difference = rgba[4 * i + c] - entry[c];
+                    error += difference * difference;
+                }
+                if (nearest < 0 || error < nearest)
+                {
+                    nearest = error;
+                }
+            }
+            bound += nearest;
+        }
+
+        AZStd::array<squish::u8, 8> block = {};
+        AZStd::array<squish::u8, 64> decoded = {};
+        squish::Compress(rgba.data(), block.data(), flags);
+        squish::Decompress(decoded.data(), block.data(), flags);
+        long long error = 0;
+        for (int i = 0; i < 16; ++i)
+        {
+            for (int c = 0; c < 3; ++c)
+            {
+                const int difference = rgba[4 * i + c] - decoded[4 * i + c];
+                error += difference * difference;
+            }
+        }
+        EXPECT_LE(error, bound) << "flags " << flags;
+    }
+
+    INSTANTIATE_TEST_SUITE_P(
+        SquishCcr,
+        SquishCcrPrincipalAxisTest,
+        ::testing::Values(static_cast<int>(squish::kColourRangeFit), static_cast<int>(squish::kColourClusterFit)));
 } // namespace UnitTest

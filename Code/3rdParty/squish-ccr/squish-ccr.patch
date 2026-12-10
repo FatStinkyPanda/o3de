@@ -187,20 +187,15 @@ diff --git a/maths.cpp b/maths.cpp
 index d9c3808..b58c36a 100644
 --- a/maths.cpp
 +++ b/maths.cpp
-@@ -790,7 +790,16 @@ void EstimatePrincipleComponent(Sym3x3 const& matrix, Vec4 &out)
+@@ -790,7 +790,12 @@ void EstimatePrincipleComponent(Sym3x3 const& matrix, Vec4 &out)
      Scr4 y = Dot(v, row1);
      Scr4 z = Dot(v, row2);
  
--    v  = Vec4(x, y, z);
-+    //This is to fix Nans caused by really really small values.
-+    if(Vec3(x,y,z) < Vec3(FLT_EPSILON))
-+    {
-+        v  = Vec4(FLT_EPSILON,FLT_EPSILON,FLT_EPSILON);
-+    }
-+    else
-+    {
-+        v  = Vec4(x, y, z);
-+    }
+     v  = Vec4(x, y, z);
++    // a zero (or denormal-only) matrix, e.g. a uniform block, has no principal axis: 1 / max|v| would be infinite
++    // and 0 * inf = NaN; take the grey axis there and only there (any other v has a finite reciprocal)
++    if (CompareFirstLessThan(HorizontalMax(Abs(v)), Vec4(FLT_MIN)))
++      v = Vec4(1.0f, 1.0f, 1.0f);
 +
      v *= Reciprocal(HorizontalMax(Abs(v)));
    }
