@@ -263,19 +263,6 @@ index bee740c..8c7aea0 100644
      }
    }
  }
-diff --git a/simd_float.h b/simd_float.h
-index f401b68..668bb61 100644
---- a/simd_float.h
-+++ b/simd_float.h
-@@ -833,7 +833,7 @@ public:
-   template<const int n, const int p>
-   friend void ConcBits(Col4::Arg left, Col4 &right )
-   {
--    right  = ShiftLeft<32>( right );
-+    right  = ShiftLeft<64>( right );
-     if (n > 0)
-       right += ExtrBits<n, p>( left );
-   }
 diff --git a/simd_sse.h b/simd_sse.h
 index f959e20..542fbba 100644
 --- a/simd_sse.h
