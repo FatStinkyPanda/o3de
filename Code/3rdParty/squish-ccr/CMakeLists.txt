@@ -8,10 +8,12 @@
 o3de_fetch_content(squish-ccr
     VERSION "2.00-alpha2"
     LICENSE "MIT"
-    URL "https://github.com/Ethatron/squish-ccr/archive/deb557d2fa647b191b37a2d8682df54ec8a7cfba.tar.gz"
-    URL_HASH "5b578a95b339a99af3fc31116b159118c2fad8568388f824bbdfacba00afa7f3"
-    GIT "https://github.com/Ethatron/squish-ccr.git"
-    GIT_HASH "deb557d2fa647b191b37a2d8682df54ec8a7cfba"
+    # Ethatron/squish-ccr deb557d2fa (the last upstream commit) plus the fixes Open 3D Engine carried as a patch, as
+    # separate commits with their evidence: https://github.com/FatStinkyPanda/squish-ccr/commits/o3de-fixes
+    URL "https://github.com/FatStinkyPanda/squish-ccr/archive/ec88f127420b5d1c438a1d705e5789d6bfd9ca66.tar.gz"
+    URL_HASH "9f801b0fea0a4e8eabfd58ef282b7b7a71073c7c0403ba47b68845fdd07df894"
+    GIT "https://github.com/FatStinkyPanda/squish-ccr.git"
+    GIT_HASH "ec88f127420b5d1c438a1d705e5789d6bfd9ca66"
     PATCH_FILES "${CMAKE_CURRENT_LIST_DIR}/squish-ccr.patch"
     NO_ADD_SUBDIR
 )
