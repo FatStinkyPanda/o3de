@@ -56,12 +56,21 @@ namespace AZStd
     //! to the pointee type
     namespace Internal
     {
+#if defined(_MSVC_STL_VERSION)
+        // The MSVC standard library's pointer_traits is SFINAE friendly (LWG 3545), so pointer_traits<T>::to_address
+        // can be tested for any T. This finds the library's pointer_traits specializations for its own iterators,
+        // whose to_address also accepts end iterators; their operator-> is checked and rejects them.
+        template <class T>
+        concept pointer_traits_has_to_address =
+            requires { requires !is_void_v<decltype(pointer_traits<T>::to_address(declval<const T&>()))>; };
+#else
         // pointer_traits isn't SFINAE friendly https://cplusplus.github.io/LWG/lwg-active.html#3545
         // working around that by checking if type T has an element_type alias
         template <class T>
         concept pointer_traits_has_to_address =
             has_element_type_v<T>
             && requires { requires !is_void_v<decltype(pointer_traits<T>::to_address(declval<const T&>()))>; };
+#endif
 
         // fancy pointer helper
         template <class T>

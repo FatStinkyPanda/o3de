@@ -10,6 +10,7 @@
 
 #include <AzCore/std/utils.h>
 #include <AzCore/std/functional.h>
+#include <AzCore/std/concepts/concepts.h>
 #include <AzCore/std/containers/array.h>
 #include <AzCore/std/containers/set.h>
 #include <AzCore/std/containers/vector.h>
@@ -597,6 +598,19 @@ namespace UnitTest
         {
             AZ_TEST_ASSERT(int64Arr[static_cast<AZStd::size_t>(i - 1)] == (i << 56 | AZ_INT64_CONST(0x000f0e0d0c0b0a09)));
         }
+    }
+
+    TEST_F(Algorithms, ToAddress_ArrayIterators_ReturnElementAddressesIncludingEnd)
+    {
+        AZStd::array<int, 3> values = { { 1, 2, 3 } };
+        const AZStd::array<int, 3>& constValues = values;
+
+        EXPECT_EQ(values.data(), AZStd::to_address(values.begin()));
+        EXPECT_EQ(values.data() + 1, AZStd::to_address(values.begin() + 1));
+        // an end iterator is not dereferenceable, but its address is valid
+        EXPECT_EQ(values.data() + values.size(), AZStd::to_address(values.end()));
+        EXPECT_EQ(constValues.data() + constValues.size(), AZStd::to_address(constValues.end()));
+        EXPECT_EQ(values.data() + values.size(), AZStd::to_address(values.cend()));
     }
 
     TEST_F(Algorithms, CopyBackwardFastCopy_SeparateArrays)
