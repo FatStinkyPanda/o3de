@@ -314,6 +314,7 @@ set(FILES
     Math/Geometry3DUtils.cpp
     Math/Geometry3DUtils.h
     Math/Guid.h
+    Math/Half.h
     Math/Hemisphere.h
     Math/Hemisphere.inl
     Math/Internal/MathTypes.h
