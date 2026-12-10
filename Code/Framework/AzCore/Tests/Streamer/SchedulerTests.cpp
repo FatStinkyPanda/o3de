@@ -7,6 +7,7 @@
  */
 
 #include <AzCore/Casting/lossy_cast.h>
+#include <Tests/WaitForCompletion.h>
 #include <AzCore/IO/Streamer/Streamer.h>
 #include <AzCore/IO/Streamer/Scheduler.h>
 #include <AzCore/IO/Streamer/FileRequest.h>
@@ -200,8 +201,8 @@ namespace AZ::IO
             m_streamer->QueueRequest(read);
         }
 
-        ASSERT_TRUE(readSync.try_acquire_for(AZStd::chrono::seconds(5)));
-        ASSERT_TRUE(allocatorSync.try_acquire_for(AZStd::chrono::seconds(5)));
+        UnitTest::WaitForCompletion(readSync);
+        UnitTest::WaitForCompletion(allocatorSync);
     }
 
     TEST_F(Streamer_SchedulerTest, QueueNextRequest_QueueUnclaimedReadWithAllocator_AllocatorCalledAndMemoryFreedAgain)
@@ -228,10 +229,10 @@ namespace AZ::IO
             FileRequestPtr read = m_streamer->Read("TestPath", allocatorMock, 8);
             m_streamer->SetRequestCompleteCallback(read, wait);
             m_streamer->QueueRequest(read);
-            ASSERT_TRUE(readSync.try_acquire_for(AZStd::chrono::seconds(5)));
+            UnitTest::WaitForCompletion(readSync);
         }
 
-        ASSERT_TRUE(allocatorSync.try_acquire_for(AZStd::chrono::seconds(5)));
+        UnitTest::WaitForCompletion(allocatorSync);
     }
 
     TEST_F(Streamer_SchedulerTest, QueueNextRequest_QueueClaimedReadWithAllocator_AllocatorCalledAndMemoryFreedAgain)
@@ -254,7 +255,7 @@ namespace AZ::IO
         FileRequestPtr read = m_streamer->Read("TestPath", allocatorMock, 8);
         m_streamer->SetRequestCompleteCallback(read, wait);
         m_streamer->QueueRequest(read);
-        ASSERT_TRUE(readSync.try_acquire_for(AZStd::chrono::seconds(5)));
+        UnitTest::WaitForCompletion(readSync);
 
         void* buffer = nullptr;
         u64 readSize = 0;
@@ -298,7 +299,7 @@ namespace AZ::IO
         m_streamer->QueueRequest(cancel);
         m_streamer->ResumeProcessing();
 
-        ASSERT_TRUE(sync.try_acquire_for(AZStd::chrono::seconds(5)));
+        UnitTest::WaitForCompletion(sync);
         EXPECT_EQ(IStreamerTypes::RequestStatus::Completed, m_streamer->GetRequestStatus(cancel));
         EXPECT_EQ(IStreamerTypes::RequestStatus::Canceled, m_streamer->GetRequestStatus(read));
     }
@@ -346,7 +347,7 @@ namespace AZ::IO
         m_streamer->QueueRequest(reschedule);
         m_streamer->ResumeProcessing();
 
-        ASSERT_TRUE(sync.try_acquire_for(AZStd::chrono::seconds(5)));
+        UnitTest::WaitForCompletion(sync);
         EXPECT_EQ(IStreamerTypes::RequestStatus::Completed, m_streamer->GetRequestStatus(reschedule));
     }
 

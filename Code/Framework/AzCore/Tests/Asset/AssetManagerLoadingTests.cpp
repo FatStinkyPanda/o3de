@@ -6,6 +6,7 @@
  *
  */
 #include <AzCore/Asset/AssetManager.h>
+#include <Tests/WaitForCompletion.h>
 #include <AzCore/Asset/AssetSerializer.h>
 #include <AzCore/Console/IConsole.h>
 #include <AzCore/Console/Console.h>
@@ -3586,7 +3587,7 @@ namespace UnitTest
             // Intentional scope to allow asset references to be released before shutdown
             AssetBusHandler assetBusHandler(onAssetReadySignal, clearToStartLoadingSignal, AssetManager::Instance().GetAsset<AssetWithSerializedData>(AssetA, Default));
 
-            ASSERT_TRUE(threadBFinishedSignal.try_acquire_for(AZStd::chrono::seconds(5)));
+            UnitTest::WaitForCompletion(threadBFinishedSignal);
         }
 
         running = false;

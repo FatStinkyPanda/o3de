@@ -7,6 +7,7 @@
  */
 
 #include <AzCore/IO/Streamer/StorageDrive_Windows.h>
+#include <Tests/WaitForCompletion.h>
 #include <AzCore/IO/Streamer/Streamer.h>
 #include <AzCore/IO/SystemFile.h>
 #include <AzCore/Task/TaskExecutor.h>
@@ -1102,7 +1103,7 @@ namespace AZ::IO
 
         CreateDummyFile(size);
 
-        char* buffers[size];
+        char* buffers[numRequests];
         AZStd::vector<AZ::IO::FileRequestPtr> requests;
         requests.reserve(numRequests);
         m_streamer->CreateRequestBatch(requests, numRequests);
@@ -1138,8 +1139,7 @@ namespace AZ::IO
         m_streamer->QueueRequest(sentinalRequest);
         m_streamer->ResumeProcessing();
        
-        bool acquired = wait.try_acquire_for(AZStd::chrono::seconds(5));
-        ASSERT_TRUE(acquired);
+        UnitTest::WaitForCompletion(wait);
 
         ASSERT_EQ(0, counter);
         for (size_t i = 0; i < numRequests - 1; ++i)
