@@ -12,7 +12,6 @@ o3de_fetch_content(lua
     URL_HASH "ffed0b0e2987e66b0142491b26c63170ffd2d86e425ff3703799f4933fd91810"
     GIT "https://github.com/lua/lua.git"
     GIT_HASH "7579fc9d7ed90240487251dfb69168f8e64e9294"
-    PATCH_FILES "${CMAKE_CURRENT_LIST_DIR}/lua.patch"
     NO_ADD_SUBDIR
 )
 FetchContent_MakeAvailable(lua)
@@ -40,6 +39,8 @@ ly_add_target(
             MAKE_LIB
             $<$<PLATFORM_ID:Darwin>:LUA_USE_MACOSX>
             $<$<PLATFORM_ID:Linux>:LUA_USE_LINUX>
+            # lua's own iOS configuration: os.execute reports failure (iOS has no system()); POSIX tmpfile names
+            $<$<PLATFORM_ID:iOS>:LUA_USE_IOS>
             $<$<PLATFORM_ID:Windows>:_CRT_SECURE_NO_WARNINGS>
 )
 
