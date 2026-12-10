@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Math/Color.h>
 #include <AzCore/Serialization/EditContext.h>
@@ -82,66 +84,66 @@ namespace AZ
 
             // The following functions provide information to an EditContext...
 
-            AZStd::vector<Edit::EnumConstant<PhotometricUnit>> GetValidPhotometricUnits() const;
+            COMMONFEATURESATOM_API AZStd::vector<Edit::EnumConstant<PhotometricUnit>> GetValidPhotometricUnits() const;
 
             bool RequiresShapeComponent() const;
 
             //! Returns true if the light type is anything other than unknown.
-            bool LightTypeIsSelected() const;
+            COMMONFEATURESATOM_API bool LightTypeIsSelected() const;
 
             //! Returns true if m_attenuationRadiusMode is set to LightAttenuationRadiusMode::Automatic
-            bool IsAttenuationRadiusModeAutomatic() const;
+            COMMONFEATURESATOM_API bool IsAttenuationRadiusModeAutomatic() const;
 
             //! Returns true if the shape type can emit light from both sides
-            bool SupportsBothDirections() const;
+            COMMONFEATURESATOM_API bool SupportsBothDirections() const;
 
             //! Returns true if the light type supports a faster and less accurate approximation for the lighting algorithm.
-            bool SupportsFastApproximation() const;
+            COMMONFEATURESATOM_API bool SupportsFastApproximation() const;
 
             //! Returns true if the light type supports restricting the light beam to an angle
-            bool SupportsShutters() const;
+            COMMONFEATURESATOM_API bool SupportsShutters() const;
 
             //! Returns true if the light type supports shutters, but they must be turned on.
-            bool ShuttersMustBeEnabled() const;
+            COMMONFEATURESATOM_API bool ShuttersMustBeEnabled() const;
 
             //! Returns true if shutters are turned off
-            bool ShuttersDisabled() const;
+            COMMONFEATURESATOM_API bool ShuttersDisabled() const;
 
             //! Returns true if the light type supports shadows.
-            bool SupportsShadows() const;
+            COMMONFEATURESATOM_API bool SupportsShadows() const;
 
             //! Returns true if the light type can be configured to affect global illumination.
-            bool SupportsAffectsGI() const;
+            COMMONFEATURESATOM_API bool SupportsAffectsGI() const;
 
             //! Returns true if shadows are turned on
-            bool ShadowsDisabled() const;
+            COMMONFEATURESATOM_API bool ShadowsDisabled() const;
 
             //! Returns characters for a suffix for the light type including a space. " lm" for lumens for example.
-            const char* GetIntensitySuffix() const;
+            COMMONFEATURESATOM_API const char* GetIntensitySuffix() const;
 
             //! Returns the minimum intensity value allowed depending on the m_intensityMode
-            float GetIntensityMin() const;
+            COMMONFEATURESATOM_API float GetIntensityMin() const;
 
             //! Returns the maximum intensity value allowed depending on the m_intensityMode
-            float GetIntensityMax() const;
+            COMMONFEATURESATOM_API float GetIntensityMax() const;
 
             //! Returns the minimum intensity value for UI depending on the m_intensityMode, but users may still type in a lesser value depending on GetIntensityMin().
-            float GetIntensitySoftMin() const;
+            COMMONFEATURESATOM_API float GetIntensitySoftMin() const;
 
             //! Returns the maximum intensity value for UI depending on the m_intensityMode, but users may still type in a greater value depending on GetIntensityMin().
-            float GetIntensitySoftMax() const;
+            COMMONFEATURESATOM_API float GetIntensitySoftMax() const;
 
             //! Returns true if shadow filtering is disabled.
             bool IsShadowFilteringDisabled() const;
             
             //! Returns true if pcf shadows are disabled.
-            bool IsShadowPcfDisabled() const;
+            COMMONFEATURESATOM_API bool IsShadowPcfDisabled() const;
             
             //! Returns true if exponential shadow maps are disabled.
-            bool IsEsmDisabled() const;
+            COMMONFEATURESATOM_API bool IsEsmDisabled() const;
 
             //! Returns true if the light type supports gobo texture
-            bool SupportsGobo() const;
+            COMMONFEATURESATOM_API bool SupportsGobo() const;
         };
     }
 }

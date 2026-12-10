@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <Atom/Feature/PostProcess/FilmGrain/FilmGrainConstants.h>
 #include <PostProcess/FilmGrain/FilmGrainComponentController.h>
 #include <AtomLyIntegration/CommonFeatures/PostProcess/FilmGrain/FilmGrainComponentConfig.h>
@@ -31,9 +33,9 @@ namespace AZ
             AZ_COMPONENT(AZ::Render::FilmGrainComponent, FilmGrain::FilmGrainComponentTypeId, BaseClass);
 
             FilmGrainComponent() = default;
-            FilmGrainComponent(const FilmGrainComponentConfig& config);
+            COMMONFEATURESATOM_API FilmGrainComponent(const FilmGrainComponentConfig& config);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
         };
     } // namespace Render
 } // namespace AZ

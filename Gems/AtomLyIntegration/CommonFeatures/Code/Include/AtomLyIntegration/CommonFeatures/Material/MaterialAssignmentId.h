@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Asset/AssetManager.h>
 #include <AzCore/Asset/AssetManagerBus.h>
@@ -35,7 +37,7 @@ namespace AZ
 
             MaterialAssignmentId() = default;
 
-            MaterialAssignmentId(MaterialAssignmentLodIndex lodIndex, RPI::ModelMaterialSlot::StableId materialSlotStableId);
+            COMMONFEATURESATOM_API MaterialAssignmentId(MaterialAssignmentLodIndex lodIndex, RPI::ModelMaterialSlot::StableId materialSlotStableId);
 
             //! Create an ID that maps to all material slots, regardless of slot ID or LOD, effectively applying to an entire model.
             static MaterialAssignmentId CreateDefault();
@@ -47,21 +49,21 @@ namespace AZ
             static MaterialAssignmentId CreateFromLodAndStableId(MaterialAssignmentLodIndex lodIndex, RPI::ModelMaterialSlot::StableId materialSlotStableId);
 
             //! Returns true if the slot stable ID and LOD are invalid, meaning this assignment applies to the entire model.
-            bool IsDefault() const;
+            COMMONFEATURESATOM_API bool IsDefault() const;
 
             //! Returns true if the slot stable ID is valid and LOD is invalid, meaning this assignment applies to every LOD.
-            bool IsSlotIdOnly() const;
+            COMMONFEATURESATOM_API bool IsSlotIdOnly() const;
 
             //! Returns true if the slot stable ID and LOD are both valid, meaning this assignment applies to a single material slot on a specific LOD.
-            bool IsLodAndSlotId() const;
+            COMMONFEATURESATOM_API bool IsLodAndSlotId() const;
 
             //! Creates a string describing all the details of the assignment ID
-            AZStd::string ToString() const;
+            COMMONFEATURESATOM_API AZStd::string ToString() const;
 
             //! Creates a hash composed of all elements of the assignment ID
-            size_t GetHash() const;
+            COMMONFEATURESATOM_API size_t GetHash() const;
 
-            bool operator==(const MaterialAssignmentId& rhs) const;
+            COMMONFEATURESATOM_API bool operator==(const MaterialAssignmentId& rhs) const;
             bool operator!=(const MaterialAssignmentId& rhs) const;
 
             static constexpr MaterialAssignmentLodIndex NonLodIndex = std::numeric_limits<MaterialAssignmentLodIndex>::max();

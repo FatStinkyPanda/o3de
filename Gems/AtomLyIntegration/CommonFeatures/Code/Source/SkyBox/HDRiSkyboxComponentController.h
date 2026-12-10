@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
 #include <Atom/Feature/SkyBox/SkyBoxFeatureProcessorInterface.h>
@@ -28,38 +30,38 @@ namespace AZ
 
             AZ_TYPE_INFO(AZ::Render::HDRiSkyboxComponentController, "{D01C123D-4EA1-4A9B-A7D9-47EF26A55CD0}");
             static void Reflect(AZ::ReflectContext* context);
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-            static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+            COMMONFEATURESATOM_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+            COMMONFEATURESATOM_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
 
             HDRiSkyboxComponentController() = default;
-            HDRiSkyboxComponentController(const HDRiSkyboxComponentConfig& config);
+            COMMONFEATURESATOM_API HDRiSkyboxComponentController(const HDRiSkyboxComponentConfig& config);
 
-            void Activate(EntityId entityId);
-            void Deactivate();
-            void SetConfiguration(const HDRiSkyboxComponentConfig& config);
-            const HDRiSkyboxComponentConfig& GetConfiguration() const;
+            COMMONFEATURESATOM_API void Activate(EntityId entityId);
+            COMMONFEATURESATOM_API void Deactivate();
+            COMMONFEATURESATOM_API void SetConfiguration(const HDRiSkyboxComponentConfig& config);
+            COMMONFEATURESATOM_API const HDRiSkyboxComponentConfig& GetConfiguration() const;
 
         private:
             AZ_DISABLE_COPY(HDRiSkyboxComponentController);
 
             //! Data::AssetBus interface
-            void OnAssetReady(Data::Asset<Data::AssetData> asset) override;
-            void OnAssetReloaded(Data::Asset<Data::AssetData> asset) override;
-            void OnAssetError(Data::Asset<Data::AssetData> asset) override;
+            COMMONFEATURESATOM_API void OnAssetReady(Data::Asset<Data::AssetData> asset) override;
+            COMMONFEATURESATOM_API void OnAssetReloaded(Data::Asset<Data::AssetData> asset) override;
+            COMMONFEATURESATOM_API void OnAssetError(Data::Asset<Data::AssetData> asset) override;
 
             // TransformNotificationBus::Handler overrides ...
-            void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+            COMMONFEATURESATOM_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
 
             // HDRiSkyboxRequestBus::Handler overrides ...
-            Data::Asset<RPI::StreamingImageAsset> GetCubemapAsset() const override;
-            void SetCubemapAsset(const Data::Asset<RPI::StreamingImageAsset>& cubemapAsset) override;
-            void SetCubemapAssetPath(const AZStd::string& path) override;
-            void SetCubemapAssetId(AZ::Data::AssetId) override;
-            AZ::Data::AssetId GetCubemapAssetId() const override;
-            AZStd::string GetCubemapAssetPath() const override;
-            void SetExposure(float exposure) override;
-            float GetExposure() const override;
+            COMMONFEATURESATOM_API Data::Asset<RPI::StreamingImageAsset> GetCubemapAsset() const override;
+            COMMONFEATURESATOM_API void SetCubemapAsset(const Data::Asset<RPI::StreamingImageAsset>& cubemapAsset) override;
+            COMMONFEATURESATOM_API void SetCubemapAssetPath(const AZStd::string& path) override;
+            COMMONFEATURESATOM_API void SetCubemapAssetId(AZ::Data::AssetId) override;
+            COMMONFEATURESATOM_API AZ::Data::AssetId GetCubemapAssetId() const override;
+            COMMONFEATURESATOM_API AZStd::string GetCubemapAssetPath() const override;
+            COMMONFEATURESATOM_API void SetExposure(float exposure) override;
+            COMMONFEATURESATOM_API float GetExposure() const override;
 
             //! Queues a load of an image Asset
             void LoadImage(Data::Asset<RPI::StreamingImageAsset>& imageAsset);

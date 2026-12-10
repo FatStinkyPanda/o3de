@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <Atom/Feature/PostProcess/ChromaticAberration/ChromaticAberrationConstants.h>
 #include <Atom/Feature/PostProcess/ChromaticAberration/ChromaticAberrationSettingsInterface.h>
 #include <Atom/Feature/PostProcess/PostProcessFeatureProcessorInterface.h>
@@ -31,19 +33,20 @@ namespace AZ
 
             AZ_TYPE_INFO(AZ::Render::ChromaticAberrationComponentController, "{776770B4-03BA-491D-BE5B-CBF3948BF078}");
             static void Reflect(AZ::ReflectContext* context);
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-            static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+            COMMONFEATURESATOM_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+            COMMONFEATURESATOM_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
 
             ChromaticAberrationComponentController() = default;
-            ChromaticAberrationComponentController(const ChromaticAberrationComponentConfig& config);
+            COMMONFEATURESATOM_API ChromaticAberrationComponentController(const ChromaticAberrationComponentConfig& config);
 
-            void Activate(EntityId entityId);
-            void Deactivate();
-            void SetConfiguration(const ChromaticAberrationComponentConfig& config);
-            const ChromaticAberrationComponentConfig& GetConfiguration() const;
+            COMMONFEATURESATOM_API void Activate(EntityId entityId);
+            COMMONFEATURESATOM_API void Deactivate();
+            COMMONFEATURESATOM_API void SetConfiguration(const ChromaticAberrationComponentConfig& config);
+            COMMONFEATURESATOM_API const ChromaticAberrationComponentConfig& GetConfiguration() const;
 
             // Auto-gen function override declarations (functions definitions in .cpp)...
+#define AZ_GFX_PARAM_FUNCTION_API COMMONFEATURESATOM_API
 #include <Atom/Feature/ParamMacros/StartParamFunctionsOverride.inl>
 #include <Atom/Feature/PostProcess/ChromaticAberration/ChromaticAberrationParams.inl>
 #include <Atom/Feature/ParamMacros/EndParams.inl>
@@ -51,7 +54,7 @@ namespace AZ
         private:
             AZ_DISABLE_COPY(ChromaticAberrationComponentController);
 
-            void OnConfigChanged();
+            COMMONFEATURESATOM_API void OnConfigChanged();
 
             PostProcessSettingsInterface* m_postProcessInterface = nullptr;
             ChromaticAberrationSettingsInterface* m_settingsInterface = nullptr;

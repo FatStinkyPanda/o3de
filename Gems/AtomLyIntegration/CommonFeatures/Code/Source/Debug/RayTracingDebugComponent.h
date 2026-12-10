@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AtomLyIntegration/CommonFeatures/Debug/RayTracingDebugComponentConfig.h>
 #include <AzFramework/Components/ComponentAdapter.h>
 #include <Debug/RayTracingDebugComponentController.h>
@@ -22,8 +24,8 @@ namespace AZ::Render
         AZ_COMPONENT(RayTracingDebugComponent, "{143A2F13-8BE7-4F7F-BD23-4B5B8DCD83CA}", BaseClass);
 
         RayTracingDebugComponent() = default;
-        RayTracingDebugComponent(const RayTracingDebugComponentConfig& config);
+        COMMONFEATURESATOM_API RayTracingDebugComponent(const RayTracingDebugComponentConfig& config);
 
-        static void Reflect(ReflectContext* context);
+        COMMONFEATURESATOM_API static void Reflect(ReflectContext* context);
     };
 } // namespace AZ::Render

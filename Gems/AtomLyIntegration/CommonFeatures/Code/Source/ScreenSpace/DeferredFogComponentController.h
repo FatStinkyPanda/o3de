@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Math/Vector2.h>
 #include <AzCore/Math/Vector3.h>
 
@@ -33,24 +35,24 @@ namespace AZ
 
             AZ_TYPE_INFO(AZ::Render::DeferredFogComponentController, "{60B71D4C-1655-4C3A-BF14-CF6639B018CA}");
             static void Reflect(AZ::ReflectContext* context);
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-            static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+            COMMONFEATURESATOM_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+            COMMONFEATURESATOM_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
 
             DeferredFogComponentController() = default;
-            DeferredFogComponentController(const DeferredFogComponentConfig& config);
+            COMMONFEATURESATOM_API DeferredFogComponentController(const DeferredFogComponentConfig& config);
 
-            void Activate(EntityId entityId);
-            void Deactivate();
-            void SetConfiguration(const DeferredFogComponentConfig& config);
-            const DeferredFogComponentConfig& GetConfiguration() const;
+            COMMONFEATURESATOM_API void Activate(EntityId entityId);
+            COMMONFEATURESATOM_API void Deactivate();
+            COMMONFEATURESATOM_API void SetConfiguration(const DeferredFogComponentConfig& config);
+            COMMONFEATURESATOM_API const DeferredFogComponentConfig& GetConfiguration() const;
 
             // Getter / Setter methods override declarations
             // Generate Get / Set methods
             
 #define AZ_GFX_COMMON_PARAM(ValueType, Name, MemberName, DefaultValue)                                  \
-        ValueType Get##Name() const override;                                                           \
-        void Set##Name(ValueType val) override;                                                         \
+        COMMONFEATURESATOM_API ValueType Get##Name() const override;                                                           \
+        COMMONFEATURESATOM_API void Set##Name(ValueType val) override;                                                         \
 
 #include <Atom/Feature/ParamMacros/MapParamCommon.inl>
 #include <Atom/Feature/ScreenSpace/DeferredFogParams.inl>
@@ -59,7 +61,7 @@ namespace AZ
         private:
             AZ_DISABLE_COPY(DeferredFogComponentController);
 
-            void OnConfigChanged();
+            COMMONFEATURESATOM_API void OnConfigChanged();
 
             PostProcessSettingsInterface* m_postProcessInterface = nullptr;
             DeferredFogSettingsInterface* m_settingsInterface = nullptr;    // interface into the single setting structure

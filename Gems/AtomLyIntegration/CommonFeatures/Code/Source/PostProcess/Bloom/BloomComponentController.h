@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
 
@@ -31,19 +33,20 @@ namespace AZ
 
             AZ_TYPE_INFO(AZ::Render::BloomComponentController, "{502896C1-FF04-4BA7-833B-BA80946FA0DD}");
             static void Reflect(AZ::ReflectContext* context);
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-            static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+            COMMONFEATURESATOM_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+            COMMONFEATURESATOM_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
 
             BloomComponentController() = default;
-            BloomComponentController(const BloomComponentConfig& config);
+            COMMONFEATURESATOM_API BloomComponentController(const BloomComponentConfig& config);
 
-            void Activate(EntityId entityId);
-            void Deactivate();
-            void SetConfiguration(const BloomComponentConfig& config);
-            const BloomComponentConfig& GetConfiguration() const;
+            COMMONFEATURESATOM_API void Activate(EntityId entityId);
+            COMMONFEATURESATOM_API void Deactivate();
+            COMMONFEATURESATOM_API void SetConfiguration(const BloomComponentConfig& config);
+            COMMONFEATURESATOM_API const BloomComponentConfig& GetConfiguration() const;
 
             // Auto-gen function override declarations (functions definitions in .cpp)...
+#define AZ_GFX_PARAM_FUNCTION_API COMMONFEATURESATOM_API
 #include <Atom/Feature/ParamMacros/StartParamFunctionsOverride.inl>
 #include <Atom/Feature/PostProcess/Bloom/BloomParams.inl>
 #include <Atom/Feature/ParamMacros/EndParams.inl>
@@ -51,7 +54,7 @@ namespace AZ
         private:
             AZ_DISABLE_COPY(BloomComponentController);
 
-            void OnConfigChanged();
+            COMMONFEATURESATOM_API void OnConfigChanged();
 
             PostProcessSettingsInterface* m_postProcessInterface = nullptr;
             BloomSettingsInterface* m_settingsInterface = nullptr;

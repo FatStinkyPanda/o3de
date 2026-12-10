@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzFramework/Components/ComponentAdapter.h>
 #include <SpecularReflections/SpecularReflectionsComponentConfig.h>
@@ -26,9 +28,9 @@ namespace AZ
             AZ_COMPONENT(AZ::Render::SpecularReflectionsComponent, SpecularReflectionsComponentTypeId , BaseClass);
 
             SpecularReflectionsComponent() = default;
-            SpecularReflectionsComponent(const SpecularReflectionsComponentConfig& config);
+            COMMONFEATURESATOM_API SpecularReflectionsComponent(const SpecularReflectionsComponentConfig& config);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
         };
     } // namespace Render
 } // namespace AZ

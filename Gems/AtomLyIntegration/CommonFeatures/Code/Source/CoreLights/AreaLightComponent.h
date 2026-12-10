@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzFramework/Components/ComponentAdapter.h>
 #include <CoreLights/AreaLightComponentController.h>
 #include <AtomLyIntegration/CommonFeatures/CoreLights/CoreLightsConstants.h>
@@ -25,9 +27,9 @@ namespace AZ
             AZ_COMPONENT(AZ::Render::AreaLightComponent, AreaLightComponentTypeId, BaseClass);
 
             AreaLightComponent() = default;
-            AreaLightComponent(const AreaLightComponentConfig& config);
+            COMMONFEATURESATOM_API AreaLightComponent(const AreaLightComponentConfig& config);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
         };
 
     } // namespace Render

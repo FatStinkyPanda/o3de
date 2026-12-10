@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
 #include <Atom/Feature/ImageBasedLights/ImageBasedLightFeatureProcessorInterface.h>
@@ -31,44 +33,44 @@ namespace AZ
             AZ_RTTI(AZ::Render::ImageBasedLightComponentController, "{73DBD008-4E77-471C-B7DE-F2217A256FE2}");
 
             static void Reflect(ReflectContext* context);
-            static void GetProvidedServices(ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(ComponentDescriptor::DependencyArrayType& incompatible);
+            COMMONFEATURESATOM_API static void GetProvidedServices(ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_API static void GetIncompatibleServices(ComponentDescriptor::DependencyArrayType& incompatible);
 
             ImageBasedLightComponentController() = default;
-            ImageBasedLightComponentController(const ImageBasedLightComponentConfig& config);
+            COMMONFEATURESATOM_API ImageBasedLightComponentController(const ImageBasedLightComponentConfig& config);
 
-            void Activate(EntityId entityId);
-            void Deactivate();
-            void SetConfiguration(const ImageBasedLightComponentConfig& config);
-            const ImageBasedLightComponentConfig& GetConfiguration() const;
+            COMMONFEATURESATOM_API void Activate(EntityId entityId);
+            COMMONFEATURESATOM_API void Deactivate();
+            COMMONFEATURESATOM_API void SetConfiguration(const ImageBasedLightComponentConfig& config);
+            COMMONFEATURESATOM_API const ImageBasedLightComponentConfig& GetConfiguration() const;
 
         private:
 
             AZ_DISABLE_COPY(ImageBasedLightComponentController);
 
             //! Data::AssetBus interface
-            void OnAssetReady(Data::Asset<Data::AssetData> asset) override;
-            void OnAssetReloaded(Data::Asset<Data::AssetData> asset) override;
-            void OnAssetError(Data::Asset<Data::AssetData> asset) override;
+            COMMONFEATURESATOM_API void OnAssetReady(Data::Asset<Data::AssetData> asset) override;
+            COMMONFEATURESATOM_API void OnAssetReloaded(Data::Asset<Data::AssetData> asset) override;
+            COMMONFEATURESATOM_API void OnAssetError(Data::Asset<Data::AssetData> asset) override;
 
             //! ImageBasedLightComponentRequestBus overrides...
-            void SetSpecularImageAsset(const Data::Asset<RPI::StreamingImageAsset>& imageAsset) override;
-            void SetDiffuseImageAsset(const Data::Asset<RPI::StreamingImageAsset>& imageAsset) override;
-            Data::Asset<RPI::StreamingImageAsset> GetSpecularImageAsset() const override;
-            Data::Asset<RPI::StreamingImageAsset> GetDiffuseImageAsset() const override;
-            void SetSpecularImageAssetId(const Data::AssetId imageAssetId) override;
-            void SetDiffuseImageAssetId(const Data::AssetId imageAssetId) override;
-            Data::AssetId GetSpecularImageAssetId() const override;
-            Data::AssetId GetDiffuseImageAssetId() const override;
-            void SetSpecularImageAssetPath(const AZStd::string path) override;
-            void SetDiffuseImageAssetPath(const AZStd::string path) override;
-            AZStd::string GetSpecularImageAssetPath() const override;
-            AZStd::string GetDiffuseImageAssetPath() const override;
-            void SetExposure(float exposure) override;
-            float GetExposure() const override;
+            COMMONFEATURESATOM_API void SetSpecularImageAsset(const Data::Asset<RPI::StreamingImageAsset>& imageAsset) override;
+            COMMONFEATURESATOM_API void SetDiffuseImageAsset(const Data::Asset<RPI::StreamingImageAsset>& imageAsset) override;
+            COMMONFEATURESATOM_API Data::Asset<RPI::StreamingImageAsset> GetSpecularImageAsset() const override;
+            COMMONFEATURESATOM_API Data::Asset<RPI::StreamingImageAsset> GetDiffuseImageAsset() const override;
+            COMMONFEATURESATOM_API void SetSpecularImageAssetId(const Data::AssetId imageAssetId) override;
+            COMMONFEATURESATOM_API void SetDiffuseImageAssetId(const Data::AssetId imageAssetId) override;
+            COMMONFEATURESATOM_API Data::AssetId GetSpecularImageAssetId() const override;
+            COMMONFEATURESATOM_API Data::AssetId GetDiffuseImageAssetId() const override;
+            COMMONFEATURESATOM_API void SetSpecularImageAssetPath(const AZStd::string path) override;
+            COMMONFEATURESATOM_API void SetDiffuseImageAssetPath(const AZStd::string path) override;
+            COMMONFEATURESATOM_API AZStd::string GetSpecularImageAssetPath() const override;
+            COMMONFEATURESATOM_API AZStd::string GetDiffuseImageAssetPath() const override;
+            COMMONFEATURESATOM_API void SetExposure(float exposure) override;
+            COMMONFEATURESATOM_API float GetExposure() const override;
 
             // TransformNotificationBus::Handler overrides...
-            void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+            COMMONFEATURESATOM_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
 
             //! Queues a load of an image Asset
             void LoadImage(Data::Asset<RPI::StreamingImageAsset>& imageAsset);

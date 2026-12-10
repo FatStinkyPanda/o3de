@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <Atom/Feature/GradientGlobalIllumination/GradientGlobalIlluminationFeatureProcessorInterface.h>
 #include <AtomLyIntegration/CommonFeatures/GradientGlobalIllumination/GradientGlobalIlluminationComponentBus.h>
 #include <AtomLyIntegration/CommonFeatures/GradientGlobalIllumination/GradientGlobalIlluminationComponentConfig.h>
@@ -35,73 +37,73 @@ namespace AZ::Render
         AZ_RTTI(AZ::Render::GradientGlobalIlluminationComponentController, "{D4E5F6A7-B8C9-0123-DEF0-123456789ABC}");
 
         static void Reflect(ReflectContext* context);
-        static void GetProvidedServices(ComponentDescriptor::DependencyArrayType& provided);
-        static void GetIncompatibleServices(ComponentDescriptor::DependencyArrayType& incompatible);
+        COMMONFEATURESATOM_API static void GetProvidedServices(ComponentDescriptor::DependencyArrayType& provided);
+        COMMONFEATURESATOM_API static void GetIncompatibleServices(ComponentDescriptor::DependencyArrayType& incompatible);
 
         GradientGlobalIlluminationComponentController() = default;
-        GradientGlobalIlluminationComponentController(const GradientGlobalIlluminationComponentConfig& config);
+        COMMONFEATURESATOM_API GradientGlobalIlluminationComponentController(const GradientGlobalIlluminationComponentConfig& config);
 
-        void Activate(EntityId entityId);
-        void Deactivate();
-        void SetConfiguration(const GradientGlobalIlluminationComponentConfig& config);
-        const GradientGlobalIlluminationComponentConfig& GetConfiguration() const;
+        COMMONFEATURESATOM_API void Activate(EntityId entityId);
+        COMMONFEATURESATOM_API void Deactivate();
+        COMMONFEATURESATOM_API void SetConfiguration(const GradientGlobalIlluminationComponentConfig& config);
+        COMMONFEATURESATOM_API const GradientGlobalIlluminationComponentConfig& GetConfiguration() const;
 
     private:
         AZ_DISABLE_COPY(GradientGlobalIlluminationComponentController);
 
-        void SetLowColor(const Color& color) override;
-        Color GetLowColor() const override;
-        void SetMidColor(const Color& color) override;
-        Color GetMidColor() const override;
-        void SetHighColor(const Color& color) override;
-        Color GetHighColor() const override;
-        void SetGradientColors(const Color& low, const Color& mid, const Color& high) override;
-        void SetExposure(float exposure) override;
-        float GetExposure() const override;
-        void SetFaceResolution(float resolution) override;
-        float GetFaceResolution() const override;
-        void SetUpdateMode(GradientGlobalIlluminationUpdateMode mode) override;
-        GradientGlobalIlluminationUpdateMode GetUpdateMode() const override;
+        COMMONFEATURESATOM_API void SetLowColor(const Color& color) override;
+        COMMONFEATURESATOM_API Color GetLowColor() const override;
+        COMMONFEATURESATOM_API void SetMidColor(const Color& color) override;
+        COMMONFEATURESATOM_API Color GetMidColor() const override;
+        COMMONFEATURESATOM_API void SetHighColor(const Color& color) override;
+        COMMONFEATURESATOM_API Color GetHighColor() const override;
+        COMMONFEATURESATOM_API void SetGradientColors(const Color& low, const Color& mid, const Color& high) override;
+        COMMONFEATURESATOM_API void SetExposure(float exposure) override;
+        COMMONFEATURESATOM_API float GetExposure() const override;
+        COMMONFEATURESATOM_API void SetFaceResolution(float resolution) override;
+        COMMONFEATURESATOM_API float GetFaceResolution() const override;
+        COMMONFEATURESATOM_API void SetUpdateMode(GradientGlobalIlluminationUpdateMode mode) override;
+        COMMONFEATURESATOM_API GradientGlobalIlluminationUpdateMode GetUpdateMode() const override;
 
-        void SetDetailTexture(const Data::Asset<RPI::StreamingImageAsset>& texture) override;
-        Data::Asset<RPI::StreamingImageAsset> GetDetailTexture() const override;
-        void SetDetailTextureAssetId(const Data::AssetId& id) override;
-        Data::AssetId GetDetailTextureAssetId() const override;
-        void SetDetailTextureAssetPath(const AZStd::string& path) override;
-        AZStd::string GetDetailTextureAssetPath() const override;
-        void SetDetailMapping(GradientGlobalIlluminationTextureMapping mapping) override;
-        GradientGlobalIlluminationTextureMapping GetDetailMapping() const override;
-        void SetDetailBlend(GradientGlobalIlluminationBlendMode blend) override;
-        GradientGlobalIlluminationBlendMode GetDetailBlend() const override;
-        void SetDetailStrength(float strength) override;
-        float GetDetailStrength() const override;
+        COMMONFEATURESATOM_API void SetDetailTexture(const Data::Asset<RPI::StreamingImageAsset>& texture) override;
+        COMMONFEATURESATOM_API Data::Asset<RPI::StreamingImageAsset> GetDetailTexture() const override;
+        COMMONFEATURESATOM_API void SetDetailTextureAssetId(const Data::AssetId& id) override;
+        COMMONFEATURESATOM_API Data::AssetId GetDetailTextureAssetId() const override;
+        COMMONFEATURESATOM_API void SetDetailTextureAssetPath(const AZStd::string& path) override;
+        COMMONFEATURESATOM_API AZStd::string GetDetailTextureAssetPath() const override;
+        COMMONFEATURESATOM_API void SetDetailMapping(GradientGlobalIlluminationTextureMapping mapping) override;
+        COMMONFEATURESATOM_API GradientGlobalIlluminationTextureMapping GetDetailMapping() const override;
+        COMMONFEATURESATOM_API void SetDetailBlend(GradientGlobalIlluminationBlendMode blend) override;
+        COMMONFEATURESATOM_API GradientGlobalIlluminationBlendMode GetDetailBlend() const override;
+        COMMONFEATURESATOM_API void SetDetailStrength(float strength) override;
+        COMMONFEATURESATOM_API float GetDetailStrength() const override;
 
-        void SetSpecularTexture(const Data::Asset<RPI::StreamingImageAsset>& texture) override;
-        Data::Asset<RPI::StreamingImageAsset> GetSpecularTexture() const override;
-        void SetSpecularTextureAssetId(const Data::AssetId& id) override;
-        Data::AssetId GetSpecularTextureAssetId() const override;
-        void SetSpecularTextureAssetPath(const AZStd::string& path) override;
-        AZStd::string GetSpecularTextureAssetPath() const override;
-        void SetSpecularMapping(GradientGlobalIlluminationTextureMapping mapping) override;
-        GradientGlobalIlluminationTextureMapping GetSpecularMapping() const override;
-        void SetSpecularBlend(GradientGlobalIlluminationBlendMode blend) override;
-        GradientGlobalIlluminationBlendMode GetSpecularBlend() const override;
-        void SetSpecularStrength(float strength) override;
-        float GetSpecularStrength() const override;
+        COMMONFEATURESATOM_API void SetSpecularTexture(const Data::Asset<RPI::StreamingImageAsset>& texture) override;
+        COMMONFEATURESATOM_API Data::Asset<RPI::StreamingImageAsset> GetSpecularTexture() const override;
+        COMMONFEATURESATOM_API void SetSpecularTextureAssetId(const Data::AssetId& id) override;
+        COMMONFEATURESATOM_API Data::AssetId GetSpecularTextureAssetId() const override;
+        COMMONFEATURESATOM_API void SetSpecularTextureAssetPath(const AZStd::string& path) override;
+        COMMONFEATURESATOM_API AZStd::string GetSpecularTextureAssetPath() const override;
+        COMMONFEATURESATOM_API void SetSpecularMapping(GradientGlobalIlluminationTextureMapping mapping) override;
+        COMMONFEATURESATOM_API GradientGlobalIlluminationTextureMapping GetSpecularMapping() const override;
+        COMMONFEATURESATOM_API void SetSpecularBlend(GradientGlobalIlluminationBlendMode blend) override;
+        COMMONFEATURESATOM_API GradientGlobalIlluminationBlendMode GetSpecularBlend() const override;
+        COMMONFEATURESATOM_API void SetSpecularStrength(float strength) override;
+        COMMONFEATURESATOM_API float GetSpecularStrength() const override;
 
-        void OnAssetReady(Data::Asset<Data::AssetData> asset) override;
-        void OnAssetReloaded(Data::Asset<Data::AssetData> asset) override;
-        void OnAssetError(Data::Asset<Data::AssetData> asset) override;
+        COMMONFEATURESATOM_API void OnAssetReady(Data::Asset<Data::AssetData> asset) override;
+        COMMONFEATURESATOM_API void OnAssetReloaded(Data::Asset<Data::AssetData> asset) override;
+        COMMONFEATURESATOM_API void OnAssetError(Data::Asset<Data::AssetData> asset) override;
 
-        void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
+        COMMONFEATURESATOM_API void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
 
         void UpdateColors();
         bool IsActiveOwner() const;
         void ApplyConfiguration();
-        void OnOwnerChanged(EntityId owner);
+        COMMONFEATURESATOM_API void OnOwnerChanged(EntityId owner);
 
         //! Store the power-of-two CPU size, including when the requested GPU mode falls back.
-        void SnapResolutionForCurrentMode();
+        COMMONFEATURESATOM_API void SnapResolutionForCurrentMode();
 
         //! Subscribe and request asynchronous texture loading.
         void LoadDetailTexture();

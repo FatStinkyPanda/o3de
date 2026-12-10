@@ -28,10 +28,13 @@ ly_create_alias(NAME AtomLyIntegration_CommonFeatures.Public NAMESPACE Gem
     TARGETS ${gem_name}.Public)
 
 ly_add_target(
-    NAME ${gem_name}.Static STATIC
+    NAME ${gem_name}.Static ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
     NAMESPACE Gem
     FILES_CMAKE
         atomlyintegration_commonfeatures_files.cmake
+    COMPILE_DEFINITIONS
+        PRIVATE
+            COMMONFEATURESATOM_EXPORTS
     INCLUDE_DIRECTORIES
         PRIVATE
             .

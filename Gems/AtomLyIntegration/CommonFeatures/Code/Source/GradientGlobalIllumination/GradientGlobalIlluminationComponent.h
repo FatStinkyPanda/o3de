@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <GradientGlobalIllumination/GradientGlobalIlluminationComponentController.h>
 #include <AtomLyIntegration/CommonFeatures/GradientGlobalIllumination/GradientGlobalIlluminationComponentConstants.h>
 #include <AzFramework/Components/ComponentAdapter.h>
@@ -22,8 +24,8 @@ namespace AZ::Render
         AZ_COMPONENT(AZ::Render::GradientGlobalIlluminationComponent, GradientGlobalIlluminationComponentTypeId, BaseClass);
 
         GradientGlobalIlluminationComponent() = default;
-        GradientGlobalIlluminationComponent(const GradientGlobalIlluminationComponentConfig& config);
+        COMMONFEATURESATOM_API GradientGlobalIlluminationComponent(const GradientGlobalIlluminationComponentConfig& config);
 
-        static void Reflect(AZ::ReflectContext* context);
+        COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
     };
 } // namespace AZ::Render

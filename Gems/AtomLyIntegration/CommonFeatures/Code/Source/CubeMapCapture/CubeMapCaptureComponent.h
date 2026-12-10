@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <CubeMapCapture/CubeMapCaptureComponentController.h>
 #include <CubeMapCapture/CubeMapCaptureComponentConstants.h>
 #include <AzFramework/Components/ComponentAdapter.h>
@@ -24,9 +26,9 @@ namespace AZ
             AZ_COMPONENT(AZ::Render::CubeMapCaptureComponent, CubeMapCaptureComponentTypeId, BaseClass);
 
             CubeMapCaptureComponent() = default;
-            CubeMapCaptureComponent(const CubeMapCaptureComponentConfig& config);
+            COMMONFEATURESATOM_API CubeMapCaptureComponent(const CubeMapCaptureComponentConfig& config);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
         };
 
     } // namespace Render

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
 #include <AtomLyIntegration/CommonFeatures/PostProcess/ShapeWeightModifier/ShapeWeightModifierComponentConfig.h>
@@ -27,19 +29,19 @@ namespace AZ
             static void Reflect(AZ::ReflectContext* context);
 
             ShapeWeightModifierComponentController() = default;
-            ShapeWeightModifierComponentController(const ShapeWeightModifierComponentConfig& config);
+            COMMONFEATURESATOM_API ShapeWeightModifierComponentController(const ShapeWeightModifierComponentConfig& config);
 
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-            static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+            COMMONFEATURESATOM_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+            COMMONFEATURESATOM_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+            COMMONFEATURESATOM_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
 
-            void Activate(EntityId entityId);
-            void Deactivate();
-            void SetConfiguration(const ShapeWeightModifierComponentConfig& config);
+            COMMONFEATURESATOM_API void Activate(EntityId entityId);
+            COMMONFEATURESATOM_API void Deactivate();
+            COMMONFEATURESATOM_API void SetConfiguration(const ShapeWeightModifierComponentConfig& config);
             const ShapeWeightModifierComponentConfig& GetConfiguration() const { return m_configuration; }
 
             //! PostFxWeightRequestBus::Handler Override
-            virtual float GetWeightAtPosition(const AZ::Vector3& influencerPosition) const override;
+            COMMONFEATURESATOM_API virtual float GetWeightAtPosition(const AZ::Vector3& influencerPosition) const override;
         private:
             float GetRatio(float maxRange, float minRange, float distance) const;
             AZ_DISABLE_COPY(ShapeWeightModifierComponentController);

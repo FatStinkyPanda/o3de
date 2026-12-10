@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <Atom/Feature/PostProcess/MotionBlur/MotionBlurConstants.h>
 #include <PostProcess/MotionBlur/MotionBlurComponentController.h>
 #include <AtomLyIntegration/CommonFeatures/PostProcess/MotionBlur/MotionBlurComponentConfig.h>
@@ -31,9 +33,9 @@ namespace AZ
             AZ_COMPONENT(AZ::Render::MotionBlurComponent, MotionBlur::MotionBlurComponentTypeId, BaseClass);
 
             MotionBlurComponent() = default;
-            MotionBlurComponent(const MotionBlurComponentConfig& config);
+            COMMONFEATURESATOM_API MotionBlurComponent(const MotionBlurComponentConfig& config);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
         };
     } // namespace Render
 } // namespace AZ

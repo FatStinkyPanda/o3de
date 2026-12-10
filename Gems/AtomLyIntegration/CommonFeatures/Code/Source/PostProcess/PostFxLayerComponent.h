@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzFramework/Components/ComponentAdapter.h>
 #include <AtomLyIntegration/CommonFeatures/PostProcess/PostFxLayerComponentConfig.h>
 #include <AtomLyIntegration/CommonFeatures/PostProcess/PostFxLayerComponentConstants.h>
@@ -25,9 +27,9 @@ namespace AZ
             AZ_COMPONENT(AZ::Render::PostFxLayerComponent, PostFxLayerComponentTypeId , BaseClass);
 
             PostFxLayerComponent() = default;
-            PostFxLayerComponent(const PostFxLayerComponentConfig& config);
+            COMMONFEATURESATOM_API PostFxLayerComponent(const PostFxLayerComponentConfig& config);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
         };
     } // namespace Render
 } // namespace AZ

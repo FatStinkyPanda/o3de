@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
 
@@ -30,19 +32,20 @@ namespace AZ
 
             AZ_TYPE_INFO(AZ::Render::AoComponentController, "{B53B6F29-C803-46AD-83E1-526457BDFBAE}");
             static void Reflect(AZ::ReflectContext* context);
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-            static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+            COMMONFEATURESATOM_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+            COMMONFEATURESATOM_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
 
             AoComponentController() = default;
-            AoComponentController(const AoComponentConfig& config);
+            COMMONFEATURESATOM_API AoComponentController(const AoComponentConfig& config);
 
-            void Activate(EntityId entityId);
-            void Deactivate();
-            void SetConfiguration(const AoComponentConfig& config);
-            const AoComponentConfig& GetConfiguration() const;
+            COMMONFEATURESATOM_API void Activate(EntityId entityId);
+            COMMONFEATURESATOM_API void Deactivate();
+            COMMONFEATURESATOM_API void SetConfiguration(const AoComponentConfig& config);
+            COMMONFEATURESATOM_API const AoComponentConfig& GetConfiguration() const;
 
             // Auto-gen function override declarations (functions definitions in .cpp)...
+#define AZ_GFX_PARAM_FUNCTION_API COMMONFEATURESATOM_API
 #include <Atom/Feature/ParamMacros/StartParamFunctionsOverride.inl>
 #include <Atom/Feature/PostProcess/AmbientOcclusion/AoParams.inl>
 #include <Atom/Feature/PostProcess/AmbientOcclusion/SsaoParams.inl>
@@ -53,7 +56,7 @@ namespace AZ
         private:
             AZ_DISABLE_COPY(AoComponentController);
 
-            void OnConfigChanged();
+            COMMONFEATURESATOM_API void OnConfigChanged();
 
             PostProcessSettingsInterface* m_postProcessInterface = nullptr;
             AoSettingsInterface* m_ssaoSettingsInterface = nullptr;

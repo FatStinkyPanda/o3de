@@ -24,3 +24,6 @@
 // Un-define common helpers...
 #undef AZ_GFX_COMMON_PARAM
 #undef AZ_GFX_COMMON_OVERRIDE
+
+// Un-define the optional prefix of StartParamFunctionsOverride.inl...
+#undef AZ_GFX_PARAM_FUNCTION_API

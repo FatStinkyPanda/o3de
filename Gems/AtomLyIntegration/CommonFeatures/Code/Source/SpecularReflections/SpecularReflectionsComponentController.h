@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
 #include <Atom/Feature/SpecularReflections/SpecularReflectionsFeatureProcessorInterface.h>
@@ -24,22 +26,22 @@ namespace AZ
 
             AZ_TYPE_INFO(AZ::Render::SpecularReflectionsComponentController, "{8ED8A722-AB11-4603-9C78-E882B544A7EF}");
             static void Reflect(AZ::ReflectContext* context);
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-            static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+            COMMONFEATURESATOM_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+            COMMONFEATURESATOM_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
 
             SpecularReflectionsComponentController() = default;
-            SpecularReflectionsComponentController(const SpecularReflectionsComponentConfig& config);
+            COMMONFEATURESATOM_API SpecularReflectionsComponentController(const SpecularReflectionsComponentConfig& config);
 
-            void Activate(EntityId entityId);
-            void Deactivate();
-            void SetConfiguration(const SpecularReflectionsComponentConfig& config);
-            const SpecularReflectionsComponentConfig& GetConfiguration() const;
+            COMMONFEATURESATOM_API void Activate(EntityId entityId);
+            COMMONFEATURESATOM_API void Deactivate();
+            COMMONFEATURESATOM_API void SetConfiguration(const SpecularReflectionsComponentConfig& config);
+            COMMONFEATURESATOM_API const SpecularReflectionsComponentConfig& GetConfiguration() const;
 
         private:
             AZ_DISABLE_COPY(SpecularReflectionsComponentController);
 
-            void OnConfigChanged();
+            COMMONFEATURESATOM_API void OnConfigChanged();
 
             SpecularReflectionsComponentConfig m_configuration;
             SpecularReflectionsFeatureProcessorInterface* m_featureProcessor = nullptr;

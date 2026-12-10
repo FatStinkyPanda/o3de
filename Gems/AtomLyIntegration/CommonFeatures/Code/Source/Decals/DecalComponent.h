@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/RTTI/TypeInfo.h>
 #include <AzFramework/Components/ComponentAdapter.h>
 #include <Decals/DecalComponentController.h>
@@ -27,9 +29,9 @@ namespace AZ
             AZ_COMPONENT(AZ::Render::DecalComponent, DecalComponentTypeId, BaseClass);
 
             DecalComponent() = default;
-            DecalComponent(const DecalComponentConfig& config);
+            COMMONFEATURESATOM_API DecalComponent(const DecalComponentConfig& config);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
         };
     } // namespace Render
 } // namespace AZ

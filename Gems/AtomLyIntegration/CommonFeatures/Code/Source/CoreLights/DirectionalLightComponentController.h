@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <Atom/Feature/CoreLights/DirectionalLightFeatureProcessorInterface.h>
 #include <AtomLyIntegration/CommonFeatures/CoreLights/DirectionalLightBus.h>
 #include <AtomLyIntegration/CommonFeatures/CoreLights/DirectionalLightComponentConfig.h>
@@ -33,86 +35,86 @@ namespace AZ
 
             AZ_TYPE_INFO(AZ::Render::DirectionalLightComponentController, "60A9DFF4-6A05-4D83-81BD-13ADEB95B29C");
             static void Reflect(ReflectContext* context);
-            static void GetDependentServices(ComponentDescriptor::DependencyArrayType& dependent);
-            static void GetProvidedServices(ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(ComponentDescriptor::DependencyArrayType& incompatible);
+            COMMONFEATURESATOM_API static void GetDependentServices(ComponentDescriptor::DependencyArrayType& dependent);
+            COMMONFEATURESATOM_API static void GetProvidedServices(ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_API static void GetIncompatibleServices(ComponentDescriptor::DependencyArrayType& incompatible);
 
             DirectionalLightComponentController() = default;
-            DirectionalLightComponentController(const DirectionalLightComponentConfig& config);
+            COMMONFEATURESATOM_API DirectionalLightComponentController(const DirectionalLightComponentConfig& config);
             virtual ~DirectionalLightComponentController() = default;
 
-            void Activate(EntityId entityId);
-            void Deactivate();
-            void SetConfiguration(const DirectionalLightComponentConfig& config);
-            const DirectionalLightComponentConfig& GetConfiguration() const;
+            COMMONFEATURESATOM_API void Activate(EntityId entityId);
+            COMMONFEATURESATOM_API void Deactivate();
+            COMMONFEATURESATOM_API void SetConfiguration(const DirectionalLightComponentConfig& config);
+            COMMONFEATURESATOM_API const DirectionalLightComponentConfig& GetConfiguration() const;
 
             // DirectionalLightRequestBus::Handler overrides...
-            const Color& GetColor() const override;
-            void SetColor(const Color& color) override;
-            float GetIntensity() const override;
-            PhotometricUnit GetIntensityMode() const override;
-            void SetIntensityMode(PhotometricUnit unit) override;
-            void SetIntensity(float intensity, PhotometricUnit unit) override;
-            void SetIntensity(float intensity) override;
-            float GetAngularDiameter() const override;
-            void SetAngularDiameter(float angularDiameter) override;
-            void SetShadowEnabled(bool enable) override;
-            bool GetShadowEnabled() const override;
-            ShadowmapSize GetShadowmapSize() const override;
-            void SetShadowmapSize(ShadowmapSize size) override;
-            uint32_t GetCascadeCount() const override;
-            void SetCascadeCount(uint32_t cascadeCount) override;
-            float GetShadowmapFrustumSplitSchemeRatio() const override;
-            void SetShadowmapFrustumSplitSchemeRatio(float ratio) override;
-            const Vector4& GetCascadeFarDepth() override;
-            void SetCascadeFarDepth(const Vector4& farDepth) override;
-            bool GetShadowmapFrustumSplitAutomatic() const override;
-            void SetShadowmapFrustumSplitAutomatic(bool isAutomatic) override;
-            EntityId GetCameraEntityId() const override;
-            void SetCameraEntityId(EntityId entityId) override;
-            float GetShadowFarClipDistance() const override;
-            void SetShadowFarClipDistance(float farDist) override;
-            float GetGroundHeight() const override;
-            void SetGroundHeight(float groundHeight) override;
-            bool GetViewFrustumCorrectionEnabled() const override;
-            void SetViewFrustumCorrectionEnabled(bool enabled) override;
-            bool GetDebugColoringEnabled() const override;
-            void SetDebugColoringEnabled(bool enabled) override;
-            ShadowFilterMethod GetShadowFilterMethod() const override;
-            void SetShadowFilterMethod(ShadowFilterMethod method) override;
-            uint32_t GetFilteringSampleCount() const override;
-            void SetFilteringSampleCount(uint32_t count) override;
-            bool GetShadowReceiverPlaneBiasEnabled() const override;
-            void SetShadowReceiverPlaneBiasEnabled(bool enable) override;
-            float GetShadowBias() const override;
-            void SetShadowBias(float bias) override;
-            float GetNormalShadowBias() const override;
-            void SetNormalShadowBias(float bias) override;            
-            bool GetCascadeBlendingEnabled() const override;
-            void SetCascadeBlendingEnabled(bool enable) override;
+            COMMONFEATURESATOM_API const Color& GetColor() const override;
+            COMMONFEATURESATOM_API void SetColor(const Color& color) override;
+            COMMONFEATURESATOM_API float GetIntensity() const override;
+            COMMONFEATURESATOM_API PhotometricUnit GetIntensityMode() const override;
+            COMMONFEATURESATOM_API void SetIntensityMode(PhotometricUnit unit) override;
+            COMMONFEATURESATOM_API void SetIntensity(float intensity, PhotometricUnit unit) override;
+            COMMONFEATURESATOM_API void SetIntensity(float intensity) override;
+            COMMONFEATURESATOM_API float GetAngularDiameter() const override;
+            COMMONFEATURESATOM_API void SetAngularDiameter(float angularDiameter) override;
+            COMMONFEATURESATOM_API void SetShadowEnabled(bool enable) override;
+            COMMONFEATURESATOM_API bool GetShadowEnabled() const override;
+            COMMONFEATURESATOM_API ShadowmapSize GetShadowmapSize() const override;
+            COMMONFEATURESATOM_API void SetShadowmapSize(ShadowmapSize size) override;
+            COMMONFEATURESATOM_API uint32_t GetCascadeCount() const override;
+            COMMONFEATURESATOM_API void SetCascadeCount(uint32_t cascadeCount) override;
+            COMMONFEATURESATOM_API float GetShadowmapFrustumSplitSchemeRatio() const override;
+            COMMONFEATURESATOM_API void SetShadowmapFrustumSplitSchemeRatio(float ratio) override;
+            COMMONFEATURESATOM_API const Vector4& GetCascadeFarDepth() override;
+            COMMONFEATURESATOM_API void SetCascadeFarDepth(const Vector4& farDepth) override;
+            COMMONFEATURESATOM_API bool GetShadowmapFrustumSplitAutomatic() const override;
+            COMMONFEATURESATOM_API void SetShadowmapFrustumSplitAutomatic(bool isAutomatic) override;
+            COMMONFEATURESATOM_API EntityId GetCameraEntityId() const override;
+            COMMONFEATURESATOM_API void SetCameraEntityId(EntityId entityId) override;
+            COMMONFEATURESATOM_API float GetShadowFarClipDistance() const override;
+            COMMONFEATURESATOM_API void SetShadowFarClipDistance(float farDist) override;
+            COMMONFEATURESATOM_API float GetGroundHeight() const override;
+            COMMONFEATURESATOM_API void SetGroundHeight(float groundHeight) override;
+            COMMONFEATURESATOM_API bool GetViewFrustumCorrectionEnabled() const override;
+            COMMONFEATURESATOM_API void SetViewFrustumCorrectionEnabled(bool enabled) override;
+            COMMONFEATURESATOM_API bool GetDebugColoringEnabled() const override;
+            COMMONFEATURESATOM_API void SetDebugColoringEnabled(bool enabled) override;
+            COMMONFEATURESATOM_API ShadowFilterMethod GetShadowFilterMethod() const override;
+            COMMONFEATURESATOM_API void SetShadowFilterMethod(ShadowFilterMethod method) override;
+            COMMONFEATURESATOM_API uint32_t GetFilteringSampleCount() const override;
+            COMMONFEATURESATOM_API void SetFilteringSampleCount(uint32_t count) override;
+            COMMONFEATURESATOM_API bool GetShadowReceiverPlaneBiasEnabled() const override;
+            COMMONFEATURESATOM_API void SetShadowReceiverPlaneBiasEnabled(bool enable) override;
+            COMMONFEATURESATOM_API float GetShadowBias() const override;
+            COMMONFEATURESATOM_API void SetShadowBias(float bias) override;
+            COMMONFEATURESATOM_API float GetNormalShadowBias() const override;
+            COMMONFEATURESATOM_API void SetNormalShadowBias(float bias) override;            
+            COMMONFEATURESATOM_API bool GetCascadeBlendingEnabled() const override;
+            COMMONFEATURESATOM_API void SetCascadeBlendingEnabled(bool enable) override;
             void SetFullscreenBlurEnabled(bool enable);
             void SetFullscreenBlurConstFalloff(float blurConstFalloff);
             void SetFullscreenBlurDepthFalloffStrength(float blurDepthFalloffStrength);
-            bool GetAffectsGI() const override;
-            void SetAffectsGI(bool affectsGI) override;
-            float GetAffectsGIFactor() const override;
-            void SetAffectsGIFactor(float affectsGIFactor) override;
-            void BindConfigurationChangedEventHandler(DirectionalLightConfigurationChangedEvent::Handler& configurationChangedHandler) override;
-            uint32_t GetLightingChannelMask() const override;
-            void SetLightingChannelMask(const uint32_t mask) override;
+            COMMONFEATURESATOM_API bool GetAffectsGI() const override;
+            COMMONFEATURESATOM_API void SetAffectsGI(bool affectsGI) override;
+            COMMONFEATURESATOM_API float GetAffectsGIFactor() const override;
+            COMMONFEATURESATOM_API void SetAffectsGIFactor(float affectsGIFactor) override;
+            COMMONFEATURESATOM_API void BindConfigurationChangedEventHandler(DirectionalLightConfigurationChangedEvent::Handler& configurationChangedHandler) override;
+            COMMONFEATURESATOM_API uint32_t GetLightingChannelMask() const override;
+            COMMONFEATURESATOM_API void SetLightingChannelMask(const uint32_t mask) override;
 
         private:
             friend class EditorDirectionalLightComponent;
 
             // TickBus::Handler overrides...
-            void OnTick(float deltaTime, ScriptTimePoint time) override;
+            COMMONFEATURESATOM_API void OnTick(float deltaTime, ScriptTimePoint time) override;
 
             // TransformNotificationBus::MultiHandler overrides...
-            void OnTransformChanged(const Transform& /*local*/, const Transform& /*world*/) override;
+            COMMONFEATURESATOM_API void OnTransformChanged(const Transform& /*local*/, const Transform& /*world*/) override;
 
             // Camera::CameraNotificationBus::Handler overrides...
-            void OnCameraAdded(const AZ::EntityId& cameraId) override;
-            void OnCameraRemoved(const AZ::EntityId& cameraId) override;
+            COMMONFEATURESATOM_API void OnCameraAdded(const AZ::EntityId& cameraId) override;
+            COMMONFEATURESATOM_API void OnCameraRemoved(const AZ::EntityId& cameraId) override;
 
             //! This apply the contents of m_configuration to the light.
             void ApplyConfiguration();

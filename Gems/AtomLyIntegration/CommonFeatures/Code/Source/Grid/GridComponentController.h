@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <Atom/RPI.Public/SceneBus.h>
 #include <AtomLyIntegration/CommonFeatures/Grid/GridComponentBus.h>
 #include <AtomLyIntegration/CommonFeatures/Grid/GridComponentConfig.h>
@@ -31,16 +33,16 @@ namespace AZ
             AZ_RTTI(AZ::Render::GridComponentController, "{D2FF04F5-2F8D-44C5-99CA-A6FF800187DD}");
 
             static void Reflect(ReflectContext* context);
-            static void GetProvidedServices(ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(ComponentDescriptor::DependencyArrayType& incompatible);
+            COMMONFEATURESATOM_API static void GetProvidedServices(ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_API static void GetIncompatibleServices(ComponentDescriptor::DependencyArrayType& incompatible);
 
             GridComponentController() = default;
-            GridComponentController(const GridComponentConfig& config);
+            COMMONFEATURESATOM_API GridComponentController(const GridComponentConfig& config);
 
-            void Activate(EntityId entityId);
-            void Deactivate();
-            void SetConfiguration(const GridComponentConfig& config);
-            const GridComponentConfig& GetConfiguration() const;
+            COMMONFEATURESATOM_API void Activate(EntityId entityId);
+            COMMONFEATURESATOM_API void Deactivate();
+            COMMONFEATURESATOM_API void SetConfiguration(const GridComponentConfig& config);
+            COMMONFEATURESATOM_API const GridComponentConfig& GetConfiguration() const;
 
             static constexpr float MinGridSize = 0.0f;
             static constexpr float MaxGridSize = 1000000.0f;
@@ -50,25 +52,25 @@ namespace AZ
             AZ_DISABLE_COPY(GridComponentController);
 
             //! GridComponentRequestBus overrides...
-            void SetSize(float size) override;
-            float GetSize() const override;
-            void SetPrimarySpacing(float spacing) override;
-            float GetPrimarySpacing() const override;
-            void SetSecondarySpacing(float spacing) override;
-            float GetSecondarySpacing() const override;
+            COMMONFEATURESATOM_API void SetSize(float size) override;
+            COMMONFEATURESATOM_API float GetSize() const override;
+            COMMONFEATURESATOM_API void SetPrimarySpacing(float spacing) override;
+            COMMONFEATURESATOM_API float GetPrimarySpacing() const override;
+            COMMONFEATURESATOM_API void SetSecondarySpacing(float spacing) override;
+            COMMONFEATURESATOM_API float GetSecondarySpacing() const override;
 
-            void SetAxisColor(const AZ::Color& color) override;
-            AZ::Color GetAxisColor() const override;
-            void SetPrimaryColor(const AZ::Color& color) override;
-            AZ::Color GetPrimaryColor() const override;
-            void SetSecondaryColor(const AZ::Color& color) override;
-            AZ::Color GetSecondaryColor() const override;
+            COMMONFEATURESATOM_API void SetAxisColor(const AZ::Color& color) override;
+            COMMONFEATURESATOM_API AZ::Color GetAxisColor() const override;
+            COMMONFEATURESATOM_API void SetPrimaryColor(const AZ::Color& color) override;
+            COMMONFEATURESATOM_API AZ::Color GetPrimaryColor() const override;
+            COMMONFEATURESATOM_API void SetSecondaryColor(const AZ::Color& color) override;
+            COMMONFEATURESATOM_API AZ::Color GetSecondaryColor() const override;
 
             //! AZ::TransformNotificationBus::Handler overrides ...
-            void OnTransformChanged(const Transform& local, const Transform& world) override;
+            COMMONFEATURESATOM_API void OnTransformChanged(const Transform& local, const Transform& world) override;
 
             // AZ::RPI::SceneNotificationBus::Handler overrides ...
-            void OnBeginPrepareRender() override;
+            COMMONFEATURESATOM_API void OnBeginPrepareRender() override;
 
             void BuildGrid();
 

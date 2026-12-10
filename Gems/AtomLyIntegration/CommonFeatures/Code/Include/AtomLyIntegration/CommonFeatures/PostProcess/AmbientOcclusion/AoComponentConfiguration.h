@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <Atom/Feature/PostProcess/AmbientOcclusion/AoSettingsInterface.h>
 
@@ -43,8 +45,8 @@ namespace AZ
             void CopySettingsFrom(AoSettingsInterface* settings);
             void CopySettingsTo(AoSettingsInterface* settings);
 
-            bool IsSsaoInactive();
-            bool IsGtaoInactive();
+            COMMONFEATURESATOM_API bool IsSsaoInactive();
+            COMMONFEATURESATOM_API bool IsGtaoInactive();
         };
     }
 }

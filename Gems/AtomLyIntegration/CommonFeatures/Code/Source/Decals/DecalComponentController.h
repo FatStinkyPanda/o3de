@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
 #include <AzCore/Component/NonUniformScaleBus.h>
@@ -28,44 +30,44 @@ namespace AZ
 
             AZ_TYPE_INFO(AZ::Render::DecalComponentController, "{95834373-5D39-4C96-B0B2-F06E6B40B5BB}");
             static void Reflect(AZ::ReflectContext* context);
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-            static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+            COMMONFEATURESATOM_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+            COMMONFEATURESATOM_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
 
             DecalComponentController() = default;
-            DecalComponentController(const DecalComponentConfig& config);
+            COMMONFEATURESATOM_API DecalComponentController(const DecalComponentConfig& config);
 
-            void Activate(EntityId entityId);
-            void Deactivate();
-            void SetConfiguration(const DecalComponentConfig& config);
-            const DecalComponentConfig& GetConfiguration() const;
+            COMMONFEATURESATOM_API void Activate(EntityId entityId);
+            COMMONFEATURESATOM_API void Deactivate();
+            COMMONFEATURESATOM_API void SetConfiguration(const DecalComponentConfig& config);
+            COMMONFEATURESATOM_API const DecalComponentConfig& GetConfiguration() const;
 
         private:
 
             AZ_DISABLE_COPY(DecalComponentController);
 
             // TransformNotificationBus::Handler overrides ...
-            void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+            COMMONFEATURESATOM_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
 
             // DecalRequestBus::Handler overrides ...
-            float GetAttenuationAngle() const override;
-            void SetAttenuationAngle(float intensity) override;
-            const AZ::Vector3& GetDecalColor() const override;
-            void SetDecalColor(const AZ::Vector3& color) override;
-            float GetDecalColorFactor() const override;
-            void SetDecalColorFactor(float colorFactor) override;
-            float GetOpacity() const override;
-            void SetOpacity(float opacity) override;
-            float GetNormalMapOpacity() const override;
-            void SetNormalMapOpacity(float opacity) override;
-            float GetMaxDrawDistance() const override;
-            void SetMaxDrawDistance(float maxDrawDistance) override;
-            uint8_t GetSortKey() const override;
-            void SetSortKey(uint8_t sortKeys) override;
-            void SetMaterialAssetId(Data::AssetId) override;
-            Data::AssetId GetMaterialAssetId() const override;
+            COMMONFEATURESATOM_API float GetAttenuationAngle() const override;
+            COMMONFEATURESATOM_API void SetAttenuationAngle(float intensity) override;
+            COMMONFEATURESATOM_API const AZ::Vector3& GetDecalColor() const override;
+            COMMONFEATURESATOM_API void SetDecalColor(const AZ::Vector3& color) override;
+            COMMONFEATURESATOM_API float GetDecalColorFactor() const override;
+            COMMONFEATURESATOM_API void SetDecalColorFactor(float colorFactor) override;
+            COMMONFEATURESATOM_API float GetOpacity() const override;
+            COMMONFEATURESATOM_API void SetOpacity(float opacity) override;
+            COMMONFEATURESATOM_API float GetNormalMapOpacity() const override;
+            COMMONFEATURESATOM_API void SetNormalMapOpacity(float opacity) override;
+            COMMONFEATURESATOM_API float GetMaxDrawDistance() const override;
+            COMMONFEATURESATOM_API void SetMaxDrawDistance(float maxDrawDistance) override;
+            COMMONFEATURESATOM_API uint8_t GetSortKey() const override;
+            COMMONFEATURESATOM_API void SetSortKey(uint8_t sortKeys) override;
+            COMMONFEATURESATOM_API void SetMaterialAssetId(Data::AssetId) override;
+            COMMONFEATURESATOM_API Data::AssetId GetMaterialAssetId() const override;
 
-            void ConfigurationChanged();
+            COMMONFEATURESATOM_API void ConfigurationChanged();
             void AttenuationAngleChanged();
             void DecalColorChanged();
             void DecalColorFactorChanged();
@@ -74,7 +76,7 @@ namespace AZ
             void MaxDrawDistanceChanged();
             void SortKeyChanged();
             void MaterialChanged();
-            void HandleNonUniformScaleChange(const AZ::Vector3& nonUniformScale);
+            COMMONFEATURESATOM_API void HandleNonUniformScaleChange(const AZ::Vector3& nonUniformScale);
 
             DecalComponentConfig m_configuration;
             DecalFeatureProcessorInterface* m_featureProcessor = nullptr;

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzFramework/Components/ComponentAdapter.h>
 #include <AtomLyIntegration/CommonFeatures/PostProcess/DepthOfField/DepthOfFieldComponentConfig.h>
@@ -31,9 +33,9 @@ namespace AZ
             AZ_COMPONENT(AZ::Render::DepthOfFieldComponent, DepthOfField::DepthOfFieldComponentTypeId , BaseClass);
 
             DepthOfFieldComponent() = default;
-            DepthOfFieldComponent(const DepthOfFieldComponentConfig& config);
+            COMMONFEATURESATOM_API DepthOfFieldComponent(const DepthOfFieldComponentConfig& config);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
         };
     } // namespace Render
 } // namespace AZ

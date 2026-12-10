@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
 #include <AtomLyIntegration/CommonFeatures/PostProcess/GradientWeightModifier/GradientWeightModifierComponentConfig.h>
@@ -25,18 +27,18 @@ namespace AZ
 
             AZ_TYPE_INFO(AZ::Render::GradientWeightModifierComponentController, "{62AB316D-8B8E-434E-8F87-C4ABC42642A6}");
             static void Reflect(AZ::ReflectContext* context);
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-            static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+            COMMONFEATURESATOM_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+            COMMONFEATURESATOM_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
 
             GradientWeightModifierComponentController() = default;
-            GradientWeightModifierComponentController(const GradientWeightModifierComponentConfig& config);
+            COMMONFEATURESATOM_API GradientWeightModifierComponentController(const GradientWeightModifierComponentConfig& config);
 
-            void Activate(EntityId entityId);
-            void Deactivate();
-            void SetConfiguration(const GradientWeightModifierComponentConfig& config);
+            COMMONFEATURESATOM_API void Activate(EntityId entityId);
+            COMMONFEATURESATOM_API void Deactivate();
+            COMMONFEATURESATOM_API void SetConfiguration(const GradientWeightModifierComponentConfig& config);
             const GradientWeightModifierComponentConfig& GetConfiguration() const { return m_configuration; }
-            virtual float GetWeightAtPosition(const AZ::Vector3& influencerPosition) const override;
+            COMMONFEATURESATOM_API virtual float GetWeightAtPosition(const AZ::Vector3& influencerPosition) const override;
         private:
             AZ_DISABLE_COPY(GradientWeightModifierComponentController);
 

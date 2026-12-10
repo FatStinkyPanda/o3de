@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <CoreLights/DirectionalLightComponentController.h>
 #include <AtomLyIntegration/CommonFeatures/CoreLights/CoreLightsConstants.h>
 #include <AtomLyIntegration/CommonFeatures/CoreLights/DirectionalLightComponentConfig.h>
@@ -26,10 +28,10 @@ namespace AZ
             AZ_COMPONENT(AZ::Render::DirectionalLightComponent, DirectionalLightComponentTypeId);
 
             DirectionalLightComponent() = default;
-            DirectionalLightComponent(const DirectionalLightComponentConfig& config);
+            COMMONFEATURESATOM_API DirectionalLightComponent(const DirectionalLightComponentConfig& config);
             virtual ~DirectionalLightComponent() override = default;
 
-            static void Reflect(ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(ReflectContext* context);
         };
 
     } // namespace Render

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzFramework/Components/ComponentAdapter.h>
 #include <AtomLyIntegration/CommonFeatures/Debug/RenderDebugComponentConfig.h>
@@ -29,9 +31,9 @@ namespace AZ::Render
         AZ_COMPONENT(AZ::Render::RenderDebugComponent, RenderDebug::RenderDebugComponentTypeId , BaseClass);
 
         RenderDebugComponent() = default;
-        RenderDebugComponent(const RenderDebugComponentConfig& config);
+        COMMONFEATURESATOM_API RenderDebugComponent(const RenderDebugComponentConfig& config);
 
-        static void Reflect(AZ::ReflectContext* context);
+        COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
     };
 
 }

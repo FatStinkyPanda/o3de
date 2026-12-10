@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <ImageBasedLights/ImageBasedLightComponentController.h>
 #include <AtomLyIntegration/CommonFeatures/ImageBasedLights/ImageBasedLightComponentConstants.h>
 #include <AzFramework/Components/ComponentAdapter.h>
@@ -25,9 +27,9 @@ namespace AZ
             AZ_COMPONENT(AZ::Render::ImageBasedLightComponent, ImageBasedLightComponentTypeId, BaseClass);
 
             ImageBasedLightComponent() = default;
-            ImageBasedLightComponent(const ImageBasedLightComponentConfig& config);
+            COMMONFEATURESATOM_API ImageBasedLightComponent(const ImageBasedLightComponentConfig& config);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
         };
     } // namespace Render
 } // namespace AZ

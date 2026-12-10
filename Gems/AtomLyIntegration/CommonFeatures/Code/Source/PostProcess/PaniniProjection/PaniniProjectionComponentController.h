@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <Atom/Feature/PostProcess/PaniniProjection/PaniniProjectionConstants.h>
 #include <Atom/Feature/PostProcess/PaniniProjection/PaniniProjectionSettingsInterface.h>
 #include <Atom/Feature/PostProcess/PostProcessFeatureProcessorInterface.h>
@@ -31,19 +33,20 @@ namespace AZ
 
             AZ_TYPE_INFO(AZ::Render::PaniniProjectionComponentController, "{15B93DBF-D7E4-4F39-94BB-5F97606CF858}");
             static void Reflect(AZ::ReflectContext* context);
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-            static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+            COMMONFEATURESATOM_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+            COMMONFEATURESATOM_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
 
             PaniniProjectionComponentController() = default;
-            PaniniProjectionComponentController(const PaniniProjectionComponentConfig& config);
+            COMMONFEATURESATOM_API PaniniProjectionComponentController(const PaniniProjectionComponentConfig& config);
 
-            void Activate(EntityId entityId);
-            void Deactivate();
-            void SetConfiguration(const PaniniProjectionComponentConfig& config);
-            const PaniniProjectionComponentConfig& GetConfiguration() const;
+            COMMONFEATURESATOM_API void Activate(EntityId entityId);
+            COMMONFEATURESATOM_API void Deactivate();
+            COMMONFEATURESATOM_API void SetConfiguration(const PaniniProjectionComponentConfig& config);
+            COMMONFEATURESATOM_API const PaniniProjectionComponentConfig& GetConfiguration() const;
 
             // Auto-gen function override declarations (functions definitions in .cpp)...
+#define AZ_GFX_PARAM_FUNCTION_API COMMONFEATURESATOM_API
 #include <Atom/Feature/ParamMacros/StartParamFunctionsOverride.inl>
 #include <Atom/Feature/PostProcess/PaniniProjection/PaniniProjectionParams.inl>
 #include <Atom/Feature/ParamMacros/EndParams.inl>
@@ -51,7 +54,7 @@ namespace AZ
         private:
             AZ_DISABLE_COPY(PaniniProjectionComponentController);
 
-            void OnConfigChanged();
+            COMMONFEATURESATOM_API void OnConfigChanged();
 
             PostProcessSettingsInterface* m_postProcessInterface = nullptr;
             PaniniProjectionSettingsInterface* m_settingsInterface = nullptr;

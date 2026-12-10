@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <ReflectionProbe/ReflectionProbeComponentController.h>
 #include <ReflectionProbe/ReflectionProbeComponentConstants.h>
 #include <AzFramework/Components/ComponentAdapter.h>
@@ -24,9 +26,9 @@ namespace AZ
             AZ_COMPONENT(AZ::Render::ReflectionProbeComponent, ReflectionProbeComponentTypeId, BaseClass);
 
             ReflectionProbeComponent() = default;
-            ReflectionProbeComponent(const ReflectionProbeComponentConfig& config);
+            COMMONFEATURESATOM_API ReflectionProbeComponent(const ReflectionProbeComponentConfig& config);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
         };
 
     } // namespace Render

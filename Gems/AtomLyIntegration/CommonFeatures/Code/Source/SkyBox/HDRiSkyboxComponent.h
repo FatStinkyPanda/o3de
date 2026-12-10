@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzFramework/Components/ComponentAdapter.h>
 #include <Atom/Feature/SkyBox/SkyboxConstants.h>
 #include <AtomLyIntegration/CommonFeatures/SkyBox/HDRiSkyboxComponentConfig.h>
@@ -25,9 +27,9 @@ namespace AZ
             AZ_COMPONENT(AZ::Render::HDRiSkyboxComponent, HDRiSkyboxComponentTypeId , BaseClass);
 
             HDRiSkyboxComponent() = default;
-            HDRiSkyboxComponent(const HDRiSkyboxComponentConfig& config);
+            COMMONFEATURESATOM_API HDRiSkyboxComponent(const HDRiSkyboxComponentConfig& config);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
         };
     } // namespace Render
 } // namespace AZ

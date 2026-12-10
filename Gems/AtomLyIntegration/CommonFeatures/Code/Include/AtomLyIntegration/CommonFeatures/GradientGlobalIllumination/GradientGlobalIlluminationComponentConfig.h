@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Math/Color.h>
 #include <AzCore/Asset/AssetCommon.h>
@@ -25,7 +27,7 @@ namespace AZ::Render
 
         static void Reflect(ReflectContext* context);
 
-        AZ::Crc32 GetGpuLayerVisibility() const;
+        COMMONFEATURESATOM_API AZ::Crc32 GetGpuLayerVisibility() const;
 
     public:
         Color m_lowColor = Color(0.05f, 0.06f, 0.08f, 1.0f);

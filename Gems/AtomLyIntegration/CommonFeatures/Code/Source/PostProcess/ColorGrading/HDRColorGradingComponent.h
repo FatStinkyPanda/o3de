@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzFramework/Components/ComponentAdapter.h>
 #include <PostProcess/ColorGrading/HDRColorGradingComponentController.h>
@@ -25,9 +27,9 @@ namespace AZ
             AZ_COMPONENT(AZ::Render::HDRColorGradingComponent, "{51968E0F-4DF0-4851-8405-388CBB15B573}", BaseClass);
 
             HDRColorGradingComponent() = default;
-            HDRColorGradingComponent(const HDRColorGradingComponentConfig& config);
+            COMMONFEATURESATOM_API HDRColorGradingComponent(const HDRColorGradingComponentConfig& config);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
         };
     } // namespace Render
 } // namespace AZ

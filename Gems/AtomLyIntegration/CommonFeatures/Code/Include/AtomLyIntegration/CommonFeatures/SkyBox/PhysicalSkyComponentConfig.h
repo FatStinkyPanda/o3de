@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <Atom/Feature/CoreLights/PhotometricValue.h>
 #include <Atom/Feature/SkyBox/SkyboxConstants.h>
@@ -36,15 +38,15 @@ namespace AZ
             SkyBoxFogSettings m_skyBoxFogSettings;
 
             //! Returns characters for a suffix for the light type including a space. " lm" for lumens for example.
-            const char* GetIntensitySuffix() const;
+            COMMONFEATURESATOM_API const char* GetIntensitySuffix() const;
 
             //! Returns the minimum intensity value allowed depending on the m_intensityMode
-            float GetSkyIntensityMin() const;
-            float GetSunIntensityMin() const;
+            COMMONFEATURESATOM_API float GetSkyIntensityMin() const;
+            COMMONFEATURESATOM_API float GetSunIntensityMin() const;
 
             //! Returns the maximum intensity value allowed depending on the m_intensityMode
-            float GetSkyIntensityMax() const;
-            float GetSunIntensityMax() const;
+            COMMONFEATURESATOM_API float GetSkyIntensityMax() const;
+            COMMONFEATURESATOM_API float GetSunIntensityMax() const;
 
             bool IsFogDisabled() const { return !m_skyBoxFogSettings.m_enable; }
         };

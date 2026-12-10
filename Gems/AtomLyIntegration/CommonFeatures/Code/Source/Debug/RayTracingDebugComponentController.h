@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AtomLyIntegration/CommonFeatures/Debug/RayTracingDebugBus.h>
 #include <AtomLyIntegration/CommonFeatures/Debug/RayTracingDebugComponentConfig.h>
 
@@ -24,22 +26,23 @@ namespace AZ::Render
         RayTracingDebugComponentController() = default;
         RayTracingDebugComponentController(const RayTracingDebugComponentConfig& config);
 
-        void Activate(EntityId entityId);
-        void Deactivate();
-        void SetConfiguration(const RayTracingDebugComponentConfig& config);
-        const RayTracingDebugComponentConfig& GetConfiguration() const;
+        COMMONFEATURESATOM_API void Activate(EntityId entityId);
+        COMMONFEATURESATOM_API void Deactivate();
+        COMMONFEATURESATOM_API void SetConfiguration(const RayTracingDebugComponentConfig& config);
+        COMMONFEATURESATOM_API const RayTracingDebugComponentConfig& GetConfiguration() const;
 
         // clang-format off
         // Generate function override declarations (functions definitions in .cpp)
+#define AZ_GFX_PARAM_FUNCTION_API COMMONFEATURESATOM_API
         #include <Atom/Feature/ParamMacros/StartParamFunctionsOverride.inl>
         #include <Atom/Feature/Debug/RayTracingDebugParams.inl>
         #include <Atom/Feature/ParamMacros/EndParams.inl>
         // clang-format on
 
     private:
-        void OnConfigurationChanged();
-        bool IsRayTracingSupported() const;
-        bool IsRayTracingNotSupported() const;
+        COMMONFEATURESATOM_API void OnConfigurationChanged();
+        COMMONFEATURESATOM_API bool IsRayTracingSupported() const;
+        COMMONFEATURESATOM_API bool IsRayTracingNotSupported() const;
 
         RayTracingDebugSettingsInterface* m_rayTracingDebugSettingsInterface{ nullptr };
         EntityId m_entityId{ EntityId::InvalidEntityId };

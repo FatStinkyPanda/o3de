@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <Atom/Feature/PostProcess/PostProcessSettingsInterface.h>
 #include <Atom/Feature/PostProcess/PostFxLayerCategoriesConstants.h>
@@ -25,7 +27,7 @@ namespace AZ
 
             static void Reflect(ReflectContext* context);
 
-            AZStd::string GetPriorityLabel();
+            COMMONFEATURESATOM_API AZStd::string GetPriorityLabel();
 
             // Generate members...
 #include <Atom/Feature/ParamMacros/StartParamMembers.inl>
@@ -39,7 +41,7 @@ namespace AZ
             void CopySettingsTo(PostProcessSettingsInterface* settings) const;
 
             // Returns a sorted list of priority-to-layer-categories
-            AZStd::vector<AZStd::pair<int, AZStd::string>> BuildLayerCategories() const;
+            COMMONFEATURESATOM_API AZStd::vector<AZStd::pair<int, AZStd::string>> BuildLayerCategories() const;
             int m_layerCategoryValue = PostFx::DefaultLayerCategoryValue;
 
             // If entity containing the tags have cameras, PostFx will limit the effect to those specific entities

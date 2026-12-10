@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <Atom/Feature/PostProcess/Vignette/VignetteConstants.h>
 #include <PostProcess/Vignette/VignetteComponentController.h>
 #include <AtomLyIntegration/CommonFeatures/PostProcess/Vignette/VignetteComponentConfig.h>
@@ -31,9 +33,9 @@ namespace AZ
             AZ_COMPONENT(AZ::Render::VignetteComponent, Vignette::VignetteComponentTypeId, BaseClass);
 
             VignetteComponent() = default;
-            VignetteComponent(const VignetteComponentConfig& config);
+            COMMONFEATURESATOM_API VignetteComponent(const VignetteComponentConfig& config);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
         };
     } // namespace Render
 } // namespace AZ

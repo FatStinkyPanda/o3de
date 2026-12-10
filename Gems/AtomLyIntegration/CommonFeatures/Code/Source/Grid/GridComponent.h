@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <Grid/GridComponentController.h>
 #include <AtomLyIntegration/CommonFeatures/Grid/GridComponentConstants.h>
 #include <AzFramework/Components/ComponentAdapter.h>
@@ -25,9 +27,9 @@ namespace AZ
             AZ_COMPONENT(AZ::Render::GridComponent, GridComponentTypeId, BaseClass);
 
             GridComponent() = default;
-            GridComponent(const GridComponentConfig& config);
+            COMMONFEATURESATOM_API GridComponent(const GridComponentConfig& config);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
         };
     } // namespace Render
 } // namespace AZ

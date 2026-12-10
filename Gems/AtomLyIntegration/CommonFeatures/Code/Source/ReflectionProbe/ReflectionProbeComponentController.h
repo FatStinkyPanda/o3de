@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
@@ -64,50 +66,50 @@ namespace AZ
             AZ_RTTI(AZ::Render::ReflectionProbeComponentController, "{EFFA88F1-7ED2-4552-B6F6-5E6B2B6D9311}");
 
             static void Reflect(AZ::ReflectContext* context);
-            static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-            static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+            COMMONFEATURESATOM_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+            COMMONFEATURESATOM_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+            COMMONFEATURESATOM_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
 
             ReflectionProbeComponentController() = default;
-            ReflectionProbeComponentController(const ReflectionProbeComponentConfig& config);
+            COMMONFEATURESATOM_API ReflectionProbeComponentController(const ReflectionProbeComponentConfig& config);
 
-            void Activate(AZ::EntityId entityId);
-            void Deactivate();
-            void SetConfiguration(const ReflectionProbeComponentConfig& config);
-            const ReflectionProbeComponentConfig& GetConfiguration() const;
+            COMMONFEATURESATOM_API void Activate(AZ::EntityId entityId);
+            COMMONFEATURESATOM_API void Deactivate();
+            COMMONFEATURESATOM_API void SetConfiguration(const ReflectionProbeComponentConfig& config);
+            COMMONFEATURESATOM_API const ReflectionProbeComponentConfig& GetConfiguration() const;
 
             // returns the outer extent Aabb for this reflection
             AZ::Aabb GetAabb() const;
 
             // set the exposure to use when baking the cubemap
-            void SetBakeExposure(float bakeExposure);
+            COMMONFEATURESATOM_API void SetBakeExposure(float bakeExposure);
 
             // initiate the reflection probe bake, invokes callback when complete
-            void BakeReflectionProbe(BuildCubeMapCallback callback, const AZStd::string& relativePath);
+            COMMONFEATURESATOM_API void BakeReflectionProbe(BuildCubeMapCallback callback, const AZStd::string& relativePath);
 
             // update the currently rendering cubemap asset for this probe
-            void UpdateCubeMap();
+            COMMONFEATURESATOM_API void UpdateCubeMap();
 
             // BoundsRequestBus overrides ...
-            AZ::Aabb GetWorldBounds() const override;
-            AZ::Aabb GetLocalBounds() const override;
+            COMMONFEATURESATOM_API AZ::Aabb GetWorldBounds() const override;
+            COMMONFEATURESATOM_API AZ::Aabb GetLocalBounds() const override;
 
-            void RegisterInnerExtentsChangedHandler(AZ::Event<bool>::Handler& handler);
+            COMMONFEATURESATOM_API void RegisterInnerExtentsChangedHandler(AZ::Event<bool>::Handler& handler);
 
         private:
 
             AZ_DISABLE_COPY(ReflectionProbeComponentController);
 
             // Data::AssetBus overrides ...
-            void OnAssetReady(Data::Asset<Data::AssetData> asset) override;
-            void OnAssetReloaded(Data::Asset<Data::AssetData> asset) override;
+            COMMONFEATURESATOM_API void OnAssetReady(Data::Asset<Data::AssetData> asset) override;
+            COMMONFEATURESATOM_API void OnAssetReloaded(Data::Asset<Data::AssetData> asset) override;
 
             // TransformNotificationBus overrides ...
-            void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+            COMMONFEATURESATOM_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
 
             // ShapeComponentNotificationsBus overrides ...
-            void OnShapeChanged(ShapeChangeReasons changeReason) override;
+            COMMONFEATURESATOM_API void OnShapeChanged(ShapeChangeReasons changeReason) override;
 
             // update the feature processor and configuration outer extents
             void UpdateOuterExtents();

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
@@ -32,51 +34,51 @@ namespace AZ
 
             AZ_TYPE_INFO(AZ::Render::DisplayMapperComponentController, "{85E5AE10-68AD-462D-B389-B8748BB1A19C}");
             static void Reflect(AZ::ReflectContext* context);
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-            static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+            COMMONFEATURESATOM_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+            COMMONFEATURESATOM_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
 
             DisplayMapperComponentController() = default;
-            DisplayMapperComponentController(const DisplayMapperComponentConfig& config);
+            COMMONFEATURESATOM_API DisplayMapperComponentController(const DisplayMapperComponentConfig& config);
 
-            void Activate(EntityId entityId);
-            void Deactivate();
-            void SetConfiguration(const DisplayMapperComponentConfig& config);
-            const DisplayMapperComponentConfig& GetConfiguration() const;
+            COMMONFEATURESATOM_API void Activate(EntityId entityId);
+            COMMONFEATURESATOM_API void Deactivate();
+            COMMONFEATURESATOM_API void SetConfiguration(const DisplayMapperComponentConfig& config);
+            COMMONFEATURESATOM_API const DisplayMapperComponentConfig& GetConfiguration() const;
 
             //! DisplayMapperComponentRequestBus::Handler overrides...
-            void LoadPreset(OutputDeviceTransformType preset) override;
-            void SetDisplayMapperOperationType(DisplayMapperOperationType displayMapperOperationType) override;
-            DisplayMapperOperationType GetDisplayMapperOperationType() const override;
-            void SetAcesParameterOverrides(const AcesParameterOverrides& parameterOverrides) override;
-            const AcesParameterOverrides& GetAcesParameterOverrides() const override;
-            void SetOverrideAcesParameters(bool value) override;
-            bool GetOverrideAcesParameters() const override;
-            void SetAlterSurround(bool value) override;
-            bool GetAlterSurround() const override;
-            void SetApplyDesaturation(bool value) override;
-            bool GetApplyDesaturation() const override;
-            void SetApplyCATD60toD65(bool value) override;
-            bool GetApplyCATD60toD65() const override;
-            void SetCinemaLimitsBlack(float value) override;
-            float GetCinemaLimitsBlack() const override;
-            void SetCinemaLimitsWhite(float value) override;
-            float GetCinemaLimitsWhite() const override;
-            void SetMinPoint(float value) override;
-            float GetMinPoint() const override;
-            void SetMidPoint(float value) override;
-            float GetMidPoint() const override;
-            void SetMaxPoint(float value) override;
-            float GetMaxPoint() const override;
-            void SetSurroundGamma(float value) override;
-            float GetSurroundGamma() const override;
-            void SetGamma(float value) override;
-            float GetGamma() const override;
+            COMMONFEATURESATOM_API void LoadPreset(OutputDeviceTransformType preset) override;
+            COMMONFEATURESATOM_API void SetDisplayMapperOperationType(DisplayMapperOperationType displayMapperOperationType) override;
+            COMMONFEATURESATOM_API DisplayMapperOperationType GetDisplayMapperOperationType() const override;
+            COMMONFEATURESATOM_API void SetAcesParameterOverrides(const AcesParameterOverrides& parameterOverrides) override;
+            COMMONFEATURESATOM_API const AcesParameterOverrides& GetAcesParameterOverrides() const override;
+            COMMONFEATURESATOM_API void SetOverrideAcesParameters(bool value) override;
+            COMMONFEATURESATOM_API bool GetOverrideAcesParameters() const override;
+            COMMONFEATURESATOM_API void SetAlterSurround(bool value) override;
+            COMMONFEATURESATOM_API bool GetAlterSurround() const override;
+            COMMONFEATURESATOM_API void SetApplyDesaturation(bool value) override;
+            COMMONFEATURESATOM_API bool GetApplyDesaturation() const override;
+            COMMONFEATURESATOM_API void SetApplyCATD60toD65(bool value) override;
+            COMMONFEATURESATOM_API bool GetApplyCATD60toD65() const override;
+            COMMONFEATURESATOM_API void SetCinemaLimitsBlack(float value) override;
+            COMMONFEATURESATOM_API float GetCinemaLimitsBlack() const override;
+            COMMONFEATURESATOM_API void SetCinemaLimitsWhite(float value) override;
+            COMMONFEATURESATOM_API float GetCinemaLimitsWhite() const override;
+            COMMONFEATURESATOM_API void SetMinPoint(float value) override;
+            COMMONFEATURESATOM_API float GetMinPoint() const override;
+            COMMONFEATURESATOM_API void SetMidPoint(float value) override;
+            COMMONFEATURESATOM_API float GetMidPoint() const override;
+            COMMONFEATURESATOM_API void SetMaxPoint(float value) override;
+            COMMONFEATURESATOM_API float GetMaxPoint() const override;
+            COMMONFEATURESATOM_API void SetSurroundGamma(float value) override;
+            COMMONFEATURESATOM_API float GetSurroundGamma() const override;
+            COMMONFEATURESATOM_API void SetGamma(float value) override;
+            COMMONFEATURESATOM_API float GetGamma() const override;
 
         private:
             AZ_DISABLE_COPY(DisplayMapperComponentController);
 
-            void OnConfigChanged();
+            COMMONFEATURESATOM_API void OnConfigChanged();
 
             PostProcessSettingsInterface* m_postProcessInterface = nullptr;
             DisplayMapperComponentConfig m_configuration;

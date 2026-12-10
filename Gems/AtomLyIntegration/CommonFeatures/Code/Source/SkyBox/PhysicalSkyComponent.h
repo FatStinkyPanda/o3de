@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzFramework/Components/ComponentAdapter.h>
 #include <Atom/Feature/SkyBox/SkyboxConstants.h>
 #include <AtomLyIntegration/CommonFeatures/SkyBox/PhysicalSkyComponentConfig.h>
@@ -25,9 +27,9 @@ namespace AZ
             AZ_COMPONENT(AZ::Render::PhysicalSkyComponent, PhysicalSkyComponentTypeId , BaseClass);
 
             PhysicalSkyComponent() = default;
-            PhysicalSkyComponent(const PhysicalSkyComponentConfig& config);
+            COMMONFEATURESATOM_API PhysicalSkyComponent(const PhysicalSkyComponentConfig& config);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
         };
     } // namespace Render
 } // namespace AZ

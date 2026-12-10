@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/TransformBus.h>
 #include <Atom/Feature/CubeMapCapture/CubeMapCaptureFeatureProcessorInterface.h>
 #include <CubeMapCapture/EditorCubeMapRenderer.h>
@@ -30,9 +32,9 @@ namespace AZ
             AZStd::string m_relativePath;
             float m_exposure = 0.0f;
 
-            AZ::u32 OnCaptureTypeChanged();
-            AZ::u32 GetSpecularQualityVisibilitySetting() const;
-            AZ::u32 OnSpecularQualityChanged();
+            COMMONFEATURESATOM_API AZ::u32 OnCaptureTypeChanged();
+            COMMONFEATURESATOM_API AZ::u32 GetSpecularQualityVisibilitySetting() const;
+            COMMONFEATURESATOM_API AZ::u32 OnSpecularQualityChanged();
         };
 
         class CubeMapCaptureComponentController final
@@ -45,28 +47,28 @@ namespace AZ
             AZ_RTTI(AZ::Render::CubeMapCaptureComponentController, "{85156008-28A0-4F7B-BC16-0311682E14D7}");
 
             static void Reflect(AZ::ReflectContext* context);
-            static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+            COMMONFEATURESATOM_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
 
             CubeMapCaptureComponentController() = default;
-            CubeMapCaptureComponentController(const CubeMapCaptureComponentConfig& config);
+            COMMONFEATURESATOM_API CubeMapCaptureComponentController(const CubeMapCaptureComponentConfig& config);
 
-            void Activate(AZ::EntityId entityId);
-            void Deactivate();
-            void SetConfiguration(const CubeMapCaptureComponentConfig& config);
-            const CubeMapCaptureComponentConfig& GetConfiguration() const;
+            COMMONFEATURESATOM_API void Activate(AZ::EntityId entityId);
+            COMMONFEATURESATOM_API void Deactivate();
+            COMMONFEATURESATOM_API void SetConfiguration(const CubeMapCaptureComponentConfig& config);
+            COMMONFEATURESATOM_API const CubeMapCaptureComponentConfig& GetConfiguration() const;
 
             // set the exposure to use when building the cubemap
             void SetExposure(float bakeExposure);
 
             // initiate the cubemap capture, invokes callback when complete
-            void RenderCubeMap(RenderCubeMapCallback callback, const AZStd::string& relativePath);
+            COMMONFEATURESATOM_API void RenderCubeMap(RenderCubeMapCallback callback, const AZStd::string& relativePath);
 
         private:
             AZ_DISABLE_COPY(CubeMapCaptureComponentController);
 
             // TransformNotificationBus overrides ...
-            void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+            COMMONFEATURESATOM_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
 
             CubeMapCaptureFeatureProcessorInterface* m_featureProcessor = nullptr;
             TransformInterface* m_transformInterface = nullptr;

@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <LmbrCentral/Animation/AttachmentComponentBus.h>
 #include <AtomLyIntegration/CommonFeatures/Mesh/MeshComponentBus.h>
 #include <AzCore/Component/Component.h>
@@ -70,18 +72,18 @@ namespace AZ
             , public AZ::TickBus::Handler
         {
         public:
-            void Activate(AZ::Entity* owner, const AttachmentConfiguration& initialConfiguration, bool targetCanAnimate);
-            void Deactivate();
+            COMMONFEATURESATOM_API void Activate(AZ::Entity* owner, const AttachmentConfiguration& initialConfiguration, bool targetCanAnimate);
+            COMMONFEATURESATOM_API void Deactivate();
 
             ////////////////////////////////////////////////////////////////////////
             // AttachmentComponentRequests
-            void Reattach(bool detachFirst) override;
-            void Attach(AZ::EntityId targetId, const char* targetBoneName, const AZ::Transform& offset) override;
-            void Detach() override;
-            void SetAttachmentOffset(const AZ::Transform& offset) override;
-            const char* GetJointName() override;
-            AZ::EntityId GetTargetEntityId() override;
-            AZ::Transform GetOffset() override;
+            COMMONFEATURESATOM_API void Reattach(bool detachFirst) override;
+            COMMONFEATURESATOM_API void Attach(AZ::EntityId targetId, const char* targetBoneName, const AZ::Transform& offset) override;
+            COMMONFEATURESATOM_API void Detach() override;
+            COMMONFEATURESATOM_API void SetAttachmentOffset(const AZ::Transform& offset) override;
+            COMMONFEATURESATOM_API const char* GetJointName() override;
+            COMMONFEATURESATOM_API AZ::EntityId GetTargetEntityId() override;
+            COMMONFEATURESATOM_API AZ::Transform GetOffset() override;
             ////////////////////////////////////////////////////////////////////////
 
         private:
@@ -89,21 +91,21 @@ namespace AZ
             ////////////////////////////////////////////////////////////////////////
             // AZ::TickBus
             //! Check target bone transform every frame.
-            void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
+            COMMONFEATURESATOM_API void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
             //! Make sure target bone transform updates after animation update.
-            int GetTickOrder() override;
+            COMMONFEATURESATOM_API int GetTickOrder() override;
             ////////////////////////////////////////////////////////////////////////
 
             ////////////////////////////////////////////////////////////////////////
             // AZ::TransformNotificationBus
             //! When target's transform changes
-            void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+            COMMONFEATURESATOM_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
             ////////////////////////////////////////////////////////////////////////
 
             ////////////////////////////////////////////////////////////////////////
             // MeshComponentEvents
             //! When target's mesh changes
-            void OnModelReady(const AZ::Data::Asset<AZ::RPI::ModelAsset>& modelAsset, const AZ::Data::Instance<AZ::RPI::Model>& model) override;
+            COMMONFEATURESATOM_API void OnModelReady(const AZ::Data::Asset<AZ::RPI::ModelAsset>& modelAsset, const AZ::Data::Instance<AZ::RPI::Model>& model) override;
             ////////////////////////////////////////////////////////////////////////
 
             void BindTargetBone();
@@ -149,7 +151,7 @@ namespace AZ
 
             friend class EditorAttachmentComponent;
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
 
             static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
             {
@@ -172,8 +174,8 @@ namespace AZ
         private:
             ////////////////////////////////////////////////////////////////////////
             // AZ::Component
-            void Activate() override;
-            void Deactivate() override;
+            COMMONFEATURESATOM_API void Activate() override;
+            COMMONFEATURESATOM_API void Deactivate() override;
             ////////////////////////////////////////////////////////////////////////
 
             //! Initial configuration for m_attachment

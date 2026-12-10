@@ -8,12 +8,18 @@
 
 // Auto-generates override function declarations for getters and setters of specified parameters and overrides
 
+// AZ_GFX_PARAM_FUNCTION_API: optional prefix of the generated declarations, e.g. a module's export macro. Empty
+// unless the including class defines it before including this file; EndParams.inl undefines it.
+#ifndef AZ_GFX_PARAM_FUNCTION_API
+#define AZ_GFX_PARAM_FUNCTION_API
+#endif
+
 #define AZ_GFX_COMMON_PARAM(ValueType, Name, MemberName, DefaultValue)                                  \
-        ValueType Get##Name() const override;                                                           \
-        void Set##Name(ValueType val) override;                                                         \
+        AZ_GFX_PARAM_FUNCTION_API ValueType Get##Name() const override;                                                           \
+        AZ_GFX_PARAM_FUNCTION_API void Set##Name(ValueType val) override;                                                         \
 
 #define AZ_GFX_COMMON_OVERRIDE(ValueType, Name, MemberName, OverrideValueType)                          \
-        OverrideValueType Get##Name##Override() const override;                                         \
-        void Set##Name##Override(OverrideValueType val) override;                                       \
+        AZ_GFX_PARAM_FUNCTION_API OverrideValueType Get##Name##Override() const override;                                         \
+        AZ_GFX_PARAM_FUNCTION_API void Set##Name##Override(OverrideValueType val) override;                                       \
 
 #include <Atom/Feature/ParamMacros/MapAllCommon.inl>

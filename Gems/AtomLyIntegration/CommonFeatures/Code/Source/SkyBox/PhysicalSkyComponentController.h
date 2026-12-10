@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
 #include <AtomLyIntegration/CommonFeatures/SkyBox/PhysicalSkyComponentConfig.h>
@@ -29,47 +31,47 @@ namespace AZ
 
             AZ_TYPE_INFO(AZ::Render::PhysicalSkyComponentController, "{C3EEB94D-AEB9-4727-9493-791F86924804}");
             static void Reflect(AZ::ReflectContext* context);
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-            static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+            COMMONFEATURESATOM_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+            COMMONFEATURESATOM_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
 
             PhysicalSkyComponentController() = default;
-            PhysicalSkyComponentController(const PhysicalSkyComponentConfig& config);
+            COMMONFEATURESATOM_API PhysicalSkyComponentController(const PhysicalSkyComponentConfig& config);
 
-            void Activate(EntityId entityId);
-            void Deactivate();
-            void SetConfiguration(const PhysicalSkyComponentConfig& config);
-            const PhysicalSkyComponentConfig& GetConfiguration() const;
+            COMMONFEATURESATOM_API void Activate(EntityId entityId);
+            COMMONFEATURESATOM_API void Deactivate();
+            COMMONFEATURESATOM_API void SetConfiguration(const PhysicalSkyComponentConfig& config);
+            COMMONFEATURESATOM_API const PhysicalSkyComponentConfig& GetConfiguration() const;
 
         private:
             AZ_DISABLE_COPY(PhysicalSkyComponentController);
 
             // TransformNotificationBus::Handler overrides ...
-            void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+            COMMONFEATURESATOM_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
 
             // PhysicalSkyRequestBus::Handler overrides ...
-            void SetTurbidity(int turbidity) override;
-            int GetTurbidity() override;
-            void SetSunRadiusFactor(float factor) override;
-            float GetSunRadiusFactor() override;
-            void SetSkyIntensity(float intensity, PhotometricUnit unit) override;
-            void SetSkyIntensity(float intensity) override;
-            float GetSkyIntensity(PhotometricUnit unit) override;
-            float GetSkyIntensity() override;
-            void SetSunIntensity(float intensity, PhotometricUnit unit) override;
-            void SetSunIntensity(float intensity) override;
-            float GetSunIntensity(PhotometricUnit unit) override;
-            float GetSunIntensity() override;
+            COMMONFEATURESATOM_API void SetTurbidity(int turbidity) override;
+            COMMONFEATURESATOM_API int GetTurbidity() override;
+            COMMONFEATURESATOM_API void SetSunRadiusFactor(float factor) override;
+            COMMONFEATURESATOM_API float GetSunRadiusFactor() override;
+            COMMONFEATURESATOM_API void SetSkyIntensity(float intensity, PhotometricUnit unit) override;
+            COMMONFEATURESATOM_API void SetSkyIntensity(float intensity) override;
+            COMMONFEATURESATOM_API float GetSkyIntensity(PhotometricUnit unit) override;
+            COMMONFEATURESATOM_API float GetSkyIntensity() override;
+            COMMONFEATURESATOM_API void SetSunIntensity(float intensity, PhotometricUnit unit) override;
+            COMMONFEATURESATOM_API void SetSunIntensity(float intensity) override;
+            COMMONFEATURESATOM_API float GetSunIntensity(PhotometricUnit unit) override;
+            COMMONFEATURESATOM_API float GetSunIntensity() override;
 
             // SkyBoxFogRequestBus::Handler overrides ...
-            void SetEnabled(bool enable) override;
-            bool IsEnabled() const override;
-            void SetColor(const AZ::Color& color) override;
-            const AZ::Color& GetColor() const override;
-            void SetTopHeight(float topHeight) override;
-            float GetTopHeight() const override;
-            void SetBottomHeight(float bottomHeight) override;
-            float GetBottomHeight() const override;
+            COMMONFEATURESATOM_API void SetEnabled(bool enable) override;
+            COMMONFEATURESATOM_API bool IsEnabled() const override;
+            COMMONFEATURESATOM_API void SetColor(const AZ::Color& color) override;
+            COMMONFEATURESATOM_API const AZ::Color& GetColor() const override;
+            COMMONFEATURESATOM_API void SetTopHeight(float topHeight) override;
+            COMMONFEATURESATOM_API float GetTopHeight() const override;
+            COMMONFEATURESATOM_API void SetBottomHeight(float bottomHeight) override;
+            COMMONFEATURESATOM_API float GetBottomHeight() const override;
 
             //! Get Sun azimuth and altitude from entity transform, without scale
             SunPosition GetSunTransform(const AZ::Transform& world);

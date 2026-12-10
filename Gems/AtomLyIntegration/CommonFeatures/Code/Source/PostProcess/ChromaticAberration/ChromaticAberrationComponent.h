@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <Atom/Feature/PostProcess/ChromaticAberration/ChromaticAberrationConstants.h>
 #include <PostProcess/ChromaticAberration/ChromaticAberrationComponentController.h>
 #include <AtomLyIntegration/CommonFeatures/PostProcess/ChromaticAberration/ChromaticAberrationComponentConfig.h>
@@ -31,9 +33,9 @@ namespace AZ
             AZ_COMPONENT(AZ::Render::ChromaticAberrationComponent, ChromaticAberration::ChromaticAberrationComponentTypeId, BaseClass);
 
             ChromaticAberrationComponent() = default;
-            ChromaticAberrationComponent(const ChromaticAberrationComponentConfig& config);
+            COMMONFEATURESATOM_API ChromaticAberrationComponent(const ChromaticAberrationComponentConfig& config);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
         };
     } // namespace Render
 } // namespace AZ

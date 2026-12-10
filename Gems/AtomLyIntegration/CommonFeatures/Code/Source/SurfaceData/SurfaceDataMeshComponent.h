@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/NonUniformScaleBus.h>
@@ -49,13 +51,13 @@ namespace SurfaceData
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(SurfaceDataMeshComponent, "{F8915F34-BE8B-40B4-B7E8-01EBF3DA1C95}");
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        COMMONFEATURESATOM_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        COMMONFEATURESATOM_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        COMMONFEATURESATOM_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
 
-        SurfaceDataMeshComponent(const SurfaceDataMeshConfig& configuration);
-        SurfaceDataMeshComponent();
+        COMMONFEATURESATOM_API SurfaceDataMeshComponent(const SurfaceDataMeshConfig& configuration);
+        COMMONFEATURESATOM_API SurfaceDataMeshComponent();
         ~SurfaceDataMeshComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <Atom/Feature/Mesh/MeshFeatureProcessorInterface.h>
 #include <Atom/RPI.Public/Model/Model.h>
 #include <Atom/Feature/LightingChannel/LightingChannelConfiguration.h>
@@ -40,10 +42,10 @@ namespace AZ
 
             // Editor helper functions
             bool IsAssetSet();
-            bool LodTypeIsScreenCoverage();
-            bool LodTypeIsSpecificLOD();
-            bool ShowLodConfig();
-            AZStd::vector<AZStd::pair<RPI::Cullable::LodOverride, AZStd::string>> GetLodOverrideValues();
+            COMMONFEATURESATOM_API bool LodTypeIsScreenCoverage();
+            COMMONFEATURESATOM_API bool LodTypeIsSpecificLOD();
+            COMMONFEATURESATOM_API bool ShowLodConfig();
+            COMMONFEATURESATOM_API AZStd::vector<AZStd::pair<RPI::Cullable::LodOverride, AZStd::string>> GetLodOverrideValues();
 
             Data::Asset<RPI::ModelAsset> m_modelAsset = { AZ::Data::AssetLoadBehavior::QueueLoad };
             RHI::DrawItemSortKey m_sortKey = 0;
@@ -79,72 +81,72 @@ namespace AZ
             AZ_CLASS_ALLOCATOR(MeshComponentController, AZ::SystemAllocator);
             AZ_RTTI(AZ::Render::MeshComponentController, "{D0F35FAC-4194-4C89-9487-D000DDB8B272}");
 
-            ~MeshComponentController();
+            COMMONFEATURESATOM_API ~MeshComponentController();
 
             static void Reflect(AZ::ReflectContext* context);
-            static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+            COMMONFEATURESATOM_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+            COMMONFEATURESATOM_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
 
             MeshComponentController() = default;
-            MeshComponentController(const MeshComponentConfig& config);
+            COMMONFEATURESATOM_API MeshComponentController(const MeshComponentConfig& config);
 
-            void Activate(const AZ::EntityComponentIdPair& entityComponentIdPair);
-            void Deactivate();
-            void SetConfiguration(const MeshComponentConfig& config);
-            const MeshComponentConfig& GetConfiguration() const;
+            COMMONFEATURESATOM_API void Activate(const AZ::EntityComponentIdPair& entityComponentIdPair);
+            COMMONFEATURESATOM_API void Deactivate();
+            COMMONFEATURESATOM_API void SetConfiguration(const MeshComponentConfig& config);
+            COMMONFEATURESATOM_API const MeshComponentConfig& GetConfiguration() const;
 
         private:
             AZ_DISABLE_COPY(MeshComponentController);
 
             // MeshComponentRequestBus overrides ...
-            void SetModelAsset(Data::Asset<RPI::ModelAsset> modelAsset) override;
-            Data::Asset<const RPI::ModelAsset> GetModelAsset() const override;
-            void SetModelAssetId(Data::AssetId modelAssetId) override;
-            Data::AssetId GetModelAssetId() const override;
-            void SetModelAssetPath(const AZStd::string& modelAssetPath) override;
-            AZStd::string GetModelAssetPath() const override;
-            AZ::Data::Instance<RPI::Model> GetModel() const override;
+            COMMONFEATURESATOM_API void SetModelAsset(Data::Asset<RPI::ModelAsset> modelAsset) override;
+            COMMONFEATURESATOM_API Data::Asset<const RPI::ModelAsset> GetModelAsset() const override;
+            COMMONFEATURESATOM_API void SetModelAssetId(Data::AssetId modelAssetId) override;
+            COMMONFEATURESATOM_API Data::AssetId GetModelAssetId() const override;
+            COMMONFEATURESATOM_API void SetModelAssetPath(const AZStd::string& modelAssetPath) override;
+            COMMONFEATURESATOM_API AZStd::string GetModelAssetPath() const override;
+            COMMONFEATURESATOM_API AZ::Data::Instance<RPI::Model> GetModel() const override;
 
             // AtomImGuiTools::AtomImGuiMeshCallbackBus::Handler overrides ...
-            const RPI::MeshDrawPacketLods* GetDrawPackets() const override;
+            COMMONFEATURESATOM_API const RPI::MeshDrawPacketLods* GetDrawPackets() const override;
 
             // MeshHandleStateRequestBus overrides ...
-            const MeshFeatureProcessorInterface::MeshHandle* GetMeshHandle() const override;
+            COMMONFEATURESATOM_API const MeshFeatureProcessorInterface::MeshHandle* GetMeshHandle() const override;
 
-            void SetSortKey(RHI::DrawItemSortKey sortKey) override;
-            RHI::DrawItemSortKey GetSortKey() const override;
+            COMMONFEATURESATOM_API void SetSortKey(RHI::DrawItemSortKey sortKey) override;
+            COMMONFEATURESATOM_API RHI::DrawItemSortKey GetSortKey() const override;
 
-            void SetIsAlwaysDynamic(bool isAlwaysDynamic) override;
-            bool GetIsAlwaysDynamic() const override;
+            COMMONFEATURESATOM_API void SetIsAlwaysDynamic(bool isAlwaysDynamic) override;
+            COMMONFEATURESATOM_API bool GetIsAlwaysDynamic() const override;
 
-            void SetLodType(RPI::Cullable::LodType lodType) override;
-            RPI::Cullable::LodType GetLodType() const override;
+            COMMONFEATURESATOM_API void SetLodType(RPI::Cullable::LodType lodType) override;
+            COMMONFEATURESATOM_API RPI::Cullable::LodType GetLodType() const override;
 
-            void SetLodOverride(RPI::Cullable::LodOverride lodOverride) override;
-            RPI::Cullable::LodOverride GetLodOverride() const override;
+            COMMONFEATURESATOM_API void SetLodOverride(RPI::Cullable::LodOverride lodOverride) override;
+            COMMONFEATURESATOM_API RPI::Cullable::LodOverride GetLodOverride() const override;
 
-            void SetMinimumScreenCoverage(float minimumScreenCoverage) override;
-            float GetMinimumScreenCoverage() const override;
+            COMMONFEATURESATOM_API void SetMinimumScreenCoverage(float minimumScreenCoverage) override;
+            COMMONFEATURESATOM_API float GetMinimumScreenCoverage() const override;
 
-            void SetQualityDecayRate(float qualityDecayRate) override;
-            float GetQualityDecayRate() const override;
+            COMMONFEATURESATOM_API void SetQualityDecayRate(float qualityDecayRate) override;
+            COMMONFEATURESATOM_API float GetQualityDecayRate() const override;
 
-            void SetVisibility(bool visible) override;
-            bool GetVisibility() const override;
+            COMMONFEATURESATOM_API void SetVisibility(bool visible) override;
+            COMMONFEATURESATOM_API bool GetVisibility() const override;
 
-            void SetRayTracingEnabled(bool enabled) override;
-            bool GetRayTracingEnabled() const override;
+            COMMONFEATURESATOM_API void SetRayTracingEnabled(bool enabled) override;
+            COMMONFEATURESATOM_API bool GetRayTracingEnabled() const override;
 
-            void SetExcludeFromReflectionCubeMaps(bool excludeFromReflectionCubeMaps) override;
-            bool GetExcludeFromReflectionCubeMaps() const override;
+            COMMONFEATURESATOM_API void SetExcludeFromReflectionCubeMaps(bool excludeFromReflectionCubeMaps) override;
+            COMMONFEATURESATOM_API bool GetExcludeFromReflectionCubeMaps() const override;
 
             // AzFramework::BoundsRequestBus::Handler overrides ...
-            AZ::Aabb GetWorldBounds() const override;
-            AZ::Aabb GetLocalBounds() const override;
+            COMMONFEATURESATOM_API AZ::Aabb GetWorldBounds() const override;
+            COMMONFEATURESATOM_API AZ::Aabb GetLocalBounds() const override;
 
             // AzFramework::VisibleGeometryRequestBus::Handler overrides ...
-            void BuildVisibleGeometry(const AZ::Aabb& bounds, AzFramework::VisibleGeometryContainer& geometryContainer) const override;
+            COMMONFEATURESATOM_API void BuildVisibleGeometry(const AZ::Aabb& bounds, AzFramework::VisibleGeometryContainer& geometryContainer) const override;
 
             // Searches all shader items referenced by the material for one with a matching draw list tag.
             // Returns true if a matching tag was found. Otherwise, false.
@@ -152,21 +154,21 @@ namespace AZ
                 const AZ::Data::Instance<AZ::RPI::Material> material, const AZ::RHI::DrawListTag searchDrawListTag) const;
 
             // IntersectionRequestBus overrides ...
-            AzFramework::RenderGeometry::RayResult RenderGeometryIntersect(const AzFramework::RenderGeometry::RayRequest& ray) const override;
+            COMMONFEATURESATOM_API AzFramework::RenderGeometry::RayResult RenderGeometryIntersect(const AzFramework::RenderGeometry::RayRequest& ray) const override;
 
             // TransformNotificationBus::Handler overrides ...
-            void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+            COMMONFEATURESATOM_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
 
             // MaterialConsumerRequestBus::Handler overrides ...
-            MaterialAssignmentId FindMaterialAssignmentId(
+            COMMONFEATURESATOM_API MaterialAssignmentId FindMaterialAssignmentId(
                 const MaterialAssignmentLodIndex lod, const AZStd::string& label) const override;
-            MaterialAssignmentLabelMap GetMaterialLabels() const override;
-            MaterialAssignmentMap GetDefaultMaterialMap() const override;
-            AZStd::unordered_set<AZ::Name> GetModelUvNames() const override;
+            COMMONFEATURESATOM_API MaterialAssignmentLabelMap GetMaterialLabels() const override;
+            COMMONFEATURESATOM_API MaterialAssignmentMap GetDefaultMaterialMap() const override;
+            COMMONFEATURESATOM_API AZStd::unordered_set<AZ::Name> GetModelUvNames() const override;
 
             // MaterialComponentNotificationBus::Handler overrides ...
-            void OnMaterialsUpdated(const MaterialAssignmentMap& materials) override;
-            void OnMaterialPropertiesUpdated(const MaterialAssignmentMap& materials) override;
+            COMMONFEATURESATOM_API void OnMaterialsUpdated(const MaterialAssignmentMap& materials) override;
+            COMMONFEATURESATOM_API void OnMaterialPropertiesUpdated(const MaterialAssignmentMap& materials) override;
 
             //! Check if the model asset requires to be cloned (e.g. cloth) for unique model instances.
             //! @param modelAsset The model asset to check.
@@ -175,15 +177,15 @@ namespace AZ
             //! equal to the model asset that the model is linked to.
             static bool RequiresCloning(const Data::Asset<RPI::ModelAsset>& modelAsset);
 
-            void HandleModelChange(const Data::Instance<RPI::Model>& model);
-            void HandleObjectSrgCreate(const Data::Instance<RPI::ShaderResourceGroup>& objectSrg);
+            COMMONFEATURESATOM_API void HandleModelChange(const Data::Instance<RPI::Model>& model);
+            COMMONFEATURESATOM_API void HandleObjectSrgCreate(const Data::Instance<RPI::ShaderResourceGroup>& objectSrg);
             void RegisterModel();
             void UnregisterModel();
             void RefreshModelRegistration();
 
             RPI::Cullable::LodConfiguration GetMeshLodConfiguration() const;
 
-            void HandleNonUniformScaleChange(const AZ::Vector3& nonUniformScale);
+            COMMONFEATURESATOM_API void HandleNonUniformScaleChange(const AZ::Vector3& nonUniformScale);
 
             void LightingChannelMaskChanged();
 

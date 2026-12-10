@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzFramework/Components/ComponentAdapter.h>
 #include <AtomLyIntegration/CommonFeatures/Scripting/EntityReferenceComponentConfig.h>
 #include <AtomLyIntegration/CommonFeatures/Scripting/EntityReferenceConstants.h>
@@ -25,9 +27,9 @@ namespace AZ
             AZ_COMPONENT(AZ::Render::EntityReferenceComponent, EntityReferenceComponentTypeId, BaseClass);
 
             EntityReferenceComponent() = default;
-            EntityReferenceComponent(const EntityReferenceComponentConfig& config);
+            COMMONFEATURESATOM_API EntityReferenceComponent(const EntityReferenceComponentConfig& config);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
         };
     }
 }

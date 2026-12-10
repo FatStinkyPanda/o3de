@@ -7,6 +7,7 @@
 #
 
 set(FILES
+    Include/AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h
     Include/AtomLyIntegration/CommonFeatures/CoreLights/AreaLightBus.h
     Include/AtomLyIntegration/CommonFeatures/CoreLights/AreaLightComponentConfig.h
     Include/AtomLyIntegration/CommonFeatures/CoreLights/CoreLightsConstants.h

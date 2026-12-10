@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TickBus.h>
 #include <Atom/RPI.Public/Material/Material.h>
@@ -33,70 +35,70 @@ namespace AZ
             AZ_RTTI(MaterialComponentController, "{34AD7ED0-9866-44CD-93B6-E86840214B91}");
 
             static void Reflect(ReflectContext* context);
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-            static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+            COMMONFEATURESATOM_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+            COMMONFEATURESATOM_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
 
             MaterialComponentController() = default;
-            MaterialComponentController(const MaterialComponentConfig& config);
+            COMMONFEATURESATOM_API MaterialComponentController(const MaterialComponentConfig& config);
 
-            void Activate(AZ::EntityId entityId);
-            void Deactivate();
-            void SetConfiguration(const MaterialComponentConfig& config);
-            const MaterialComponentConfig& GetConfiguration() const;
+            COMMONFEATURESATOM_API void Activate(AZ::EntityId entityId);
+            COMMONFEATURESATOM_API void Deactivate();
+            COMMONFEATURESATOM_API void SetConfiguration(const MaterialComponentConfig& config);
+            COMMONFEATURESATOM_API const MaterialComponentConfig& GetConfiguration() const;
 
             //! MaterialComponentRequestBus overrides...
-            MaterialAssignmentMap GetDefaultMaterialMap() const override;
-            MaterialAssignmentId FindMaterialAssignmentId(const MaterialAssignmentLodIndex lod, const AZStd::string& label) const override;
-            AZ::Data::AssetId GetDefaultMaterialAssetId(const MaterialAssignmentId& materialAssignmentId) const override;
-            bool IsDefaultMaterialAssetReady(const MaterialAssignmentId& materialAssignmentId) const override;
-            AZStd::string GetMaterialLabel(const MaterialAssignmentId& materialAssignmentId) const override;
-            void SetMaterialMap(const MaterialAssignmentMap& materials) override;
-            const MaterialAssignmentMap& GetMaterialMap() const override;
-            MaterialAssignmentMap GetMaterialMapCopy() const override;
-            void ClearMaterialMap() override;
-            void ClearMaterialsOnModelSlots() override;
-            void ClearMaterialsOnLodSlots() override;
-            void ClearMaterialsOnInvalidSlots() override;
-            void ClearMaterialsWithMissingAssets() override;
-            void RepairMaterialsWithMissingAssets() override;
-            uint32_t RepairMaterialsWithRenamedProperties() override;
-            void SetMaterialAssetIdOnDefaultSlot(const AZ::Data::AssetId& materialAssetId) override;
-            const AZ::Data::AssetId GetMaterialAssetIdOnDefaultSlot() const override;
-            void ClearMaterialAssetIdOnDefaultSlot() override;
-            void SetMaterialAssetId(const MaterialAssignmentId& materialAssignmentId, const AZ::Data::AssetId& materialAssetId) override;
-            AZ::Data::AssetId GetMaterialAssetId(const MaterialAssignmentId& materialAssignmentId) const override;
-            bool IsMaterialAssetReady(const MaterialAssignmentId& materialAssignmentId) const override;
-            void ClearMaterialAssetId(const MaterialAssignmentId& materialAssignmentId) override;
-            bool IsMaterialAssetIdOverridden(const MaterialAssignmentId& materialAssignmentId) const override;
-            bool HasPropertiesOverridden(const MaterialAssignmentId& materialAssignmentId) const override;
-            void SetPropertyValue(const MaterialAssignmentId& materialAssignmentId, const AZStd::string& propertyName, const AZStd::any& value) override;
-            AZStd::any GetPropertyValue(const MaterialAssignmentId& materialAssignmentId, const AZStd::string& propertyName) const override;
-            void ClearPropertyValue(const MaterialAssignmentId& materialAssignmentId, const AZStd::string& propertyName) override;
-            void ClearPropertyValues(const MaterialAssignmentId& materialAssignmentId) override;
-            void ClearAllPropertyValues() override;
-            void SetPropertyValues(
+            COMMONFEATURESATOM_API MaterialAssignmentMap GetDefaultMaterialMap() const override;
+            COMMONFEATURESATOM_API MaterialAssignmentId FindMaterialAssignmentId(const MaterialAssignmentLodIndex lod, const AZStd::string& label) const override;
+            COMMONFEATURESATOM_API AZ::Data::AssetId GetDefaultMaterialAssetId(const MaterialAssignmentId& materialAssignmentId) const override;
+            COMMONFEATURESATOM_API bool IsDefaultMaterialAssetReady(const MaterialAssignmentId& materialAssignmentId) const override;
+            COMMONFEATURESATOM_API AZStd::string GetMaterialLabel(const MaterialAssignmentId& materialAssignmentId) const override;
+            COMMONFEATURESATOM_API void SetMaterialMap(const MaterialAssignmentMap& materials) override;
+            COMMONFEATURESATOM_API const MaterialAssignmentMap& GetMaterialMap() const override;
+            COMMONFEATURESATOM_API MaterialAssignmentMap GetMaterialMapCopy() const override;
+            COMMONFEATURESATOM_API void ClearMaterialMap() override;
+            COMMONFEATURESATOM_API void ClearMaterialsOnModelSlots() override;
+            COMMONFEATURESATOM_API void ClearMaterialsOnLodSlots() override;
+            COMMONFEATURESATOM_API void ClearMaterialsOnInvalidSlots() override;
+            COMMONFEATURESATOM_API void ClearMaterialsWithMissingAssets() override;
+            COMMONFEATURESATOM_API void RepairMaterialsWithMissingAssets() override;
+            COMMONFEATURESATOM_API uint32_t RepairMaterialsWithRenamedProperties() override;
+            COMMONFEATURESATOM_API void SetMaterialAssetIdOnDefaultSlot(const AZ::Data::AssetId& materialAssetId) override;
+            COMMONFEATURESATOM_API const AZ::Data::AssetId GetMaterialAssetIdOnDefaultSlot() const override;
+            COMMONFEATURESATOM_API void ClearMaterialAssetIdOnDefaultSlot() override;
+            COMMONFEATURESATOM_API void SetMaterialAssetId(const MaterialAssignmentId& materialAssignmentId, const AZ::Data::AssetId& materialAssetId) override;
+            COMMONFEATURESATOM_API AZ::Data::AssetId GetMaterialAssetId(const MaterialAssignmentId& materialAssignmentId) const override;
+            COMMONFEATURESATOM_API bool IsMaterialAssetReady(const MaterialAssignmentId& materialAssignmentId) const override;
+            COMMONFEATURESATOM_API void ClearMaterialAssetId(const MaterialAssignmentId& materialAssignmentId) override;
+            COMMONFEATURESATOM_API bool IsMaterialAssetIdOverridden(const MaterialAssignmentId& materialAssignmentId) const override;
+            COMMONFEATURESATOM_API bool HasPropertiesOverridden(const MaterialAssignmentId& materialAssignmentId) const override;
+            COMMONFEATURESATOM_API void SetPropertyValue(const MaterialAssignmentId& materialAssignmentId, const AZStd::string& propertyName, const AZStd::any& value) override;
+            COMMONFEATURESATOM_API AZStd::any GetPropertyValue(const MaterialAssignmentId& materialAssignmentId, const AZStd::string& propertyName) const override;
+            COMMONFEATURESATOM_API void ClearPropertyValue(const MaterialAssignmentId& materialAssignmentId, const AZStd::string& propertyName) override;
+            COMMONFEATURESATOM_API void ClearPropertyValues(const MaterialAssignmentId& materialAssignmentId) override;
+            COMMONFEATURESATOM_API void ClearAllPropertyValues() override;
+            COMMONFEATURESATOM_API void SetPropertyValues(
                 const MaterialAssignmentId& materialAssignmentId, const MaterialPropertyOverrideMap& propertyOverrides) override;
-            MaterialPropertyOverrideMap GetPropertyValues(const MaterialAssignmentId& materialAssignmentId) const override;
-            void SetModelUvOverrides(
+            COMMONFEATURESATOM_API MaterialPropertyOverrideMap GetPropertyValues(const MaterialAssignmentId& materialAssignmentId) const override;
+            COMMONFEATURESATOM_API void SetModelUvOverrides(
                 const MaterialAssignmentId& materialAssignmentId, const AZ::RPI::MaterialModelUvOverrideMap& modelUvOverrides) override;
-            AZ::RPI::MaterialModelUvOverrideMap GetModelUvOverrides(const MaterialAssignmentId& materialAssignmentId) const override;
+            COMMONFEATURESATOM_API AZ::RPI::MaterialModelUvOverrideMap GetModelUvOverrides(const MaterialAssignmentId& materialAssignmentId) const override;
 
             //! MaterialConsumerNotificationBus::Handler overrides...
-            void OnMaterialAssignmentSlotsChanged() override;
+            COMMONFEATURESATOM_API void OnMaterialAssignmentSlotsChanged() override;
 
         private:
 
             AZ_DISABLE_COPY(MaterialComponentController);
 
             //! Data::AssetBus overrides...
-            void OnAssetReady(Data::Asset<Data::AssetData> asset) override;
-            void OnAssetReloaded(Data::Asset<Data::AssetData> asset) override;
-            void OnAssetError(Data::Asset<Data::AssetData> asset) override;
-            void OnAssetReloadError(Data::Asset<Data::AssetData> asset) override;
+            COMMONFEATURESATOM_API void OnAssetReady(Data::Asset<Data::AssetData> asset) override;
+            COMMONFEATURESATOM_API void OnAssetReloaded(Data::Asset<Data::AssetData> asset) override;
+            COMMONFEATURESATOM_API void OnAssetError(Data::Asset<Data::AssetData> asset) override;
+            COMMONFEATURESATOM_API void OnAssetReloadError(Data::Asset<Data::AssetData> asset) override;
 
             // AZ::SystemTickBus overrides...
-            void OnSystemTick() override;
+            COMMONFEATURESATOM_API void OnSystemTick() override;
 
             void LoadMaterials();
             //! Project entries from m_configuration.m_materialsByLabel into m_configuration.m_materials by

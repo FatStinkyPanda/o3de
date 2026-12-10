@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
 #include <AtomLyIntegration/CommonFeatures/Scripting/EntityReferenceRequestBus.h>
@@ -25,19 +27,19 @@ namespace AZ
 
             AZ_TYPE_INFO(AZ::Render::EntityReferenceComponentController, "{89D1D8DE-AC1F-4069-8884-5A04582C2EB1}");
             static void Reflect(AZ::ReflectContext* context);
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+            COMMONFEATURESATOM_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
 
             EntityReferenceComponentController() = default;
-            EntityReferenceComponentController(const EntityReferenceComponentConfig& config);
+            COMMONFEATURESATOM_API EntityReferenceComponentController(const EntityReferenceComponentConfig& config);
 
-            void Activate(EntityId entityId);
-            void Deactivate();
-            void SetConfiguration(const EntityReferenceComponentConfig& config);
+            COMMONFEATURESATOM_API void Activate(EntityId entityId);
+            COMMONFEATURESATOM_API void Deactivate();
+            COMMONFEATURESATOM_API void SetConfiguration(const EntityReferenceComponentConfig& config);
             const EntityReferenceComponentConfig& GetConfiguration() const { return m_configuration; }
 
             // EntityReferenceRequestBus Overrides
-            virtual AZStd::vector<EntityId> GetEntityReferences() const override;
+            COMMONFEATURESATOM_API virtual AZStd::vector<EntityId> GetEntityReferences() const override;
         private:
             AZ_DISABLE_COPY(EntityReferenceComponentController);
 

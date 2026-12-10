@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Math/Color.h>
 #include <Atom/Feature/CoreLights/PhotometricValue.h>
@@ -33,19 +35,19 @@ namespace AZ
             // The following functions provide information to an EditContext...
 
             //! Returns characters for a suffix for the light type including a space. " lm" for lumens for example.
-            const char* GetIntensitySuffix() const;
+            COMMONFEATURESATOM_API const char* GetIntensitySuffix() const;
 
             //! Returns the minimum intensity value allowed depending on the m_intensityMode
-            float GetIntensityMin() const;
+            COMMONFEATURESATOM_API float GetIntensityMin() const;
 
             //! Returns the maximum intensity value allowed depending on the m_intensityMode
-            float GetIntensityMax() const;
+            COMMONFEATURESATOM_API float GetIntensityMax() const;
 
             //! Returns the minimum intensity value for UI depending on the m_intensityMode, but users may still type in a lesser value depending on GetIntensityMin().
-            float GetIntensitySoftMin() const;
+            COMMONFEATURESATOM_API float GetIntensitySoftMin() const;
 
             //! Returns the maximum intensity value for UI depending on the m_intensityMode, but users may still type in a greater value depending on GetIntensityMin().
-            float GetIntensitySoftMax() const;
+            COMMONFEATURESATOM_API float GetIntensitySoftMax() const;
 
             AZ::Color m_color = AZ::Color::CreateOne();
 
@@ -144,14 +146,14 @@ namespace AZ
 
             // Lighting channel
             AZ::Render::LightingChannelConfiguration m_lightingChannelConfig;
-            bool IsSplitManual() const;
-            bool IsSplitAutomatic() const;
-            bool IsShadowDisabled() const;
-            bool IsCascadeCorrectionDisabled() const;
+            COMMONFEATURESATOM_API bool IsSplitManual() const;
+            COMMONFEATURESATOM_API bool IsSplitAutomatic() const;
+            COMMONFEATURESATOM_API bool IsShadowDisabled() const;
+            COMMONFEATURESATOM_API bool IsCascadeCorrectionDisabled() const;
             bool IsShadowFilteringDisabled() const;
-            bool IsShadowPcfDisabled() const;
+            COMMONFEATURESATOM_API bool IsShadowPcfDisabled() const;
             bool IsEsmDisabled() const;
-            AZ::Crc32 UpdateCascadeFarDepths();
+            COMMONFEATURESATOM_API AZ::Crc32 UpdateCascadeFarDepths();
         };
     } // namespace Render
 } // namespace AZ

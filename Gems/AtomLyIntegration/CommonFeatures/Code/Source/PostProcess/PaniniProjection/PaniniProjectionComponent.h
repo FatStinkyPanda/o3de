@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <Atom/Feature/PostProcess/PaniniProjection/PaniniProjectionConstants.h>
 #include <PostProcess/PaniniProjection/PaniniProjectionComponentController.h>
 #include <AtomLyIntegration/CommonFeatures/PostProcess/PaniniProjection/PaniniProjectionComponentConfig.h>
@@ -31,9 +33,9 @@ namespace AZ
             AZ_COMPONENT(AZ::Render::PaniniProjectionComponent, PaniniProjection::PaniniProjectionComponentTypeId, BaseClass);
 
             PaniniProjectionComponent() = default;
-            PaniniProjectionComponent(const PaniniProjectionComponentConfig& config);
+            COMMONFEATURESATOM_API PaniniProjectionComponent(const PaniniProjectionComponentConfig& config);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
         };
     } // namespace Render
 } // namespace AZ

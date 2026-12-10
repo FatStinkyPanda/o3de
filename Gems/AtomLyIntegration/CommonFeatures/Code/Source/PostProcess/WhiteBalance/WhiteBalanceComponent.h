@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <Atom/Feature/PostProcess/WhiteBalance/WhiteBalanceConstants.h>
 #include <PostProcess/WhiteBalance/WhiteBalanceComponentController.h>
 #include <AtomLyIntegration/CommonFeatures/PostProcess/WhiteBalance/WhiteBalanceComponentConfig.h>
@@ -31,9 +33,9 @@ namespace AZ
             AZ_COMPONENT(AZ::Render::WhiteBalanceComponent, WhiteBalance::WhiteBalanceComponentTypeId, BaseClass);
 
             WhiteBalanceComponent() = default;
-            WhiteBalanceComponent(const WhiteBalanceComponentConfig& config);
+            COMMONFEATURESATOM_API WhiteBalanceComponent(const WhiteBalanceComponentConfig& config);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
         };
     } // namespace Render
 } // namespace AZ

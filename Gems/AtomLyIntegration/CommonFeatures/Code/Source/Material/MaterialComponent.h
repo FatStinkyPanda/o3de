@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <Material/MaterialComponentController.h>
 #include <AtomLyIntegration/CommonFeatures/Material/MaterialComponentConstants.h>
 
@@ -28,9 +30,9 @@ namespace AZ
             AZ_COMPONENT(MaterialComponent, MaterialComponentTypeId, BaseClass);
 
             MaterialComponent() = default;
-            MaterialComponent(const MaterialComponentConfig& config);
+            COMMONFEATURESATOM_API MaterialComponent(const MaterialComponentConfig& config);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
         };
     } // namespace Render
 } // namespace AZ

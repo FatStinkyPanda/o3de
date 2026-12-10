@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <OcclusionCullingPlane/OcclusionCullingPlaneComponentController.h>
 #include <OcclusionCullingPlane/OcclusionCullingPlaneComponentConstants.h>
 #include <AzFramework/Components/ComponentAdapter.h>
@@ -24,9 +26,9 @@ namespace AZ
             AZ_COMPONENT(AZ::Render::OcclusionCullingPlaneComponent, OcclusionCullingPlaneComponentTypeId, BaseClass);
 
             OcclusionCullingPlaneComponent() = default;
-            OcclusionCullingPlaneComponent(const OcclusionCullingPlaneComponentConfig& config);
+            COMMONFEATURESATOM_API OcclusionCullingPlaneComponent(const OcclusionCullingPlaneComponentConfig& config);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_API static void Reflect(AZ::ReflectContext* context);
         };
 
     } // namespace Render

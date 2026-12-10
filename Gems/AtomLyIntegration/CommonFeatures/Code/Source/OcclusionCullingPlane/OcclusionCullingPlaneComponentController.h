@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
@@ -45,25 +47,25 @@ namespace AZ
             AZ_RTTI(AZ::Render::OcclusionCullingPlaneComponentController, "{8EDA3C7D-5171-4843-9969-4D84DB13F221}");
 
             static void Reflect(AZ::ReflectContext* context);
-            static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-            static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+            COMMONFEATURESATOM_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+            COMMONFEATURESATOM_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+            COMMONFEATURESATOM_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
 
             OcclusionCullingPlaneComponentController() = default;
-            OcclusionCullingPlaneComponentController(const OcclusionCullingPlaneComponentConfig& config);
+            COMMONFEATURESATOM_API OcclusionCullingPlaneComponentController(const OcclusionCullingPlaneComponentConfig& config);
 
-            void Activate(AZ::EntityId entityId);
-            void Deactivate();
-            void SetConfiguration(const OcclusionCullingPlaneComponentConfig& config);
-            const OcclusionCullingPlaneComponentConfig& GetConfiguration() const;
+            COMMONFEATURESATOM_API void Activate(AZ::EntityId entityId);
+            COMMONFEATURESATOM_API void Deactivate();
+            COMMONFEATURESATOM_API void SetConfiguration(const OcclusionCullingPlaneComponentConfig& config);
+            COMMONFEATURESATOM_API const OcclusionCullingPlaneComponentConfig& GetConfiguration() const;
 
         private:
 
             AZ_DISABLE_COPY(OcclusionCullingPlaneComponentController);
 
             // TransformNotificationBus overrides
-            void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+            COMMONFEATURESATOM_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
 
             // handle for this occlusion plane in the feature processor
             OcclusionCullingPlaneHandle m_handle;
