@@ -46,7 +46,7 @@ endif()
 o3de_disable_warnings()
 
 ly_add_target(
-    NAME GoogleBenchmark STATIC
+    NAME GoogleBenchmark ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
     NAMESPACE 3rdParty
     OUTPUT_NAME benchmark
     NO_UNITY
@@ -62,10 +62,17 @@ ly_add_target(
             $<$<BOOL:${O3DE_BENCHMARK_HAS_PTHREAD_AFFINITY}>:BENCHMARK_HAS_PTHREAD_AFFINITY>
         PUBLIC
             HAVE_BENCHMARK
-            BENCHMARK_STATIC_DEFINE
     BUILD_DEPENDENCIES
         PRIVATE ${CMAKE_THREAD_LIBS_INIT}
 )
+# benchmark/export.h: static under BENCHMARK_STATIC_DEFINE (monolithic builds); otherwise it exports while
+# benchmark_EXPORTS is defined (this target is named GoogleBenchmark, so CMake's own <target>_EXPORTS does not match)
+# and imports in its users.
+if(LY_MONOLITHIC_GAME)
+    target_compile_definitions(GoogleBenchmark PUBLIC BENCHMARK_STATIC_DEFINE)
+else()
+    target_compile_definitions(GoogleBenchmark PRIVATE benchmark_EXPORTS)
+endif()
 
 set_target_properties(GoogleBenchmark PROPERTIES
     POSITION_INDEPENDENT_CODE ON

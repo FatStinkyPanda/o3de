@@ -30,30 +30,37 @@ find_package(Threads REQUIRED)
 
 o3de_disable_warnings()
 
+# gtest and gmock are ONE library, as in upstream's own shared layout (googlemock/CMakeLists.txt builds gmock from
+# gtest-all.cc and gmock-all.cc): gmock declares its functions with GTEST_API_, and gtest's state (the test registry,
+# flags) must exist once per process. A shared module in non-monolithic builds, a static library in monolithic ones.
 ly_add_target(
-    NAME gtest STATIC
+    NAME gtest ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
     NAMESPACE 3rdParty
     NO_UNITY
-    FILES_CMAKE gtest_files.cmake
+    FILES_CMAKE
+        gtest_files.cmake
+        gmock_files.cmake
     INCLUDE_DIRECTORIES
-        PRIVATE "${googletest_SOURCE_DIR}/googletest"
+        PRIVATE
+            "${googletest_SOURCE_DIR}/googletest"
+            "${googletest_SOURCE_DIR}/googlemock"
         PUBLIC "${CMAKE_CURRENT_BINARY_DIR}/Include"
     BUILD_DEPENDENCIES
         PUBLIC ${CMAKE_THREAD_LIBS_INIT}
 )
+if(NOT LY_MONOLITHIC_GAME)
+    # googletest's DLL switches (gtest-port.h): export while building it, import in its users
+    target_compile_definitions(gtest PRIVATE GTEST_CREATE_SHARED_LIBRARY=1 INTERFACE GTEST_LINKED_AS_SHARED_LIBRARY=1)
+endif()
 
+# gmock's code is in gtest; this target keeps the 3rdParty::googletest::GMock name for its users.
 ly_add_target(
-    NAME gmock STATIC
+    NAME gmock HEADERONLY
     NAMESPACE 3rdParty
-    NO_UNITY
-    FILES_CMAKE gmock_files.cmake
-    INCLUDE_DIRECTORIES
-        PRIVATE "${googletest_SOURCE_DIR}/googlemock"
-    BUILD_DEPENDENCIES
-        PUBLIC 3rdParty::gtest
 )
+ly_target_link_libraries(gmock INTERFACE 3rdParty::gtest)
 
-set_target_properties(gtest gmock PROPERTIES
+set_target_properties(gtest PROPERTIES
     POSITION_INDEPENDENT_CODE ON
     SYSTEM TRUE
 )
@@ -63,14 +70,6 @@ set(exception_options ${O3DE_COMPILE_OPTION_ENABLE_EXCEPTIONS})
 list(REMOVE_ITEM exception_options PRIVATE PUBLIC INTERFACE)
 
 target_compile_options(gtest
-    PUBLIC
-        ${O3DE_COMPILE_OPTION_EXPORT_SYMBOLS}
-        ${O3DE_TARGET_COMPILE_OPTION_DISABLE_FAST_MATH}
-    PRIVATE
-        ${exception_options}
-)
-
-target_compile_options(gmock
     PUBLIC
         ${O3DE_COMPILE_OPTION_EXPORT_SYMBOLS}
         ${O3DE_TARGET_COMPILE_OPTION_DISABLE_FAST_MATH}
