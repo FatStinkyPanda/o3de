@@ -295,6 +295,22 @@ namespace AZ
     }
 
 #if defined(HAVE_BENCHMARK)
+// The benchmarks a test module registers are owned by the benchmark library's global registry, a shared library in
+// non-monolithic builds; the registry is destroyed only when that library unloads, which can be after AzTest and
+// whatever else the benchmark fixtures' destructors call has been unloaded (for example a fixture that calls AzTest
+// code after AzTest has been unloaded). Destroy them in this module's own teardown, while everything they use is still
+// loaded.
+#define AZ_BENCHMARK_MODULE_CLEANUP() \
+namespace \
+{ \
+    struct AzBenchmarkModuleCleanup \
+    { \
+        ~AzBenchmarkModuleCleanup() \
+        { \
+            ::benchmark::ClearRegisteredBenchmarks(); \
+        } \
+    } s_azBenchmarkModuleCleanup; \
+}
 #define AZ_BENCHMARK_HOOK_ENV(TEST_ENV) \
 AZTEST_EXPORT int AzRunBenchmarks(int argc, char** argv) \
 { \
@@ -325,7 +341,8 @@ AZTEST_EXPORT int AzRunBenchmarks(int argc, char** argv) \
         }\
     } \
     return 0; \
-}
+} \
+AZ_BENCHMARK_MODULE_CLEANUP()
 #define AZ_BENCHMARK_HOOK() \
 AZTEST_EXPORT int AzRunBenchmarks(int argc, char** argv) \
 { \
@@ -355,7 +372,8 @@ AZTEST_EXPORT int AzRunBenchmarks(int argc, char** argv) \
         }\
     } \
     return 0; \
-}
+} \
+AZ_BENCHMARK_MODULE_CLEANUP()
 
 
 #else // !HAVE_BENCHMARK
