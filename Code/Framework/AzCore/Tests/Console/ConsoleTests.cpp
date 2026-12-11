@@ -493,6 +493,31 @@ namespace AZ
             EXPECT_EQ(2, instance.m_classFuncArgs);
         }
     }
+
+    // No console is registered as the IConsole interface here: functors constructed without a console must wait on the
+    // deferred list, whatever happened to that list before.
+    class ConsoleDeferredFunctorTests
+        : public LeakDetectionFixture
+    {
+    };
+
+    TEST_F(ConsoleDeferredFunctorTests, FunctorConstructedWithoutConsoleAfterDeferredListWasLinked_IsLinkedByTheNextConsole)
+    {
+        ASSERT_EQ(nullptr, AZ::Interface<AZ::IConsole>::Get());
+        {
+            // links the deferred list (and marks it as taken) without registering this console as the interface
+            AZ::Console first;
+            first.LinkDeferredFunctors(AZ::ConsoleFunctorBase::GetDeferredHead());
+
+            AZ::ConsoleFunctor<void, false> functor(
+                "console_deferred_functor_probe", "", AZ::ConsoleFunctorFlags::Null, AZ::TypeId::CreateNull(),
+                [](const AZ::ConsoleCommandContainer&) {});
+
+            AZ::Console second;
+            second.LinkDeferredFunctors(AZ::ConsoleFunctorBase::GetDeferredHead());
+            EXPECT_NE(nullptr, second.FindCommand("console_deferred_functor_probe"));
+        }
+    }
 }
 
 
