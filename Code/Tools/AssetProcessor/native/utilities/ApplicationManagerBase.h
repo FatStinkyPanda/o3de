@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <AzCore/std/string/string.h>
 #include <AzCore/std/smart_ptr/unique_ptr.h>
 #include <AzCore/std/containers/vector.h>
@@ -50,7 +52,7 @@ class ApplicationServer;
 class ConnectionManager;
 class ControlRequestHandler;
 
-class ApplicationManagerBase
+class ASSETPROCESSOR_API ApplicationManagerBase
     : public ApplicationManager
     , public AssetBuilderSDK::AssetBuilderBus::Handler
     , public AssetProcessor::AssetBuilderInfoBus::Handler
@@ -63,9 +65,9 @@ class ApplicationManagerBase
 {
     Q_OBJECT
 public:
-    ApplicationManagerBase(int* argc, char*** argv, QObject* parent = nullptr);
-    ApplicationManagerBase(int* argc, char*** argv, AZ::ComponentApplicationSettings componentAppSettings);
-    ApplicationManagerBase(int* argc, char*** argv, QObject* parent, AZ::ComponentApplicationSettings componentAppSettings);
+    ApplicationManagerBase(int* argc, char*** argv, AZStd::string_view buildTargetName, QObject* parent = nullptr);
+    ApplicationManagerBase(int* argc, char*** argv, AZStd::string_view buildTargetName, AZ::ComponentApplicationSettings componentAppSettings);
+    ApplicationManagerBase(int* argc, char*** argv, AZStd::string_view buildTargetName, QObject* parent, AZ::ComponentApplicationSettings componentAppSettings);
     virtual ~ApplicationManagerBase();
     ApplicationManager::BeforeRunStatus BeforeRun() override;
     void Destroy() override;

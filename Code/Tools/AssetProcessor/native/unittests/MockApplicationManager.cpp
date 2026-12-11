@@ -15,9 +15,6 @@
 
 namespace AssetProcessor
 {
-    extern const BuilderIdAndName BUILDER_ID_COPY;
-    extern const BuilderIdAndName BUILDER_ID_SKIP;
-
     struct MockRecognizerConfiguration
         : public RecognizerConfiguration
     {

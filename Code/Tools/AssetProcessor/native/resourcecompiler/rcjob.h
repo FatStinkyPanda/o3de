@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <QObject>
 #include <QString>
 #include <QDateTime>
@@ -84,7 +86,7 @@ namespace AssetProcessor
 
         Params(const Params&) = default;
 
-        virtual bool IsValidParams() const;
+        ASSETPROCESSOR_API virtual bool IsValidParams() const;
     };
 
     //! RCParams contains info that is required by the rc
@@ -144,7 +146,7 @@ namespace AssetProcessor
     /**
     * The RCJob class contains all the necessary information about a single RC job
     */
-    class RCJob
+    class ASSETPROCESSOR_API RCJob
         : public QObject
     {
         Q_OBJECT

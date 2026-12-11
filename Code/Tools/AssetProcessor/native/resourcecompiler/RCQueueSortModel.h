@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <QSortFilterProxyModel>
 #include <QSet>
 #include <QString>
@@ -33,7 +35,7 @@ namespace AssetProcessor
     //!  * Jobs in Async Compile Lists for currently connected platforms
     //!  * Remaining jobs in currently connected platforms, in priority order
     //!  (The same, repeated, for unconnected platforms).
-    class RCQueueSortModel
+    class ASSETPROCESSOR_API RCQueueSortModel
         : public QSortFilterProxyModel
         , protected AssetProcessorPlatformBus::Handler
     {

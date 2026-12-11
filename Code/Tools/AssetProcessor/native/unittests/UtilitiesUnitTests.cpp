@@ -29,11 +29,6 @@ using namespace UnitTestUtils;
 using namespace AssetUtilities;
 using namespace AssetProcessor;
 
-namespace AssetUtilsInternal
-{
-    AZ::u64 GetNextRetryAttemptTimeMs(AZ::u64 currentAttemptMs, AZ::u64 timeoutMs);
-}
-
 namespace AssetProcessor
 {
     // simple utility class to make sure threads join and don't cause asserts

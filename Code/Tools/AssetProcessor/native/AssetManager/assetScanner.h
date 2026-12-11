@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include "native/assetprocessor.h"
 #include "assetScannerWorker.h"
 #include "assetScanFolderInfo.h"
@@ -23,7 +25,7 @@ namespace AssetProcessor
     /** This Class is responsible for scanning for assets at startup
      */
 
-    class AssetScanner
+    class ASSETPROCESSOR_API AssetScanner
         : public QObject
     {
         Q_OBJECT

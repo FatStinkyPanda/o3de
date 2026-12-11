@@ -34,6 +34,13 @@ namespace BatchApplicationManagerPrivate
 }
 #endif  //#if defined(AZ_PLATFORM_WINDOWS)
 
+namespace AssetProcessorBuildTarget
+{
+    //! Defined by each executable (AssetProcessorBuildTarget.cpp, AssetProcessorBatchBuildTarget.cpp) with its
+    //! LY_CMAKE_TARGET; the application manager passes it to the shared AssetProcessor.Static library
+    AZStd::string_view GetBuildTargetName();
+}
+
 BatchApplicationManager::BatchApplicationManager(int* argc, char*** argv, QObject* parent)
     : BatchApplicationManager(argc, argv, parent, {})
 {
@@ -45,7 +52,7 @@ BatchApplicationManager::BatchApplicationManager(int* argc, char*** argv, AZ::Co
 }
 
 BatchApplicationManager::BatchApplicationManager(int* argc, char*** argv, QObject* parent, AZ::ComponentApplicationSettings componentAppSettings)
-    : ApplicationManagerBase(argc, argv, parent, AZStd::move(componentAppSettings))
+    : ApplicationManagerBase(argc, argv, AssetProcessorBuildTarget::GetBuildTargetName(), parent, AZStd::move(componentAppSettings))
 {
     AssetProcessor::MessageInfoBus::Handler::BusConnect();
 }

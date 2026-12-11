@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <native/utilities/AssetUtilEBusHelper.h>
 #include <AssetBuilderSDK/AssetBuilderSDK.h>
 
@@ -21,29 +23,29 @@ namespace AssetProcessor
         : public AssetServerBus::Handler
     {
     public:
-        static const char* GetAssetServerModeText(AssetServerMode mode);
+        ASSETPROCESSOR_API static const char* GetAssetServerModeText(AssetServerMode mode);
 
     public:
-        AssetServerHandler();
-        virtual ~AssetServerHandler();
+        ASSETPROCESSOR_API AssetServerHandler();
+        ASSETPROCESSOR_API virtual ~AssetServerHandler();
         //////////////////////////////////////////////////////////////////////////
         // AssetServerBus::Handler overrides
-        bool IsServerAddressValid() override;
+        ASSETPROCESSOR_API bool IsServerAddressValid() override;
         //! StoreJobResult will store all the files in the the temp folder provided by AP to a zip file on the network drive 
         //! whose file name will be based on the server key
-        bool StoreJobResult(const AssetProcessor::BuilderParams& builderParams, AZStd::vector<AZStd::string>& sourceFileList)  override;
+        ASSETPROCESSOR_API bool StoreJobResult(const AssetProcessor::BuilderParams& builderParams, AZStd::vector<AZStd::string>& sourceFileList)  override;
         //! RetrieveJobResult will retrieve the zip file from the network share associated with the server key and unzip it to the temporary directory provided by AP.
-        bool RetrieveJobResult(const AssetProcessor::BuilderParams& builderParams) override;
+        ASSETPROCESSOR_API bool RetrieveJobResult(const AssetProcessor::BuilderParams& builderParams) override;
         //! HandleRemoteConfiguration will attempt to set or get the remote configuration for the cache server
         void HandleRemoteConfiguration();
         //! Retrieve the current mode for shared caching
-        AssetServerMode GetRemoteCachingMode() const override;
+        ASSETPROCESSOR_API AssetServerMode GetRemoteCachingMode() const override;
         //! Store the shared caching mode
-        void SetRemoteCachingMode(AssetServerMode mode) override;
+        ASSETPROCESSOR_API void SetRemoteCachingMode(AssetServerMode mode) override;
         //! Retrieve the remote folder location for the shared cache 
-        const AZStd::string& GetServerAddress() const override;
+        ASSETPROCESSOR_API const AZStd::string& GetServerAddress() const override;
         //! Store the remote folder location for the shared cache 
-        bool SetServerAddress(const AZStd::string& address) override;
+        ASSETPROCESSOR_API bool SetServerAddress(const AZStd::string& address) override;
     protected:
         //! Source files intended to be copied into the cache don't go through out temp folder so they need
         //! to be added to the Archive in an additional step

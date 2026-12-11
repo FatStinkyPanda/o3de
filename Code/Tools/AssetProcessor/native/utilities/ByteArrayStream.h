@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <AzCore/IO/GenericStreams.h>
 #include <AzFramework/Asset/AssetProcessorMessages.h>
 
@@ -20,9 +22,9 @@ namespace AssetProcessor
         : public AZ::IO::GenericStream
     {
     public:
-        ByteArrayStream();
-        ByteArrayStream(QByteArray* other); // attach to external
-        ByteArrayStream(const char* data, unsigned int length); // const attach to read-only buffer
+        ASSETPROCESSOR_API ByteArrayStream();
+        ASSETPROCESSOR_API ByteArrayStream(QByteArray* other); // attach to external
+        ASSETPROCESSOR_API ByteArrayStream(const char* data, unsigned int length); // const attach to read-only buffer
 
         bool IsOpen() const override
         {
@@ -36,16 +38,16 @@ namespace AssetProcessor
         virtual bool        CanRead() const override { return true; }
         virtual bool        CanWrite() const override { return true; }
 
-        void Seek(AZ::IO::OffsetType bytes, SeekMode mode) override;
-        AZ::IO::SizeType Read(AZ::IO::SizeType bytes, void* oBuffer) override;
-        AZ::IO::SizeType Write(AZ::IO::SizeType bytes, const void* iBuffer) override;
+        ASSETPROCESSOR_API void Seek(AZ::IO::OffsetType bytes, SeekMode mode) override;
+        ASSETPROCESSOR_API AZ::IO::SizeType Read(AZ::IO::SizeType bytes, void* oBuffer) override;
+        ASSETPROCESSOR_API AZ::IO::SizeType Write(AZ::IO::SizeType bytes, const void* iBuffer) override;
         AZ::IO::SizeType WriteFromStream(AZ::IO::SizeType bytes, AZ::IO::GenericStream *inputStream) override;
-        AZ::IO::SizeType GetCurPos() const override;
-        AZ::IO::SizeType GetLength() const override;
+        ASSETPROCESSOR_API AZ::IO::SizeType GetCurPos() const override;
+        ASSETPROCESSOR_API AZ::IO::SizeType GetLength() const override;
 
-        QByteArray GetArray() const; // bytearrays are copy-on-write so retrieving it is akin to retreiving a refcounted object, its cheap to 'copy'
+        ASSETPROCESSOR_API QByteArray GetArray() const; // bytearrays are copy-on-write so retrieving it is akin to retreiving a refcounted object, its cheap to 'copy'
 
-        void Reserve(int amount); // for performance.
+        ASSETPROCESSOR_API void Reserve(int amount); // for performance.
 
     private:
         AZ::IO::SizeType PrepareForWrite(AZ::IO::SizeType bytes);

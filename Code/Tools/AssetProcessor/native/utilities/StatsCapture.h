@@ -12,6 +12,8 @@
 // This is not meant to be used anywhere except in AssetProcessor.
 
 #pragma once
+
+#include <native/AssetProcessorAPI.h>
 #include <AzCore/std/optional.h>
 #include <AzCore/std/string/string_view.h>
 
@@ -20,23 +22,23 @@ namespace AssetProcessor
     namespace StatsCapture
     {
         //! call this one time before capturing stats.
-        void Initialize();
+        ASSETPROCESSOR_API void Initialize();
 
         //! Call this one time as part of shutting down.
-        void Shutdown();
+        ASSETPROCESSOR_API void Shutdown();
 
         //! Start the clock running for a particular stat name.
-        void BeginCaptureStat(AZStd::string_view statName);
+        ASSETPROCESSOR_API void BeginCaptureStat(AZStd::string_view statName);
 
         //! Stop the clock running for a particular stat name.
         //! Return this run's duration in milliseconds. If there is no such stat name, 
         //! or if BeginCaptureStat was not called before, no duration is returned.
-        AZStd::optional<AZStd::sys_time_t> EndCaptureStat(AZStd::string_view statName, bool persistToDb = false);
+        ASSETPROCESSOR_API AZStd::optional<AZStd::sys_time_t> EndCaptureStat(AZStd::string_view statName, bool persistToDb = false);
 
         //! Do additional processing and then write the cumulative stats to log.
         //! Note that since this is an AP-specific system, the analysis done in the dump function
         //! is going to make a lot of assumptions about the way the data is encoded.
-        void Dump();
+        ASSETPROCESSOR_API void Dump();
     }
     
 }

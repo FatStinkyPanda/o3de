@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include "native/utilities/AssetUtilEBusHelper.h"
 
 #include <AzCore/std/function/function_fwd.h> // <functional> complains about exception handling and is not okay to mix with azcore/etc stuff.
@@ -49,7 +51,7 @@ namespace AssetProcessor
 
 /** This is a container class for connection
  */
-class ConnectionManager
+class ASSETPROCESSOR_API ConnectionManager
     : public QAbstractItemModel,
     public ConnectionManagerRequestBus::Handler
 {

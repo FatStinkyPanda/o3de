@@ -8,13 +8,15 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <QTcpServer>
 
 #include <native/utilities/AssetUtilEBusHelper.h>
 
 /** This Class is responsible for listening and getting new connections
  */
-class ApplicationServer
+class ASSETPROCESSOR_API ApplicationServer
     : public QTcpServer,
     public ApplicationServerBus::Handler
 {

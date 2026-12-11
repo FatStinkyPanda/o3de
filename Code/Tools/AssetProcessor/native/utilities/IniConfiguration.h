@@ -8,13 +8,15 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <QDir>
 #include <QString>
 #include <QCoreApplication>
 
 /** Reads the bootstrap file for listening port
  */
-class IniConfiguration
+class ASSETPROCESSOR_API IniConfiguration
     : public QObject
 {
     Q_OBJECT

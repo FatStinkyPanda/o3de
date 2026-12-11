@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include "native/assetprocessor.h"
 #include "native/utilities/assetUtils.h"
 
@@ -179,7 +181,7 @@ namespace AssetProcessor
     //! AssetRequestHandler
     //!  this exists to handle requests from outside sources to compile assets.
     //!  or to get the status of groups of assets.
-    class AssetRequestHandler
+    class ASSETPROCESSOR_API AssetRequestHandler
         : public QObject
     {
         using AssetStatus = AzFramework::AssetSystem::AssetStatus;

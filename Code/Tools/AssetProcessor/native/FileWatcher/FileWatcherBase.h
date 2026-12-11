@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <QObject>
 #include <QString>
 
@@ -39,7 +41,7 @@ namespace AssetBuilderSDK
 *   counts as a modify.  likewise, touching the data of a file counts as multiple things being modified (size, content, attributes,
 *   modification time) and the OS may issue each of those as separate modify events, with no way to tell them apart.
  * */
-class FileWatcherBase : public QObject
+class ASSETPROCESSOR_API FileWatcherBase : public QObject
 {
     Q_OBJECT
 

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <QString>
 #include <QDateTime>
 #include <AzCore/base.h>
@@ -20,7 +22,7 @@ namespace AssetProcessor
     class ScanFolderInfo
     {
     public:
-        ScanFolderInfo(
+        ASSETPROCESSOR_API ScanFolderInfo(
             QString path,
             QString displayName,
             QString portableKey,

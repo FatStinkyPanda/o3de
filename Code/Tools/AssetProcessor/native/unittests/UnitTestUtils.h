@@ -14,6 +14,12 @@
 #include <AzFramework/IO/LocalFileIO.h>
 #include <AzCore/UnitTest/UnitTest.h>
 
+namespace AssetProcessorBuildTarget
+{
+    //! Defined in UnitTestUtils.cpp with the LY_CMAKE_TARGET of AssetProcessorBatch (see CMakeLists.txt)
+    AZStd::string_view GetBuildTargetName();
+}
+
 // ----------------- UTILITY FUNCTIONS --------------------
 namespace UnitTestUtils
 {

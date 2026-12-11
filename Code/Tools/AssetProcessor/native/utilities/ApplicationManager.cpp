@@ -144,32 +144,24 @@ uint qHash(const AZ::Uuid& key, uint seed)
     return azlossy_caster(AZStd::hash<AZ::Uuid>()(key));
 }
 
-namespace AssetProcessorBuildTarget
-{
-    // Added a declaration of GetBuiderTargetName which retrieves the name of the build target
-    // The build target changes depending on which shared library/executable ApplicationManager.cpp
-    // is linked to
-    AZStd::string_view GetBuildTargetName();
-}
-
-AssetProcessorAZApplication::AssetProcessorAZApplication(int* argc, char*** argv, QObject* parent)
-    : AssetProcessorAZApplication(argc, argv, parent, {})
+AssetProcessorAZApplication::AssetProcessorAZApplication(int* argc, char*** argv, AZStd::string_view buildTargetName, QObject* parent)
+    : AssetProcessorAZApplication(argc, argv, buildTargetName, parent, {})
 {
 }
 
-AssetProcessorAZApplication::AssetProcessorAZApplication(int* argc, char*** argv, AZ::ComponentApplicationSettings componentAppSettings)
-    : AssetProcessorAZApplication(argc, argv, nullptr, AZStd::move(componentAppSettings))
+AssetProcessorAZApplication::AssetProcessorAZApplication(int* argc, char*** argv, AZStd::string_view buildTargetName, AZ::ComponentApplicationSettings componentAppSettings)
+    : AssetProcessorAZApplication(argc, argv, buildTargetName, nullptr, AZStd::move(componentAppSettings))
 {
 }
 
-AssetProcessorAZApplication::AssetProcessorAZApplication(int* argc, char*** argv, QObject* parent, AZ::ComponentApplicationSettings componentAppSettings)
+AssetProcessorAZApplication::AssetProcessorAZApplication(int* argc, char*** argv, AZStd::string_view buildTargetName, QObject* parent, AZ::ComponentApplicationSettings componentAppSettings)
     : QObject(parent)
     , AzToolsFramework::ToolsApplication(argc, argv, AZStd::move(componentAppSettings))
 {
     // The settings registry has been created at this point, so add the CMake target
     // specialization to the settings
     AZ::SettingsRegistryMergeUtils::MergeSettingsToRegistry_AddBuildSystemTargetSpecialization(
-        *AZ::SettingsRegistry::Get(), AssetProcessorBuildTarget::GetBuildTargetName());
+        *AZ::SettingsRegistry::Get(), buildTargetName);
 
     // Adding the PreModuleLoad event to the AssetProcessor application for logging when a gem loads
     m_preModuleLoadHandler = AZ::ModuleManagerRequests::PreModuleLoadEvent::Handler{
@@ -235,19 +227,19 @@ void AssetProcessorAZApplication::SetSettingsRegistrySpecializations(AZ::Setting
     specializations.Append("assetprocessor");
 }
 
-ApplicationManager::ApplicationManager(int* argc, char*** argv, QObject* parent)
-    : ApplicationManager(argc, argv, parent, {})
+ApplicationManager::ApplicationManager(int* argc, char*** argv, AZStd::string_view buildTargetName, QObject* parent)
+    : ApplicationManager(argc, argv, buildTargetName, parent, {})
 {
 }
 
-ApplicationManager::ApplicationManager(int* argc, char*** argv, AZ::ComponentApplicationSettings componentAppSettings)
-    : ApplicationManager(argc, argv, nullptr, AZStd::move(componentAppSettings))
+ApplicationManager::ApplicationManager(int* argc, char*** argv, AZStd::string_view buildTargetName, AZ::ComponentApplicationSettings componentAppSettings)
+    : ApplicationManager(argc, argv, buildTargetName, nullptr, AZStd::move(componentAppSettings))
 {
 }
 
-ApplicationManager::ApplicationManager(int* argc, char*** argv, QObject* parent, AZ::ComponentApplicationSettings componentAppSettings)
+ApplicationManager::ApplicationManager(int* argc, char*** argv, AZStd::string_view buildTargetName, QObject* parent, AZ::ComponentApplicationSettings componentAppSettings)
     : QObject(parent)
-    , m_frameworkApp(argc, argv, AZStd::move(componentAppSettings))
+    , m_frameworkApp(argc, argv, buildTargetName, AZStd::move(componentAppSettings))
 {
     qInstallMessageHandler(&AssetProcessor::MessageHandler);
 }

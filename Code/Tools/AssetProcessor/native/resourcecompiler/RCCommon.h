@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <AzCore/std/functional.h>
 #include <QString>
 #include <AssetManager/SourceAssetReference.h>
@@ -19,15 +21,15 @@ namespace AssetProcessor
     {
     public:
         QueueElementID() = default;
-        QueueElementID(SourceAssetReference sourceAssetReference, QString platform, QString jobDescriptor);
+        ASSETPROCESSOR_API QueueElementID(SourceAssetReference sourceAssetReference, QString platform, QString jobDescriptor);
 
-        SourceAssetReference GetSourceAssetReference() const;
+        ASSETPROCESSOR_API SourceAssetReference GetSourceAssetReference() const;
         QString GetPlatform() const;
         QString GetJobDescriptor() const;
-        void SetSourceAssetReference(SourceAssetReference sourceAssetReference);
-        void SetPlatform(QString platform);
-        void SetJobDescriptor(QString jobDescriptor);
-        bool operator==(const QueueElementID& other) const;
+        ASSETPROCESSOR_API void SetSourceAssetReference(SourceAssetReference sourceAssetReference);
+        ASSETPROCESSOR_API void SetPlatform(QString platform);
+        ASSETPROCESSOR_API void SetJobDescriptor(QString jobDescriptor);
+        ASSETPROCESSOR_API bool operator==(const QueueElementID& other) const;
         bool operator<(const QueueElementID& other) const;
         bool operator!=(const QueueElementID& other) const;
 
@@ -36,7 +38,7 @@ namespace AssetProcessor
         QString m_platform;
         QString m_jobDescriptor;
     };
-    size_t qHash(const AssetProcessor::QueueElementID& key, uint seed = 0);
+    ASSETPROCESSOR_API size_t qHash(const AssetProcessor::QueueElementID& key, uint seed = 0);
 } // namespace AssetProcessor
 
 namespace AZStd {

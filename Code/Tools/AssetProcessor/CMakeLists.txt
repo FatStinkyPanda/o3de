@@ -16,12 +16,15 @@ add_subdirectory(AssetBuilderSDK)
 add_subdirectory(AssetBuilder)
 
 ly_add_target(
-    NAME AssetProcessor.Static STATIC
+    NAME AssetProcessor.Static ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
     NAMESPACE AZ
     AUTOMOC
     FILES_CMAKE
         assetprocessor_static_files.cmake
         Platform/${PAL_PLATFORM_NAME}/assetprocessor_${PAL_PLATFORM_NAME_LOWERCASE}_files.cmake
+    COMPILE_DEFINITIONS
+        PRIVATE
+            ASSETPROCESSOR_EXPORTS
     INCLUDE_DIRECTORIES
         PUBLIC
             .

@@ -94,6 +94,13 @@ void ErrorCollector::AddError(AZStd::string message)
     m_errorMessages << qMessage;
 }
 
+namespace AssetProcessorBuildTarget
+{
+    //! Defined by each executable (AssetProcessorBuildTarget.cpp, AssetProcessorBatchBuildTarget.cpp) with its
+    //! LY_CMAKE_TARGET; the application manager passes it to the shared AssetProcessor.Static library
+    AZStd::string_view GetBuildTargetName();
+}
+
 GUIApplicationManager::GUIApplicationManager(int* argc, char*** argv, QObject* parent)
     : GUIApplicationManager(argc, argv, parent, {})
 {
@@ -105,7 +112,7 @@ GUIApplicationManager::GUIApplicationManager(int* argc, char*** argv, AZ::Compon
 }
 
 GUIApplicationManager::GUIApplicationManager(int* argc, char*** argv, QObject* parent, AZ::ComponentApplicationSettings componentAppSettings)
-    : ApplicationManagerBase(argc, argv, parent, AZStd::move(componentAppSettings))
+    : ApplicationManagerBase(argc, argv, AssetProcessorBuildTarget::GetBuildTargetName(), parent, AZStd::move(componentAppSettings))
 {
 #if defined(AZ_PLATFORM_MAC)
     // Since AP is not shipped as a '.app' package, it will not receive keyboard focus

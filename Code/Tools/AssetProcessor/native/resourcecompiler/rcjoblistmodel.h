@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include "RCCommon.h"
 
 #include <QAbstractItemModel>
@@ -29,7 +31,7 @@ namespace AssetProcessor
     /**
      * The RCJobListModel class contains lists of RC jobs
      */
-    class RCJobListModel
+    class ASSETPROCESSOR_API RCJobListModel
         : public QAbstractItemModel
     {
         friend class ::RCcontrollerUnitTests;

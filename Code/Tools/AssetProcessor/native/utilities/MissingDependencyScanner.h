@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <AzCore/std/containers/set.h>
 #include <AzCore/std/containers/unordered_map.h>
 #include <AzCore/std/string/regex.h>
@@ -82,11 +84,11 @@ namespace AssetProcessor
         , AssetProcessor::ApplicationManagerNotifications::Bus::Handler
     {
     public:
-        MissingDependencyScanner();
-        ~MissingDependencyScanner() override;
+        ASSETPROCESSOR_API MissingDependencyScanner();
+        ASSETPROCESSOR_API ~MissingDependencyScanner() override;
 
         // ApplicationManagerNotifications::Bus::Handler
-        void ApplicationShutdownRequested() override;
+        ASSETPROCESSOR_API void ApplicationShutdownRequested() override;
 
         //! Scans the file at the fullPath for anything that looks like a missing dependency.
         //! Reporting is handled internally, no results are returned.
@@ -95,7 +97,7 @@ namespace AssetProcessor
         //! product assets that match those paths, as well as looking up products for UUIDs found in files.
         //! The matchtype is used to determine how to scan the given file, see the ScannerMatchType enum for more information.
         //! A specific scanner can be forced to be used, this will supercede the match type.
-        void ScanFile(
+        ASSETPROCESSOR_API void ScanFile(
             const AZStd::string& fullPath,
             int maxScanIteration,
             AZ::s64 productPK,
@@ -104,14 +106,14 @@ namespace AssetProcessor
             bool queueDbCommandsOnMainThread,
             scanFileCallback callback) override;
 
-        void ScanFile(const AZStd::string& fullPath,
+        ASSETPROCESSOR_API void ScanFile(const AZStd::string& fullPath,
             int maxScanIteration,
             AZStd::shared_ptr<AssetDatabaseConnection> databaseConnection,
             const AZStd::string& dependencyTokenName,
             bool queueDbCommandsOnMainThread,
             scanFileCallback callback);
 
-        void ScanFile(
+        ASSETPROCESSOR_API void ScanFile(
             const AZStd::string& fullPath,
             int maxScanIteration,
             AZ::s64 productPK,
@@ -123,7 +125,7 @@ namespace AssetProcessor
             bool queueDbCommandsOnMainThread,
             scanFileCallback callback);
 
-        static const int DefaultMaxScanIteration;
+        ASSETPROCESSOR_API static const int DefaultMaxScanIteration;
 
         void RegisterSpecializedScanner(AZStd::shared_ptr<SpecializedDependencyScanner> scanner);
 

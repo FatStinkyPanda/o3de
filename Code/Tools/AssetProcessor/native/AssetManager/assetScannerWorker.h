@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include "native/assetprocessor.h"
 #include "assetScanFolderInfo.h"
 
@@ -24,7 +26,7 @@ namespace AssetProcessor
      * Its created on the main thread and then moved to the worker thread
      * so it should contain no QObject-based classes at construction time (it can make them later)
      */
-    class AssetScannerWorker
+    class ASSETPROCESSOR_API AssetScannerWorker
         : public QObject
     {
         Q_OBJECT

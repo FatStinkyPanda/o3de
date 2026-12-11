@@ -1109,20 +1109,20 @@ namespace AssetUtilities
     }
 
     // we implement these for the types the settings registry allows
-    template bool SetUserSetting<bool>(const char* settingName, bool value);
-    template bool GetUserSetting<bool>(const char* settingName, bool defaultValue);
+    template ASSETPROCESSOR_API bool SetUserSetting<bool>(const char* settingName, bool value);
+    template ASSETPROCESSOR_API bool GetUserSetting<bool>(const char* settingName, bool defaultValue);
 
-    template bool SetUserSetting<AZ::s64>(const char* settingName, AZ::s64 value);
-    template AZ::s64 GetUserSetting<AZ::s64>(const char* settingName, AZ::s64 defaultValue);
+    template ASSETPROCESSOR_API bool SetUserSetting<AZ::s64>(const char* settingName, AZ::s64 value);
+    template ASSETPROCESSOR_API AZ::s64 GetUserSetting<AZ::s64>(const char* settingName, AZ::s64 defaultValue);
 
-    template bool SetUserSetting<AZ::u64>(const char* settingName, AZ::u64 value);
-    template AZ::u64 GetUserSetting<AZ::u64>(const char* settingName, AZ::u64 defaultValue);
+    template ASSETPROCESSOR_API bool SetUserSetting<AZ::u64>(const char* settingName, AZ::u64 value);
+    template ASSETPROCESSOR_API AZ::u64 GetUserSetting<AZ::u64>(const char* settingName, AZ::u64 defaultValue);
 
-    template bool SetUserSetting<double>(const char* settingName, double value);
-    template double GetUserSetting<double>(const char* settingName, double defaultValue);
+    template ASSETPROCESSOR_API bool SetUserSetting<double>(const char* settingName, double value);
+    template ASSETPROCESSOR_API double GetUserSetting<double>(const char* settingName, double defaultValue);
 
-    template bool SetUserSetting<AZStd::string>(const char* settingName, AZStd::string value);
-    template AZStd::string GetUserSetting<AZStd::string>(const char* settingName, AZStd::string defaultValue);
+    template ASSETPROCESSOR_API bool SetUserSetting<AZStd::string>(const char* settingName, AZStd::string value);
+    template ASSETPROCESSOR_API AZStd::string GetUserSetting<AZStd::string>(const char* settingName, AZStd::string defaultValue);
 
     unsigned int GenerateFingerprint(const AssetProcessor::JobDetails& jobDetail)
     {

@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <AzCore/std/string/string.h>
 #include <AzCore/std/parallel/binary_semaphore.h>
 #include <utilities/assetUtils.h>
@@ -78,7 +80,7 @@ namespace AssetProcessor
         AZ::Outcome<void, AZStd::string> WaitForConnection();
 
         AZ::u32 GetConnectionId() const;
-        AZ::Uuid GetUuid() const;
+        ASSETPROCESSOR_API AZ::Uuid GetUuid() const;
         AZStd::string UuidString() const;
 
         void PumpCommunicator() const;
@@ -99,7 +101,7 @@ namespace AssetProcessor
 
     protected:
         //! Starts the builder process and waits for it to connect
-        virtual AZ::Outcome<void, AZStd::string> Start(BuilderPurpose purpose);
+        ASSETPROCESSOR_API virtual AZ::Outcome<void, AZStd::string> Start(BuilderPurpose purpose);
 
         //! Sets the connection id and signals that the builder has connected
         void SetConnection(AZ::u32 connId);
@@ -157,18 +159,18 @@ namespace AssetProcessor
     struct BuilderRef
     {
         BuilderRef() = default;
-        explicit BuilderRef(const AZStd::shared_ptr<Builder>& builder);
-        ~BuilderRef();
+        ASSETPROCESSOR_API explicit BuilderRef(const AZStd::shared_ptr<Builder>& builder);
+        ASSETPROCESSOR_API ~BuilderRef();
 
         // Disable copy
         BuilderRef(const BuilderRef&) = delete;
         BuilderRef& operator=(const BuilderRef&) = delete;
 
         // Allow move
-        BuilderRef(BuilderRef&&);
+        ASSETPROCESSOR_API BuilderRef(BuilderRef&&);
         BuilderRef& operator=(BuilderRef&&);
 
-        const Builder* operator->() const;
+        ASSETPROCESSOR_API const Builder* operator->() const;
 
         explicit operator bool() const;
 

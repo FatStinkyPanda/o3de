@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <QSortFilterProxyModel>
 
 #include <AzCore/base.h>
@@ -46,7 +48,7 @@ namespace AssetProcessor
         AZ::u32 m_errorCount;
     };
 
-    class JobSortFilterProxyModel
+    class ASSETPROCESSOR_API JobSortFilterProxyModel
         : public QSortFilterProxyModel
     {
         Q_OBJECT

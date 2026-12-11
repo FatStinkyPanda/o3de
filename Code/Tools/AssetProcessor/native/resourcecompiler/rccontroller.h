@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include "RCCommon.h"
 
 #include <QObject>
@@ -29,7 +31,7 @@ namespace AssetProcessor
      * The RCController class controls the receiving of job requests, adding them to the model,
      * running RC and sending of responses
      */
-    class RCController
+    class ASSETPROCESSOR_API RCController
         : public QObject
         , public AssetProcessorPlatformBus::Handler
     {

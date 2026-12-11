@@ -7,6 +7,7 @@
 #
 
 set(FILES
+    native/AssetProcessorAPI.h
     native/AssetDatabase/AssetDatabase.cpp
     native/AssetDatabase/AssetDatabase.h
     native/AssetManager/AssetCatalog.cpp

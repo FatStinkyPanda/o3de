@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include "FileWatcherBase.h"
 
 #include <AzCore/std/smart_ptr/unique_ptr.h>
@@ -23,7 +25,7 @@
 /*! Class that handles creation and deletion of FolderRootWatches based on
  *! the given FolderWatches, and forwards file change signals to them.
  * */
-class FileWatcher : public FileWatcherBase
+class ASSETPROCESSOR_API FileWatcher : public FileWatcherBase
 {
     Q_OBJECT
 

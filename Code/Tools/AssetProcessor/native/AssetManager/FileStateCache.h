@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <AzCore/EBus/EBus.h>
 #include <native/AssetManager/assetScanFolderInfo.h>
 #include <QString>
@@ -114,17 +116,17 @@ namespace AssetProcessor
     public:
 
         // FileStateRequestBus implementation
-        bool GetFileInfo(const QString& absolutePath, FileStateInfo* foundFileInfo) const override;
-        bool Exists(const QString& absolutePath) const override;
-        bool GetHash(const QString& absolutePath, FileHash* foundHash) override;
-        void RegisterForDeleteEvent(AZ::Event<FileStateInfo>::Handler& handler) override;
+        ASSETPROCESSOR_API bool GetFileInfo(const QString& absolutePath, FileStateInfo* foundFileInfo) const override;
+        ASSETPROCESSOR_API bool Exists(const QString& absolutePath) const override;
+        ASSETPROCESSOR_API bool GetHash(const QString& absolutePath, FileHash* foundHash) override;
+        ASSETPROCESSOR_API void RegisterForDeleteEvent(AZ::Event<FileStateInfo>::Handler& handler) override;
 
-        void AddInfoSet(QSet<AssetFileInfo> infoSet) override;
-        void AddFile(const QString& absolutePath) override;
-        void UpdateFile(const QString& absolutePath) override;
-        void RemoveFile(const QString& absolutePath) override;
+        ASSETPROCESSOR_API void AddInfoSet(QSet<AssetFileInfo> infoSet) override;
+        ASSETPROCESSOR_API void AddFile(const QString& absolutePath) override;
+        ASSETPROCESSOR_API void UpdateFile(const QString& absolutePath) override;
+        ASSETPROCESSOR_API void RemoveFile(const QString& absolutePath) override;
 
-        void WarmUpCache(const AssetFileInfo& existingInfo, const FileHash hash = IFileStateRequests::InvalidFileHash) override;
+        ASSETPROCESSOR_API void WarmUpCache(const AssetFileInfo& existingInfo, const FileHash hash = IFileStateRequests::InvalidFileHash) override;
 
     private:
 
@@ -162,12 +164,12 @@ namespace AssetProcessor
     {
     public:
         // FileStateRequestBus implementation
-        bool GetFileInfo(const QString& absolutePath, FileStateInfo* foundFileInfo) const override;
-        bool Exists(const QString& absolutePath) const override;
-        bool GetHash(const QString& absolutePath, FileHash* foundHash) override;
-        void RegisterForDeleteEvent(AZ::Event<FileStateInfo>::Handler& handler) override;
+        ASSETPROCESSOR_API bool GetFileInfo(const QString& absolutePath, FileStateInfo* foundFileInfo) const override;
+        ASSETPROCESSOR_API bool Exists(const QString& absolutePath) const override;
+        ASSETPROCESSOR_API bool GetHash(const QString& absolutePath, FileHash* foundHash) override;
+        ASSETPROCESSOR_API void RegisterForDeleteEvent(AZ::Event<FileStateInfo>::Handler& handler) override;
 
-        void SignalDeleteEvent(const QString& absolutePath) const;
+        ASSETPROCESSOR_API void SignalDeleteEvent(const QString& absolutePath) const;
     protected:
         AZ::Event<FileStateInfo> m_deleteEvent;
     };

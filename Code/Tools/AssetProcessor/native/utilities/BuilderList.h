@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <AzCore/std/string/string.h>
 #include <utilities/Builder.h>
 
@@ -19,7 +21,7 @@ namespace AssetProcessor
     public:
         BuilderList() = default;
 
-        void AddBuilder(AZStd::shared_ptr<Builder> builder, BuilderPurpose purpose);
+        ASSETPROCESSOR_API void AddBuilder(AZStd::shared_ptr<Builder> builder, BuilderPurpose purpose);
         AZStd::shared_ptr<Builder> Find(AZ::Uuid uuid);
         BuilderRef GetFirst(BuilderPurpose purpose);
         AZStd::string RemoveByConnectionId(AZ::u32 connId);

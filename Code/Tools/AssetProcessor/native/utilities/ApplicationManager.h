@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <AzToolsFramework/Application/ToolsApplication.h>
 
 #include <type_traits>
@@ -33,16 +35,18 @@ namespace AssetProcessor
     class ThreadWorker;
 }
 
-class AssetProcessorAZApplication
+class ASSETPROCESSOR_API AssetProcessorAZApplication
     : public QObject
     , public AzToolsFramework::ToolsApplication
 {
     Q_OBJECT
 public:
     AZ_CLASS_ALLOCATOR(AssetProcessorAZApplication, AZ::SystemAllocator)
-    AssetProcessorAZApplication(int* argc, char*** argv, QObject* parent = nullptr);
-    AssetProcessorAZApplication(int* argc, char*** argv, QObject* parent, AZ::ComponentApplicationSettings componentAppSettings);
-    AssetProcessorAZApplication(int* argc, char*** argv, AZ::ComponentApplicationSettings componentAppSettings);
+    //! buildTargetName: the CMake target of the executable (LY_CMAKE_TARGET), added as a settings registry
+    //! specialization; passed by the application managers of each executable
+    AssetProcessorAZApplication(int* argc, char*** argv, AZStd::string_view buildTargetName, QObject* parent = nullptr);
+    AssetProcessorAZApplication(int* argc, char*** argv, AZStd::string_view buildTargetName, QObject* parent, AZ::ComponentApplicationSettings componentAppSettings);
+    AssetProcessorAZApplication(int* argc, char*** argv, AZStd::string_view buildTargetName, AZ::ComponentApplicationSettings componentAppSettings);
 
     ~AssetProcessorAZApplication() override = default;
     /////////////////////////////////////////////////////////
@@ -74,7 +78,7 @@ uint qHash(const AZ::Uuid& key, uint seed = 0);
 //! if your registered object is destroyed, it will automatically remove it from the list for you, no need to
 //! unregister.
 
-class ApplicationManager
+class ASSETPROCESSOR_API ApplicationManager
     : public QObject
 {
     Q_OBJECT
@@ -87,9 +91,9 @@ public:
         Status_Restarting,
         Status_Failure,
     };
-    ApplicationManager(int* argc, char*** argv, QObject* parent = nullptr);
-    ApplicationManager(int* argc, char*** argv, AZ::ComponentApplicationSettings componentAppSettings);
-    ApplicationManager(int* argc, char*** argv, QObject* parent, AZ::ComponentApplicationSettings componentAppSettings);
+    ApplicationManager(int* argc, char*** argv, AZStd::string_view buildTargetName, QObject* parent = nullptr);
+    ApplicationManager(int* argc, char*** argv, AZStd::string_view buildTargetName, AZ::ComponentApplicationSettings componentAppSettings);
+    ApplicationManager(int* argc, char*** argv, AZStd::string_view buildTargetName, QObject* parent, AZ::ComponentApplicationSettings componentAppSettings);
     virtual ~ApplicationManager();
     //! Prepares all the prerequisite needed for the main application functionality
     //! For eg Starts the AZ Framework,Activates logging ,Initialize Qt etc

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <AzCore/IO/Path/Path.h>
 #include <AzCore/Interface/Interface.h>
 #include <AzCore/std/containers/unordered_set.h>
@@ -85,19 +87,19 @@ namespace AssetProcessor
     public:
         AZ_RTTI(UuidManager, "{49FA0129-7272-4256-A5C6-D789C156E6BA}", IUuidRequests);
 
-        static void Reflect(AZ::ReflectContext* context);
+        ASSETPROCESSOR_API static void Reflect(AZ::ReflectContext* context);
 
-        AZ::Outcome<AZ::Uuid, AZStd::string> GetUuid(const SourceAssetReference& sourceAsset) override;
-        AZ::Outcome<AZStd::unordered_set<AZ::Uuid>, AZStd::string> GetLegacyUuids(const SourceAssetReference& sourceAsset) override;
-        AZ::Outcome<AzToolsFramework::MetaUuidEntry, AZStd::string> GetUuidDetails(const SourceAssetReference& sourceAsset) override;
-        AZStd::vector<AZ::IO::Path> FindFilesByUuid(AZ::Uuid uuid) override;
-        AZStd::optional<AZ::IO::Path> FindHighestPriorityFileByUuid(AZ::Uuid uuid) override;
-        AZStd::optional<AZ::Uuid> GetCanonicalUuid(AZ::Uuid legacyUuid) override;
-        void FileChanged(AZ::IO::PathView file) override;
-        void FileRemoved(AZ::IO::PathView file) override;
-        void EnableGenerationForTypes(AZStd::unordered_set<AZStd::string> types) override;
-        bool IsGenerationEnabledForFile(AZ::IO::PathView file) override;
-        AZStd::unordered_set<AZStd::string> GetEnabledTypes() override;
+        ASSETPROCESSOR_API AZ::Outcome<AZ::Uuid, AZStd::string> GetUuid(const SourceAssetReference& sourceAsset) override;
+        ASSETPROCESSOR_API AZ::Outcome<AZStd::unordered_set<AZ::Uuid>, AZStd::string> GetLegacyUuids(const SourceAssetReference& sourceAsset) override;
+        ASSETPROCESSOR_API AZ::Outcome<AzToolsFramework::MetaUuidEntry, AZStd::string> GetUuidDetails(const SourceAssetReference& sourceAsset) override;
+        ASSETPROCESSOR_API AZStd::vector<AZ::IO::Path> FindFilesByUuid(AZ::Uuid uuid) override;
+        ASSETPROCESSOR_API AZStd::optional<AZ::IO::Path> FindHighestPriorityFileByUuid(AZ::Uuid uuid) override;
+        ASSETPROCESSOR_API AZStd::optional<AZ::Uuid> GetCanonicalUuid(AZ::Uuid legacyUuid) override;
+        ASSETPROCESSOR_API void FileChanged(AZ::IO::PathView file) override;
+        ASSETPROCESSOR_API void FileRemoved(AZ::IO::PathView file) override;
+        ASSETPROCESSOR_API void EnableGenerationForTypes(AZStd::unordered_set<AZStd::string> types) override;
+        ASSETPROCESSOR_API bool IsGenerationEnabledForFile(AZ::IO::PathView file) override;
+        ASSETPROCESSOR_API AZStd::unordered_set<AZStd::string> GetEnabledTypes() override;
 
     private:
         AZ::IO::Path GetCanonicalPath(AZ::IO::PathView file);

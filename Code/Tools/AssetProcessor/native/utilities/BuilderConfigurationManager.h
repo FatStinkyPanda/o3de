@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <native/utilities/BuilderConfigurationBus.h>
 #include <AssetBuilderSDK/AssetBuilderSDK.h>
 #include <AzCore/std/containers/unordered_map.h>
@@ -25,13 +27,13 @@ namespace AssetProcessor
 
         using ParamMap = AZStd::unordered_map<AZStd::string, QVariant>;
         using ConfigMap = AZStd::unordered_map <AZStd::string, ParamMap>;
-        BuilderConfigurationManager();
-        ~BuilderConfigurationManager();
+        ASSETPROCESSOR_API BuilderConfigurationManager();
+        ASSETPROCESSOR_API ~BuilderConfigurationManager();
 
         //BuilderConfigurationRequestBus
         bool LoadConfiguration(const AZStd::string& configFile) override;
-        bool UpdateJobDescriptor(const AZStd::string& jobKey, AssetBuilderSDK::JobDescriptor& jobDesc) override;
-        bool UpdateBuilderDescriptor(const AZStd::string& builderName, AssetBuilderSDK::AssetBuilderDesc& jobDesc) override;
+        ASSETPROCESSOR_API bool UpdateJobDescriptor(const AZStd::string& jobKey, AssetBuilderSDK::JobDescriptor& jobDesc) override;
+        ASSETPROCESSOR_API bool UpdateBuilderDescriptor(const AZStd::string& builderName, AssetBuilderSDK::AssetBuilderDesc& jobDesc) override;
 
         bool IsLoaded() const { return m_loaded; }
     private:

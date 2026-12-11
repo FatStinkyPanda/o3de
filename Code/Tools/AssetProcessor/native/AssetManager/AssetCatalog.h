@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <AzCore/std/smart_ptr/unique_ptr.h>
 #include <AzCore/std/smart_ptr/shared_ptr.h>
 
@@ -45,7 +47,7 @@ namespace AssetProcessor
 {
     class AssetDatabaseConnection;
 
-    class AssetCatalog
+    class ASSETPROCESSOR_API AssetCatalog
         : public QObject
         , private AssetRegistryRequestBus::Handler
         , private AzToolsFramework::AssetSystemRequestBus::Handler

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <AzCore/PlatformIncl.h>
 #include <cstdlib> // for size_t
 #include <QString>
@@ -94,30 +96,30 @@ namespace AssetUtilities
     void SetTruncateFingerprintTimestamp(int precision);
 
     //! Sets an override for using file hashing.  If override is true, the value of enable will be used instead of the settings file
-    void SetUseFileHashOverride(bool override, bool enable);
+    ASSETPROCESSOR_API void SetUseFileHashOverride(bool override, bool enable);
 
     //! Compute the root asset folder by scanning for marker files such as root.ini
     //! By Default, queries the EngineRootFolder value from within the SettingsRegistry
-    bool ComputeAssetRoot(QDir& root, const QDir* assetRootOverride = nullptr);
+    ASSETPROCESSOR_API bool ComputeAssetRoot(QDir& root, const QDir* assetRootOverride = nullptr);
 
     //! Get the engine root folder by looking up the EngineRootFolder key from the Settings Registry
-    bool ComputeEngineRoot(QDir& root, const QDir* engineRootOverride = nullptr);
+    ASSETPROCESSOR_API bool ComputeEngineRoot(QDir& root, const QDir* engineRootOverride = nullptr);
 
     //! Reset the asset root to not be cached anymore.  Generally only useful for tests
-    void ResetAssetRoot();
+    ASSETPROCESSOR_API void ResetAssetRoot();
 
     //! Reset the game name to not be cached anymore. Generally only useful for tests
-    void ResetGameName();
+    ASSETPROCESSOR_API void ResetGameName();
 
     //! Copy all files from  the source directory to the destination directory, returns true if successfull, else return false
     bool CopyDirectory(QDir source, QDir destination);
 
     //! makes the file writable
     //! return true if operation is successful, otherwise return false
-    bool MakeFileWritable(const QString& filename);
+    ASSETPROCESSOR_API bool MakeFileWritable(const QString& filename);
 
     //! Check to see if we can Lock the file
-    bool CheckCanLock(const QString& filename);
+    ASSETPROCESSOR_API bool CheckCanLock(const QString& filename);
 
     //! Updates the branch token in the bootstrap file
     bool UpdateBranchToken();
@@ -128,11 +130,11 @@ namespace AssetUtilities
     //! Can be overridden by passing in a non-empty projectNameOverride
     //! The override will persist if the project name wasn't set previously or
     //! force=true is supplied
-    QString ComputeProjectName(QString projectNameOverride = QString(), bool force = false);
+    ASSETPROCESSOR_API QString ComputeProjectName(QString projectNameOverride = QString(), bool force = false);
 
     //! Determine the absolute path of the current project
     //! The path computed path will be cached on subsequent calls unless resetCachedProjectPath=true
-    QString ComputeProjectPath(bool resetCachedProjectPath = false);
+    ASSETPROCESSOR_API QString ComputeProjectPath(bool resetCachedProjectPath = false);
 
     //! Reads the allowed list directly from the bootstrap file
     QString ReadAllowedlistFromSettingsRegistry(QString initialFolder = QString());
@@ -145,30 +147,30 @@ namespace AssetUtilities
 
     //! Reads the listening port from the bootstrap file
     //! By default the listening port is 45643
-    quint16 ReadListeningPortFromSettingsRegistry(QString initialFolder = QString());
+    ASSETPROCESSOR_API quint16 ReadListeningPortFromSettingsRegistry(QString initialFolder = QString());
 
     //! Reads platforms from command line
     QStringList ReadPlatformsFromCommandLine();
 
     //! Copies the sourceFile to the outputFile,returns true if the copy operation succeeds otherwise return false
     //! This function will try deleting the outputFile first,if it exists, before doing the copy operation
-    bool CopyFileWithTimeout(QString sourceFile, QString outputFile, unsigned int waitTimeinSeconds = 0);
+    ASSETPROCESSOR_API bool CopyFileWithTimeout(QString sourceFile, QString outputFile, unsigned int waitTimeinSeconds = 0);
     //! Moves the sourceFile to the outputFile,returns true if the move operation succeeds otherwise return false
     //! This function will try deleting the outputFile first,if it exists, before doing the move operation
-    bool MoveFileWithTimeout(QString sourceFile, QString outputFile, unsigned int waitTimeinSeconds = 0);
+    ASSETPROCESSOR_API bool MoveFileWithTimeout(QString sourceFile, QString outputFile, unsigned int waitTimeinSeconds = 0);
 
     //! Create directory with retries, returns true if the create operation succeeds otherwise return false
-    bool CreateDirectoryWithTimeout(QDir dir, unsigned int waitTimeinSeconds = 0);
+    ASSETPROCESSOR_API bool CreateDirectoryWithTimeout(QDir dir, unsigned int waitTimeinSeconds = 0);
 
     //! Normalize and removes any alias from the path
-    QString NormalizeAndRemoveAlias(QString path);
+    ASSETPROCESSOR_API QString NormalizeAndRemoveAlias(QString path);
 
     //! Determine the Job Description for a job, for now it is the name of the recognizer
     QString ComputeJobDescription(const AssetProcessor::AssetRecognizer* recognizer);
 
     //! Compute the root of the cache for the current project.
     //! This is generally the "<Project>/Cache" folder
-    bool ComputeProjectCacheRoot(QDir& projectCacheRoot);
+    ASSETPROCESSOR_API bool ComputeProjectCacheRoot(QDir& projectCacheRoot);
 
     //! Compute the folder that will be used for fence files.
     bool ComputeFenceDirectory(QDir& fenceDir);
@@ -182,36 +184,36 @@ namespace AssetUtilities
     //! This function does not strip an asset platform from anywhere, but the first path segment
     //! Therefore invoking strip Asset on "MyProject/Cache/pc/MyAsset/MyAsset.asset"
     //! would return a copy of the relative path
-    QString StripAssetPlatform(AZStd::string_view relativeProductPath);
+    ASSETPROCESSOR_API QString StripAssetPlatform(AZStd::string_view relativeProductPath);
 
     //! Same as StripAssetPlatform, but does not perform any string copies
     //! The return result is only valid for as long as the original input is valid
-    AZStd::string_view StripAssetPlatformNoCopy(AZStd::string_view relativeProductPath, AZStd::string_view* outputPlatform = nullptr);
+    ASSETPROCESSOR_API AZStd::string_view StripAssetPlatformNoCopy(AZStd::string_view relativeProductPath, AZStd::string_view* outputPlatform = nullptr);
 
     //! Converts all slashes to forward slashes, removes double slashes,
     //! replaces all indirections such as '.' or '..' as appropriate.
     //! On windows, the drive letter (if present) is converted to uppercase.
     //! Besides that, all case is preserved.
-    QString NormalizeFilePath(const QString& filePath);
+    ASSETPROCESSOR_API QString NormalizeFilePath(const QString& filePath);
     void NormalizeFilePaths(QStringList& filePaths);
 
     //! given a directory name, normalize it the same way as the above file path normalizer
     //! does not convert into absolute path - do that yourself before calling this if you want that
-    QString NormalizeDirectoryPath(const QString& directoryPath);
+    ASSETPROCESSOR_API QString NormalizeDirectoryPath(const QString& directoryPath);
 
     // UUID generation defaults to lowercase SHA1 of the source name, this does normalization and such
     AZ::Uuid CreateSafeSourceUUIDFromName(const char* sourceName, bool caseInsensitive = true);
 
-    AZ::Outcome<AZ::Uuid, AZStd::string> GetSourceUuid(const AssetProcessor::SourceAssetReference& sourceAsset);
+    ASSETPROCESSOR_API AZ::Outcome<AZ::Uuid, AZStd::string> GetSourceUuid(const AssetProcessor::SourceAssetReference& sourceAsset);
     AZ::Outcome<AZStd::unordered_set<AZ::Uuid>, AZStd::string> GetLegacySourceUuids(const AssetProcessor::SourceAssetReference& sourceAsset);
 
     //! Compute a CRC given a null-terminated string
     //! @param[in] priorCRC     If supplied, continues an existing CRC by feeding it more data
-    unsigned int ComputeCRC32(const char* inString, unsigned int priorCRC = 0xFFFFFFFF);
+    ASSETPROCESSOR_API unsigned int ComputeCRC32(const char* inString, unsigned int priorCRC = 0xFFFFFFFF);
 
     //! Compute a CRC given data and a size
     //! @param[in] priorCRC     If supplied, continues an existing CRC by feeding it more data
-    unsigned int ComputeCRC32(const char* data, size_t dataSize, unsigned int priorCRC = 0xFFFFFFFF);
+    ASSETPROCESSOR_API unsigned int ComputeCRC32(const char* data, size_t dataSize, unsigned int priorCRC = 0xFFFFFFFF);
 
     //! Compute a CRC given data and a size
     //! @param[in] priorCRC     If supplied, continues an existing CRC by feeding it more data
@@ -223,11 +225,11 @@ namespace AssetUtilities
 
     //! Compute a CRC given a null-terminated string
     //! @param[in] priorCRC     If supplied, continues an existing CRC by feeding it more data
-    unsigned int ComputeCRC32Lowercase(const char* inString, unsigned int priorCRC = 0xFFFFFFFF);
+    ASSETPROCESSOR_API unsigned int ComputeCRC32Lowercase(const char* inString, unsigned int priorCRC = 0xFFFFFFFF);
 
     //! Compute a CRC given data and a size
     //! @param[in] priorCRC     If supplied, continues an existing CRC by feeding it more data
-    unsigned int ComputeCRC32Lowercase(const char* data, size_t dataSize, unsigned int priorCRC = 0xFFFFFFFF);
+    ASSETPROCESSOR_API unsigned int ComputeCRC32Lowercase(const char* data, size_t dataSize, unsigned int priorCRC = 0xFFFFFFFF);
 
     //! Compute a CRC given data and a size
     //! @param[in] priorCRC     If supplied, continues an existing CRC by feeding it more data
@@ -253,10 +255,10 @@ namespace AssetUtilities
 
     bool CreateTempRootFolder(QString startFolder, QDir& tempRoot);
 
-    AZStd::string ComputeJobLogFolder();
-    AZStd::string ComputeJobLogFileName(const AzToolsFramework::AssetSystem::JobInfo& jobInfo);
-    AZStd::string ComputeJobLogFileName(const AssetProcessor::JobEntry& jobEntry);
-    AZStd::string ComputeJobLogFileName(const AssetBuilderSDK::CreateJobsRequest& createJobsRequest);
+    ASSETPROCESSOR_API AZStd::string ComputeJobLogFolder();
+    ASSETPROCESSOR_API AZStd::string ComputeJobLogFileName(const AzToolsFramework::AssetSystem::JobInfo& jobInfo);
+    ASSETPROCESSOR_API AZStd::string ComputeJobLogFileName(const AssetProcessor::JobEntry& jobEntry);
+    ASSETPROCESSOR_API AZStd::string ComputeJobLogFileName(const AssetBuilderSDK::CreateJobsRequest& createJobsRequest);
 
     enum class ReadJobLogResult
     {
@@ -270,12 +272,12 @@ namespace AssetUtilities
     ReadJobLogResult ReadJobLog(const char* absolutePath, AzToolsFramework::AssetSystem::AssetJobLogResponse& response);
 
     //! interrogate a given file, which is specified as a full path name, and generate a fingerprint for it.
-    unsigned int GenerateFingerprint(const AssetProcessor::JobDetails& jobDetail);
+    ASSETPROCESSOR_API unsigned int GenerateFingerprint(const AssetProcessor::JobDetails& jobDetail);
 
     //! Returns a hash of the contents of the specified file
     // hashMsDelay is only for automated tests to test that writing to a file while it's hashing does not cause a crash.
     // hashMsDelay is not used in non-unit test builds.
-    AZ::u64 GetFileHash(const char* filePath, bool force = false, AZ::IO::SizeType* bytesReadOut = nullptr, int hashMsDelay = 0);
+    ASSETPROCESSOR_API AZ::u64 GetFileHash(const char* filePath, bool force = false, AZ::IO::SizeType* bytesReadOut = nullptr, int hashMsDelay = 0);
 
     //! Adjusts a timestamp to fix timezone settings and account for any precision adjustment needed
     AZ::u64 AdjustTimestamp(QDateTime timestamp);
@@ -283,7 +285,7 @@ namespace AssetUtilities
     // Generates a fingerprint string based on details of the file, will return the string "0" if the file does not exist.
     // note that the 'name to use' can be blank, but it used to disambiguate between files that have the same
     // modtime and size.
-    AZStd::string GetFileFingerprint(const AZStd::string& absolutePath, const AZStd::string& nameToUse);
+    ASSETPROCESSOR_API AZStd::string GetFileFingerprint(const AZStd::string& absolutePath, const AZStd::string& nameToUse);
 
     QString GuessProductNameInDatabase(QString path, QString platform, AssetProcessor::AssetDatabaseConnection* databaseConnection);
 
@@ -291,7 +293,7 @@ namespace AssetUtilities
     //! Set checkEntirePath to false if the caller is absolutely sure the path is correct and only the last element (file name or extension)
     //! is potentially wrong. This can happen when for example taking a real file found from a real file directory that is already correct
     //! and modifying just the file path or extension.  It is significantly faster to avoid checking the entire path.
-    bool UpdateToCorrectCase(const QString& rootPath, QString& relativePathFromRoot, bool checkEntirePath = true);
+    ASSETPROCESSOR_API bool UpdateToCorrectCase(const QString& rootPath, QString& relativePathFromRoot, bool checkEntirePath = true);
 
     //! Returns true if the path is in the cachePath and *not* in the intermediate assets folder.
     //! If cachePath is empty, it will be computed using ComputeProjectCacheRoot.
@@ -302,10 +304,10 @@ namespace AssetUtilities
     bool IsInIntermediateAssetsFolder(AZ::IO::PathView path, AZ::IO::PathView cachePath = "");
 
     //! Returns the absolute path of the intermediate assets folder
-    AZ::IO::FixedMaxPath GetIntermediateAssetsFolder(AZ::IO::PathView cachePath);
+    ASSETPROCESSOR_API AZ::IO::FixedMaxPath GetIntermediateAssetsFolder(AZ::IO::PathView cachePath);
 
     //! Appends the platform prefix for an intermediate asset to get the database name used for products
-    AZStd::string GetIntermediateAssetDatabaseName(AZ::IO::PathView relativePath);
+    ASSETPROCESSOR_API AZStd::string GetIntermediateAssetDatabaseName(AZ::IO::PathView relativePath);
 
     //! Finds the top level source that produced an intermediate product.  If the source is not yet recorded in the database or has no top level source, this will return nothing
     AZStd::optional<AzToolsFramework::AssetDatabase::SourceDatabaseEntry> GetTopLevelSourceForIntermediateAsset(const AssetProcessor::SourceAssetReference& sourceAsset, AZStd::shared_ptr<AssetProcessor::AssetDatabaseConnection> db);
@@ -321,15 +323,15 @@ namespace AssetUtilities
 
     //! Given a source path for an intermediate asset, constructs the product path.
     //! This does not verify either exist, it just manipulates the string.
-    AZStd::string GetRelativeProductPathForIntermediateSourcePath(AZStd::string_view relativeSourcePath);
+    ASSETPROCESSOR_API AZStd::string GetRelativeProductPathForIntermediateSourcePath(AZStd::string_view relativeSourcePath);
 
     //! Helper class that provides various paths related to a single output asset.
     //! Files are not guaranteed to exist at the given path.
     struct ProductPath
     {
-        ProductPath(AZStd::string scanfolderRelativeProductPath, AZStd::string platformIdentifier);
+        ASSETPROCESSOR_API ProductPath(AZStd::string scanfolderRelativeProductPath, AZStd::string platformIdentifier);
 
-        static ProductPath FromDatabasePath(AZStd::string_view databasePath, AZStd::string_view* platformOut = nullptr);
+        ASSETPROCESSOR_API static ProductPath FromDatabasePath(AZStd::string_view databasePath, AZStd::string_view* platformOut = nullptr);
         static ProductPath FromAbsoluteProductPath(AZ::IO::PathView absolutePath, AZStd::string& outPlatform);
 
         //! Absolute path for the product in the intermediate asset folder.  Not guaranteed to exist, this is just the path the file would be at
@@ -352,10 +354,10 @@ namespace AssetUtilities
     public:
         AZ_CLASS_ALLOCATOR(BuilderFilePatternMatcher, AZ::SystemAllocator)
         BuilderFilePatternMatcher() = default;
-        BuilderFilePatternMatcher(const BuilderFilePatternMatcher& copy);
-        BuilderFilePatternMatcher(const AssetBuilderSDK::AssetBuilderPattern& pattern, const AZ::Uuid& builderDescID);
+        ASSETPROCESSOR_API BuilderFilePatternMatcher(const BuilderFilePatternMatcher& copy);
+        ASSETPROCESSOR_API BuilderFilePatternMatcher(const AssetBuilderSDK::AssetBuilderPattern& pattern, const AZ::Uuid& builderDescID);
 
-        const AZ::Uuid& GetBuilderDescID() const;
+        ASSETPROCESSOR_API const AZ::Uuid& GetBuilderDescID() const;
     protected:
         AZ::Uuid    m_builderDescID;
     };
@@ -366,8 +368,8 @@ namespace AssetUtilities
     {
     public:
 
-        QuitListener();
-        ~QuitListener();
+        ASSETPROCESSOR_API QuitListener();
+        ASSETPROCESSOR_API ~QuitListener();
         /// ApplicationManagerNotifications::Bus::Handler
         void ApplicationShutdownRequested() override;
 
@@ -427,20 +429,26 @@ namespace AssetUtilities
         void AppendLog(AzFramework::LogFile::SeverityLevel severity, const char* window, const char* message);
     };
 
-    extern template bool SetUserSetting<bool>(const char* settingName, bool value);
-    extern template bool GetUserSetting<bool>(const char* settingName, bool defaultValue);
+    extern template ASSETPROCESSOR_API bool SetUserSetting<bool>(const char* settingName, bool value);
+    extern template ASSETPROCESSOR_API bool GetUserSetting<bool>(const char* settingName, bool defaultValue);
 
-    extern template bool SetUserSetting<AZ::s64>(const char* settingName, AZ::s64 value);
-    extern template AZ::s64 GetUserSetting<AZ::s64>(const char* settingName, AZ::s64 defaultValue);
+    extern template ASSETPROCESSOR_API bool SetUserSetting<AZ::s64>(const char* settingName, AZ::s64 value);
+    extern template ASSETPROCESSOR_API AZ::s64 GetUserSetting<AZ::s64>(const char* settingName, AZ::s64 defaultValue);
 
-    extern template bool SetUserSetting<AZ::u64>(const char* settingName, AZ::u64 value);
-    extern template AZ::u64 GetUserSetting<AZ::u64>(const char* settingName, AZ::u64 defaultValue);
+    extern template ASSETPROCESSOR_API bool SetUserSetting<AZ::u64>(const char* settingName, AZ::u64 value);
+    extern template ASSETPROCESSOR_API AZ::u64 GetUserSetting<AZ::u64>(const char* settingName, AZ::u64 defaultValue);
 
-    extern template bool SetUserSetting<double>(const char* settingName, double value);
-    extern template double GetUserSetting<double>(const char* settingName, double defaultValue);
+    extern template ASSETPROCESSOR_API bool SetUserSetting<double>(const char* settingName, double value);
+    extern template ASSETPROCESSOR_API double GetUserSetting<double>(const char* settingName, double defaultValue);
 
-    extern template bool SetUserSetting<AZStd::string>(const char* settingName, AZStd::string value);
-    extern template AZStd::string GetUserSetting<AZStd::string>(const char* settingName, AZStd::string defaultValue);
+    extern template ASSETPROCESSOR_API bool SetUserSetting<AZStd::string>(const char* settingName, AZStd::string value);
+    extern template ASSETPROCESSOR_API AZStd::string GetUserSetting<AZStd::string>(const char* settingName, AZStd::string defaultValue);
 
     //! Gets a named user setting, it will be persisted only for this project, for this user.
 } // namespace AssetUtilities
+
+namespace AssetUtilsInternal
+{
+    //! Internal helper of the asset utilities (defined in assetUtils.cpp), declared here for its unit tests.
+    ASSETPROCESSOR_API AZ::u64 GetNextRetryAttemptTimeMs(AZ::u64 currentAttemptMs, AZ::u64 timeoutMs);
+} // namespace AssetUtilsInternal

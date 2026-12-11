@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <QObject>
 #include <QMutex>
 #include <QMetaObject>
@@ -34,7 +36,7 @@
 
 namespace AssetProcessor
 {
-    AZ::s64 GetThreadLocalJobId();
+    ASSETPROCESSOR_API AZ::s64 GetThreadLocalJobId();
     void SetThreadLocalJobId(AZ::s64 jobId);
 
     class ThreadWorker

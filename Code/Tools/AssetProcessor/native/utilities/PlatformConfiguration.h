@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <QList>
 #include <QString>
 #include <QObject>
@@ -38,8 +40,8 @@ namespace AssetProcessor
     inline constexpr const char* AssetProcessorServerKey{ "/O3DE/AssetProcessor/Settings/Server" };
     class PlatformConfiguration;
     class ScanFolderInfo;
-    extern const char AssetConfigPlatformDir[];
-    extern const char AssetProcessorPlatformConfigFileName[];
+    extern ASSETPROCESSOR_API const char AssetConfigPlatformDir[];
+    extern ASSETPROCESSOR_API const char AssetProcessorPlatformConfigFileName[];
 
     //! Information for a given recognizer, on a specific platform
     //! essentially a plain data holder, but with helper funcs
@@ -126,7 +128,7 @@ namespace AssetProcessor
     /** Reads the platform ini configuration file to determine
     * platforms for which assets needs to be build
     */
-    class PlatformConfiguration
+    class ASSETPROCESSOR_API PlatformConfiguration
         : public QObject
         , public RecognizerConfiguration
         , public AZ::Interface<IPathConversion>::Registrar

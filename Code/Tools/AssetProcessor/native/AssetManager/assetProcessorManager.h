@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <QString>
 #include <QByteArray>
 #include <QQueue>
@@ -94,7 +96,7 @@ namespace AssetProcessor
     //! The Asset Processor Manager is the heart of the pipeline
     //! It is what makes the critical decisions about what should and should not be processed
     //! It emits signals when jobs need to be performed and when assets are complete or have failed.
-    class AssetProcessorManager
+    class ASSETPROCESSOR_API AssetProcessorManager
         : public QObject
         , public AssetProcessor::ProcessingJobInfoBus::Handler
         , public AZ::Interface<AssetProcessor::IMetadataUpdates>::Registrar

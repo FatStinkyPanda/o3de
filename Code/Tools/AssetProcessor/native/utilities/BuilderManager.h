@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <AzCore/std/string/string.h>
 #include <AzCore/std/parallel/binary_semaphore.h>
 #include <AzCore/std/smart_ptr/shared_ptr.h>
@@ -56,8 +58,8 @@ namespace AssetProcessor
         : public BuilderManagerBus::Handler
     {
     public:
-        explicit BuilderManager(ConnectionManager* connectionManager);
-        ~BuilderManager();
+        ASSETPROCESSOR_API explicit BuilderManager(ConnectionManager* connectionManager);
+        ASSETPROCESSOR_API ~BuilderManager();
 
         // Disable copy
         AZ_DISABLE_COPY_MOVE(BuilderManager);
@@ -65,8 +67,8 @@ namespace AssetProcessor
         void ConnectionLost(AZ::u32 connId);
 
         //BuilderManagerBus
-        BuilderRef GetBuilder(BuilderPurpose purpose) override;
-        void AddAssetToBuilderProcessedList(const AZ::Uuid& builderId, const AZStd::string& sourceAsset) override;
+        ASSETPROCESSOR_API BuilderRef GetBuilder(BuilderPurpose purpose) override;
+        ASSETPROCESSOR_API void AddAssetToBuilderProcessedList(const AZ::Uuid& builderId, const AZStd::string& sourceAsset) override;
 
     protected:
 

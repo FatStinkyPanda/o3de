@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <QObject>
 #include <QString>
 #include <QMap>
@@ -27,7 +29,7 @@ namespace AssetProcessor
 {
     class PlatformConfiguration;
 
-    class FileProcessor
+    class ASSETPROCESSOR_API FileProcessor
         : public QObject
     {
         Q_OBJECT

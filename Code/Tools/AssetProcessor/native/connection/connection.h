@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include "native/utilities/AssetUtilEBusHelper.h"
 
 #include <QTimer>
@@ -30,7 +32,7 @@ namespace AssetProcessor
 /** This Class contains all the information related to a single connecton
  */
 
-class Connection
+class ASSETPROCESSOR_API Connection
     : public QObject
     , public AssetProcessor::ConnectionBus::Handler
 {

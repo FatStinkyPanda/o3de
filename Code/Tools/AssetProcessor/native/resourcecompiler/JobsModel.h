@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <AzToolsFramework/API/EditorAssetSystemAPI.h>
 #include <native/resourcecompiler/RCCommon.h>
 
@@ -48,7 +50,7 @@ namespace AssetProcessor
     /**
     * The JobsModel class contains list of jobs from both the Database and the RCController
     */
-    class JobsModel
+    class ASSETPROCESSOR_API JobsModel
         : public QAbstractItemModel
     {
         Q_OBJECT

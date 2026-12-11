@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <QString>
 #include <AzCore/Interface/Interface.h>
 #include <AzCore/IO/Path/Path.h>
@@ -33,9 +35,9 @@ namespace AssetProcessor
         {
         }
 
-        explicit SourceAssetReference(AZ::IO::PathView absolutePath);
+        ASSETPROCESSOR_API explicit SourceAssetReference(AZ::IO::PathView absolutePath);
 
-        SourceAssetReference(AZ::s64 scanFolderId, AZ::IO::PathView pathRelativeToScanFolder);
+        ASSETPROCESSOR_API SourceAssetReference(AZ::s64 scanFolderId, AZ::IO::PathView pathRelativeToScanFolder);
 
         SourceAssetReference(const AzToolsFramework::AssetDatabase::SourceDatabaseEntry& sourceEntry)
             : SourceAssetReference(sourceEntry.m_scanFolderPK, sourceEntry.m_sourceName.c_str())
@@ -53,23 +55,23 @@ namespace AssetProcessor
         {
         }
 
-        SourceAssetReference(AZ::IO::PathView scanFolderPath, AZ::IO::PathView pathRelativeToScanFolder);
+        ASSETPROCESSOR_API SourceAssetReference(AZ::IO::PathView scanFolderPath, AZ::IO::PathView pathRelativeToScanFolder);
 
-        SourceAssetReference(AZ::s64 scanFolderId, AZ::IO::PathView scanFolderPath, AZ::IO::PathView pathRelativeToScanFolder);
+        ASSETPROCESSOR_API SourceAssetReference(AZ::s64 scanFolderId, AZ::IO::PathView scanFolderPath, AZ::IO::PathView pathRelativeToScanFolder);
 
         AZ_DEFAULT_COPY_MOVE(SourceAssetReference);
 
-        bool operator==(const SourceAssetReference& other) const;
-        bool operator!=(const SourceAssetReference& other) const;
-        bool operator<(const SourceAssetReference& other) const;
-        bool operator>(const SourceAssetReference& other) const;
-        explicit operator bool() const;
+        ASSETPROCESSOR_API bool operator==(const SourceAssetReference& other) const;
+        ASSETPROCESSOR_API bool operator!=(const SourceAssetReference& other) const;
+        ASSETPROCESSOR_API bool operator<(const SourceAssetReference& other) const;
+        ASSETPROCESSOR_API bool operator>(const SourceAssetReference& other) const;
+        ASSETPROCESSOR_API explicit operator bool() const;
 
         bool IsValid() const;
-        AZ::IO::FixedMaxPath AbsolutePath() const;
-        AZ::IO::FixedMaxPath RelativePath() const;
-        AZ::IO::FixedMaxPath ScanFolderPath() const;
-        AZ::s64 ScanFolderId() const;
+        ASSETPROCESSOR_API AZ::IO::FixedMaxPath AbsolutePath() const;
+        ASSETPROCESSOR_API AZ::IO::FixedMaxPath RelativePath() const;
+        ASSETPROCESSOR_API AZ::IO::FixedMaxPath ScanFolderPath() const;
+        ASSETPROCESSOR_API AZ::s64 ScanFolderId() const;
 
     private:
         void Normalize();

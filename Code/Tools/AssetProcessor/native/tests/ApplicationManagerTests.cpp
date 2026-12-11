@@ -102,7 +102,7 @@ namespace UnitTests
     TEST(AssetProcessorAZApplicationTest, AssetProcessorAZApplication_ArchiveComponent_Exists)
     {
         int argc = 0;
-        AssetProcessorAZApplication assetProcessorAZApplication {&argc, nullptr};
+        AssetProcessorAZApplication assetProcessorAZApplication {&argc, nullptr, AssetProcessorBuildTarget::GetBuildTargetName()};
         auto componentList = assetProcessorAZApplication.GetRequiredSystemComponents();
         auto iterator = AZStd::find(componentList.begin(), componentList.end(), azrtti_typeid<AzToolsFramework::ArchiveComponent>());
         EXPECT_NE(iterator, componentList.end()) << "AzToolsFramework::ArchiveComponent is not a required component";

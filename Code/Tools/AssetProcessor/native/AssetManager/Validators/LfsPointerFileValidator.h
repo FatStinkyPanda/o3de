@@ -7,6 +7,8 @@
 */
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <AzCore/std/containers/set.h>
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/std/string/string.h>
@@ -18,7 +20,7 @@ namespace AssetProcessor
     {
     public:
         LfsPointerFileValidator() = default;
-        LfsPointerFileValidator(const AZStd::vector<AZStd::string>& scanDirectories);
+        ASSETPROCESSOR_API LfsPointerFileValidator(const AZStd::vector<AZStd::string>& scanDirectories);
 
         //! Read the .gitattributes file under the specified directory to retrieve the LFS pointer file path patterns.
         //! @param directory Directory to find the .gitattributes file.
@@ -27,11 +29,11 @@ namespace AssetProcessor
         //! Check whether the specified file is an LFS pointer file.
         //! @param filePath Path to the file to check.
         //! @return Return true if the file is an LFS pointer file.
-        bool IsLfsPointerFile(const AZStd::string& filePath);
+        ASSETPROCESSOR_API bool IsLfsPointerFile(const AZStd::string& filePath);
 
         //! Retrieve the LFS pointer file path patterns.
         //! @return List of LFS pointer file path patterns.
-        AZStd::set<AZStd::string> GetLfsPointerFilePathPatterns();
+        ASSETPROCESSOR_API AZStd::set<AZStd::string> GetLfsPointerFilePathPatterns();
 
     private:
         //! Check whether the file content matches the LFS pointer file content rules.

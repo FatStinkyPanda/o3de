@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include "../utilities/ApplicationManagerAPI.h"
 #include "native/AssetManager/assetProcessorManager.h"
 #include "native/utilities/PlatformConfiguration.h"
@@ -28,13 +30,13 @@ namespace AssetProcessor
         BuilderIdAndName(QString builderName, QString builderId, Type type, QString rcParam = QString(""));
         BuilderIdAndName(const BuilderIdAndName& src) = default;
 
-        BuilderIdAndName& operator=(const AssetProcessor::BuilderIdAndName& src);
+        ASSETPROCESSOR_API BuilderIdAndName& operator=(const AssetProcessor::BuilderIdAndName& src);
 
 
         const QString& GetName() const;
         bool GetUuid(AZ::Uuid& builderUuid) const;
         const QString& GetRcParam() const;
-        const QString& GetId() const;
+        ASSETPROCESSOR_API const QString& GetId() const;
         const Type GetType() const;
     private:
         Type    m_type = Type::UNREGISTERED_BUILDER;
@@ -43,7 +45,7 @@ namespace AssetProcessor
         QString m_rcParam;
     };
 
-    extern const BuilderIdAndName  BUILDER_ID_COPY;
+    extern ASSETPROCESSOR_API const BuilderIdAndName  BUILDER_ID_COPY;
     extern const BuilderIdAndName  BUILDER_ID_SKIP;
     extern const QHash<QString, BuilderIdAndName>  INTERNAL_BUILDER_BY_ID;
 
@@ -77,23 +79,23 @@ namespace AssetProcessor
     {
     public:
         //! Constructor to initialize the internal based builder to a present set of internal builders and fixed bus id
-        InternalRecognizerBasedBuilder();
+        ASSETPROCESSOR_API InternalRecognizerBasedBuilder();
 
-        virtual ~InternalRecognizerBasedBuilder();
+        ASSETPROCESSOR_API virtual ~InternalRecognizerBasedBuilder();
 
         AssetBuilderSDK::AssetBuilderDesc CreateBuilderDesc(const QString& builderId, const AZStd::vector<AssetBuilderSDK::AssetBuilderPattern>& builderPatterns);
 
-        void ShutDown() override;
+        ASSETPROCESSOR_API void ShutDown() override;
 
-        virtual bool Initialize(const RecognizerConfiguration& recognizerConfig);
-        virtual void InitializeAssetRecognizers(const RecognizerContainer& assetRecognizers);
-        virtual void UnInitialize();
+        ASSETPROCESSOR_API virtual bool Initialize(const RecognizerConfiguration& recognizerConfig);
+        ASSETPROCESSOR_API virtual void InitializeAssetRecognizers(const RecognizerContainer& assetRecognizers);
+        ASSETPROCESSOR_API virtual void UnInitialize();
 
         //! Returns false if there were no matches, otherwise returns true
-        virtual bool GetMatchingRecognizers(const AZStd::vector<AssetBuilderSDK::PlatformInfo>& platformInfos, const QString& fileName, InternalRecognizerPointerContainer& output) const;
+        ASSETPROCESSOR_API virtual bool GetMatchingRecognizers(const AZStd::vector<AssetBuilderSDK::PlatformInfo>& platformInfos, const QString& fileName, InternalRecognizerPointerContainer& output) const;
 
-        void CreateJobs(const AssetBuilderSDK::CreateJobsRequest& request, AssetBuilderSDK::CreateJobsResponse& response);
-        void ProcessJob(const AssetBuilderSDK::ProcessJobRequest& request, AssetBuilderSDK::ProcessJobResponse& response);
+        ASSETPROCESSOR_API void CreateJobs(const AssetBuilderSDK::CreateJobsRequest& request, AssetBuilderSDK::CreateJobsResponse& response);
+        ASSETPROCESSOR_API void ProcessJob(const AssetBuilderSDK::ProcessJobRequest& request, AssetBuilderSDK::ProcessJobResponse& response);
 
         static bool MatchTempFileToSkip(const QString& outputFilename);
 
@@ -101,7 +103,7 @@ namespace AssetProcessor
         //! Constructor to initialize the internal builders and a general internal builder uuid that is used for bus
         //! registration.  This constructor is helpful for deriving other classes from this builder for purposes like
         //! unit testing.
-        InternalRecognizerBasedBuilder(QHash<QString, BuilderIdAndName> inputBuilderByIdMap, AZ::Uuid internalBuilderUuid);
+        ASSETPROCESSOR_API InternalRecognizerBasedBuilder(QHash<QString, BuilderIdAndName> inputBuilderByIdMap, AZ::Uuid internalBuilderUuid);
 
         void ProcessCopyJob(
             const AssetBuilderSDK::ProcessJobRequest& request,
@@ -111,7 +113,7 @@ namespace AssetProcessor
             AssetBuilderSDK::ProcessJobResponse& response);
 
         // overridable so we can unit-test override it.
-        virtual QFileInfoList GetFilesInDirectory(const QString& directoryPath);
+        ASSETPROCESSOR_API virtual QFileInfoList GetFilesInDirectory(const QString& directoryPath);
 
         volatile bool                           m_isShuttingDown;
         InternalRecognizerContainer             m_assetRecognizerDictionary;

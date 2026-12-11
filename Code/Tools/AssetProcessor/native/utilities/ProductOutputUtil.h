@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <native/AssetProcessorAPI.h>
+
 #include <AssetBuilderSDK/AssetBuilderSDK.h>
 #include <native/AssetDatabase/AssetDatabase.h>
 #include <native/AssetManager/ProductAsset.h>
@@ -22,7 +24,7 @@ namespace AssetProcessor
         //! The interim prefix shouldn't show up in any UI, so use a longer, less-likely-to-conflict version.
         static AZStd::string GetInterimPrefix(AZ::s64 scanfolderId);
         //! Gets the prefix to apply to products when finalizing.
-        static AZStd::string GetFinalPrefix(AZ::s64 scanfolderId);
+        ASSETPROCESSOR_API static AZStd::string GetFinalPrefix(AZ::s64 scanfolderId);
 
         //! Modifies product paths to have the interim prefixed version while waiting on final processing.
         //! This needs to be done before the files are copied into the cache to avoid overwriting the legacy non-prepended version.
