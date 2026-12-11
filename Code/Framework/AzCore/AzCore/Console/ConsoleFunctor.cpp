@@ -50,15 +50,18 @@ namespace AZ
         if (s_deferredHeadInvoked)
         {
             m_console = AZ::Interface<IConsole>::Get();
-            if (m_console)
-            {
-                ConsoleFunctorBase* functorPtr = this;
-                m_console->LinkDeferredFunctors(functorPtr);
-                m_console->GetConsoleCommandRegisteredEvent().Signal(this);
-            }
+        }
+        if (m_console)
+        {
+            ConsoleFunctorBase* functorPtr = this;
+            m_console->LinkDeferredFunctors(functorPtr);
+            m_console->GetConsoleCommandRegisteredEvent().Signal(this);
         }
         else
         {
+            // No console to register with now (none was created yet, or the one that took the deferred list is not
+            // registered as the IConsole interface): wait on the deferred list, which the next console that links it
+            // takes. Without this, a functor constructed in that window was put on no list and never registered.
             Link(s_deferredHead);
         }
     }
