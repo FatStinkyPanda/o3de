@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Maestro/MaestroAPI.h>
+
 /*!
         Utility class to handle Animation of Character Tracks (aka 'Animation' Tracks in the TrackView UI)
 */
@@ -23,7 +25,7 @@ namespace Maestro
     class CCharacterTrackAnimator
     {
     public:
-        CCharacterTrackAnimator();
+        MAESTRO_API CCharacterTrackAnimator();
         ~CCharacterTrackAnimator() = default;
 
         struct SAnimState
@@ -50,7 +52,7 @@ namespace Maestro
         static constexpr int AdditiveLayersOffset = 6;
 
     protected:
-        float ComputeAnimKeyNormalizedTime(const ICharacterKey& key, float ectime) const;
+        MAESTRO_API float ComputeAnimKeyNormalizedTime(const ICharacterKey& key, float ectime) const;
 
     private:
         void ResetLastAnimKeys();

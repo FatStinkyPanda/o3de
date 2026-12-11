@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Maestro/MaestroAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <Maestro/Bus/SequenceComponentBus.h>
 
@@ -39,7 +41,7 @@ namespace Maestro
     public:
         AZ_COMPONENT(SequenceComponent, "{027CE988-CF48-4589-A73A-73CD8D02F783}");
 
-        SequenceComponent();
+        MAESTRO_API SequenceComponent();
         ~SequenceComponent();
         
         //////////////////////////////////////////////////////////////////////////
@@ -96,10 +98,10 @@ namespace Maestro
             provided.push_back(AZ_CRC_CE("SequenceService"));
         }
 
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        MAESTRO_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
 
         // Required Reflect function.
-        static void Reflect(AZ::ReflectContext* context);
+        MAESTRO_API static void Reflect(AZ::ReflectContext* context);
     private:
         // pointer and id of the CryMovie animation sequence responsible for playback/recording
         AZStd::intrusive_ptr<IAnimSequence> m_sequence;

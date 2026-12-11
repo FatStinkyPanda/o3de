@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <Maestro/MaestroAPI.h>
+
 #include <IMovieSystem.h>
 #include "AnimTrack.h"
 
@@ -23,7 +25,7 @@ namespace Maestro
         AZ_CLASS_ALLOCATOR(CBoolTrack, AZ::SystemAllocator);
         AZ_RTTI(CBoolTrack, "{A98E28CB-DE42-47A3-8E4B-6B43A5F3D8B2}", IAnimTrack);
 
-        CBoolTrack();
+        MAESTRO_API CBoolTrack();
 
         AnimValueType GetValueType() const override;
 
@@ -33,7 +35,7 @@ namespace Maestro
         void SerializeKey([[maybe_unused]] IBoolKey& key, [[maybe_unused]] XmlNodeRef& keyNode, [[maybe_unused]] bool bLoading) override {}
         void GetKeyInfo(int keyIndex, const char*& description, float& duration) const override;
 
-        void SetDefaultValue(const bool bDefaultValue);
+        MAESTRO_API void SetDefaultValue(const bool bDefaultValue);
 
         bool Serialize(XmlNodeRef& xmlNode, bool bLoading, bool bLoadEmptyTracks = true) override;
 

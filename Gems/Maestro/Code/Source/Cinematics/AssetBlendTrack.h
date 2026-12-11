@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Maestro/MaestroAPI.h>
+
 #include <IMovieSystem.h>
 #include "AnimTrack.h"
 #include <Maestro/Types/AssetBlendKey.h>
@@ -30,25 +32,25 @@ namespace Maestro
         //////////////////////////////////////////////////////////////////////////
         // Overrides of IAnimTrack.
         //////////////////////////////////////////////////////////////////////////
-        bool Serialize(XmlNodeRef& xmlNode, bool bLoading, bool bLoadEmptyTracks) override;
+        MAESTRO_API bool Serialize(XmlNodeRef& xmlNode, bool bLoading, bool bLoadEmptyTracks) override;
 
-        void GetKeyInfo(int keyIndex, const char*& description, float& duration) const override;
-        void SerializeKey(AZ::IAssetBlendKey& key, XmlNodeRef& keyNode, bool bLoading) override;
+        MAESTRO_API void GetKeyInfo(int keyIndex, const char*& description, float& duration) const override;
+        MAESTRO_API void SerializeKey(AZ::IAssetBlendKey& key, XmlNodeRef& keyNode, bool bLoading) override;
 
         //! Gets the duration of an animation key. If it's a looped animation,
         //! a special consideration is required to compute the actual duration.
         float GetKeyDuration(int keyIndex) const;
 
-        AnimValueType GetValueType() const override;
-        void GetValue(float time, AssetBlends<AZ::Data::AssetData>& value) const override;
-        void SetValue(float time, const AssetBlends<AZ::Data::AssetData>& value, bool bDefault = false) override;
+        MAESTRO_API AnimValueType GetValueType() const override;
+        MAESTRO_API void GetValue(float time, AssetBlends<AZ::Data::AssetData>& value) const override;
+        MAESTRO_API void SetValue(float time, const AssetBlends<AZ::Data::AssetData>& value, bool bDefault = false) override;
 
         //////////////////////////////////////////////////////////////////////////
-        void SetDefaultValue(const AssetBlends<AZ::Data::AssetData>& defaultValue);
-        void SetDefaultValue(float time, const AssetBlends<AZ::Data::AssetData>& defaultValue);
-        void GetDefaultValue(AssetBlends<AZ::Data::AssetData>& defaultValue) const;
+        MAESTRO_API void SetDefaultValue(const AssetBlends<AZ::Data::AssetData>& defaultValue);
+        MAESTRO_API void SetDefaultValue(float time, const AssetBlends<AZ::Data::AssetData>& defaultValue);
+        MAESTRO_API void GetDefaultValue(AssetBlends<AZ::Data::AssetData>& defaultValue) const;
 
-        float GetEndTime() const;
+        MAESTRO_API float GetEndTime() const;
 
         static void Reflect(AZ::ReflectContext* context);
 

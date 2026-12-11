@@ -6,6 +6,8 @@
  *
  */
 #pragma once
+
+#include <Maestro/MaestroAPI.h>
 #include <AzCore/RTTI/BehaviorContext.h>
 #include <AzCore/Component/Component.h>
 #include <Maestro/Bus/SequenceAgentComponentBus.h>
@@ -30,28 +32,28 @@ namespace Maestro
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Init() override;
-        void Activate() override;
-        void Deactivate() override;
+        MAESTRO_API void Init() override;
+        MAESTRO_API void Activate() override;
+        MAESTRO_API void Deactivate() override;
         //////////////////////////////////////////////////////////////////////////
 
         //////////////////////////////////////////////////////////////////////////
         // SequenceAgentComponentRequestBus::Handler Interface
-        void GetAnimatedPropertyValue(AnimatedValue& returnValue, const Maestro::SequenceComponentRequests::AnimatablePropertyAddress& animatableAddress) override;
-        bool SetAnimatedPropertyValue(const Maestro::SequenceComponentRequests::AnimatablePropertyAddress& animatableAddress, const AnimatedValue& value) override;
+        MAESTRO_API void GetAnimatedPropertyValue(AnimatedValue& returnValue, const Maestro::SequenceComponentRequests::AnimatablePropertyAddress& animatableAddress) override;
+        MAESTRO_API bool SetAnimatedPropertyValue(const Maestro::SequenceComponentRequests::AnimatablePropertyAddress& animatableAddress, const AnimatedValue& value) override;
 
-        AZ::Uuid GetAnimatedAddressTypeId(const AnimatablePropertyAddress& animatableAddress) override;
+        MAESTRO_API AZ::Uuid GetAnimatedAddressTypeId(const AnimatablePropertyAddress& animatableAddress) override;
 
-        void GetAssetDuration(AnimatedValue& returnValue, AZ::ComponentId componentId, const AZ::Data::AssetId& assetId) override;
+        MAESTRO_API void GetAssetDuration(AnimatedValue& returnValue, AZ::ComponentId componentId, const AZ::Data::AssetId& assetId) override;
 
-        void ConnectSequence(const AZ::EntityId& sequenceEntityId) override;
-        void DisconnectSequence() override;
+        MAESTRO_API void ConnectSequence(const AZ::EntityId& sequenceEntityId) override;
+        MAESTRO_API void DisconnectSequence() override;
         //~SequenceAgentComponentRequestBus::Handler Interface
         //////////////////////////////////////////////////////////////////////////
         
     protected:
         // Required Reflect function.
-        static void Reflect(AZ::ReflectContext* context);
+        MAESTRO_API static void Reflect(AZ::ReflectContext* context);
 
         static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent)
         {
@@ -65,7 +67,7 @@ namespace Maestro
         }
 
         // Get all of the components available on the current entity.
-        void GetEntityComponents(AZ::Entity::ComponentArrayType& entityComponents) const override;
+        MAESTRO_API void GetEntityComponents(AZ::Entity::ComponentArrayType& entityComponents) const override;
 
     private:
         // connect and disconnect to all SequenceComponents registered with us

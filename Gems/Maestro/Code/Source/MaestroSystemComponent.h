@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Maestro/MaestroAPI.h>
+
 #include <AzCore/std/smart_ptr/unique_ptr.h>
 #include <AzCore/Component/Component.h>
 #include <CrySystemBus.h>
@@ -21,14 +23,14 @@ namespace Maestro
     {
     public:
         AZ_COMPONENT(MaestroAllocatorComponent, "{3636E0F4-5208-450F-83F4-BE09F6EE7FBC}", AZ::Component);
-        static void Reflect(AZ::ReflectContext* context);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        MAESTRO_API static void Reflect(AZ::ReflectContext* context);
+        MAESTRO_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
 
         MaestroAllocatorComponent() = default;
         ~MaestroAllocatorComponent() override = default;
 
-        void Activate() override;
-        void Deactivate() override;
+        MAESTRO_API void Activate() override;
+        MAESTRO_API void Deactivate() override;
     };
 
     //////////////////////////////////////////////////////////////////////////
@@ -44,12 +46,12 @@ namespace Maestro
         // The MaestroSystemComponent is a singleton, so should never by copied.
         MaestroSystemComponent(const MaestroSystemComponent&) = delete;
 
-        static void Reflect(AZ::ReflectContext* context);
+        MAESTRO_API static void Reflect(AZ::ReflectContext* context);
 
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-        static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+        MAESTRO_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        MAESTRO_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        MAESTRO_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        MAESTRO_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
 
     protected:
         ////////////////////////////////////////////////////////////////////////
@@ -58,15 +60,15 @@ namespace Maestro
         ////////////////////////////////////////////////////////////////////////
 
         // CrySystemEventBus ///////////////////////////////////////////////////////
-        void OnCrySystemInitialized(ISystem& system, const SSystemInitParams&) override;
-        virtual void OnCrySystemShutdown(ISystem&) override;
+        MAESTRO_API void OnCrySystemInitialized(ISystem& system, const SSystemInitParams&) override;
+        MAESTRO_API virtual void OnCrySystemShutdown(ISystem&) override;
         ////////////////////////////////////////////////////////////////////////////
 
         ////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Init() override;
-        void Activate() override;
-        void Deactivate() override;
+        MAESTRO_API void Init() override;
+        MAESTRO_API void Activate() override;
+        MAESTRO_API void Deactivate() override;
         ////////////////////////////////////////////////////////////////////////
 
     private:

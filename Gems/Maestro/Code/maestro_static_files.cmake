@@ -7,6 +7,7 @@
 #
 
 set(FILES
+    Include/Maestro/MaestroAPI.h
     Source/Cinematics/ShadowsSetupNode.h
     Source/Cinematics/ShadowsSetupNode.cpp
     Include/Maestro/MaestroBus.h
