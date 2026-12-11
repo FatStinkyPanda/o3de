@@ -32,11 +32,14 @@ if (PAL_TRAIT_TEST_GOOGLE_TEST_SUPPORTED)
     )
 
     ly_add_target(
-        NAME AzTest STATIC
+        NAME AzTest ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
         NAMESPACE AZ
         FILES_CMAKE
             AzTest/aztest_files.cmake
             ${pal_aztest_dir}/platform_${PAL_PLATFORM_NAME_LOWERCASE}_files.cmake
+        COMPILE_DEFINITIONS
+            PRIVATE
+                AZTEST_EXPORTS
         INCLUDE_DIRECTORIES
             PUBLIC
                 .

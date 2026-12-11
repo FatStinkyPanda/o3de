@@ -6,6 +6,8 @@
  *
  */
 #pragma once
+
+#include <AzTest/AzTestAPI.h>
 #include <string>
 #include <vector>
 #include <AzCore/IO/Path/Path_fwd.h>
@@ -46,7 +48,7 @@ namespace AZ::Test
     std::string GetParameterValue(int& argc, char** argv, const std::string& param, bool removeOnReturn = false);
 
     //! Remove parameters and shift remaining down, startIndex and endIndex are inclusive
-    void RemoveParameters(int& argc, char** argv, int startIndex, int endIndex);
+    AZTEST_API void RemoveParameters(int& argc, char** argv, int startIndex, int endIndex);
 
     //! Split a C-string command line into an array of char* parameters (argv/argc)
     //! Char* array is dynamically allocated
@@ -54,16 +56,16 @@ namespace AZ::Test
 
     /*! General string functions */
     //! Check if a string has a specific ending substring
-    bool EndsWith(const std::string& s, const std::string& ending);
+    AZTEST_API bool EndsWith(const std::string& s, const std::string& ending);
 
     //! Check if a string has a specific beginning substring
     bool StartsWith(const std::string& s, const std::string& beginning);
 
     // Returns the path of the current executable (does not include the binary)
-    AZStd::string GetCurrentExecutablePath();
+    AZTEST_API AZStd::string GetCurrentExecutablePath();
 
     // Returns the path to the engine's root by cdup from the current execution path until engine.txt is found
-    AZStd::string GetEngineRootPath();
+    AZTEST_API AZStd::string GetEngineRootPath();
 
     //! Add to the SettingsRegistry an entry with the gem name under the
     //! SettingsRegistryMergeUtils::ActiveGemsRootKey field
@@ -71,20 +73,20 @@ namespace AZ::Test
     //! files(o3de_manifest.json, project.json, engine.json, gem.json) and matching the gem name.
     //! If the FileIOBase pointer is non-nullptr an alias is registered that maps
     //! @gemroot<gem-name> to <gem-path>
-    void AddActiveGem(AZStd::string_view, AZ::SettingsRegistryInterface& registry, AZ::IO::FileIOBase* fileIo = nullptr);
+    AZTEST_API void AddActiveGem(AZStd::string_view, AZ::SettingsRegistryInterface& registry, AZ::IO::FileIOBase* fileIo = nullptr);
 
     //! Provides a scoped object that will create a temporary operating-system specific folder on creation, and delete it and
     //! its contents on destruction. This class is only available on host platforms (Windows, Mac, and Linux)
     class ScopedAutoTempDirectory
     {
     public:
-        ScopedAutoTempDirectory();
-        ~ScopedAutoTempDirectory();
+        AZTEST_API ScopedAutoTempDirectory();
+        AZTEST_API ~ScopedAutoTempDirectory();
 
-        const char* GetDirectory() const;
-        AZ::IO::Path GetDirectoryAsPath() const;
-        AZ::IO::FixedMaxPath GetDirectoryAsFixedMaxPath() const;
-        AZ::IO::Path Resolve(const char* path) const;
+        AZTEST_API const char* GetDirectory() const;
+        AZTEST_API AZ::IO::Path GetDirectoryAsPath() const;
+        AZTEST_API AZ::IO::FixedMaxPath GetDirectoryAsFixedMaxPath() const;
+        AZTEST_API AZ::IO::Path Resolve(const char* path) const;
 
     private:
         char m_tempDirectory[AZ::IO::MaxPathLength] = { '\0' };
@@ -96,7 +98,7 @@ namespace AZ::Test
     //! @param content text data to write to test file
     //! @return an optional with the path of the created test file if successful.
     //!         If the test file could not be created a null optional is returned
-    AZStd::optional<AZ::IO::FixedMaxPath> CreateTestFile(
+    AZTEST_API AZStd::optional<AZ::IO::FixedMaxPath> CreateTestFile(
         const ScopedAutoTempDirectory& tempDirectory, AZ::IO::PathView relativePath, AZStd::string_view content);
 
     //! Creates a test file within a temporary directory using the supplied string contents
@@ -105,6 +107,6 @@ namespace AZ::Test
     //! @param content binary data to write to test file
     //! @return an optional with the path of the created test file if successful.
     //!         If the test file could not be created a null optional is returned
-    AZStd::optional<AZ::IO::FixedMaxPath> CreateTestFile(
+    AZTEST_API AZStd::optional<AZ::IO::FixedMaxPath> CreateTestFile(
         const ScopedAutoTempDirectory& tempDirectory, AZ::IO::PathView relativePath, AZStd::span<const AZStd::byte> content);
 }

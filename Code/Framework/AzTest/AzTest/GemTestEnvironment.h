@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <AzTest/AzTestAPI.h>
+
 #include <AzCore/Component/ComponentApplication.h>
 #include <AzCore/UnitTest/UnitTest.h>
 #include <AzTest/AzTest.h>
@@ -21,7 +23,7 @@ namespace AZ
             : public ::UnitTest::TraceBusHook
         {
         public:
-            GemTestEnvironment();
+            AZTEST_API GemTestEnvironment();
 
             /// Adds paths for the dynamic modules which should be loaded.
             /// These modules will be loaded prior to the setup of the gem which is the focus of the GemTestEnvironment,
@@ -29,23 +31,23 @@ namespace AZ
             /// be added here because it cannot be loaded using the usual module loading process, as that would result
             /// in attempting to create the gem's environment a second time.
             /// @param dynamicModulePaths Dynamic module paths to be added to the existing collection.
-            void AddDynamicModulePaths(AZStd::span<AZStd::string_view const> dynamicModulePaths);
-            void AddDynamicModulePaths(AZStd::initializer_list<AZStd::string_view const> dynamicModulePaths);
+            AZTEST_API void AddDynamicModulePaths(AZStd::span<AZStd::string_view const> dynamicModulePaths);
+            AZTEST_API void AddDynamicModulePaths(AZStd::initializer_list<AZStd::string_view const> dynamicModulePaths);
 
             /// Adds to the collection of component descriptors which should be registered during the environment setup.
             /// Generally this will be the same as the descriptors which are registered in the gem's Module function,
             /// or a subset of those if only certain components are required during testing.
             /// @param componentDescriptors Component descriptors to be added to the existing collection.
-            void AddComponentDescriptors(AZStd::span<AZ::ComponentDescriptor* const> componentDescriptors);
-            void AddComponentDescriptors(AZStd::initializer_list<AZ::ComponentDescriptor* const> componentDescriptors);
+            AZTEST_API void AddComponentDescriptors(AZStd::span<AZ::ComponentDescriptor* const> componentDescriptors);
+            AZTEST_API void AddComponentDescriptors(AZStd::initializer_list<AZ::ComponentDescriptor* const> componentDescriptors);
 
             /// Adds to the sorted list of components which should be activated during the environment setup.
             /// Any required components, for example the gem's system component, should be added here.  Dependency
             /// sorting is not performed, so it is up to the caller to ensure that all dependencies are met and the
             /// components are provided in a valid activation order.
             /// @param requiredComponents Components to be appended to the existing collection of required components.
-            void AddRequiredComponents(AZStd::span<AZ::TypeId const> requiredComponents);
-            void AddRequiredComponents(AZStd::initializer_list<AZ::TypeId const> requiredComponents);
+            AZTEST_API void AddRequiredComponents(AZStd::span<AZ::TypeId const> requiredComponents);
+            AZTEST_API void AddRequiredComponents(AZStd::initializer_list<AZ::TypeId const> requiredComponents);
 
             /// Adds Gem Names which should be active in the test environment
             /// Any gem names added to this environment will be looked up through the O3DE manifest registration system
@@ -56,7 +58,7 @@ namespace AZ
             /// @param gemNames Set of Gem Names to treat as active via adding keys each gem name
             /// underneath the `AZ::SettingsRegistryMergeUtils::ActiveGemsRootKey` key
             /// and adding a FileIO alias of @gemroot:<gem-name>@
-            void AddActiveGems(AZStd::span<AZStd::string_view const> gemNames);
+            AZTEST_API void AddActiveGems(AZStd::span<AZStd::string_view const> gemNames);
 
             /// Allows derived environments to set up which gems, components etc the environment should load.
             virtual void AddGemsAndComponents() {}
@@ -77,7 +79,7 @@ namespace AZ
             virtual void PostDestroyApplication() {}
 
             /// Allows derived environments to create a desired instance of the application (for example ToolsApplication).
-            virtual AZ::ComponentApplication* CreateApplicationInstance();
+            AZTEST_API virtual AZ::ComponentApplication* CreateApplicationInstance();
         protected:
             struct Parameters
             {
@@ -94,8 +96,8 @@ namespace AZ
             };
 
             // ITestEnvironment
-            void SetupEnvironment() override;
-            void TeardownEnvironment() override;
+            AZTEST_API void SetupEnvironment() override;
+            AZTEST_API void TeardownEnvironment() override;
 
         private:
             AZ::ComponentApplication* m_application;

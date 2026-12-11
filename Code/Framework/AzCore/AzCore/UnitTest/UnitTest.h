@@ -8,6 +8,7 @@
 #pragma once
 
 #include <AzTest/AzTest.h>
+#include <AzTest/AzTestAPI.h>
 #include <AzTest/Platform.h>
 
 #if AZ_TRAIT_COMPILER_SUPPORT_CSIGNAL
@@ -31,16 +32,15 @@ namespace UnitTest
         COLOR_YELLOW
     };
 
-    extern void ColoredPrintf(GTestColor color, const char* fmt, ...);
+    extern AZTEST_API void ColoredPrintf(GTestColor color, const char* fmt, ...);
 
     class TestRunner
     {
     public:
-        static TestRunner& Instance()
-        {
-            static TestRunner runner;
-            return runner;
-        }
+        //! The one TestRunner of the process, defined in AzTest (AzTest.cpp). It must not be an inline function with a
+        //! function-local static: with AzTest a shared library, AzTest's trace handlers and the test module's
+        //! AZ_TEST_START/STOP_TRACE_SUPPRESSION would each get their own runner.
+        AZTEST_API static TestRunner& Instance();
 
         void ProcessAssert(const char* /*expression*/, const char* /*file*/, int /*line*/, bool expressionTest)
         {

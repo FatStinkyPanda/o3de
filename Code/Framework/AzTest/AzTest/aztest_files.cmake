@@ -7,6 +7,7 @@
 #
 
 set(FILES
+    AzTestAPI.h
     AzTest.h
     AzTest.cpp
     ColorizedOutput.cpp

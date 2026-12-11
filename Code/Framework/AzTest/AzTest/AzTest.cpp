@@ -331,3 +331,12 @@ namespace AZ
         }
     } // Test
 } // AZ
+
+namespace UnitTest
+{
+    TestRunner& TestRunner::Instance()
+    {
+        static TestRunner runner;
+        return runner;
+    }
+} // namespace UnitTest

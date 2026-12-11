@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AzTest/AzTestAPI.h>
+
 #include <iosfwd>
 #include <AzCore/IO/Path/Path_fwd.h>
 
@@ -33,9 +35,9 @@ namespace AZStd
 namespace AZ::IO
 {
     // Add Googletest printers for the AZ::IO::Path classes
-    void PrintTo(const AZ::IO::PathView& path, ::std::ostream* os);
-    void PrintTo(const AZ::IO::Path& path, ::std::ostream* os);
-    void PrintTo(const AZ::IO::FixedMaxPath& path, ::std::ostream* os);
+    AZTEST_API void PrintTo(const AZ::IO::PathView& path, ::std::ostream* os);
+    AZTEST_API void PrintTo(const AZ::IO::Path& path, ::std::ostream* os);
+    AZTEST_API void PrintTo(const AZ::IO::FixedMaxPath& path, ::std::ostream* os);
 }
 
 namespace AZ
@@ -43,9 +45,9 @@ namespace AZ
     class EntityId;
     struct Uuid;
 
-    void PrintTo(AZ::EntityId entityId, ::std::ostream* os);
+    AZTEST_API void PrintTo(AZ::EntityId entityId, ::std::ostream* os);
 
-    void PrintTo(AZ::Uuid& uuid, ::std::ostream* os);
+    AZTEST_API void PrintTo(AZ::Uuid& uuid, ::std::ostream* os);
 }
 
 #include <AzTest/Printers.inl>

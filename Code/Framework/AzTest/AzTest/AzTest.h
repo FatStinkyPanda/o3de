@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <AzTest/AzTestAPI.h>
+
 #include <AzCore/PlatformDef.h>
 #include <AzTest_Traits_Platform.h>
 #include <list>
@@ -59,7 +61,7 @@ namespace AZ
             virtual void TeardownEnvironment() = 0;
         };
 
-        extern ::testing::Environment* sTestEnvironment;
+        extern AZTEST_API ::testing::Environment* sTestEnvironment;
 
         /*!
         * Monolithic builds will have all the environments available.  Keep a mapping to run the desired envs.
@@ -103,12 +105,12 @@ namespace AZ
         };
 
         void addTestEnvironment(ITestEnvironment* env);
-        void addTestEnvironments(std::vector<ITestEnvironment*> envs);
+        AZTEST_API void addTestEnvironments(std::vector<ITestEnvironment*> envs);
 
         //! A hook that can be used to read any other misc parameters and remove them before google sees them.
         //! Note that this modifies argc and argv to delete the parameters it consumes.
-        void ApplyGlobalParameters(int* argc, char** argv);
-        void printUnusedParametersWarning(int argc, char** argv);
+        AZTEST_API void ApplyGlobalParameters(int* argc, char** argv);
+        AZTEST_API void printUnusedParametersWarning(int argc, char** argv);
 
         /*!
         * Main method for running tests from an executable.
@@ -121,8 +123,8 @@ namespace AZ
                 , m_envs(envs)
             {}
 
-            bool Run(int argc, char** argv);
-            bool Run(const char* commandLine);
+            AZTEST_API bool Run(int argc, char** argv);
+            AZTEST_API bool Run(const char* commandLine);
             int ReturnCode() const { return m_returnCode; }
 
         private:
@@ -261,7 +263,7 @@ namespace AZ
         };
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-        ITestEnvironment* DefaultTestEnv();
+        AZTEST_API ITestEnvironment* DefaultTestEnv();
 
     } // Test
 } // AZ
