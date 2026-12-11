@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Atom/Utils/AtomUtilsAPI.h>
+
 #include <AzCore/std/containers/span.h>
 #include <AzCore/Math/Vector2.h>
 #include <AzCore/Math/Matrix3x3.h>
@@ -39,7 +41,7 @@ namespace AZ
         };
 
         // Create a 3x3 uv transform matrix from a set of input properties.
-        Matrix3x3 CreateUvTransformMatrix(const UvTransformDescriptor& desc, const AZStd::span<const TransformType> transformOrder);
+        ATOM_UTILS_API Matrix3x3 CreateUvTransformMatrix(const UvTransformDescriptor& desc, const AZStd::span<const TransformType> transformOrder);
     }
 
     AZ_TYPE_INFO_SPECIALIZE(Render::TransformType, "{D8C15D33-CE3D-4297-A646-030B0625BF84}");

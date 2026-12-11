@@ -7,10 +7,13 @@
 #
 
 ly_add_target(
-    NAME Atom_Utils.Static STATIC
+    NAME Atom_Utils.Static ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
     NAMESPACE Gem
     FILES_CMAKE
         atom_utils_files.cmake
+    COMPILE_DEFINITIONS
+        PRIVATE
+            ATOM_UTILS_EXPORTS
     INCLUDE_DIRECTORIES
         PRIVATE
             Source

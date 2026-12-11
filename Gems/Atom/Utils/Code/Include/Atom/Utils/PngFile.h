@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Atom/Utils/AtomUtilsAPI.h>
+
 #include <AzCore/IO/GenericStreams.h>
 #include <AzCore/std/string/string.h>
 #include <AzCore/std/containers/vector.h>
@@ -52,10 +54,10 @@ namespace AZ
             };
 
             //! @return the loaded PngFile or an invalid PngFile if there was an error.
-            static PngFile Load(const char* path, LoadSettings loadSettings = {});
+            ATOM_UTILS_API static PngFile Load(const char* path, LoadSettings loadSettings = {});
 
             //! @return the loaded PngFile or an invalid PngFile if there was an error.
-            static PngFile LoadFromBuffer(AZStd::span<const uint8_t> data, LoadSettings loadSettings = {});
+            ATOM_UTILS_API static PngFile LoadFromBuffer(AZStd::span<const uint8_t> data, LoadSettings loadSettings = {});
 
             //! Create a PngFile from an RHI data buffer.
             //! @param size the dimensions of the image (m_depth is not used, assumed to be 1)
@@ -63,16 +65,16 @@ namespace AZ
             //! @param data the buffer of image data. The size of the buffer must match the @size and @format parameters.
             //! @param errorHandler optional callback function describing any errors that are encountered
             //! @return the created PngFile or an invalid PngFile if there was an error.
-            static PngFile Create(const RHI::Size& size, RHI::Format format, AZStd::span<const uint8_t> data, ErrorHandler errorHandler = {});
-            static PngFile Create(const RHI::Size& size, RHI::Format format, AZStd::vector<uint8_t>&& data, ErrorHandler errorHandler = {});
+            ATOM_UTILS_API static PngFile Create(const RHI::Size& size, RHI::Format format, AZStd::span<const uint8_t> data, ErrorHandler errorHandler = {});
+            ATOM_UTILS_API static PngFile Create(const RHI::Size& size, RHI::Format format, AZStd::vector<uint8_t>&& data, ErrorHandler errorHandler = {});
 
             PngFile() = default;
             AZ_DEFAULT_MOVE(PngFile)
 
                 //! @return true if the save operation was successful
-                bool Save(const char* path, SaveSettings saveSettings = {});
+                ATOM_UTILS_API bool Save(const char* path, SaveSettings saveSettings = {});
 
-            bool IsValid() const;
+            ATOM_UTILS_API bool IsValid() const;
             operator bool() const { return IsValid(); }
 
             uint32_t GetWidth() const { return m_width; }

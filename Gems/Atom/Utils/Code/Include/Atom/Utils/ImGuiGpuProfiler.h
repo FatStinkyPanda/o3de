@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Atom/Utils/AtomUtilsAPI.h>
+
 #include <imgui/imgui.h>
 #include <Atom/RHI.Reflect/MemoryStatistics.h>
 #include <Atom/RPI.Public/GpuQuery/GpuQueryTypes.h>
@@ -98,7 +100,7 @@ namespace AZ
             const uint32_t SortVariantPerColumn = 2u;
 
         public:
-            ImGuiPipelineStatisticsView();
+            ATOM_UTILS_API ImGuiPipelineStatisticsView();
 
             //! Draw the PipelineStatistics window.
             void DrawPipelineStatisticsWindow(bool& draw, const PassEntry* rootPassEntry,
@@ -271,8 +273,8 @@ namespace AZ
         public:
             // Draw the overall GPU memory profiling window.
             void DrawGpuMemoryWindow(bool& draw);
-            ImGuiGpuMemoryView();
-            ~ImGuiGpuMemoryView();
+            ATOM_UTILS_API ImGuiGpuMemoryView();
+            ATOM_UTILS_API ~ImGuiGpuMemoryView();
 
         private:
             // Collate data from RHI and update memory view tables and treemap
@@ -355,7 +357,7 @@ namespace AZ
             ImGuiGpuProfiler& operator=(const ImGuiGpuProfiler& other) = delete;
 
             //! Draws the ImGuiProfiler window.
-            void Draw(bool& draw, RHI::Ptr<RPI::ParentPass> rootPass);
+            ATOM_UTILS_API void Draw(bool& draw, RHI::Ptr<RPI::ParentPass> rootPass);
 
         private:
             // Interpolates the values of the PassEntries from the previous frame.

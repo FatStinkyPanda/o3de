@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Atom/Utils/AtomUtilsAPI.h>
+
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/std/string/string.h>
 #include <Atom/RHI.Reflect/Format.h>
@@ -69,8 +71,8 @@ namespace AZ
 
         AZ::Outcome<void, DdsFile::DdsFailure> WriteHeaderToStream(AZ::IO::GenericStream& stream);
 
-        static AZ::Outcome<void, DdsFailure> WriteFile(const AZStd::string& filePath, const DdsFileData& ddsFiledata);
-        static bool DoesSupportFormat(RHI::Format format);
+        ATOM_UTILS_API static AZ::Outcome<void, DdsFailure> WriteFile(const AZStd::string& filePath, const DdsFileData& ddsFiledata);
+        ATOM_UTILS_API static bool DoesSupportFormat(RHI::Format format);
 
     private:
 

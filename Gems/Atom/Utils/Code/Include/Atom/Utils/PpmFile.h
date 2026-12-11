@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Atom/Utils/AtomUtilsAPI.h>
+
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/std/containers/span.h>
 #include <Atom/RHI.Reflect/Size.h>
@@ -26,7 +28,7 @@ namespace AZ
             //! @param size image dimensions
             //! @param format only R8G8B8A8_UNORM and B8G8R8A8_UNORM are supported at this time
             //! @return the buffer is ppm binary with RGB payload (alpha is omitted as it is not supported by .ppm format)
-            static AZStd::vector<uint8_t> CreatePpmFromImageBuffer(AZStd::span<const uint8_t> buffer, const RHI::Size& size, RHI::Format format);
+            ATOM_UTILS_API static AZStd::vector<uint8_t> CreatePpmFromImageBuffer(AZStd::span<const uint8_t> buffer, const RHI::Size& size, RHI::Format format);
 
             //! Fills an image buffer with data from ppm file contents.
             //! @param ppmData the data loaded from a ppm file

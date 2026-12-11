@@ -7,6 +7,7 @@
 #
 
 set(FILES
+    Include/Atom/Utils/AtomUtilsAPI.h
     Include/Atom/Utils/DdsFile.h
     Include/Atom/Utils/ImageComparison.h
     Include/Atom/Utils/ImGuiCullingDebug.h

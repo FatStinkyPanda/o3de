@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Atom/Utils/AtomUtilsAPI.h>
+
 #include <AzCore/std/containers/unordered_set.h>
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/std/smart_ptr/unique_ptr.h>
@@ -52,7 +54,7 @@ namespace AZ
         //! Returns true if the list of assets were successfully enqueued for loading.
         //! Returns false if there were jobs pending or the input list was empty.
         //! @assetReadyCB Called on Main Thread. As each asset is loaded this callback is triggered. When "pendingAssetCount" reaches zero the user knows all assets have been loaded.
-        bool LoadAssetsAsync(const AZStd::vector<AssetToLoadInfo>& assetList, OnAssetReadyCallback onAssetReadyCB);
+        ATOM_UTILS_API bool LoadAssetsAsync(const AZStd::vector<AssetToLoadInfo>& assetList, OnAssetReadyCallback onAssetReadyCB);
 
         //! Should be called after onAssetsReadyCB was fired at least once.
         template<class AssetClass>
@@ -71,7 +73,7 @@ namespace AZ
 
         //! Cancel any pending asset loading jobs, etc.
         //! If no job is pending this function does nothing.
-        void Cancel();
+        ATOM_UTILS_API void Cancel();
 
     private:
         mutable AZStd::shared_mutex m_mutex;
@@ -111,7 +113,7 @@ namespace AZ
 
         ///////////////////////////////////////////////////////////////////////
         // AZ::Data::AssetBus::Handler overrides
-        void OnAssetReady(Data::Asset<Data::AssetData> asset) override;
-        void OnAssetError(Data::Asset<Data::AssetData> asset) override;
+        ATOM_UTILS_API void OnAssetReady(Data::Asset<Data::AssetData> asset) override;
+        ATOM_UTILS_API void OnAssetError(Data::Asset<Data::AssetData> asset) override;
     };
 } //namespace AZ
