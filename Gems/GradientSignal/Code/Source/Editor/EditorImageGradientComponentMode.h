@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/Editor/GradientSignalEditorAPI.h>
+
 #include <AzToolsFramework/ComponentMode/EditorBaseComponentMode.h>
 #include <AzToolsFramework/Manipulators/PaintBrushManipulator.h>
 #include <AzToolsFramework/PaintBrush/PaintBrushSubModeCluster.h>
@@ -25,16 +27,16 @@ namespace GradientSignal
         , private ImageGradientModificationNotificationBus::Handler
     {
     public:
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(GRADIENTSIGNAL_EDITOR_API)
         AZ_RTTI(EditorImageGradientComponentMode, "{49957D52-F1C3-4C34-AA84-7661BC418AB2}", EditorBaseComponentMode)
 
-        EditorImageGradientComponentMode(const AZ::EntityComponentIdPair& entityComponentIdPair, AZ::Uuid componentType);
+        GRADIENTSIGNAL_EDITOR_API EditorImageGradientComponentMode(const AZ::EntityComponentIdPair& entityComponentIdPair, AZ::Uuid componentType);
         ~EditorImageGradientComponentMode() override;
 
         static void Reflect(AZ::ReflectContext* context);
 
         static void RegisterActions();
-        static void BindActionsToModes();
+        GRADIENTSIGNAL_EDITOR_API static void BindActionsToModes();
         static void BindActionsToMenus();
 
         // EditorBaseComponentMode overrides...

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/Editor/GradientSignalEditorAPI.h>
+
 #include <AzToolsFramework/UI/PropertyEditor/PropertyEditorAPI.h>
 #include <GradientSignal/Ebuses/GradientPreviewRequestBus.h>
 #include <GradientSignal/GradientSampler.h>
@@ -70,7 +72,7 @@ namespace GradientSignal
         QWidget* CreateGUI(QWidget* pParent) override;
         void PreventRefresh(QWidget* widget, bool shouldPrevent) override;
 
-        static void Register();
-        static void Unregister();
+        GRADIENTSIGNAL_EDITOR_API static void Register();
+        GRADIENTSIGNAL_EDITOR_API static void Unregister();
     };
 }

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/Editor/GradientSignalEditorAPI.h>
+
 #include <GradientSignal/Editor/EditorGradientComponentBase.h>
 #include <GradientSignal/Components/SurfaceSlopeGradientComponent.h>
 
@@ -19,7 +21,7 @@ namespace GradientSignal
     public:
         using BaseClassType = EditorGradientComponentBase<SurfaceSlopeGradientComponent, SurfaceSlopeGradientConfig>;
         AZ_EDITOR_COMPONENT(EditorSurfaceSlopeGradientComponent, EditorSurfaceSlopeGradientComponentTypeId, BaseClassType);
-        static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
         static constexpr const char* const s_categoryName = "Gradients";
         static constexpr const char* const s_componentName = "Slope Gradient";

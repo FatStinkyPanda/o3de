@@ -67,7 +67,7 @@ ly_create_alias(NAME ${gem_name}.Unified NAMESPACE Gem TARGETS Gem::${gem_name})
 if(PAL_TRAIT_BUILD_HOST_TOOLS)
     
     ly_add_target(
-        NAME ${gem_name}.Editor.Static STATIC
+        NAME ${gem_name}.Editor.Static ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
         NAMESPACE Gem
         AUTOMOC
         FILES_CMAKE
@@ -80,6 +80,8 @@ if(PAL_TRAIT_BUILD_HOST_TOOLS)
             PUBLIC
                 Include
         COMPILE_DEFINITIONS
+            PRIVATE
+                GRADIENTSIGNAL_EDITOR_EXPORTS
             PUBLIC
                 GRADIENTSIGNAL_EDITOR
         BUILD_DEPENDENCIES

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/Editor/GradientSignalEditorAPI.h>
+
 #include <AzCore/Module/Module.h>
 #include <GradientSignal/Editor/EditorGradientComponentBase.h>
 #include <GradientSignal/Components/PerlinGradientComponent.h>
@@ -20,7 +22,7 @@ namespace GradientSignal
     public:
         using BaseClassType = EditorGradientComponentBase<PerlinGradientComponent, PerlinGradientConfig>;
         AZ_EDITOR_COMPONENT(EditorPerlinGradientComponent, EditorPerlinGradientComponentTypeId, BaseClassType);
-        static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
         static constexpr const char* const s_categoryName = "Gradients";
         static constexpr const char* const s_componentName = "Perlin Noise Gradient";

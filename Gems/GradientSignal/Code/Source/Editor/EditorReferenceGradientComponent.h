@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/Editor/GradientSignalEditorAPI.h>
+
 #include <GradientSignal/Editor/EditorGradientComponentBase.h>
 #include <GradientSignal/Components/ReferenceGradientComponent.h>
 
@@ -19,7 +21,7 @@ namespace GradientSignal
     public:
         using BaseClassType = EditorGradientComponentBase<ReferenceGradientComponent, ReferenceGradientConfig>;
         AZ_EDITOR_COMPONENT(EditorReferenceGradientComponent, "{93641FFD-8D9E-49B9-B8DF-1D943318B34A}", BaseClassType);
-        static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
         static constexpr const char* const s_categoryName = "Gradients";
         static constexpr const char* const s_componentName = "Reference Gradient";

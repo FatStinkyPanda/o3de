@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/Editor/GradientSignalEditorAPI.h>
+
 #include <GradientSignal/Editor/EditorGradientComponentBase.h>
 #include <GradientSignal/Components/InvertGradientComponent.h>
 
@@ -19,7 +21,7 @@ namespace GradientSignal
     public:
         using BaseClassType = EditorGradientComponentBase<InvertGradientComponent, InvertGradientConfig>;
         AZ_EDITOR_COMPONENT(EditorInvertGradientComponent, EditorInvertGradientComponentTypeId, BaseClassType);
-        static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
         static constexpr const char* const s_categoryName = "Gradient Modifiers";
         static constexpr const char* const s_componentName = "Invert Gradient Modifier";

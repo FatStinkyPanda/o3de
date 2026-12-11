@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/Editor/GradientSignalEditorAPI.h>
+
 #include <AzCore/Component/TickBus.h>
 #include <AzCore/IO/Path/Path.h>
 #include <AzCore/Jobs/Job.h>
@@ -49,7 +51,7 @@ namespace GradientSignal
     public:
         AZ_CLASS_ALLOCATOR(BakeImageJob, AZ::ThreadPoolAllocator);
 
-        BakeImageJob(
+        GRADIENTSIGNAL_EDITOR_API BakeImageJob(
             const GradientBakerConfig& configuration,
             const AZ::IO::Path& fullPath,
             AZ::Aabb inputBounds,
@@ -59,7 +61,7 @@ namespace GradientSignal
 
         void Process() override;
         void CancelAndWait();
-        void Wait();
+        GRADIENTSIGNAL_EDITOR_API void Wait();
         bool IsFinished() const;
 
     private:
@@ -85,36 +87,36 @@ namespace GradientSignal
     public:
         AZ_EDITOR_COMPONENT(
             EditorGradientBakerComponent, EditorGradientBakerComponentTypeId, AzToolsFramework::Components::EditorComponentBase);
-        static void Reflect(AZ::ReflectContext* context);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_EDITOR_API static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_EDITOR_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        GRADIENTSIGNAL_EDITOR_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
 
         EditorGradientBakerComponent() = default;
 
         //! Component overrides ...
-        void Activate() override;
-        void Deactivate() override;
+        GRADIENTSIGNAL_EDITOR_API void Activate() override;
+        GRADIENTSIGNAL_EDITOR_API void Deactivate() override;
 
         //! GradientRequestBus overrides ...
-        float GetValue(const GradientSampleParams& sampleParams) const override;
-        void GetValues(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
-        bool IsEntityInHierarchy(const AZ::EntityId& entityId) const override;
+        GRADIENTSIGNAL_EDITOR_API float GetValue(const GradientSampleParams& sampleParams) const override;
+        GRADIENTSIGNAL_EDITOR_API void GetValues(AZStd::span<const AZ::Vector3> positions, AZStd::span<float> outValues) const override;
+        GRADIENTSIGNAL_EDITOR_API bool IsEntityInHierarchy(const AZ::EntityId& entityId) const override;
 
         //! GradientImageCreatorRequestBus overrides ...
-        AZ::Vector2 GetOutputResolution() const override;
-        void SetOutputResolution(const AZ::Vector2& resolution) override;
-        OutputFormat GetOutputFormat() const override;
-        void SetOutputFormat(OutputFormat outputFormat) override;
-        AZ::IO::Path GetOutputImagePath() const override;
-        void SetOutputImagePath(const AZ::IO::Path& outputImagePath) override;
+        GRADIENTSIGNAL_EDITOR_API AZ::Vector2 GetOutputResolution() const override;
+        GRADIENTSIGNAL_EDITOR_API void SetOutputResolution(const AZ::Vector2& resolution) override;
+        GRADIENTSIGNAL_EDITOR_API OutputFormat GetOutputFormat() const override;
+        GRADIENTSIGNAL_EDITOR_API void SetOutputFormat(OutputFormat outputFormat) override;
+        GRADIENTSIGNAL_EDITOR_API AZ::IO::Path GetOutputImagePath() const override;
+        GRADIENTSIGNAL_EDITOR_API void SetOutputImagePath(const AZ::IO::Path& outputImagePath) override;
 
         //! GradientBakerRequestBus overrides ...
-        void BakeImage() override;
-        AZ::EntityId GetInputBounds() const override;
-        void SetInputBounds(const AZ::EntityId& inputBounds) override;
+        GRADIENTSIGNAL_EDITOR_API void BakeImage() override;
+        GRADIENTSIGNAL_EDITOR_API AZ::EntityId GetInputBounds() const override;
+        GRADIENTSIGNAL_EDITOR_API void SetInputBounds(const AZ::EntityId& inputBounds) override;
 
         //! LmbrCentral::DependencyNotificationBus overrides ...
-        void OnCompositionChanged() override;
+        GRADIENTSIGNAL_EDITOR_API void OnCompositionChanged() override;
 
         static constexpr const char* const s_categoryName = "Gradients";
         static constexpr const char* const s_componentName = "Gradient Baker";
@@ -125,7 +127,7 @@ namespace GradientSignal
 
     protected:
         //! AZ::TickBus overrides ...
-        void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
+        GRADIENTSIGNAL_EDITOR_API void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
 
         void OnConfigurationChanged();
 

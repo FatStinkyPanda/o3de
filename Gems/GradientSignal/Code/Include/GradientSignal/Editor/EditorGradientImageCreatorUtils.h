@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/Editor/GradientSignalEditorAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Component/ComponentBus.h>
 #include <AzCore/Preprocessor/Enum.h>
@@ -44,6 +46,6 @@ namespace GradientSignal::ImageCreatorUtils
         const AZStd::span<const AZ::u8>& pixelBuffer,
         bool showProgressDialog);
 
-    AZStd::string GetDefaultImageSourcePath(const AZ::Data::AssetId& imageAssetId, const AZStd::string& defaultFileName);
+    GRADIENTSIGNAL_EDITOR_API AZStd::string GetDefaultImageSourcePath(const AZ::Data::AssetId& imageAssetId, const AZStd::string& defaultFileName);
 
 } // namespace GradientSignal::ImageCreatorUtils

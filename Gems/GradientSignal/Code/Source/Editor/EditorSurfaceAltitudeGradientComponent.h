@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/Editor/GradientSignalEditorAPI.h>
+
 #include <GradientSignal/Editor/EditorGradientComponentBase.h>
 #include <GradientSignal/Components/SurfaceAltitudeGradientComponent.h>
 
@@ -19,7 +21,7 @@ namespace GradientSignal
     public:
         using BaseClassType = EditorGradientComponentBase<SurfaceAltitudeGradientComponent, SurfaceAltitudeGradientConfig>;
         AZ_EDITOR_COMPONENT(EditorSurfaceAltitudeGradientComponent, EditorSurfaceAltitudeGradientComponentTypeId, BaseClassType);
-        static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
         static constexpr const char* const s_categoryName = "Gradients";
         static constexpr const char* const s_componentName = "Altitude Gradient";
@@ -29,14 +31,14 @@ namespace GradientSignal
         static constexpr const char* const s_helpUrl = "";
 
         // AZ::Component interface
-        void Activate() override;
-        void Deactivate() override;
+        GRADIENTSIGNAL_EDITOR_API void Activate() override;
+        GRADIENTSIGNAL_EDITOR_API void Deactivate() override;
 
         //////////////////////////////////////////////////////////////////////////
         // DependencyNotificationBus
-        void OnCompositionChanged() override;
+        GRADIENTSIGNAL_EDITOR_API void OnCompositionChanged() override;
 
-        AZ::u32 ConfigurationChanged() override;
+        GRADIENTSIGNAL_EDITOR_API AZ::u32 ConfigurationChanged() override;
 
     private:
         void UpdateFromShape();

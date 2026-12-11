@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/Editor/GradientSignalEditorAPI.h>
+
 #include <AzToolsFramework/API/ToolsApplicationAPI.h>
 #include <AzToolsFramework/Entity/EntityTypes.h>
 
@@ -29,29 +31,29 @@ namespace GradientSignal
         AZ_CLASS_ALLOCATOR(GradientPreviewer, AZ::SystemAllocator);
         AZ_RTTI(GradientPreviewer, "{5962AFD7-0432-4D1D-9DF6-2046B1B78322}");
 
-        static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
         bool GetPreviewSettingsVisible() const;
         void SetPreviewSettingsVisible(bool visible);
 
-        void Activate(AZ::EntityId ownerEntityId);
-        void Deactivate();
+        GRADIENTSIGNAL_EDITOR_API void Activate(AZ::EntityId ownerEntityId);
+        GRADIENTSIGNAL_EDITOR_API void Deactivate();
 
         //! GradientPreviewContextRequestBus overrides ...
-        AZ::EntityId GetPreviewEntity() const override;
-        AZ::Aabb GetPreviewBounds() const override;
-        bool GetConstrainToShape() const override;
+        GRADIENTSIGNAL_EDITOR_API AZ::EntityId GetPreviewEntity() const override;
+        GRADIENTSIGNAL_EDITOR_API AZ::Aabb GetPreviewBounds() const override;
+        GRADIENTSIGNAL_EDITOR_API bool GetConstrainToShape() const override;
 
         void SetPreviewEntity(AZ::EntityId boundsEntityId);
 
-        void RefreshPreview() const;
-        static void RefreshPreviews(const AzToolsFramework::EntityIdList& entities);
-        static AzToolsFramework::EntityIdList CancelPreviewRendering();
+        GRADIENTSIGNAL_EDITOR_API void RefreshPreview() const;
+        GRADIENTSIGNAL_EDITOR_API static void RefreshPreviews(const AzToolsFramework::EntityIdList& entities);
+        GRADIENTSIGNAL_EDITOR_API static AzToolsFramework::EntityIdList CancelPreviewRendering();
 
     protected:
         //! AzToolsFramework::EntitySelectionEvents overrides ...
-        void OnSelected() override;
-        void OnDeselected() override;
+        GRADIENTSIGNAL_EDITOR_API void OnSelected() override;
+        GRADIENTSIGNAL_EDITOR_API void OnDeselected() override;
 
         AZ::u32 GetPreviewSettingsVisibility() const;
         AZ::u32 GetPreviewPositionVisibility() const;

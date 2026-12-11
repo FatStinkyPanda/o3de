@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/Editor/GradientSignalEditorAPI.h>
+
 #include <GradientSignal/Components/GradientTransformComponent.h>
 #include <LmbrCentral/Component/EditorWrappedComponentBase.h>
 
@@ -20,15 +22,15 @@ namespace GradientSignal
     public:
         using BaseClassType = LmbrCentral::EditorWrappedComponentBase<GradientTransformComponent, GradientTransformConfig>;
         AZ_EDITOR_COMPONENT(EditorGradientTransformComponent, "{33B2AEB0-DD12-44E8-AAF0-5B227D3703FF}", BaseClassType);
-        static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
         // AZ::Component interface
-        void Activate() override;
-        void Deactivate() override;
+        GRADIENTSIGNAL_EDITOR_API void Activate() override;
+        GRADIENTSIGNAL_EDITOR_API void Deactivate() override;
 
         //////////////////////////////////////////////////////////////////////////
         // DependencyNotificationBus
-        void OnCompositionChanged() override;
+        GRADIENTSIGNAL_EDITOR_API void OnCompositionChanged() override;
 
         static constexpr const char* const s_categoryName = "Gradient Modifiers";
         static constexpr const char* const s_componentName = "Gradient Transform Modifier";
@@ -38,7 +40,7 @@ namespace GradientSignal
         static constexpr const char* const s_helpUrl = "https://www.o3de.org/docs/user-guide/components/reference/gradient-modifiers/gradient-transform-modifier/";
 
     private:
-        AZ::u32 ConfigurationChanged() override;
+        GRADIENTSIGNAL_EDITOR_API AZ::u32 ConfigurationChanged() override;
 
         void UpdateFromShape();
     };

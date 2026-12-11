@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/Editor/GradientSignalEditorAPI.h>
+
 #include <GradientSignal/Editor/EditorGradientComponentBase.h>
 #include <GradientSignal/Components/DitherGradientComponent.h>
 
@@ -19,7 +21,7 @@ namespace GradientSignal
     public:
         using BaseClassType = EditorGradientComponentBase<DitherGradientComponent, DitherGradientConfig>;
         AZ_EDITOR_COMPONENT(EditorDitherGradientComponent, EditorDitherGradientComponentTypeId, BaseClassType);
-        static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
         static constexpr const char* const s_categoryName = "Gradient Modifiers";
         static constexpr const char* const s_componentName = "Dither Gradient Modifier";
@@ -29,6 +31,6 @@ namespace GradientSignal
         static constexpr const char* const s_helpUrl = "https://www.o3de.org/docs/user-guide/components/reference/gradient-modifiers/dither-gradient-modifier/";
 
     protected:
-        AZ::u32 ConfigurationChanged() override;
+        GRADIENTSIGNAL_EDITOR_API AZ::u32 ConfigurationChanged() override;
     };
 }

@@ -7,6 +7,7 @@
 #
 
 set(FILES
+    Include/GradientSignal/Editor/GradientSignalEditorAPI.h
     Include/GradientSignal/Editor/EditorGradientBakerComponent.h
     Include/GradientSignal/Editor/EditorGradientBakerRequestBus.h
     Include/GradientSignal/Editor/EditorGradientComponentBase.h

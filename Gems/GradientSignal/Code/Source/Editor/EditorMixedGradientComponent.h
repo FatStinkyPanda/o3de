@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/Editor/GradientSignalEditorAPI.h>
+
 #include <GradientSignal/Editor/EditorGradientComponentBase.h>
 #include <GradientSignal/Components/MixedGradientComponent.h>
 
@@ -47,11 +49,11 @@ namespace GradientSignal
     public:
         using BaseClassType = EditorGradientComponentBase<MixedGradientComponent, MixedGradientConfig>;
         AZ_EDITOR_COMPONENT(EditorMixedGradientComponent, EditorMixedGradientComponentTypeId, BaseClassType);
-        static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
         // AZ::Component overrides ...
-        void Init() override;
-        void Activate() override;
+        GRADIENTSIGNAL_EDITOR_API void Init() override;
+        GRADIENTSIGNAL_EDITOR_API void Activate() override;
 
         static constexpr const char* const s_categoryName = "Gradient Modifiers";
         static constexpr const char* const s_componentName = "Gradient Mixer";
@@ -62,7 +64,7 @@ namespace GradientSignal
 
     protected:
 
-        AZ::u32 ConfigurationChanged() override;
+        GRADIENTSIGNAL_EDITOR_API AZ::u32 ConfigurationChanged() override;
 
     private:
         void ForceOneEntry();

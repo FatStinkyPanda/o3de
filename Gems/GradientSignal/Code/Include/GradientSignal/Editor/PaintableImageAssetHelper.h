@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/Editor/GradientSignalEditorAPI.h>
+
 #include <AzCore/Component/ComponentBus.h>
 #include <AzCore/RTTI/TypeInfoSimple.h>
 #include <AzCore/Preprocessor/Enum.h>
@@ -65,7 +67,7 @@ namespace GradientSignal::ImageCreatorUtils
         AZ_CLASS_ALLOCATOR(PaintableImageAssetHelperBase, AZ::SystemAllocator);
         AZ_TYPE_INFO(PaintableImageAssetHelperBase, "{7E269EDA-7A80-4B02-9491-96F66BEF5171}");
 
-        static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
         virtual ~PaintableImageAssetHelperBase() = default;
 
@@ -83,7 +85,7 @@ namespace GradientSignal::ImageCreatorUtils
         //! @param baseAssetLabel The base label to use for the image asset (ex: "Color Texture").
         //! @param defaultSaveNameCallback A callback that provides a default save name when creating or saving an image.
         //! @param onCreateImageCallback A callback that gets called whenever an image gets created or saved.
-        void Activate(
+        GRADIENTSIGNAL_EDITOR_API void Activate(
             AZ::EntityComponentIdPair ownerEntityComponentIdPair,
             OutputFormat defaultOutputFormat,
             AZStd::string baseAssetLabel,
@@ -96,11 +98,11 @@ namespace GradientSignal::ImageCreatorUtils
         //! @param EditorComponentModeType The class type for the component mode to use when editing.
         //! @param imageAsset The image asset that can be edited.
         //! @return The refreshed asset label containing the asset status (ex: "Color Texture (not loaded)")
-        AZStd::string Refresh(AZ::Data::Asset<AZ::Data::AssetData> imageAsset);
+        GRADIENTSIGNAL_EDITOR_API AZStd::string Refresh(AZ::Data::Asset<AZ::Data::AssetData> imageAsset);
 
         //! Deactivate the PaintableImageAssetHelper.
         //! This should get called from the parent component's Deactivate() method.
-        void Deactivate();
+        GRADIENTSIGNAL_EDITOR_API void Deactivate();
 
         //! Save a source image with the given data, optionally prompting the user for a location depending on the autosave mode.
         //! @param imageResolutionX The image width in pixels
@@ -108,7 +110,7 @@ namespace GradientSignal::ImageCreatorUtils
         //! @param format The output format to save the image in
         //! @param pixelBuffer The pixel data to save
         //! @return A reference to the saved asset on success, empty on failure
-        AZStd::optional<AZ::Data::Asset<AZ::Data::AssetData>> SaveImage(
+        GRADIENTSIGNAL_EDITOR_API AZStd::optional<AZ::Data::Asset<AZ::Data::AssetData>> SaveImage(
             int imageResolutionX,
             int imageResolutionY,
             OutputFormat format,

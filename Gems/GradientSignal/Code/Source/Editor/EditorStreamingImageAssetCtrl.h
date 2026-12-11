@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/Editor/GradientSignalEditorAPI.h>
+
 #include <Atom/RPI.Reflect/Image/StreamingImageAsset.h>
 
 #include <AzToolsFramework/AssetBrowser/AssetPicker/AssetPickerDialog.h>
@@ -50,7 +52,7 @@ namespace GradientSignal
     //! Image Gradient component because only a subset of the streaming image asset pixel formats
     //! are currently supported by the image data pixel retrieval API that the Image Gradient
     //! relies on
-    class StreamingImagePropertyHandler
+    class GRADIENTSIGNAL_EDITOR_API StreamingImagePropertyHandler
         : QObject
         , public AzToolsFramework::PropertyHandler<AZ::Data::Asset<AZ::Data::AssetData>, StreamingImagePropertyAssetCtrl>
     {

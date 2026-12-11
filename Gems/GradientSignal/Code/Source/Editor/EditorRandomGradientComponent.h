@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <GradientSignal/Editor/GradientSignalEditorAPI.h>
+
 #include <AzCore/Module/Module.h>
 #include <GradientSignal/Editor/EditorGradientComponentBase.h>
 #include <GradientSignal/Editor/EditorGradientTypeIds.h>
@@ -22,7 +24,7 @@ namespace GradientSignal
     public:
         using BaseClassType = EditorGradientComponentBase<RandomGradientComponent, RandomGradientConfig>;
         AZ_EDITOR_COMPONENT(EditorRandomGradientComponent, EditorRandomGradientComponentTypeId, BaseClassType);
-        static void Reflect(AZ::ReflectContext* context);
+        GRADIENTSIGNAL_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
         static constexpr const char* const s_categoryName = "Gradients";
         static constexpr const char* const s_componentName = "Random Noise Gradient";
