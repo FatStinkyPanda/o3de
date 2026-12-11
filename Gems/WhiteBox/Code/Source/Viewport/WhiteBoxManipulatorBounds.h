@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <WhiteBox/WhiteBoxEditorAPI.h>
+
 #include <AzToolsFramework/Picking/BoundInterface.h>
 #include <AzToolsFramework/Picking/ContextBoundAPI.h>
 #include <WhiteBox/WhiteBoxToolApi.h>
@@ -99,16 +101,16 @@ namespace WhiteBox
             ManipulatorBoundPolygon, "{C662AE0A-B299-485F-8BF0-C2DFBB019B80}",
             AzToolsFramework::Picking::BoundShapeInterface);
 
-        AZ_CLASS_ALLOCATOR_DECL
+        AZ_CLASS_ALLOCATOR_DECL_API(WHITEBOX_EDITOR_API)
 
         explicit ManipulatorBoundPolygon(AzToolsFramework::Picking::RegisteredBoundId boundId)
             : AzToolsFramework::Picking::BoundShapeInterface(boundId)
         {
         }
 
-        bool IntersectRay(
+        WHITEBOX_EDITOR_API bool IntersectRay(
             const AZ::Vector3& rayOrigin, const AZ::Vector3& rayDirection, float& rayIntersectionDistance) const override;
-        void SetShapeData(const AzToolsFramework::Picking::BoundRequestShapeBase& shapeData) override;
+        WHITEBOX_EDITOR_API void SetShapeData(const AzToolsFramework::Picking::BoundRequestShapeBase& shapeData) override;
 
         PolygonBound m_polygonBound;
     };

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <WhiteBox/WhiteBoxEditorAPI.h>
+
 #include "WhiteBoxSystemComponent.h"
 #include <AzToolsFramework/ActionManager/ActionManagerRegistrationNotificationBus.h>
 
@@ -20,20 +22,20 @@ namespace WhiteBox
     {
     public:
         AZ_COMPONENT(EditorWhiteBoxSystemComponent, "{42D40E84-A8C4-474B-A4D6-B665CCEA8A83}", WhiteBoxSystemComponent);
-        static void Reflect(AZ::ReflectContext* context);
+        WHITEBOX_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
         // ActionManagerRegistrationNotificationBus overrides ...
-        void OnActionContextModeRegistrationHook() override;
-        void OnActionUpdaterRegistrationHook() override;
-        void OnActionRegistrationHook() override;
-        void OnActionContextModeBindingHook() override;
-        void OnMenuBindingHook() override;
+        WHITEBOX_EDITOR_API void OnActionContextModeRegistrationHook() override;
+        WHITEBOX_EDITOR_API void OnActionUpdaterRegistrationHook() override;
+        WHITEBOX_EDITOR_API void OnActionRegistrationHook() override;
+        WHITEBOX_EDITOR_API void OnActionContextModeBindingHook() override;
+        WHITEBOX_EDITOR_API void OnMenuBindingHook() override;
 
     private:
         // AZ::Component ...
-        void Activate() override;
-        void Deactivate() override;
+        WHITEBOX_EDITOR_API void Activate() override;
+        WHITEBOX_EDITOR_API void Deactivate() override;
 
-        static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+        WHITEBOX_EDITOR_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
     };
 } // namespace WhiteBox

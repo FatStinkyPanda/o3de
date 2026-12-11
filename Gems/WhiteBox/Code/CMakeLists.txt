@@ -78,7 +78,7 @@ ly_create_alias(NAME ${gem_name}.Unified  NAMESPACE Gem TARGETS Gem::${gem_name}
 
 if(PAL_TRAIT_BUILD_HOST_TOOLS)
     ly_add_target(
-        NAME ${gem_name}.Editor.Static STATIC
+        NAME ${gem_name}.Editor.Static ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
         NAMESPACE Gem
         FILES_CMAKE
             whitebox_editor_supported_files.cmake
@@ -91,6 +91,7 @@ if(PAL_TRAIT_BUILD_HOST_TOOLS)
             PRIVATE
                 _USE_MATH_DEFINES
                 OM_STATIC_BUILD
+                WHITEBOX_EDITOR_EXPORTS
             PUBLIC
                 WHITE_BOX_EDITOR
         BUILD_DEPENDENCIES

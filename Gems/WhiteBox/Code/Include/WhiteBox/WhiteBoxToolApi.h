@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <WhiteBox/WhiteBoxEditorAPI.h>
+
 #include <AzCore/Math/Vector2.h>
 #include <AzCore/Math/Vector3.h>
 #include <AzCore/std/containers/array.h>
@@ -186,7 +188,7 @@ namespace WhiteBox
             }
 
         private:
-            static void DestroyWhiteBoxMesh(WhiteBoxMesh* whiteBox);
+            WHITEBOX_EDITOR_API static void DestroyWhiteBoxMesh(WhiteBoxMesh* whiteBox);
         };
 
         //! Alias for an owning pointer to the opaque WhiteBoxMesh type.
@@ -195,7 +197,7 @@ namespace WhiteBox
         //! Return an owning pointer to a newly created WhiteBoxMesh.
         //! @note `delete` does not need to be called as the memory will automatically be reclaimed when
         //! the WhiteBoxMeshPtr goes out of scope (or reset() is explicitly called).
-        WhiteBoxMeshPtr CreateWhiteBoxMesh();
+        WHITEBOX_EDITOR_API WhiteBoxMeshPtr CreateWhiteBoxMesh();
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -205,25 +207,25 @@ namespace WhiteBox
         // Mesh - handle operations/queries that relate to the entire mesh.
         //
         //! Return all vertex handles in the mesh.
-        VertexHandles MeshVertexHandles(const WhiteBoxMesh& whiteBox);
+        WHITEBOX_EDITOR_API VertexHandles MeshVertexHandles(const WhiteBoxMesh& whiteBox);
 
         //! Return all edge handles in the mesh.
         //! @note this includes interior edges of a polygon.
-        EdgeHandles MeshEdgeHandles(const WhiteBoxMesh& whiteBox);
+        WHITEBOX_EDITOR_API EdgeHandles MeshEdgeHandles(const WhiteBoxMesh& whiteBox);
         //! Return edge handles decomposed into 'user' edges and 'mesh' edges.
         //! @note: 'user' edges are those associated with a polygon and that can
         //! be interacted with, 'mesh' edges are interior edges. It is possible for
         //! edges to transition between 'user' and 'mesh' with show/hide operations.
-        EdgeTypes MeshUserEdgeHandles(const WhiteBoxMesh& whiteBox);
+        WHITEBOX_EDITOR_API EdgeTypes MeshUserEdgeHandles(const WhiteBoxMesh& whiteBox);
 
         //! Return all face handles in the mesh.
-        FaceHandles MeshFaceHandles(const WhiteBoxMesh& whiteBox);
+        WHITEBOX_EDITOR_API FaceHandles MeshFaceHandles(const WhiteBoxMesh& whiteBox);
 
         //! Return all polygon handles in the mesh.
-        PolygonHandles MeshPolygonHandles(const WhiteBoxMesh& whiteBox);
+        WHITEBOX_EDITOR_API PolygonHandles MeshPolygonHandles(const WhiteBoxMesh& whiteBox);
 
         //! Return all unique edges bordering the polygons in the mesh.
-        EdgeHandles MeshPolygonEdgeHandles(const WhiteBoxMesh& whiteBox);
+        WHITEBOX_EDITOR_API EdgeHandles MeshPolygonEdgeHandles(const WhiteBoxMesh& whiteBox);
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -235,18 +237,18 @@ namespace WhiteBox
         HalfedgeHandles FaceHalfedgeHandles(const WhiteBoxMesh& whiteBox, FaceHandle faceHandle);
 
         //! Return all edge handles that belong to a face.
-        EdgeHandles FaceEdgeHandles(const WhiteBoxMesh& whiteBox, FaceHandle faceHandle);
+        WHITEBOX_EDITOR_API EdgeHandles FaceEdgeHandles(const WhiteBoxMesh& whiteBox, FaceHandle faceHandle);
 
         //! Return all vertex handles corresponding to a given face.
         //! @note In all cases the number of vertex handles returned for a face should be three.
-        VertexHandles FaceVertexHandles(const WhiteBoxMesh& whiteBox, FaceHandle faceHandle);
+        WHITEBOX_EDITOR_API VertexHandles FaceVertexHandles(const WhiteBoxMesh& whiteBox, FaceHandle faceHandle);
 
         //! Return the polygon handle containing the given face.
         //! @note Calling this function from outside of the Api should always return a non-empty
         //! PolygonHandle however internally there may be occasions were certain invariants are
         //! temporarily broken and a FaceHandle may not yet have been added to a PolygonHandle.
         //! e.g. While splitting an Edge.
-        PolygonHandle FacePolygonHandle(const WhiteBoxMesh& whiteBox, FaceHandle faceHandle);
+        WHITEBOX_EDITOR_API PolygonHandle FacePolygonHandle(const WhiteBoxMesh& whiteBox, FaceHandle faceHandle);
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -254,23 +256,23 @@ namespace WhiteBox
         //
         //! Return all outgoing halfedge handles from a given vertex.
         //! @note The outgoing halfedges may span multiple faces.
-        HalfedgeHandles VertexOutgoingHalfedgeHandles(const WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
+        WHITEBOX_EDITOR_API HalfedgeHandles VertexOutgoingHalfedgeHandles(const WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
 
         //! Return all incoming halfedge handles to a given vertex.
         //! @note The incoming halfedges may span multiple faces.
-        HalfedgeHandles VertexIncomingHalfedgeHandles(const WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
+        WHITEBOX_EDITOR_API HalfedgeHandles VertexIncomingHalfedgeHandles(const WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
 
         //! Return all halfedge handles (incoming and outgoing) for a given vertex.
         //! @note The halfedges may span multiple faces.
-        HalfedgeHandles VertexHalfedgeHandles(const WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
+        WHITEBOX_EDITOR_API HalfedgeHandles VertexHalfedgeHandles(const WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
 
         //! Return all edge handles for a given vertex.
         //! @note The edge handles returned will include both 'user' and 'mesh' edges.
-        EdgeHandles VertexEdgeHandles(const WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
+        WHITEBOX_EDITOR_API EdgeHandles VertexEdgeHandles(const WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
 
         //! Return user edge handles for a given vertex.
         //! @note The edge handles returned will only include 'user' edges.
-        EdgeHandles VertexUserEdgeHandles(const WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
+        WHITEBOX_EDITOR_API EdgeHandles VertexUserEdgeHandles(const WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -279,21 +281,21 @@ namespace WhiteBox
         //
         //! Return all vertex handles that correspond with a given side.
         //! @note All vertex handles that lie on the same plane as the side.
-        VertexHandles SideVertexHandles(const WhiteBoxMesh& whiteBox, FaceHandle faceHandle);
+        WHITEBOX_EDITOR_API VertexHandles SideVertexHandles(const WhiteBoxMesh& whiteBox, FaceHandle faceHandle);
 
         //! Return all faces that correspond to a given side.
-        FaceHandles SideFaceHandles(const WhiteBoxMesh& whiteBox, FaceHandle faceHandle);
+        WHITEBOX_EDITOR_API FaceHandles SideFaceHandles(const WhiteBoxMesh& whiteBox, FaceHandle faceHandle);
 
         //! Return only the vertices that bound the edge of the side.
         //! @note No internal vertices will be returned.
         //! @note A vector of vectors is returned as there may be multiple vertex loops for a given side.
-        VertexHandlesCollection SideBorderVertexHandles(const WhiteBoxMesh& whiteBox, FaceHandle faceHandle);
+        WHITEBOX_EDITOR_API VertexHandlesCollection SideBorderVertexHandles(const WhiteBoxMesh& whiteBox, FaceHandle faceHandle);
 
         //! Return only the halfedges that bound the edge of the side.
         //! @note No internal halfedges will be returned (that is any halfedges
         //! that have an opposite face handle with the same normal).
         //! @note A vector of vectors is returned as there may be multiple halfedge loops for a given side.
-        HalfedgeHandlesCollection SideBorderHalfedgeHandles(const WhiteBoxMesh& whiteBox, FaceHandle faceHandle);
+        WHITEBOX_EDITOR_API HalfedgeHandlesCollection SideBorderHalfedgeHandles(const WhiteBoxMesh& whiteBox, FaceHandle faceHandle);
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -316,20 +318,20 @@ namespace WhiteBox
 
         //! Return the vertex handle when following the direction/orientation of
         //! the halfedge handle and looking at what vertex it is pointing to.
-        VertexHandle HalfedgeVertexHandleAtTip(const WhiteBoxMesh& whiteBox, HalfedgeHandle halfedgeHandle);
+        WHITEBOX_EDITOR_API VertexHandle HalfedgeVertexHandleAtTip(const WhiteBoxMesh& whiteBox, HalfedgeHandle halfedgeHandle);
 
         //! Return the vertex handle when following the direction/orientation of
         //! the halfedge handle and looking at what vertex it is coming from.
-        VertexHandle HalfedgeVertexHandleAtTail(const WhiteBoxMesh& whiteBox, HalfedgeHandle halfedgeHandle);
+        WHITEBOX_EDITOR_API VertexHandle HalfedgeVertexHandleAtTail(const WhiteBoxMesh& whiteBox, HalfedgeHandle halfedgeHandle);
 
         //! Return the edge handle the halfedge handle is related to.
-        EdgeHandle HalfedgeEdgeHandle(const WhiteBoxMesh& whiteBox, HalfedgeHandle halfedgeHandle);
+        WHITEBOX_EDITOR_API EdgeHandle HalfedgeEdgeHandle(const WhiteBoxMesh& whiteBox, HalfedgeHandle halfedgeHandle);
 
         //! Return the next halfedge handle the halfedge is connected to.
-        HalfedgeHandle HalfedgeHandleNext(const WhiteBoxMesh& whiteBox, HalfedgeHandle halfedgeHandle);
+        WHITEBOX_EDITOR_API HalfedgeHandle HalfedgeHandleNext(const WhiteBoxMesh& whiteBox, HalfedgeHandle halfedgeHandle);
 
         //! Return the previous halfedge handle the halfedge is connected to.
-        HalfedgeHandle HalfedgeHandlePrevious(const WhiteBoxMesh& whiteBox, HalfedgeHandle halfedgeHandle);
+        WHITEBOX_EDITOR_API HalfedgeHandle HalfedgeHandlePrevious(const WhiteBoxMesh& whiteBox, HalfedgeHandle halfedgeHandle);
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -337,28 +339,28 @@ namespace WhiteBox
         //
         //! Return the two adjacent faces for a given edge.
         //! If the edge is on a border, only one face handle is returned.
-        AZStd::vector<FaceHandle> EdgeFaceHandles(const WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle);
+        WHITEBOX_EDITOR_API AZStd::vector<FaceHandle> EdgeFaceHandles(const WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle);
 
         //! Return the first or second halfedge handle of a given edge handle.
         //! @param edgeHalfedge Used to ask for either the first or second halfedge of an edge.
-        HalfedgeHandle EdgeHalfedgeHandle(
+        WHITEBOX_EDITOR_API HalfedgeHandle EdgeHalfedgeHandle(
             const WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle, EdgeHalfedge edgeHalfedge);
 
         //! Return either one or two halfedge handles for a given edge handle (depending on if
         //! the edge is a boundary or not).
-        HalfedgeHandles EdgeHalfedgeHandles(const WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle);
+        WHITEBOX_EDITOR_API HalfedgeHandles EdgeHalfedgeHandles(const WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle);
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
         // Polygon - handle operations/queries that relate to polygons.
         //
         //! Return all vertex handles that are associated with the polygon.
-        VertexHandles PolygonVertexHandles(const WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle);
+        WHITEBOX_EDITOR_API VertexHandles PolygonVertexHandles(const WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle);
 
         //! Return all vertex handles that bound the polygon (vertices at the edge).
         //! @note These will be ordered CCW.
         //! @note A vector of vectors is returned as there may be multiple vertex loops for a given polygon.
-        VertexHandlesCollection PolygonBorderVertexHandles(
+        WHITEBOX_EDITOR_API VertexHandlesCollection PolygonBorderVertexHandles(
             const WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle);
 
         //! Return all vertex handles that bound the polygon (vertices at the edge).
@@ -368,12 +370,12 @@ namespace WhiteBox
             const WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle);
 
         //! Return all halfedge handles associated with the given polygon (this includes interior edges).
-        HalfedgeHandles PolygonHalfedgeHandles(const WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle);
+        WHITEBOX_EDITOR_API HalfedgeHandles PolygonHalfedgeHandles(const WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle);
 
         //! Return all halfedge handles that border the polygon (synonymous with 'logical' edges).
         //! @note This excludes interior halfedges.
         //! @note A vector of vectors is returned as there may be multiple vertex loops for a given polygon.
-        HalfedgeHandlesCollection PolygonBorderHalfedgeHandles(
+        WHITEBOX_EDITOR_API HalfedgeHandlesCollection PolygonBorderHalfedgeHandles(
             const WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle);
 
         //! Return all halfedge handles that border the polygon (synonymous with 'logical' edges).
@@ -391,7 +393,7 @@ namespace WhiteBox
         //! Return all edge handles that border the polygon.
         //! @note This excludes interior edges.
         //! @note Return the vector of vectors as a flattened list. May contain multiple loops that are not connected.
-        EdgeHandles PolygonBorderEdgeHandlesFlattened(const WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle);
+        WHITEBOX_EDITOR_API EdgeHandles PolygonBorderEdgeHandlesFlattened(const WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle);
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -402,20 +404,20 @@ namespace WhiteBox
         // Mesh - value operations/queries that relate to the entire mesh.
         //
         //! Return how many faces the white box mesh has.
-        AZ::u64 MeshFaceCount(const WhiteBoxMesh& whiteBox);
+        WHITEBOX_EDITOR_API AZ::u64 MeshFaceCount(const WhiteBoxMesh& whiteBox);
 
         //! Return how many vertices the white box mesh has.
-        AZ::u64 MeshVertexCount(const WhiteBoxMesh& whiteBox);
+        WHITEBOX_EDITOR_API AZ::u64 MeshVertexCount(const WhiteBoxMesh& whiteBox);
 
         //! Return how many halfedges the white box mesh has.
-        AZ::u64 MeshHalfedgeCount(const WhiteBoxMesh& whiteBox);
+        WHITEBOX_EDITOR_API AZ::u64 MeshHalfedgeCount(const WhiteBoxMesh& whiteBox);
 
         //! Return all face value types in the mesh.
         //! @note Face is a collection for three vertices/positions.
-        Faces MeshFaces(const WhiteBoxMesh& whiteBox);
+        WHITEBOX_EDITOR_API Faces MeshFaces(const WhiteBoxMesh& whiteBox);
 
         //! Return the positions of all vertices in the mesh.
-        AZStd::vector<AZ::Vector3> MeshVertexPositions(const WhiteBoxMesh& whiteBox);
+        WHITEBOX_EDITOR_API AZStd::vector<AZ::Vector3> MeshVertexPositions(const WhiteBoxMesh& whiteBox);
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -424,29 +426,29 @@ namespace WhiteBox
         //! Return the vertex position of the requested vertex handle.
         //! @note A valid vertex handle must be provided. This function will fail if a vertex
         //! is passed that does not exist in the mesh.
-        AZ::Vector3 VertexPosition(const WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
+        WHITEBOX_EDITOR_API AZ::Vector3 VertexPosition(const WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
 
         //! Return all vertex positions corresponding to the collection of vertex handles passed in.
         //! @note All vertex handles in the collection must exist in the mesh. This function will fail
         //! if a vertex is passed that does not exist in the mesh.
-        AZStd::vector<AZ::Vector3> VertexPositions(const WhiteBoxMesh& whiteBox, const VertexHandles& vertexHandles);
+        WHITEBOX_EDITOR_API AZStd::vector<AZ::Vector3> VertexPositions(const WhiteBoxMesh& whiteBox, const VertexHandles& vertexHandles);
 
         //! Return if a vertex is hidden or not.
-        bool VertexIsHidden(const WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
+        WHITEBOX_EDITOR_API bool VertexIsHidden(const WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
 
         //! Return if a vertex is isolated or not.
         //! @note A vertex is isolated if it has no connecting 'user' edges.
-        bool VertexIsIsolated(const WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
+        WHITEBOX_EDITOR_API bool VertexIsIsolated(const WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
 
         //! Return user edge vectors for a given vertex.
         //! @note The edge vectors returned will only include 'user' edges and will not be normalized.
         //! @note Any invalid (zero) edge vectors will be filtered out and not returned.
-        AZStd::vector<AZ::Vector3> VertexUserEdgeVectors(const WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
+        WHITEBOX_EDITOR_API AZStd::vector<AZ::Vector3> VertexUserEdgeVectors(const WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
 
         //! Return user edge axes for a given vertex.
         //! @note The edge axes returned will only include 'user' edges and will be normalized.
         //! @note Any invalid (zero) edge axes will be filtered out and not returned.
-        AZStd::vector<AZ::Vector3> VertexUserEdgeAxes(const WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
+        WHITEBOX_EDITOR_API AZStd::vector<AZ::Vector3> VertexUserEdgeAxes(const WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -454,30 +456,30 @@ namespace WhiteBox
         //
         //! Return the normal associated with the given face handle.
         //! @note The face handle passed in must be known to exist in the mesh otherwise the call will fail.
-        AZ::Vector3 FaceNormal(const WhiteBoxMesh& whiteBox, FaceHandle faceHandle);
+        WHITEBOX_EDITOR_API AZ::Vector3 FaceNormal(const WhiteBoxMesh& whiteBox, FaceHandle faceHandle);
 
         //! Return all vertex positions for a given face handle.
         //! @note The face handle passed in must be known to exist in the mesh otherwise the call will fail.
-        AZStd::vector<AZ::Vector3> FaceVertexPositions(const WhiteBoxMesh& whiteBox, FaceHandle faceHandle);
+        WHITEBOX_EDITOR_API AZStd::vector<AZ::Vector3> FaceVertexPositions(const WhiteBoxMesh& whiteBox, FaceHandle faceHandle);
 
         //! Return positions of each face in the collection.
         //! Vertex positions for each face will be returned (not unique vertex positions for all faces).
         //! @note FacesPositions effectively returns a triangle list of vertex positions.
         //! @note The face handles passed in must be known to exist in the mesh otherwise the call will fail.
-        AZStd::vector<AZ::Vector3> FacesPositions(const WhiteBoxMesh& whiteBox, const FaceHandles& faceHandles);
+        WHITEBOX_EDITOR_API AZStd::vector<AZ::Vector3> FacesPositions(const WhiteBoxMesh& whiteBox, const FaceHandles& faceHandles);
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
         // Halfedge - value operations/queries that relate to halfedges.
         //
         //! Return the texture coordinate (uv) associated with the given halfedge handle.
-        AZ::Vector2 HalfedgeUV(const WhiteBoxMesh& whiteBox, HalfedgeHandle halfedgeHandle);
+        WHITEBOX_EDITOR_API AZ::Vector2 HalfedgeUV(const WhiteBoxMesh& whiteBox, HalfedgeHandle halfedgeHandle);
 
         //! Return the vertex position at the tip of the half edge.
-        AZ::Vector3 HalfedgeVertexPositionAtTip(const WhiteBoxMesh& whiteBox, HalfedgeHandle halfedgeHandle);
+        WHITEBOX_EDITOR_API AZ::Vector3 HalfedgeVertexPositionAtTip(const WhiteBoxMesh& whiteBox, HalfedgeHandle halfedgeHandle);
 
         //! Return the vertex position at the tail of the half edge.
-        AZ::Vector3 HalfedgeVertexPositionAtTail(const WhiteBoxMesh& whiteBox, HalfedgeHandle halfedgeHandle);
+        WHITEBOX_EDITOR_API AZ::Vector3 HalfedgeVertexPositionAtTail(const WhiteBoxMesh& whiteBox, HalfedgeHandle halfedgeHandle);
 
         //! Return if the halfedge is at a boundary (i.e. the halfedge only has one face associated with it).
         bool HalfedgeIsBoundary(const WhiteBoxMesh& whiteBox, HalfedgeHandle halfedgeHandle);
@@ -490,7 +492,7 @@ namespace WhiteBox
         AZStd::array<AZ::Vector3, 2> EdgeVertexPositions(const WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle);
 
         //! Return the vertex handles at each end of the edge.
-        AZStd::array<VertexHandle, 2> EdgeVertexHandles(const WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle);
+        WHITEBOX_EDITOR_API AZStd::array<VertexHandle, 2> EdgeVertexHandles(const WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle);
 
         //! Return the normalized axis of the edge.
         //! @note Internally uses the 'first' halfedge, direction will be from tail to tip.
@@ -501,52 +503,52 @@ namespace WhiteBox
         //! @note The edge vector will not be normalized. It will be the length of the distance between the two
         //! vertices.
         //! @note It is possible EdgeVector will return a zero vector if the two edge vertices are at the same position.
-        AZ::Vector3 EdgeVector(const WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle);
+        WHITEBOX_EDITOR_API AZ::Vector3 EdgeVector(const WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle);
 
         //! Return if the edge is at a boundary (i.e. the edge only has one halfedge associated with it).
         bool EdgeIsBoundary(const WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle);
 
         //! Return all connected edges that have been merged through vertex hiding.
-        EdgeHandles EdgeGrouping(const WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle);
+        WHITEBOX_EDITOR_API EdgeHandles EdgeGrouping(const WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle);
 
         //! Return if an edge is hidden or not.
-        bool EdgeIsHidden(const WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle);
+        WHITEBOX_EDITOR_API bool EdgeIsHidden(const WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle);
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
         // Polygon - value operations/queries that relate to polygons.
         //
         //! Return the average normal of a polygon composed of several faces (average the normal across the faces).
-        AZ::Vector3 PolygonNormal(const WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle);
+        WHITEBOX_EDITOR_API AZ::Vector3 PolygonNormal(const WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle);
 
         //! Will return a transform aligned to the orientation of the polygon.
         //! @param pivot Most often will be the midpoint of the polygon but can be customized for other
         //! use cases such as non-uniform scaling.
-        AZ::Transform PolygonSpace(
+        WHITEBOX_EDITOR_API AZ::Transform PolygonSpace(
             const WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle, const AZ::Vector3& pivot);
 
         //! Will return a transform aligned to the direction of the edge.
         //! @param pivot Most often will be the midpoint of the edge but can be customized for other
         //! use cases such as non-uniform scaling.
-        AZ::Transform EdgeSpace(const WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle, const AZ::Vector3& pivot);
+        WHITEBOX_EDITOR_API AZ::Transform EdgeSpace(const WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle, const AZ::Vector3& pivot);
 
         //! Return all vertex positions associated with the polygon handle.
         //! @note This is a helper which internally calls PolygonVertexHandles and then does a
         //! transformation from vertex handles to vertex positions.
-        AZStd::vector<AZ::Vector3> PolygonVertexPositions(
+        WHITEBOX_EDITOR_API AZStd::vector<AZ::Vector3> PolygonVertexPositions(
             const WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle);
 
         //! Return all border vertex positions associated with the polygon handle.
         //! @note This is a helper which internally calls PolygonBorderVertexHandles and then does a
         //! transformation from vertex handles to vertex positions.
         //! @note A vector of vectors is returned as there may be multiple vertex loops for a given polygon.
-        VertexPositionsCollection PolygonBorderVertexPositions(
+        WHITEBOX_EDITOR_API VertexPositionsCollection PolygonBorderVertexPositions(
             const WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle);
 
         //! Return positions of each face in the polygon.
         //! @note This call is a convenience wrapper for FacesPositions.
         //! @note PolygonFacesPositions effectively returns a triangle list of vertex positions.
-        AZStd::vector<AZ::Vector3> PolygonFacesPositions(
+        WHITEBOX_EDITOR_API AZStd::vector<AZ::Vector3> PolygonFacesPositions(
             const WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle);
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -557,15 +559,15 @@ namespace WhiteBox
         //! Accepts a created but uninitialized white box and generates a cube for editing.
         //! @note A polygon will be created for each side of the cube.
         //! @return A vector of the polygon handles that were added.
-        PolygonHandles InitializeAsUnitCube(WhiteBoxMesh& whiteBox);
+        WHITEBOX_EDITOR_API PolygonHandles InitializeAsUnitCube(WhiteBoxMesh& whiteBox);
         //! Accepts a created but uninitialized whiteBox and generates a quad for editing.
         //! @note A polygon will be created for the quad (it is currently only 1 sided, CCW winding order).
         //! @return The polygon handle that was added.
-        PolygonHandle InitializeAsUnitQuad(WhiteBoxMesh& whiteBox);
+        WHITEBOX_EDITOR_API PolygonHandle InitializeAsUnitQuad(WhiteBoxMesh& whiteBox);
         //! Accepts a created but uninitialized whiteBox and generates a triangle for editing.
         //! @note A polygon will be created for the triangle (it is currently only 1 sided, CCW winding order).
         //! @return The polygon handle that was added.
-        PolygonHandle InitializeAsUnitTriangle(WhiteBoxMesh& whiteBox);
+        WHITEBOX_EDITOR_API PolygonHandle InitializeAsUnitTriangle(WhiteBoxMesh& whiteBox);
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -578,25 +580,25 @@ namespace WhiteBox
         //! do not call in a loop, as handles may be invalidated during garbage_collect.
         void RemoveFaces(WhiteBoxMesh& whiteBox, const FaceHandles& faceHandles);
         //! Set the position of the provided vertex handle to the new vertex position.
-        void SetVertexPosition(WhiteBoxMesh& whiteBox, VertexHandle vertexHandle, const AZ::Vector3& position);
+        WHITEBOX_EDITOR_API void SetVertexPosition(WhiteBoxMesh& whiteBox, VertexHandle vertexHandle, const AZ::Vector3& position);
 
         //! Set the position of the provided vertex handle to the new vertex position
         //! and immediately recalculate the UVs for the mesh.
         //! @note Internally calls SetVertexPosition and CalculatePlanarUVs.
-        void SetVertexPositionAndUpdateUVs(
+        WHITEBOX_EDITOR_API void SetVertexPositionAndUpdateUVs(
             WhiteBoxMesh& whiteBox, VertexHandle vertexHandle, const AZ::Vector3& position);
 
         //! Add a vertex to the mesh.
         //! @return A handle to the newly added vertex.
         //! @note This is a low level call that should not generally be used as it usually
         //! requires calling AddFace immediately after adding three consecutive vertex handles.
-        VertexHandle AddVertex(WhiteBoxMesh& whiteBox, const AZ::Vector3& vertex);
+        WHITEBOX_EDITOR_API VertexHandle AddVertex(WhiteBoxMesh& whiteBox, const AZ::Vector3& vertex);
 
         //! Add a face to the mesh.
         //! @return A handle to the newly added face.
         //! @note This is a low level call that should not generally be used as internally
         //! a Polygon should be created when one or more faces are added - prefer using the Append<> operations.
-        FaceHandle AddFace(WhiteBoxMesh& whiteBox, VertexHandle v0, VertexHandle v1, VertexHandle v2);
+        WHITEBOX_EDITOR_API FaceHandle AddFace(WhiteBoxMesh& whiteBox, VertexHandle v0, VertexHandle v1, VertexHandle v2);
 
         //! Create a Polygon from a list of FaceVertHandles.
         //! Each FaceVertHandle represents an individual Face in the Polygon (3 vertex handles forming a Face/Triangle).
@@ -620,7 +622,7 @@ namespace WhiteBox
         //! A lateral face will be created for each edge of the polygon that is extruded.
         //! TranslatePolygonAppend can be thought of as an extrusion along the normal of the polygon.
         //! @note distance must not be zero.
-        PolygonHandle TranslatePolygonAppend(
+        WHITEBOX_EDITOR_API PolygonHandle TranslatePolygonAppend(
             WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle, float distance);
 
         //! Extrude a single polygon in the mesh.
@@ -630,34 +632,34 @@ namespace WhiteBox
         //! @note TranslatePolygonAppendAdvanced returns additional information including connected/neighboring
         //! polygons that were removed and then re-added if shared vertices were changed. This information is important
         //! for types that hold references to polygon handles that may change (e.g. Modifiers).
-        AppendedPolygonHandles TranslatePolygonAppendAdvanced(
+        WHITEBOX_EDITOR_API AppendedPolygonHandles TranslatePolygonAppendAdvanced(
             WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle, float distance);
 
         //! Translate an edge in the mesh.
         //! Moves an edge specified by the displacement.
-        void TranslateEdge(WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle, const AZ::Vector3& displacement);
+        WHITEBOX_EDITOR_API void TranslateEdge(WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle, const AZ::Vector3& displacement);
 
         //! Translate an edge while at the same time duplicating it to create a total of three new polygons.
         //! One new polygon will be created aligned to the edge that was translated (most likely a quad)
         //! and two polygons at the top and bottom of the new edge will be inserted (most likely triangles).
         //! @note displacement must not be zero.
-        EdgeHandle TranslateEdgeAppend(WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle, const AZ::Vector3& displacement);
+        WHITEBOX_EDITOR_API EdgeHandle TranslateEdgeAppend(WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle, const AZ::Vector3& displacement);
 
         //! Duplicate and then scale a polygon in the mesh.
         //! @note A new polygon will be inserted into the mesh but will be scaled uniformly along
         //! the tangent of the face (orthogonal to the normal of the polygon/face).
-        PolygonHandle ScalePolygonAppendRelative(
+        WHITEBOX_EDITOR_API PolygonHandle ScalePolygonAppendRelative(
             WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle, float scale);
 
         //! Translate a polygon along its normal axis.
         //! @note distance can be positive or negative to move forward or backward respectively.
-        void TranslatePolygon(WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle, float distance);
+        WHITEBOX_EDITOR_API void TranslatePolygon(WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle, float distance);
 
         //! Scale a polygon in-place.
         //! @note Scale will be applied relative to the existing scale of the polygon.
         //! @note All edges/vertices of a polygon will be scaled uniformly along the
         //! tangent of the face about the pivot.
-        void ScalePolygonRelative(
+        WHITEBOX_EDITOR_API void ScalePolygonRelative(
             WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle, const AZ::Vector3& pivot, float scaleDelta);
 
         //! The supported CSG (constructive solid geometry) boolean operations.
@@ -684,10 +686,10 @@ namespace WhiteBox
             BooleanOperation operation);
 
         //! Recalculate all normals of each face in the mesh.
-        void CalculateNormals(WhiteBoxMesh& whiteBox);
+        WHITEBOX_EDITOR_API void CalculateNormals(WhiteBoxMesh& whiteBox);
 
         //! Zero/clear all uvs.
-        void ZeroUVs(WhiteBoxMesh& whiteBox);
+        WHITEBOX_EDITOR_API void ZeroUVs(WhiteBoxMesh& whiteBox);
 
         //! Calculate planar uvs for all halfedges (these are where the uvs are stored) in the mesh.
         //! @note This will produce a tiling effect across each side of the mesh.
@@ -695,25 +697,25 @@ namespace WhiteBox
 
         //! Hide an edge to merge two polygons that share the same edge.
         //! Return the handle to the merged polygon.
-        PolygonHandle HideEdge(WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle);
+        WHITEBOX_EDITOR_API PolygonHandle HideEdge(WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle);
 
         //! Flip an edge within a quad to subdivide the quad across another diagonal.
         //! Return whether the edge was able to be flipped (operation may fail).
-        bool FlipEdge(WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle);
+        WHITEBOX_EDITOR_API bool FlipEdge(WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle);
 
         //! Split an edge and subdivide any connected faces in two, the position
         //! is where to insert the new vertex.
         //! Return the vertex handle where the edge was split.
         //! @note If the edge is at a boundary only one face will be split.
-        VertexHandle SplitEdge(WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle, const AZ::Vector3& position);
+        WHITEBOX_EDITOR_API VertexHandle SplitEdge(WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle, const AZ::Vector3& position);
 
         //! Split a face by subdividing it into three new faces, the position
         //! is where to insert the new vertex.
         //! Return the vertex handle where the face was split.
-        VertexHandle SplitFace(WhiteBoxMesh& whiteBox, FaceHandle faceHandle, const AZ::Vector3& position);
+        WHITEBOX_EDITOR_API VertexHandle SplitFace(WhiteBoxMesh& whiteBox, FaceHandle faceHandle, const AZ::Vector3& position);
 
         //! Hide a vertex to merge the edges that share the same vertex.
-        void HideVertex(WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
+        WHITEBOX_EDITOR_API void HideVertex(WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
 
         //! Move an edge from a 'mesh' edge to a 'user' edge (a 'logical' edge).
         //! As a new polygon may not be immediately created, it is the caller's responsibility to
@@ -722,20 +724,20 @@ namespace WhiteBox
         //! @return If successful, return the two newly formed polygons, otherwise an empty optional.
         //! @param restoringEdgeHandles Temporary buffer for edges that are being restored,
         //! must be maintained by the caller.
-        AZStd::optional<AZStd::array<PolygonHandle, 2>> RestoreEdge(
+        WHITEBOX_EDITOR_API AZStd::optional<AZStd::array<PolygonHandle, 2>> RestoreEdge(
             WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle, EdgeHandles& restoringEdgeHandles);
 
         //! Restore a vertex from its 'hidden' state and split any connected edges.
-        void RestoreVertex(WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
+        WHITEBOX_EDITOR_API void RestoreVertex(WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
 
         //! Attempt to restore a vertex from its 'hidden' state and split any connected edges.
         //! @note TryRestoreVertex will first check if there are any connected edges. If there are none, then the
         //! vertex will not be restored as it has no valid edges to connect with so cannot be interacted with.
         //! @return Returns if the vertex was restored or not.
-        bool TryRestoreVertex(WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
+        WHITEBOX_EDITOR_API bool TryRestoreVertex(WhiteBoxMesh& whiteBox, VertexHandle vertexHandle);
 
         //! Removes all mesh data by clearing the mesh.
-        void Clear(WhiteBoxMesh& whiteBox);
+        WHITEBOX_EDITOR_API void Clear(WhiteBoxMesh& whiteBox);
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -743,13 +745,13 @@ namespace WhiteBox
         // Helpers
 
         //! Calculate the midpoint of all vertices composing a polygon.
-        AZ::Vector3 PolygonMidpoint(const WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle);
+        WHITEBOX_EDITOR_API AZ::Vector3 PolygonMidpoint(const WhiteBoxMesh& whiteBox, const PolygonHandle& polygonHandle);
 
         //! Calculate the midpoint of the two vertices composing an edge.
-        AZ::Vector3 EdgeMidpoint(const WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle);
+        WHITEBOX_EDITOR_API AZ::Vector3 EdgeMidpoint(const WhiteBoxMesh& whiteBox, EdgeHandle edgeHandle);
 
         //! Calculate the midpoint of a face (three vertices).
-        AZ::Vector3 FaceMidpoint(const WhiteBoxMesh& whiteBox, FaceHandle faceHandle);
+        WHITEBOX_EDITOR_API AZ::Vector3 FaceMidpoint(const WhiteBoxMesh& whiteBox, FaceHandle faceHandle);
 
         //! Calculate the midpoint of an arbitrary collection of vertices.
         AZ::Vector3 VerticesMidpoint(const WhiteBoxMesh& whiteBox, const VertexHandles& vertexHandles);
@@ -773,7 +775,7 @@ namespace WhiteBox
         //! any data (white box mesh will be left empty) or ReadResult::Error if any error was encountered
         //! during deserialization.
         //! @note A white box mesh must have been created first.
-        ReadResult ReadMesh(WhiteBoxMesh& whiteBox, const WhiteBoxMeshStream& input);
+        WHITEBOX_EDITOR_API ReadResult ReadMesh(WhiteBoxMesh& whiteBox, const WhiteBoxMeshStream& input);
 
         //! Take an input stream and create a white box mesh from the deserialized data.
         //! @return Will return ReadResult::Full if the white box mesh stream was filled with data and
@@ -781,15 +783,15 @@ namespace WhiteBox
         //! any data (white box mesh will be left empty) or ReadResult::Error if any error was encountered
         //! during deserialization.
         //! @note The input stream must not skip white space characters (std::noskipws must be set on the stream).
-        ReadResult ReadMesh(WhiteBoxMesh& whiteBox, std::istream& input);
+        WHITEBOX_EDITOR_API ReadResult ReadMesh(WhiteBoxMesh& whiteBox, std::istream& input);
 
         //! Take a white box mesh and write it out to a stream of bytes.
         //! @return Will return false if any error was encountered during serialization, true otherwise.
-        bool WriteMesh(const WhiteBoxMesh& whiteBox, WhiteBoxMeshStream& output);
+        WHITEBOX_EDITOR_API bool WriteMesh(const WhiteBoxMesh& whiteBox, WhiteBoxMeshStream& output);
 
         //! Clones the white box mesh object into a new mesh.
         //! @return Will return null if any error was encountered during serialization, otherwise the cloned mesh.
-        WhiteBoxMeshPtr CloneMesh(const WhiteBoxMesh& whiteBox);
+        WHITEBOX_EDITOR_API WhiteBoxMeshPtr CloneMesh(const WhiteBoxMesh& whiteBox);
 
         //! Writes the white box mesh to an obj file at the specified path.
         //! @return Will return false if any error was encountered during serialization, true otherwise.
@@ -808,13 +810,13 @@ namespace WhiteBox
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
         // Logging
 
-        AZStd::string ToString(VertexHandle vertexHandle);
-        AZStd::string ToString(FaceHandle faceHandle);
-        AZStd::string ToString(EdgeHandle edgeHandle);
-        AZStd::string ToString(HalfedgeHandle halfedgeHandle);
-        AZStd::string ToString(const PolygonHandle& polygonHandle);
-        AZStd::string ToString(const FaceVertHandles& faceVertHandles);
-        AZStd::string ToString(const FaceVertHandlesList& faceVertHandlesList);
+        WHITEBOX_EDITOR_API AZStd::string ToString(VertexHandle vertexHandle);
+        WHITEBOX_EDITOR_API AZStd::string ToString(FaceHandle faceHandle);
+        WHITEBOX_EDITOR_API AZStd::string ToString(EdgeHandle edgeHandle);
+        WHITEBOX_EDITOR_API AZStd::string ToString(HalfedgeHandle halfedgeHandle);
+        WHITEBOX_EDITOR_API AZStd::string ToString(const PolygonHandle& polygonHandle);
+        WHITEBOX_EDITOR_API AZStd::string ToString(const FaceVertHandles& faceVertHandles);
+        WHITEBOX_EDITOR_API AZStd::string ToString(const FaceVertHandlesList& faceVertHandlesList);
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
     } // namespace Api
 } // namespace WhiteBox

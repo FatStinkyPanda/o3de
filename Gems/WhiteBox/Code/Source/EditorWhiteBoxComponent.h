@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <WhiteBox/WhiteBoxEditorAPI.h>
+
 #include "Rendering/WhiteBoxMaterial.h"
 #include "Rendering/WhiteBoxRenderData.h"
 #include "Viewport/WhiteBoxViewportConstants.h"
@@ -45,9 +47,9 @@ namespace WhiteBox
     {
     public:
         AZ_EDITOR_COMPONENT(EditorWhiteBoxComponent, "{C9F2D913-E275-49BB-AB4F-2D221C16170A}", EditorComponentBase);
-        static void Reflect(AZ::ReflectContext* context);
+        WHITEBOX_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
-        EditorWhiteBoxComponent();
+        WHITEBOX_EDITOR_API EditorWhiteBoxComponent();
         EditorWhiteBoxComponent(const EditorWhiteBoxComponent&) = delete;
         EditorWhiteBoxComponent& operator=(const EditorWhiteBoxComponent&) = delete;
         ~EditorWhiteBoxComponent();
@@ -90,13 +92,13 @@ namespace WhiteBox
         void BuildVisibleGeometry(const AZ::Aabb& bounds, AzFramework::VisibleGeometryContainer& geometryContainer) const override;
 
         //! Returns if the component currently has an instance of RenderMeshInterface.
-        bool HasRenderMesh() const;
+        WHITEBOX_EDITOR_API bool HasRenderMesh() const;
         //! Returns if the component is currently using a White Box mesh asset to store its data.
-        bool AssetInUse() const;
+        WHITEBOX_EDITOR_API bool AssetInUse() const;
 
         //! Override the internal EditorWhiteBoxMeshAsset with an external instance.
         //! @note EditorWhiteBoxComponent takes ownership of the editorMeshAsset and will handle deleting it
-        void OverrideEditorWhiteBoxMeshAsset(EditorWhiteBoxMeshAsset* editorMeshAsset);
+        WHITEBOX_EDITOR_API void OverrideEditorWhiteBoxMeshAsset(EditorWhiteBoxMeshAsset* editorMeshAsset);
 
     private:
         //! Staircase-specific settings for the Draw Shape tool (only relevant when the
@@ -138,9 +140,9 @@ namespace WhiteBox
             AZ::Crc32 StairVisibility() const;
         };
 
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        WHITEBOX_EDITOR_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        WHITEBOX_EDITOR_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        WHITEBOX_EDITOR_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
 
         // EditorComponentBase overrides ...
         void BuildGameEntity(AZ::Entity* gameEntity) override;
@@ -265,7 +267,7 @@ namespace WhiteBox
     //! @param saveDecision Returns if the user decided to save the asset when attempting to save outside the project
     //! root or if they cancelled the operation (QMessageBox::Save or QMessageBox::Cancel are the expected return
     //! values).
-    AZStd::optional<WhiteBoxSaveResult> TrySaveAs(
+    WHITEBOX_EDITOR_API AZStd::optional<WhiteBoxSaveResult> TrySaveAs(
         AZStd::string_view entityName,
         const AZStd::function<AZStd::string(const AZStd::string& initialAbsolutePath)>& absoluteSavePathFn,
         const AZStd::function<AZStd::optional<AZStd::string>(const AZStd::string& absolutePath)>& relativePathFn,

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <WhiteBox/WhiteBoxEditorAPI.h>
+
 #include <cstddef>
 #include <cstdint>
 #include <vector>
@@ -47,7 +49,7 @@ namespace WhiteBox
         //! index buffer, dropping any triangles that become degenerate.
         //! @note Use this to build a TriangleMesh from a raw (unindexed) triangle soup
         //! and to clean up the output of a boolean operation before rebuilding a mesh.
-        void WeldVertices(TriangleMesh& mesh, double tolerance);
+        WHITEBOX_EDITOR_API void WeldVertices(TriangleMesh& mesh, double tolerance);
 
         //! Perform a CSG boolean operation between two closed (watertight) triangle meshes
         //! using the Manifold library (https://github.com/elalish/manifold).

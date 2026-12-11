@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <WhiteBox/WhiteBoxEditorAPI.h>
+
 #include "WhiteBoxColliderConfiguration.h"
 
 #include <AzCore/Component/TransformBus.h>
@@ -33,30 +35,30 @@ namespace WhiteBox
     public:
         AZ_EDITOR_COMPONENT(
             EditorWhiteBoxColliderComponent, "{4EF53472-6ED4-4740-B956-F6AE5B4A4BB1}", EditorComponentBase);
-        static void Reflect(AZ::ReflectContext* context);
+        WHITEBOX_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
         EditorWhiteBoxColliderComponent() = default;
         EditorWhiteBoxColliderComponent(const EditorWhiteBoxColliderComponent&) = delete;
         EditorWhiteBoxColliderComponent& operator=(const EditorWhiteBoxColliderComponent&) = delete;
 
     private:
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        WHITEBOX_EDITOR_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        WHITEBOX_EDITOR_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        WHITEBOX_EDITOR_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
 
         // AZ::Component ...
-        void Activate() override;
-        void Deactivate() override;
+        WHITEBOX_EDITOR_API void Activate() override;
+        WHITEBOX_EDITOR_API void Deactivate() override;
 
         // EditorComponentBase ...
-        void BuildGameEntity(AZ::Entity* gameEntity) override;
+        WHITEBOX_EDITOR_API void BuildGameEntity(AZ::Entity* gameEntity) override;
 
         // TransformBus ...
-        void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+        WHITEBOX_EDITOR_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
 
         // EditorWhiteBoxColliderRequestBus ...
-        void CreatePhysics(const WhiteBoxMesh& whiteBox) override;
-        void DestroyPhysics() override;
+        WHITEBOX_EDITOR_API void CreatePhysics(const WhiteBoxMesh& whiteBox) override;
+        WHITEBOX_EDITOR_API void DestroyPhysics() override;
 
         void ConvertToPhysicsMesh(const WhiteBoxMesh& whiteBox);
 

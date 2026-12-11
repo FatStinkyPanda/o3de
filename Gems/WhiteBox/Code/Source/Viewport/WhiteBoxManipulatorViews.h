@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <WhiteBox/WhiteBoxEditorAPI.h>
+
 #include <AzToolsFramework/Manipulators/ManipulatorView.h>
 
 #include <WhiteBox/WhiteBoxToolApi.h>
@@ -73,7 +75,7 @@ namespace WhiteBox
 
     void TranslatePoints(AZStd::vector<AZ::Vector3>& points, const AZ::Vector3& offset);
 
-    AZStd::unique_ptr<ManipulatorViewPolygon> CreateManipulatorViewPolygon(
+    WHITEBOX_EDITOR_API AZStd::unique_ptr<ManipulatorViewPolygon> CreateManipulatorViewPolygon(
         const AZStd::vector<AZ::Vector3>& triangles, const Api::VertexPositionsCollection& outlines);
 
     AZStd::unique_ptr<ManipulatorViewEdge> CreateManipulatorViewEdge(const AZ::Vector3& start, const AZ::Vector3& end);
