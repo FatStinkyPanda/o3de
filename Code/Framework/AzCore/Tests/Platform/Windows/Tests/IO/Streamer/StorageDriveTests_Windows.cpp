@@ -908,7 +908,8 @@ namespace AZ::IO
         : public Streamer_StorageDriveWindowsTestFixture
     {
     public:
-        void SetupStorageDrive(s32 overCommit)
+        //! @param aboveDrive Optional stack entry placed between the scheduler and the drive.
+        void SetupStorageDrive(s32 overCommit, AZStd::shared_ptr<StreamStackEntry> aboveDrive = {})
         {
             Streamer_StorageDriveWindowsTestFixture::SetupStorageDrive(overCommit);
 
@@ -917,7 +918,13 @@ namespace AZ::IO
                 Interface<IStreamer>::Unregister(m_streamer);
                 delete m_streamer;
             }
-            AZStd::unique_ptr<Scheduler> stack = AZStd::make_unique<Scheduler>(m_storageDriveWin);
+            AZStd::shared_ptr<StreamStackEntry> top = m_storageDriveWin;
+            if (aboveDrive)
+            {
+                aboveDrive->SetNext(m_storageDriveWin);
+                top = AZStd::move(aboveDrive);
+            }
+            AZStd::unique_ptr<Scheduler> stack = AZStd::make_unique<Scheduler>(AZStd::move(top));
             m_streamer = aznew AZ::IO::Streamer(AZStd::thread_desc{}, AZStd::move(stack));
             ASSERT_NE(m_streamer, nullptr);
             Interface<IStreamer>::Register(m_streamer);
@@ -1092,14 +1099,50 @@ namespace AZ::IO
         EXPECT_EQ(numReadCallbacks, numChunks);
     }
 
+    //! A stack entry between the scheduler and the drive that, once the target request has been forwarded to the drive,
+    //! queues a cancel for it to the drive. Both happen on the scheduler thread, which also owns the drive, and before
+    //! the scheduler next lets the drive start reads (ExecuteRequests), so the target is certainly still pending.
+    class CancelAfterQueueStackEntry
+        : public StreamStackEntry
+    {
+    public:
+        CancelAfterQueueStackEntry()
+            : StreamStackEntry("CancelAfterQueue")
+        {
+        }
+
+        void SetTarget(FileRequestPtr target)
+        {
+            m_target = AZStd::move(target);
+        }
+
+        void QueueRequest(FileRequest* request) override
+        {
+            StreamStackEntry::QueueRequest(request);
+            if (!m_cancelQueued && m_target && request->WorksOn(m_target))
+            {
+                m_cancelQueued = true;
+                FileRequest* cancel = m_context->GetNewInternalRequest();
+                cancel->CreateCancel(m_target);
+                m_next->QueueRequest(cancel);
+                // the cancel holds its own reference to the target; this entry must not keep one, as it outlives the
+                // streamer's request pool when the stack is destroyed
+                m_target = {};
+            }
+        }
+
+    private:
+        FileRequestPtr m_target;
+        bool m_cancelQueued = false;
+    };
+
     TEST_F(Streamer_StorageDriveWindowsTestFixture_WithScheduler, CancelRequest_CancelPendingRequest_PendingRequestCompletedWithCanceled)
     {
         constexpr size_t size = 16_kib;
-        // This needs to be a large enough number so there are requests in the queue. Due to the aggressive completion and queue, faster
-        // drives can prove to be able to read faster than requests can be queued.
         constexpr size_t numRequests = 1024;
-        
-        SetupStorageDrive(numRequests + 1); // Over commit so all request are queued in one go
+
+        auto canceler = AZStd::make_shared<CancelAfterQueueStackEntry>();
+        SetupStorageDrive(numRequests + 1, canceler); // Over commit so all request are queued in one go
 
         CreateDummyFile(size);
 
@@ -1125,20 +1168,14 @@ namespace AZ::IO
             m_streamer->SetRequestCompleteCallback(requests[i], callback);
         }
 
-        AZ::IO::FileRequest* cancelRequest = m_context->GetNewInternalRequest();
-        cancelRequest->CreateCancel(requests[numRequests - 1]);
-        AZ::IO::FileRequestPtr sentinalRequest = m_streamer->Custom({});
-        m_streamer->SetRequestCompleteCallback(sentinalRequest, [this, cancelRequest] (FileRequestHandle)
-            {
-                m_storageDriveWin->QueueRequest(cancelRequest);
-            });
-        
+        // Set before the requests are queued: queueing synchronizes with the scheduler thread that reads it.
+        canceler->SetTarget(requests[numRequests - 1]);
+
         // Suspend processing so all request are processed fully before reading begins.
         m_streamer->SuspendProcessing();
         m_streamer->QueueRequestBatch(requests);
-        m_streamer->QueueRequest(sentinalRequest);
         m_streamer->ResumeProcessing();
-       
+
         UnitTest::WaitForCompletion(wait);
 
         ASSERT_EQ(0, counter);
