@@ -4,66 +4,67 @@
 {#
 
 #}
-{% macro DeclareNetworkPropertyGetter(Property) %}
+{% macro DeclareNetworkPropertyGetter(Property, Api='') %}
 {% set PropertyName = UpperFirst(Property.attrib['Name']) %}
 {%     if Property.attrib['Container'] == 'Array' %}
 {%          if Property.attrib['IsRewindable']|booleanTrue %}
-const Multiplayer::RewindableArray<{{ Property.attrib['Type'] }}, {{ Property.attrib['Count'] }}>& Get{{ PropertyName }}Array() const;
+{{ Api }}const Multiplayer::RewindableArray<{{ Property.attrib['Type'] }}, {{ Property.attrib['Count'] }}>& Get{{ PropertyName }}Array() const;
 {%          else %}
-const AZStd::array<{{ Property.attrib['Type'] }}, {{ Property.attrib['Count'] }}>& Get{{ PropertyName }}Array() const;
+{{ Api }}const AZStd::array<{{ Property.attrib['Type'] }}, {{ Property.attrib['Count'] }}>& Get{{ PropertyName }}Array() const;
 {%          endif %}
-const {{ Property.attrib['Type'] }}& Get{{ PropertyName }}(int32_t index) const;
+{{ Api }}const {{ Property.attrib['Type'] }}& Get{{ PropertyName }}(int32_t index) const;
 {%          if Property.attrib['GenerateEventBindings']|booleanTrue %}
-void {{ PropertyName }}AddEvent(AZ::Event<int32_t, {{ Property.attrib['Type'] }}>::Handler& handler);
+{{ Api }}void {{ PropertyName }}AddEvent(AZ::Event<int32_t, {{ Property.attrib['Type'] }}>::Handler& handler);
 {%          endif %}
 {%     elif Property.attrib['Container'] == 'Vector' %}
 {%          if Property.attrib['IsRewindable']|booleanTrue %}
-const RewindableFixedVector<{{ Property.attrib['Type'] }}, {{ Property.attrib['Count'] }}>& Get{{ PropertyName }}Vector() const;
+{{ Api }}const RewindableFixedVector<{{ Property.attrib['Type'] }}, {{ Property.attrib['Count'] }}>& Get{{ PropertyName }}Vector() const;
 {%          else %}
-const AZStd::fixed_vector<{{ Property.attrib['Type'] }}, {{ Property.attrib['Count'] }}>& Get{{ PropertyName }}Vector() const;
+{{ Api }}const AZStd::fixed_vector<{{ Property.attrib['Type'] }}, {{ Property.attrib['Count'] }}>& Get{{ PropertyName }}Vector() const;
 {%          endif %}
-const {{ Property.attrib['Type'] }}& Get{{ PropertyName }}(int32_t index) const;
-const {{ Property.attrib['Type'] }}& {{ PropertyName }}GetBack() const;
-uint32_t {{ PropertyName }}GetSize() const;
+{{ Api }}const {{ Property.attrib['Type'] }}& Get{{ PropertyName }}(int32_t index) const;
+{{ Api }}const {{ Property.attrib['Type'] }}& {{ PropertyName }}GetBack() const;
+{{ Api }}uint32_t {{ PropertyName }}GetSize() const;
 {%          if Property.attrib['GenerateEventBindings']|booleanTrue %}
-void {{ PropertyName }}AddEvent(AZ::Event<int32_t, {{ Property.attrib['Type'] }}>::Handler& handler);
-void {{ PropertyName }}SizeChangedAddEvent(AZ::Event<uint32_t>::Handler& handler);
+{{ Api }}void {{ PropertyName }}AddEvent(AZ::Event<int32_t, {{ Property.attrib['Type'] }}>::Handler& handler);
+{{ Api }}void {{ PropertyName }}SizeChangedAddEvent(AZ::Event<uint32_t>::Handler& handler);
 {%          endif %}
 {%     else %}
-const {{ Property.attrib['Type'] }}& Get{{ PropertyName }}() const;
+{{ Api }}const {{ Property.attrib['Type'] }}& Get{{ PropertyName }}() const;
 {%          if Property.attrib['IsRewindable']|booleanTrue %}
-const {{ Property.attrib['Type'] }}& Get{{ PropertyName }}Previous() const;
+{{ Api }}const {{ Property.attrib['Type'] }}& Get{{ PropertyName }}Previous() const;
 {%          endif %}
 {%          if Property.attrib['GenerateEventBindings']|booleanTrue %}
-void {{ PropertyName }}AddEvent(AZ::Event<{{ Property.attrib['Type'] }}>::Handler& handler);
+{{ Api }}void {{ PropertyName }}AddEvent(AZ::Event<{{ Property.attrib['Type'] }}>::Handler& handler);
 {%          endif %}
 {%     endif %}
 {% endmacro %}
 {#
 
 #}
-{% macro DeclareNetworkPropertySetter(Property) %}
+{% macro DeclareNetworkPropertySetter(Property, Api='') %}
 {% set PropertyName = UpperFirst(Property.attrib['Name']) %}
 {%     if Property.attrib['Container'] == 'Array' %}
-void Set{{ PropertyName }}(int32_t index, const {{ Property.attrib['Type'] }}& value);
-{{ Property.attrib['Type'] }}& Modify{{ PropertyName }}(int32_t index);
+{{ Api }}void Set{{ PropertyName }}(int32_t index, const {{ Property.attrib['Type'] }}& value);
+{{ Api }}{{ Property.attrib['Type'] }}& Modify{{ PropertyName }}(int32_t index);
 {%     elif Property.attrib['Container'] == 'Vector' %}
-void Set{{ PropertyName }}(int32_t index, const {{ Property.attrib['Type'] }}& value);
-{{ Property.attrib['Type'] }}& Modify{{ PropertyName }}(int32_t index);
-bool {{ PropertyName }}PushBack(const {{ Property.attrib['Type'] }}& value);
-bool {{ PropertyName }}PopBack();
-void {{ PropertyName }}Clear();
+{{ Api }}void Set{{ PropertyName }}(int32_t index, const {{ Property.attrib['Type'] }}& value);
+{{ Api }}{{ Property.attrib['Type'] }}& Modify{{ PropertyName }}(int32_t index);
+{{ Api }}bool {{ PropertyName }}PushBack(const {{ Property.attrib['Type'] }}& value);
+{{ Api }}bool {{ PropertyName }}PopBack();
+{{ Api }}void {{ PropertyName }}Clear();
 {%     elif Property.attrib['Container'] == 'Object' %}
-void Set{{ PropertyName }}(const {{ Property.attrib['Type'] }}& value);
-{{ Property.attrib['Type'] }}& Modify{{ PropertyName }}();
+{{ Api }}void Set{{ PropertyName }}(const {{ Property.attrib['Type'] }}& value);
+{{ Api }}{{ Property.attrib['Type'] }}& Modify{{ PropertyName }}();
 {%     else %}
-void Set{{ PropertyName }}(const {{ Property.attrib['Type'] }}& value);
+{{ Api }}void Set{{ PropertyName }}(const {{ Property.attrib['Type'] }}& value);
 {%     endif %}
 {% endmacro %}
 {#
 
 #}
 {% macro DeclareNetworkPropertyGetters(Component, ReplicateFrom, ReplicateTo, IsProtected) %}
+{% set Api = (Component.attrib['ApiMacro'] ~ ' ') if Component.attrib.get('ApiMacro') else '' %}
 {% call(Property) AutoComponentMacros.ParseNetworkProperties(Component, ReplicateFrom, ReplicateTo) %}
 {% set PropertyName = UpperFirst(Property.attrib['Name']) %}
 {% if Property.attrib['IsPublic']|booleanTrue != IsProtected %}
@@ -71,12 +72,12 @@ void Set{{ PropertyName }}(const {{ Property.attrib['Type'] }}& value);
 #if AZ_TRAIT_SERVER
 //! {{ PropertyName }} Accessors
 //! {{ Property.attrib['Description'] }}.
-{{ DeclareNetworkPropertyGetter(Property) }}
+{{ DeclareNetworkPropertyGetter(Property, Api) }}
 #endif
 {%     else %}
 //! {{ PropertyName }} Accessors
 //! {{ Property.attrib['Description'] }}.
-{{ DeclareNetworkPropertyGetter(Property) }}
+{{ DeclareNetworkPropertyGetter(Property, Api) }}
 {%     endif %}
 {% endif %}
 {% endcall %}
@@ -84,36 +85,38 @@ void Set{{ PropertyName }}(const {{ Property.attrib['Type'] }}& value);
 {#
 
 #}
-{% macro DeclareArchetypePropertyGetter(Property) %}
+{% macro DeclareArchetypePropertyGetter(Property, Api='') %}
 {% set PropertyName = UpperFirst(Property.attrib['Name']) %}
 {%     if Property.attrib['Container'] == 'Array' %}
-const AZStd::array<{{ Property.attrib['Type'] }}, {{ Property.attrib['Count'] }}>& Get{{ PropertyName }}Array() const;
-const {{ Property.attrib['Type'] }}& Get{{ PropertyName }}(int32_t index) const;
+{{ Api }}const AZStd::array<{{ Property.attrib['Type'] }}, {{ Property.attrib['Count'] }}>& Get{{ PropertyName }}Array() const;
+{{ Api }}const {{ Property.attrib['Type'] }}& Get{{ PropertyName }}(int32_t index) const;
 {%     elif Property.attrib['Container'] == 'Vector' %}
-const AZStd::fixed_vector<{{ Property.attrib['Type'] }}, {{ Property.attrib['Count'] }}>& Get{{ PropertyName }}Vector() const;
-const {{ Property.attrib['Type'] }}& Get{{ PropertyName }}(int32_t index) const;
-const {{ Property.attrib['Type'] }}& {{ PropertyName }}GetBack() const;
-uint32_t {{ PropertyName }}GetSize() const;
-const {{ Property.attrib['Type'] }}& Get{{ PropertyName }}() const;
+{{ Api }}const AZStd::fixed_vector<{{ Property.attrib['Type'] }}, {{ Property.attrib['Count'] }}>& Get{{ PropertyName }}Vector() const;
+{{ Api }}const {{ Property.attrib['Type'] }}& Get{{ PropertyName }}(int32_t index) const;
+{{ Api }}const {{ Property.attrib['Type'] }}& {{ PropertyName }}GetBack() const;
+{{ Api }}uint32_t {{ PropertyName }}GetSize() const;
+{{ Api }}const {{ Property.attrib['Type'] }}& Get{{ PropertyName }}() const;
 {%     else %}
-const {{ Property.attrib['Type'] }}& Get{{ PropertyName }}() const;
+{{ Api }}const {{ Property.attrib['Type'] }}& Get{{ PropertyName }}() const;
 {%     endif %}
 {% endmacro %}
 {#
 
 #}
 {% macro DeclareArchetypePropertyGetters(Component) %}
+{% set Api = (Component.attrib['ApiMacro'] ~ ' ') if Component.attrib.get('ApiMacro') else '' %}
 {% call(Property) AutoComponentMacros.ParseArchetypeProperties(Component) %}
 {% set PropertyName = UpperFirst(Property.attrib['Name']) %}
 //! Get{{ PropertyName }}
 //! {{ Property.attrib['Description'] }}.
-{{ DeclareArchetypePropertyGetter(Property) }}
+{{ DeclareArchetypePropertyGetter(Property, Api) }}
 {% endcall %}
 {% endmacro %}
 {#
 
 #}
 {% macro DeclareNetworkPropertyAccessors(Component, ReplicateFrom, ReplicateTo, IsProtected) %}
+{% set Api = (Component.attrib['ApiMacro'] ~ ' ') if Component.attrib.get('ApiMacro') else '' %}
 {% call(Property) AutoComponentMacros.ParseNetworkProperties(Component, ReplicateFrom, ReplicateTo) %}
 {% set PropertyName = UpperFirst(Property.attrib['Name']) %}
 {% if Property.attrib['IsPublic']|booleanTrue != IsProtected %}
@@ -121,19 +124,19 @@ const {{ Property.attrib['Type'] }}& Get{{ PropertyName }}() const;
 #if AZ_TRAIT_SERVER
 //! {{ PropertyName }} Accessors
 //! {{ Property.attrib['Description'] }}.
-{{ DeclareNetworkPropertyGetter(Property) -}}
+{{ DeclareNetworkPropertyGetter(Property, Api) -}}
 #endif
 {% else %}
 //! {{ PropertyName }} Accessors
 //! {{ Property.attrib['Description'] }}.
-{{ DeclareNetworkPropertyGetter(Property) -}}
+{{ DeclareNetworkPropertyGetter(Property, Api) -}}
 {% endif %}
 {%     if (ReplicateFrom == 'Authority' and ReplicateTo == 'Server') or (ReplicateTo == 'Client' and Property.attrib['IsPredictable'] | booleanTrue == false) %}
 #if AZ_TRAIT_SERVER
-{{ DeclareNetworkPropertySetter(Property) }}
+{{ DeclareNetworkPropertySetter(Property, Api) }}
 #endif
 {%     else %}
-{{ DeclareNetworkPropertySetter(Property) }}
+{{ DeclareNetworkPropertySetter(Property, Api) }}
 {%     endif %}
 {% endif %}
 {% endcall %}
@@ -141,7 +144,7 @@ const {{ Property.attrib['Type'] }}& Get{{ PropertyName }}() const;
 {#
 
 #}
-{% macro DeclareRpcInvocation(Property, InvokeFrom, HandleOn) %}
+{% macro DeclareRpcInvocation(Property, InvokeFrom, HandleOn, Api='') %}
 {%     set paramNames   = [] %}
 {%     set paramTypes   = [] %}
 {%     set paramDefines = [] %}
@@ -156,9 +159,9 @@ const {{ Property.attrib['Type'] }}& Get{{ PropertyName }}() const;
 #if AZ_TRAIT_SERVER
 {% endif %}
 {% if paramDefines|count > 0 %}
-void {{ PropertyName }}([[maybe_unused]] {{ ', [[maybe_unused]] '.join(paramDefines) }});
+{{ Api }}void {{ PropertyName }}([[maybe_unused]] {{ ', [[maybe_unused]] '.join(paramDefines) }});
 {% else %}
-void {{ PropertyName }}();
+{{ Api }}void {{ PropertyName }}();
 {% endif %}
 #endif
 {% endmacro %}
@@ -166,9 +169,10 @@ void {{ PropertyName }}();
 
 #}
 {% macro DeclareRpcInvocations(Component, InvokeFrom, HandleOn, IsProtected) %}
+{% set Api = (Component.attrib['ApiMacro'] ~ ' ') if Component.attrib.get('ApiMacro') else '' %}
 {% call(Property) AutoComponentMacros.ParseRemoteProcedures(Component, InvokeFrom, HandleOn) %}
 {%    if Property.attrib['IsPublic']|booleanTrue != IsProtected %}
-{{ DeclareRpcInvocation(Property, InvokeFrom, HandleOn) -}}
+{{ DeclareRpcInvocation(Property, InvokeFrom, HandleOn, Api) -}}
 {%    endif %}
 {% endcall %}
 {% endmacro %}
@@ -285,6 +289,10 @@ AZStd::fixed_vector<{{ Property.attrib['Type'] }}, {{ Property.attrib['Count'] }
 {% set NetworkInputsExposedToScriptCount = AutoComponentMacros.GetNetworkInputsExposedToScriptCount(Component) | int %}
 {% set NetworkPropertyCount = Component.findall('NetworkProperty') | len %}
 {% set RpcCount = Component.findall('RemoteProcedure') | len %}
+{% set Api = (Component.attrib['ApiMacro'] ~ ' ') if Component.attrib.get('ApiMacro') else '' %}
+{% if Component.attrib.get('ApiInclude') %}
+#include <{{ Component.attrib['ApiInclude'] }}>
+{% endif %}
 #include "AutoComponentTypes.h"
 #include <AzCore/EBus/Event.h>
 #include <AzCore/EBus/ScheduledEvent.h>
@@ -335,19 +343,19 @@ namespace {{ Component.attrib['Namespace'] }}
     public:
         //! AllocateRecord
         //! Allocates and returns a new record.  Will reserve storage in the provided ReplicationRecord.
-        static AZStd::unique_ptr<{{ RecordName }}> AllocateRecord(Multiplayer::ReplicationRecord& replicationRecord);
+        {{ Api }}static AZStd::unique_ptr<{{ RecordName }}> AllocateRecord(Multiplayer::ReplicationRecord& replicationRecord);
 
         //! CanAttachRecord
         //! Returns a true if we can attach a {{ ClassType }}Record to the ReplicationRecord.
-        static bool CanAttachRecord(Multiplayer::ReplicationRecord& replicationRecord);
+        {{ Api }}static bool CanAttachRecord(Multiplayer::ReplicationRecord& replicationRecord);
 
         //! AttachRecord
         //! Returns a {{ ClassType }}Record that has been attached to the ReplicationRecord.  This will consume bits in the provided ReplicationRecord.
-        static {{ RecordName }} AttachRecord(Multiplayer::ReplicationRecord& replicationRecord);
+        {{ Api }}static {{ RecordName }} AttachRecord(Multiplayer::ReplicationRecord& replicationRecord);
 
         //! SetPredictableBits
         //! Sets the bits in the attached record that correspond to predictable network properties.
-        void SetPredictableBits();
+        {{ Api }}void SetPredictableBits();
 
 {% set networkPropertyCount = {'value' : 0} %}
 {% call(Property) AutoComponentMacros.ParseNetworkProperties(Component, 'Authority', 'Client') %}
@@ -397,14 +405,14 @@ namespace {{ Component.attrib['Namespace'] }}
 {%      if NetworkInputsExposedToScriptCount > 0 %}
         AZ_TYPE_INFO({{ ComponentName }}NetworkInput, "{{ (ComponentName ~ "NetworkInput") | createHashGuid }}")
         {{ ComponentName }}NetworkInput() = default;
-        {{ ComponentName }}NetworkInput({{ AutoComponentMacros.GetCommaSeparatedParamListOfScriptableNetworkInputs(Component) }});
-        static void Reflect(AZ::ReflectContext* context);
+        {{ Api }}{{ ComponentName }}NetworkInput({{ AutoComponentMacros.GetCommaSeparatedParamListOfScriptableNetworkInputs(Component) }});
+        {{ Api }}static void Reflect(AZ::ReflectContext* context);
 
 {%      endif%}
-        Multiplayer::NetComponentId GetNetComponentId() const override;
-        bool Serialize(AzNetworking::ISerializer& serializer) override;
-        Multiplayer::MultiplayerAuditingElement GetInputDeltaLog() const override;
-        Multiplayer::IMultiplayerComponentInput& operator =(const Multiplayer::IMultiplayerComponentInput& rhs) override;
+        {{ Api }}Multiplayer::NetComponentId GetNetComponentId() const override;
+        {{ Api }}bool Serialize(AzNetworking::ISerializer& serializer) override;
+        {{ Api }}Multiplayer::MultiplayerAuditingElement GetInputDeltaLog() const override;
+        {{ Api }}Multiplayer::IMultiplayerComponentInput& operator =(const Multiplayer::IMultiplayerComponentInput& rhs) override;
 
 {% call(Input) AutoComponentMacros.ParseNetworkInputs(Component) %}
 {% if Input.attrib['ReplicateFrom'] == 'Authority' and Input.attrib['ReplicateTo'] == 'Server' %}
@@ -416,8 +424,8 @@ namespace {{ Component.attrib['Namespace'] }}
 {% endif %}
 {% endcall %}
 
-        static Multiplayer::NetComponentId s_netComponentId;
-        friend void RegisterMultiplayerComponents();
+        {{ Api }}static Multiplayer::NetComponentId s_netComponentId;
+        friend {{ Api }}void RegisterMultiplayerComponents();
     };
 {% if NetworkInputsExposedToScriptCount > 0 %}
 
@@ -461,16 +469,16 @@ namespace {{ Component.attrib['Namespace'] }}
     public:
         using ComponentType = {{ ComponentName }};
 
-        {{ ControllerBaseName }}({{ ComponentName }}& owner);
+        {{ Api }}{{ ControllerBaseName }}({{ ComponentName }}& owner);
         ~{{ ControllerBaseName }}() override = default;
 
-        void NetworkAttach(Multiplayer::NetBindComponent* netBindComponent, Multiplayer::ReplicationRecord& predictableEntityRecord);
+        {{ Api }}void NetworkAttach(Multiplayer::NetBindComponent* netBindComponent, Multiplayer::ReplicationRecord& predictableEntityRecord);
 
-        void Activate(Multiplayer::EntityIsMigrating entityIsMigrating) override;
-        void Deactivate(Multiplayer::EntityIsMigrating entityIsMigrating) override;
+        {{ Api }}void Activate(Multiplayer::EntityIsMigrating entityIsMigrating) override;
+        {{ Api }}void Deactivate(Multiplayer::EntityIsMigrating entityIsMigrating) override;
 
-        const {{ ComponentName }}& GetParent() const;
-        {{ ComponentName }}& GetParent();
+        {{ Api }}const {{ ComponentName }}& GetParent() const;
+        {{ Api }}{{ ComponentName }}& GetParent();
 
 {% if ControllerDerived %}
         virtual void OnActivate(Multiplayer::EntityIsMigrating entityIsMigrating) = 0;
@@ -482,8 +490,8 @@ namespace {{ Component.attrib['Namespace'] }}
         Multiplayer::MultiplayerController::InputPriorityOrder GetInputOrder() const override { return Multiplayer::MultiplayerController::InputPriorityOrder::Default; }
 
 {% if NetworkInputsExposedToScriptCount > 0 %}
-        void CreateInputFromScript([[maybe_unused]] Multiplayer::NetworkInput& input, [[maybe_unused]] float deltaTime) final;
-        void ProcessInputFromScript([[maybe_unused]] Multiplayer::NetworkInput& input, [[maybe_unused]] float deltaTime) final;
+        {{ Api }}void CreateInputFromScript([[maybe_unused]] Multiplayer::NetworkInput& input, [[maybe_unused]] float deltaTime) final;
+        {{ Api }}void ProcessInputFromScript([[maybe_unused]] Multiplayer::NetworkInput& input, [[maybe_unused]] float deltaTime) final;
 {% endif %}
         void CreateInput([[maybe_unused]] Multiplayer::NetworkInput& input, [[maybe_unused]] float deltaTime) override {}
         void ProcessInput([[maybe_unused]] Multiplayer::NetworkInput& input, [[maybe_unused]] float deltaTime) override {}
@@ -518,7 +526,7 @@ namespace {{ Component.attrib['Namespace'] }}
 
 {% for Service in Component.iter('ComponentRelation') %}
 {%      if (Service.attrib['Constraint'] != 'Incompatible') and (Service.attrib['HasController']|booleanTrue)  %}
-        {{ Service.attrib['Namespace'] }}::{{ Service.attrib['Name'] }}Controller* Get{{ Service.attrib['Name'] }}Controller();
+        {{ Api }}{{ Service.attrib['Namespace'] }}::{{ Service.attrib['Name'] }}Controller* Get{{ Service.attrib['Name'] }}Controller();
 {%      endif %}
 {% endfor %}
 
@@ -542,22 +550,22 @@ namespace {{ Component.attrib['Namespace'] }}
         AZ_MULTIPLAYER_COMPONENT({{ Component.attrib['Namespace'] }}::{{ ComponentBaseName }}, s_{{ LowerFirst(ComponentName) }}ConcreteUuid, Multiplayer::MultiplayerComponent);
 {% endif %}
 
-        static void Reflect(AZ::ReflectContext* context);
-        static void ReflectToEditContext(AZ::ReflectContext* context);
-        static void ReflectToBehaviorContext(AZ::ReflectContext* context);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-        static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        {{ Api }}static void Reflect(AZ::ReflectContext* context);
+        {{ Api }}static void ReflectToEditContext(AZ::ReflectContext* context);
+        {{ Api }}static void ReflectToBehaviorContext(AZ::ReflectContext* context);
+        {{ Api }}static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        {{ Api }}static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        {{ Api }}static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+        {{ Api }}static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
 
-        static AZStd::unique_ptr<Multiplayer::IMultiplayerComponentInput> AllocateComponentInput();
+        {{ Api }}static AZStd::unique_ptr<Multiplayer::IMultiplayerComponentInput> AllocateComponentInput();
 
-        {{ ComponentBaseName }}();
-        ~{{ ComponentBaseName }}() override;
+        {{ Api }}{{ ComponentBaseName }}();
+        {{ Api }}~{{ ComponentBaseName }}() override;
 
-        void Init() override;
-        void Activate() override;
-        void Deactivate() override;
+        {{ Api }}void Init() override;
+        {{ Api }}void Activate() override;
+        {{ Api }}void Deactivate() override;
 {% if ComponentDerived %}
         virtual void OnInit() {}
         virtual void OnActivate(Multiplayer::EntityIsMigrating entityIsMigrating) = 0;
@@ -575,22 +583,22 @@ namespace {{ Component.attrib['Namespace'] }}
 
         //! MultiplayerComponent interface
         //! @{
-        void SetOwningConnectionId(AzNetworking::ConnectionId connectionId) override;
-        Multiplayer::NetComponentId GetNetComponentId() const override;
-        bool HandleRpcMessage(AzNetworking::IConnection* invokingConnection, Multiplayer::NetEntityRole remoteRole, Multiplayer::NetworkEntityRpcMessage& rpcMessage) override;
-        bool SerializeStateDeltaMessage(Multiplayer::ReplicationRecord& replicationRecord, AzNetworking::ISerializer& serializer) override;
-        void NotifyStateDeltaChanges(Multiplayer::ReplicationRecord& replicationRecord) override;
-        bool HasController() const override;
-        Multiplayer::MultiplayerController* GetController() override;
-        const Multiplayer::MultiplayerController* GetController() const override;
-        static AZ::HashValue64 GetVersionHash();
+        {{ Api }}void SetOwningConnectionId(AzNetworking::ConnectionId connectionId) override;
+        {{ Api }}Multiplayer::NetComponentId GetNetComponentId() const override;
+        {{ Api }}bool HandleRpcMessage(AzNetworking::IConnection* invokingConnection, Multiplayer::NetEntityRole remoteRole, Multiplayer::NetworkEntityRpcMessage& rpcMessage) override;
+        {{ Api }}bool SerializeStateDeltaMessage(Multiplayer::ReplicationRecord& replicationRecord, AzNetworking::ISerializer& serializer) override;
+        {{ Api }}void NotifyStateDeltaChanges(Multiplayer::ReplicationRecord& replicationRecord) override;
+        {{ Api }}bool HasController() const override;
+        {{ Api }}Multiplayer::MultiplayerController* GetController() override;
+        {{ Api }}const Multiplayer::MultiplayerController* GetController() const override;
+        {{ Api }}static AZ::HashValue64 GetVersionHash();
 
     protected:
-        void ConstructController() override;
-        void DestructController() override;
-        void ActivateController(Multiplayer::EntityIsMigrating entityIsMigrating) override;
-        void DeactivateController(Multiplayer::EntityIsMigrating entityIsMigrating) override;
-        void NetworkAttach(Multiplayer::NetBindComponent* netBindComponent, Multiplayer::ReplicationRecord& currentEntityRecord, Multiplayer::ReplicationRecord& predictableEntityRecord) override;
+        {{ Api }}void ConstructController() override;
+        {{ Api }}void DestructController() override;
+        {{ Api }}void ActivateController(Multiplayer::EntityIsMigrating entityIsMigrating) override;
+        {{ Api }}void DeactivateController(Multiplayer::EntityIsMigrating entityIsMigrating) override;
+        {{ Api }}void NetworkAttach(Multiplayer::NetBindComponent* netBindComponent, Multiplayer::ReplicationRecord& currentEntityRecord, Multiplayer::ReplicationRecord& predictableEntityRecord) override;
         //! @}
 
         {{ DeclareNetworkPropertyGetters(Component, 'Authority', 'Server', true)|indent(8) -}}
@@ -606,30 +614,30 @@ namespace {{ Component.attrib['Namespace'] }}
 
 {% for Service in Component.iter('ComponentRelation') %}
 {%      if Service.attrib['Constraint'] != 'Incompatible' %}
-        const {{ Service.attrib['Namespace'] }}::{{ Service.attrib['Name'] }}* Get{{ Service.attrib['Name'] }}() const;
-        {{ Service.attrib['Namespace'] }}::{{ Service.attrib['Name'] }}* Get{{ Service.attrib['Name'] }}();
+        {{ Api }}const {{ Service.attrib['Namespace'] }}::{{ Service.attrib['Name'] }}* Get{{ Service.attrib['Name'] }}() const;
+        {{ Api }}{{ Service.attrib['Namespace'] }}::{{ Service.attrib['Name'] }}* Get{{ Service.attrib['Name'] }}();
 {%      endif %}
 {% endfor %}
     private:
         //! Authority to Client serializers
-        bool SerializeAuthorityToClientProperties({{ RecordName }}& replicationRecord, AzNetworking::ISerializer& serializer);
-        void NotifyChangesAuthorityToClientProperties(const {{ RecordName }}& replicationRecord) const;
+        {{ Api }}bool SerializeAuthorityToClientProperties({{ RecordName }}& replicationRecord, AzNetworking::ISerializer& serializer);
+        {{ Api }}void NotifyChangesAuthorityToClientProperties(const {{ RecordName }}& replicationRecord) const;
 
         //! Authority To Server serializers
-        bool SerializeAuthorityToServerProperties({{ RecordName }}& replicationRecord, AzNetworking::ISerializer& serializer);
-        void NotifyChangesAuthorityToServerProperties(const {{ RecordName }}& replicationRecord) const;
+        {{ Api }}bool SerializeAuthorityToServerProperties({{ RecordName }}& replicationRecord, AzNetworking::ISerializer& serializer);
+        {{ Api }}void NotifyChangesAuthorityToServerProperties(const {{ RecordName }}& replicationRecord) const;
 
         //! Authority To Autonomous serializers
-        bool SerializeAuthorityToAutonomousProperties({{ RecordName }}& replicationRecord, AzNetworking::ISerializer& serializer);
-        void NotifyChangesAuthorityToAutonomousProperties(const {{ RecordName }}& replicationRecord) const;
+        {{ Api }}bool SerializeAuthorityToAutonomousProperties({{ RecordName }}& replicationRecord, AzNetworking::ISerializer& serializer);
+        {{ Api }}void NotifyChangesAuthorityToAutonomousProperties(const {{ RecordName }}& replicationRecord) const;
 
         //! Autonomous To Authority serializers
-        bool SerializeAutonomousToAuthorityProperties({{ RecordName }}& replicationRecord, AzNetworking::ISerializer& serializer);
-        void NotifyChangesAutonomousToAuthorityProperties(const {{ RecordName }}& replicationRecord) const;
+        {{ Api }}bool SerializeAutonomousToAuthorityProperties({{ RecordName }}& replicationRecord, AzNetworking::ISerializer& serializer);
+        {{ Api }}void NotifyChangesAutonomousToAuthorityProperties(const {{ RecordName }}& replicationRecord) const;
 
         //! Debug name helpers
-        static const char* GetNetworkPropertyName(Multiplayer::PropertyIndex propertyIndex);
-        static const char* GetRpcName(Multiplayer::RpcIndex rpcIndex);
+        {{ Api }}static const char* GetNetworkPropertyName(Multiplayer::PropertyIndex propertyIndex);
+        {{ Api }}static const char* GetRpcName(Multiplayer::RpcIndex rpcIndex);
 
         AZStd::unique_ptr<{{ RecordName }}> m_currentRecord;
         AZStd::unique_ptr<{{ ControllerName }}> m_controller;
@@ -658,9 +666,9 @@ namespace {{ Component.attrib['Namespace'] }}
         {{ Type }}* {{ Name }} = nullptr;
 {% endcall %}
 
-        static Multiplayer::NetComponentId s_netComponentId;
-        static AZ::HashValue64 s_versionHash;
-        friend void RegisterMultiplayerComponents();
+        {{ Api }}static Multiplayer::NetComponentId s_netComponentId;
+        {{ Api }}static AZ::HashValue64 s_versionHash;
+        friend {{ Api }}void RegisterMultiplayerComponents();
     };
 }
 {% endfor %}

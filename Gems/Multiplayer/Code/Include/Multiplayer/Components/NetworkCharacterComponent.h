@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerUnifiedAPI.h>
+
 #include <Source/AutoGen/NetworkCharacterComponent.AutoComponent.h>
 #include <Multiplayer/Components/NetBindComponent.h>
 #include <AzFramework/Physics/CharacterBus.h>
@@ -45,10 +47,10 @@ namespace Multiplayer
     public:
         AZ_MULTIPLAYER_COMPONENT(Multiplayer::NetworkCharacterComponent, s_networkCharacterComponentConcreteUuid, Multiplayer::NetworkCharacterComponentBase)
 
-        static void Reflect(AZ::ReflectContext* context);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        MULTIPLAYER_UNIFIED_API static void Reflect(AZ::ReflectContext* context);
+        MULTIPLAYER_UNIFIED_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
 
-        NetworkCharacterComponent();
+        MULTIPLAYER_UNIFIED_API NetworkCharacterComponent();
 
         // AZ::Component
         void OnInit() override {}

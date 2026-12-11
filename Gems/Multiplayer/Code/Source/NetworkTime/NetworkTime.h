@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerUnifiedAPI.h>
+
 #include <Multiplayer/NetworkTime/INetworkTime.h>
 #include <Multiplayer/NetworkEntity/NetworkEntityHandle.h>
 #include <AzCore/Component/Component.h>
@@ -22,8 +24,8 @@ namespace Multiplayer
     public:
         static void Reflect(AZ::ReflectContext* context);
 
-        NetworkTime();
-        virtual ~NetworkTime();
+        MULTIPLAYER_UNIFIED_API NetworkTime();
+        MULTIPLAYER_UNIFIED_API virtual ~NetworkTime();
 
         //! INetworkTime overrides.
         //! @{

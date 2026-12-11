@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerUnifiedAPI.h>
+
 #include <Multiplayer/IMultiplayer.h>
 #include <Multiplayer/NetworkEntity/EntityReplication/EntityReplicator.h>
 #include <Multiplayer/Components/NetBindComponent.h>
@@ -54,13 +56,13 @@ namespace Multiplayer
             LocalClientToRemoteServer,
         };
 
-        EntityReplicationManager(AzNetworking::IConnection& connection, AzNetworking::IConnectionListener& connectionListener, Mode mode);
+        MULTIPLAYER_UNIFIED_API EntityReplicationManager(AzNetworking::IConnection& connection, AzNetworking::IConnectionListener& connectionListener, Mode mode);
         ~EntityReplicationManager() = default;
 
         const HostId& GetRemoteHostId() const;
 
         void ActivatePendingEntities();
-        void SendUpdates();
+        MULTIPLAYER_UNIFIED_API void SendUpdates();
         void Clear(bool forMigration);
 
         bool SetEntityRebasing(NetworkEntityHandle& entityHandle);
@@ -73,21 +75,21 @@ namespace Multiplayer
 
         void SetRemoteEntityDomain(AZStd::unique_ptr<IEntityDomain> entityDomain);
         IEntityDomain* GetRemoteEntityDomain();
-        void SetReplicationWindow(AZStd::unique_ptr<IReplicationWindow> replicationWindow);
+        MULTIPLAYER_UNIFIED_API void SetReplicationWindow(AZStd::unique_ptr<IReplicationWindow> replicationWindow);
         IReplicationWindow* GetReplicationWindow();
 
         void GetEntityReplicatorIdList(AZStd::list<NetEntityId>& outList);
         uint32_t GetEntityReplicatorCount(NetEntityRole localNetworkRole);
 
-        void AddDeferredRpcMessage(NetworkEntityRpcMessage& rpcMessage);
+        MULTIPLAYER_UNIFIED_API void AddDeferredRpcMessage(NetworkEntityRpcMessage& rpcMessage);
 
         void AddAutonomousEntityReplicatorCreatedHandler(AZ::Event<NetEntityId>::Handler& handler);
         void AddSendMigrateEntityEventHandler(SendMigrateEntityEvent::Handler& handler);
 
         bool HandleEntityMigration(AzNetworking::IConnection* invokingConnection, EntityMigrationMessage& message);
-        bool HandleEntityDeleteMessage(EntityReplicator* entityReplicator, const AzNetworking::IPacketHeader& packetHeader, const NetworkEntityUpdateMessage& updateMessage);
-        bool HandleEntityUpdateMessage(AzNetworking::IConnection* invokingConnection, const AzNetworking::IPacketHeader& packetHeader, const NetworkEntityUpdateMessage& updateMessage);
-        bool HandleEntityRpcMessages(AzNetworking::IConnection* invokingConnection, NetworkEntityRpcVector& rpcVector);
+        MULTIPLAYER_UNIFIED_API bool HandleEntityDeleteMessage(EntityReplicator* entityReplicator, const AzNetworking::IPacketHeader& packetHeader, const NetworkEntityUpdateMessage& updateMessage);
+        MULTIPLAYER_UNIFIED_API bool HandleEntityUpdateMessage(AzNetworking::IConnection* invokingConnection, const AzNetworking::IPacketHeader& packetHeader, const NetworkEntityUpdateMessage& updateMessage);
+        MULTIPLAYER_UNIFIED_API bool HandleEntityRpcMessages(AzNetworking::IConnection* invokingConnection, NetworkEntityRpcVector& rpcVector);
         bool HandleEntityResetMessages(AzNetworking::IConnection* invokingConnection, const NetEntityIdsForReset& resetIds);
 
         AZ::TimeMs GetResendTimeoutTimeMs() const;

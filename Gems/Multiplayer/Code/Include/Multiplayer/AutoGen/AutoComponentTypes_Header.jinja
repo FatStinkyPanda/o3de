@@ -10,13 +10,18 @@ namespace AZ
 }
 
 {% set Namespace = dataFiles[0].attrib['Namespace'] %}
+{% set Api = (dataFiles[0].attrib['ApiMacro'] ~ ' ') if dataFiles[0].attrib.get('ApiMacro') else '' %}
+{% if dataFiles[0].attrib.get('ApiInclude') %}
+#include <{{ dataFiles[0].attrib['ApiInclude'] }}>
+
+{% endif %}
 namespace {{ Namespace }}
 {
     //! Registers all multiplayer components contained within this gem with the MultiplayerComponentRegistry.
-    void RegisterMultiplayerComponents();
+    {{ Api }}void RegisterMultiplayerComponents();
 
     //! For reflecting multiplayer components into the serialize, edit, and behaviour contexts.
-    void CreateComponentDescriptors(AZStd::list<AZ::ComponentDescriptor*>& descriptors);
+    {{ Api }}void CreateComponentDescriptors(AZStd::list<AZ::ComponentDescriptor*>& descriptors);
 
     //! For creating multiplayer component network inputs.
     void CreateComponentNetworkInput();

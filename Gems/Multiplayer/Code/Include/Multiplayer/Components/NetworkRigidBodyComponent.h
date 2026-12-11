@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerUnifiedAPI.h>
+
 #include <Source/AutoGen/NetworkRigidBodyComponent.AutoComponent.h>
 #include <AzCore/Component/TransformBus.h>
 #include <AzFramework/Physics/RigidBodyBus.h>
@@ -37,10 +39,10 @@ namespace Multiplayer
         AZ_MULTIPLAYER_COMPONENT(
             Multiplayer::NetworkRigidBodyComponent, s_networkRigidBodyComponentConcreteUuid, Multiplayer::NetworkRigidBodyComponentBase);
 
-        static void Reflect(AZ::ReflectContext* context);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        MULTIPLAYER_UNIFIED_API static void Reflect(AZ::ReflectContext* context);
+        MULTIPLAYER_UNIFIED_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
 
-        NetworkRigidBodyComponent();
+        MULTIPLAYER_UNIFIED_API NetworkRigidBodyComponent();
 
         void OnInit() override;
         void OnActivate(Multiplayer::EntityIsMigrating entityIsMigrating) override;

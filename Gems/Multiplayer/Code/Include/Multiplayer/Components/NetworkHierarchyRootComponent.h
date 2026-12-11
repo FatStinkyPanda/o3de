@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerUnifiedAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
 #include <Multiplayer/Components/NetworkHierarchyBus.h>
@@ -33,12 +35,12 @@ namespace Multiplayer
     public:
         AZ_MULTIPLAYER_COMPONENT(Multiplayer::NetworkHierarchyRootComponent, s_networkHierarchyRootComponentConcreteUuid, Multiplayer::NetworkHierarchyRootComponentBase);
 
-        static void Reflect(AZ::ReflectContext* context);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        MULTIPLAYER_UNIFIED_API static void Reflect(AZ::ReflectContext* context);
+        MULTIPLAYER_UNIFIED_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        MULTIPLAYER_UNIFIED_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        MULTIPLAYER_UNIFIED_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
 
-        NetworkHierarchyRootComponent();
+        MULTIPLAYER_UNIFIED_API NetworkHierarchyRootComponent();
 
         //! NetworkHierarchyRootComponentBase overrides.
         //! @{
@@ -49,16 +51,16 @@ namespace Multiplayer
 
         //! NetworkHierarchyRequestBus overrides.
         //! @{
-        bool IsHierarchyEnabled() const override;
-        bool IsHierarchicalRoot() const override;
-        bool IsHierarchicalChild() const override;
-        AZStd::vector<AZ::Entity*> GetHierarchicalEntities() const override;
+        MULTIPLAYER_UNIFIED_API bool IsHierarchyEnabled() const override;
+        MULTIPLAYER_UNIFIED_API bool IsHierarchicalRoot() const override;
+        MULTIPLAYER_UNIFIED_API bool IsHierarchicalChild() const override;
+        MULTIPLAYER_UNIFIED_API AZStd::vector<AZ::Entity*> GetHierarchicalEntities() const override;
         AZ::Entity* GetHierarchicalRoot() const override;
-        void BindNetworkHierarchyChangedEventHandler(NetworkHierarchyChangedEvent::Handler& handler) override;
-        void BindNetworkHierarchyLeaveEventHandler(NetworkHierarchyLeaveEvent::Handler& handler) override;
+        MULTIPLAYER_UNIFIED_API void BindNetworkHierarchyChangedEventHandler(NetworkHierarchyChangedEvent::Handler& handler) override;
+        MULTIPLAYER_UNIFIED_API void BindNetworkHierarchyLeaveEventHandler(NetworkHierarchyLeaveEvent::Handler& handler) override;
         //! @}
 
-        bool SerializeEntityCorrection(AzNetworking::ISerializer& serializer);
+        MULTIPLAYER_UNIFIED_API bool SerializeEntityCorrection(AzNetworking::ISerializer& serializer);
 
     private:
         void SetTopLevelHierarchyRootEntity(AZ::Entity* previousHierarchyRoot, AZ::Entity* newHierarchyRoot);
@@ -80,7 +82,7 @@ namespace Multiplayer
         AZStd::vector<AZ::Entity*> m_hierarchicalEntities;
 
         //! Rebuilds hierarchy starting from this root component's entity.
-        void RebuildHierarchy();
+        MULTIPLAYER_UNIFIED_API void RebuildHierarchy();
 
         //! @param underEntity Walk the child entities that belong to @underEntity and consider adding them to the hierarchy.
         //! Builds the hierarchy using breadth-first iterative method.

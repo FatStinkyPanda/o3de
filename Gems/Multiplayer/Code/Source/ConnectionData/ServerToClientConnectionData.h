@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerUnifiedAPI.h>
+
 #include <Multiplayer/ConnectionData/IConnectionData.h>
 #include <Multiplayer/NetworkEntity/EntityReplication/EntityReplicationManager.h>
 
@@ -17,12 +19,12 @@ namespace Multiplayer
         : public IConnectionData
     {
     public:
-        ServerToClientConnectionData
+        MULTIPLAYER_UNIFIED_API ServerToClientConnectionData
         (
             AzNetworking::IConnection* connection,
             AzNetworking::IConnectionListener& connectionListener
         );
-        ~ServerToClientConnectionData() override;
+        MULTIPLAYER_UNIFIED_API ~ServerToClientConnectionData() override;
 
         void SetControlledEntity(NetworkEntityHandle primaryPlayerEntity);
 
@@ -30,7 +32,7 @@ namespace Multiplayer
         //! @{
         ConnectionDataType GetConnectionDataType() const override;
         AzNetworking::IConnection* GetConnection() const override;
-        EntityReplicationManager& GetReplicationManager() override;
+        MULTIPLAYER_UNIFIED_API EntityReplicationManager& GetReplicationManager() override;
         void Update() override;
         bool CanSendUpdates() const override;
         void SetCanSendUpdates(bool canSendUpdates) override;

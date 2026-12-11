@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerUnifiedAPI.h>
+
 #include <Source/AutoGen/NetworkTransformComponent.AutoComponent.h>
 #include <Multiplayer/Components/NetBindComponent.h>
 #include <AzCore/Component/TransformBus.h>
@@ -20,9 +22,9 @@ namespace Multiplayer
     public:
         AZ_MULTIPLAYER_COMPONENT(Multiplayer::NetworkTransformComponent, s_networkTransformComponentConcreteUuid, Multiplayer::NetworkTransformComponentBase);
 
-        static void Reflect(AZ::ReflectContext* context);
+        MULTIPLAYER_UNIFIED_API static void Reflect(AZ::ReflectContext* context);
 
-        NetworkTransformComponent();
+        MULTIPLAYER_UNIFIED_API NetworkTransformComponent();
 
         void OnInit() override;
         void OnActivate(Multiplayer::EntityIsMigrating entityIsMigrating) override;

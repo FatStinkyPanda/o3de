@@ -1,6 +1,8 @@
 <?xml version="1.0"?>
 
 <Component
+    ApiMacro="MULTIPLAYER_UNIFIED_API"
+    ApiInclude="Multiplayer/MultiplayerUnifiedAPI.h"
     Name="NetworkCharacterComponent"
     Namespace="Multiplayer"
     OverrideComponent="true"

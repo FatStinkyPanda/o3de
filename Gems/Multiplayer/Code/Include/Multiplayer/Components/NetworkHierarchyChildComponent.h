@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerUnifiedAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
 #include <Multiplayer/Components/NetworkHierarchyBus.h>
@@ -33,12 +35,12 @@ namespace Multiplayer
     public:
         AZ_MULTIPLAYER_COMPONENT(Multiplayer::NetworkHierarchyChildComponent, s_networkHierarchyChildComponentConcreteUuid, Multiplayer::NetworkHierarchyChildComponentBase);
 
-        static void Reflect(AZ::ReflectContext* context);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        MULTIPLAYER_UNIFIED_API static void Reflect(AZ::ReflectContext* context);
+        MULTIPLAYER_UNIFIED_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        MULTIPLAYER_UNIFIED_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        MULTIPLAYER_UNIFIED_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
 
-        NetworkHierarchyChildComponent();
+        MULTIPLAYER_UNIFIED_API NetworkHierarchyChildComponent();
 
         //! NetworkHierarchyChildComponentBase overrides.
         //! @{
@@ -49,13 +51,13 @@ namespace Multiplayer
 
         //! NetworkHierarchyRequestBus overrides.
         //! @{
-        bool IsHierarchyEnabled() const override;
+        MULTIPLAYER_UNIFIED_API bool IsHierarchyEnabled() const override;
         bool IsHierarchicalChild() const override;
         bool IsHierarchicalRoot() const override { return false; }
-        AZ::Entity* GetHierarchicalRoot() const override;
-        AZStd::vector<AZ::Entity*> GetHierarchicalEntities() const override;
-        void BindNetworkHierarchyChangedEventHandler(NetworkHierarchyChangedEvent::Handler& handler) override;
-        void BindNetworkHierarchyLeaveEventHandler(NetworkHierarchyLeaveEvent::Handler& handler) override;
+        MULTIPLAYER_UNIFIED_API AZ::Entity* GetHierarchicalRoot() const override;
+        MULTIPLAYER_UNIFIED_API AZStd::vector<AZ::Entity*> GetHierarchicalEntities() const override;
+        MULTIPLAYER_UNIFIED_API void BindNetworkHierarchyChangedEventHandler(NetworkHierarchyChangedEvent::Handler& handler) override;
+        MULTIPLAYER_UNIFIED_API void BindNetworkHierarchyLeaveEventHandler(NetworkHierarchyLeaveEvent::Handler& handler) override;
         //! @}
 
     private:

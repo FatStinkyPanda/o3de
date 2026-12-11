@@ -7,6 +7,7 @@
 #
 
 set(FILES
+    Include/Multiplayer/MultiplayerUnifiedAPI.h
     Include/Multiplayer/AutoGen/AutoComponentTypes_Header.jinja
     Include/Multiplayer/AutoGen/AutoComponentTypes_Source.jinja
     Include/Multiplayer/AutoGen/AutoComponent_Common.jinja

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerUnifiedAPI.h>
+
 #include <AzCore/EBus/Event.h>
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/std/containers/unordered_map.h>
@@ -22,12 +24,12 @@ namespace Multiplayer
     class NetworkEntityAuthorityTracker
     {
     public:
-        NetworkEntityAuthorityTracker(INetworkEntityManager& networkEntityManager);
+        MULTIPLAYER_UNIFIED_API NetworkEntityAuthorityTracker(INetworkEntityManager& networkEntityManager);
 
-        void SetTimeoutTimeMs(AZ::TimeMs timeoutTimeMs);
-        bool DoesEntityHaveOwner(ConstNetworkEntityHandle entityHandle) const;
-        bool AddEntityAuthorityManager(ConstNetworkEntityHandle entityHandle, const HostId& newOwner);
-        void RemoveEntityAuthorityManager(ConstNetworkEntityHandle entityHandle, const HostId& previousOwner);
+        MULTIPLAYER_UNIFIED_API void SetTimeoutTimeMs(AZ::TimeMs timeoutTimeMs);
+        MULTIPLAYER_UNIFIED_API bool DoesEntityHaveOwner(ConstNetworkEntityHandle entityHandle) const;
+        MULTIPLAYER_UNIFIED_API bool AddEntityAuthorityManager(ConstNetworkEntityHandle entityHandle, const HostId& newOwner);
+        MULTIPLAYER_UNIFIED_API void RemoveEntityAuthorityManager(ConstNetworkEntityHandle entityHandle, const HostId& previousOwner);
         HostId GetEntityAuthorityManager(ConstNetworkEntityHandle entityHandle) const;
 
     private:

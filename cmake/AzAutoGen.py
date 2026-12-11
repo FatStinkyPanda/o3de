@@ -16,6 +16,7 @@ import fileinput
 import logging
 import argparse
 import hashlib
+import copy
 import pathlib
 from xml.sax.saxutils import escape, unescape, quoteattr
 
@@ -91,10 +92,18 @@ def CreateAZHashValue64(btyes):
 def EtreeToString(xmlNode):
     return etree.tostring(xmlNode)
 
+# Root attributes that only steer code generation (an export macro and its header), not the data the XML defines:
+# left out of the stripped string, so adding them does not change hashes computed from it (component version hashes).
+BuildOnlyAttributes = ('ApiMacro', 'ApiInclude')
+
 def EtreeToStringStripped(xmlNode):
     for elem in xmlNode.iter():
         if elem.text: elem.text = elem.text.strip()
         if elem.tail: elem.tail = elem.tail.strip()
+    if any(attribute in xmlNode.attrib for attribute in BuildOnlyAttributes):
+        xmlNode = copy.deepcopy(xmlNode)
+        for attribute in BuildOnlyAttributes:
+            xmlNode.attrib.pop(attribute, None)
     return etree.tostring(xmlNode)
 
 def SanitizePath(path):

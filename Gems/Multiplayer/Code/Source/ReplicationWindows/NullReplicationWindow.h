@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerUnifiedAPI.h>
+
 #include <Multiplayer/ReplicationWindows/IReplicationWindow.h>
 #include <AzNetworking/ConnectionLayer/IConnection.h>
 
@@ -17,7 +19,7 @@ namespace Multiplayer
         : public IReplicationWindow
     {
     public:
-        NullReplicationWindow(AzNetworking::IConnection* connection);
+        MULTIPLAYER_UNIFIED_API NullReplicationWindow(AzNetworking::IConnection* connection);
 
         //! IReplicationWindow interface
         //! @{

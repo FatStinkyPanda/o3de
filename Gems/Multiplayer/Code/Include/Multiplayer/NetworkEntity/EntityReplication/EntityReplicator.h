@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerUnifiedAPI.h>
+
 #include <AzCore/EBus/Event.h>
 #include <AzCore/EBus/ScheduledEvent.h>
 #include <AzCore/Component/Entity.h>
@@ -37,15 +39,15 @@ namespace Multiplayer
         : public AZ::EntityBus::Handler
     {
     public:
-        EntityReplicator(EntityReplicationManager& replicationManager, AzNetworking::IConnection* connection, NetEntityRole remoteNetworkRole, const ConstNetworkEntityHandle& entityHandle);
-        ~EntityReplicator() override;
+        MULTIPLAYER_UNIFIED_API EntityReplicator(EntityReplicationManager& replicationManager, AzNetworking::IConnection* connection, NetEntityRole remoteNetworkRole, const ConstNetworkEntityHandle& entityHandle);
+        MULTIPLAYER_UNIFIED_API ~EntityReplicator() override;
 
         NetEntityRole GetBoundLocalNetworkRole() const;
         NetEntityRole GetRemoteNetworkRole() const;
         ConstNetworkEntityHandle GetEntityHandle() const;
         NetBindComponent* GetNetBindComponent();
 
-        void ActivateNetworkEntity();
+        MULTIPLAYER_UNIFIED_API void ActivateNetworkEntity();
 
         const PrefabEntityId& GetPrefabEntityId() const;
         bool IsPrefabEntityIdSet() const;
@@ -53,20 +55,20 @@ namespace Multiplayer
         bool OwnsReplicatorLifetime() const;
         bool RemoteManagerOwnsEntityLifetime() const;
 
-        bool IsPendingRemoval() const;
+        MULTIPLAYER_UNIFIED_API bool IsPendingRemoval() const;
         bool IsMarkedForRemoval() const;
-        bool IsDeletionAcknowledged() const;
+        MULTIPLAYER_UNIFIED_API bool IsDeletionAcknowledged() const;
 
         // Interface for ReplicationManager to modify state of replication
-        void Initialize(const ConstNetworkEntityHandle& entityHandle);
+        MULTIPLAYER_UNIFIED_API void Initialize(const ConstNetworkEntityHandle& entityHandle);
         void Reset(NetEntityRole remoteNetworkRole);
-        void MarkForRemoval();
-        void SetPendingRemoval(AZ::TimeMs pendingRemovalTimeMs);
-        void ClearPendingRemoval();
+        MULTIPLAYER_UNIFIED_API void MarkForRemoval();
+        MULTIPLAYER_UNIFIED_API void SetPendingRemoval(AZ::TimeMs pendingRemovalTimeMs);
+        MULTIPLAYER_UNIFIED_API void ClearPendingRemoval();
         bool WasMigrated() const;
         void SetWasMigrated(bool wasMigrated);
         // If an entity is part of a network hierarchy then it is only ready to activate when its direct parent entity is active.
-        bool IsReadyToActivate() const;
+        MULTIPLAYER_UNIFIED_API bool IsReadyToActivate() const;
 
         // Interface for ReplicationManager to manage publishing entity changes
 
@@ -77,16 +79,16 @@ namespace Multiplayer
         //! True if the remote replicator has acknowledged at least one update packet.
         bool IsRemoteReplicatorEstablished() const;
         //! True if there are any unacknowledged changes to publish
-        bool HasChangesToPublish();
+        MULTIPLAYER_UNIFIED_API bool HasChangesToPublish();
         //! Start preparing the update packet.
         //! @return true if there are any unacknowledged changes to publish, false if not.
-        bool PrepareToGenerateUpdatePacket();
+        MULTIPLAYER_UNIFIED_API bool PrepareToGenerateUpdatePacket();
         //! Generate an update packet.
-        NetworkEntityUpdateMessage GenerateUpdatePacket();
+        MULTIPLAYER_UNIFIED_API NetworkEntityUpdateMessage GenerateUpdatePacket();
         //! Generate a migration packet.
         EntityMigrationMessage GenerateMigrationPacket();
         //! After sending a generated packet, record the sent packet id for tracking acknowledgements.
-        void RecordSentPacketId(AzNetworking::PacketId sentId);
+        MULTIPLAYER_UNIFIED_API void RecordSentPacketId(AzNetworking::PacketId sentId);
 
         // Interface for ReplicationManager to manage receiving entity changes
         bool HandlePropertyChangeMessage(AzNetworking::PacketId packetId, AzNetworking::ISerializer* serializer, bool notifyChanges);

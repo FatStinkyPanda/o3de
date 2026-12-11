@@ -125,7 +125,7 @@ ly_add_target(
 )
 
 ly_add_target(
-    NAME ${gem_name}.Unified.Static STATIC
+    NAME ${gem_name}.Unified.Static ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
     NAMESPACE Gem
     FILES_CMAKE
         multiplayer_split_files.cmake
@@ -141,6 +141,9 @@ ly_add_target(
             AZ_TRAIT_CLIENT=1
             AZ_TRAIT_SERVER=1
             ${O3DE_EDITOR_CONNECTION_LISTENER_ENABLE_FLAG}
+            MULTIPLAYER_UNIFIED_LIBRARY
+        PRIVATE
+            MULTIPLAYER_UNIFIED_EXPORTS
     BUILD_DEPENDENCIES
         PUBLIC
             Gem::${gem_name}.Common.Static

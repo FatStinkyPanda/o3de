@@ -71,7 +71,23 @@ namespace Multiplayer
     AZ_CVAR(bool, editorsv_print_server_logs, true, nullptr, AZ::ConsoleFunctorFlags::DontReplicate,
         "Whether Editor should print its server's logs to the Editor console. Useful for seeing server prints, warnings, and errors without having to open up the server console or server.log file. Note: Must be set before entering the editor play mode.");
 
-    AZ_CVAR_EXTERNED(uint16_t, editorsv_port);
+    // editorsv_port is defined by Multiplayer.Unified.Static (MultiplayerEditorConnection.cpp); read it through the
+    // console (one registered variable, whichever module defines it) instead of linking to the variable itself
+    static uint16_t GetEditorServerPort()
+    {
+        uint16_t port = DefaultServerEditorPort;
+        if (const auto console = AZ::Interface<AZ::IConsole>::Get())
+        {
+            const AZ::GetValueResult result = console->GetCvarValue("editorsv_port", port);
+            AZ_Error("MultiplayerEditor", result == AZ::GetValueResult::Success,
+                "Could not read the console variable editorsv_port (%s)", AZ::GetEnumString(result));
+        }
+        else
+        {
+            AZ_Error("MultiplayerEditor", false, "No console: cannot read editorsv_port");
+        }
+        return port;
+    }
 
     //////////////////////////////////////////////////////////////////////////
     void PyEnterGameMode()
@@ -339,7 +355,7 @@ namespace Multiplayer
             serverPath.c_str(),
             AZ::Utils::GetProjectPath().c_str(),
             server_rhi.GetCStr(),
-            static_cast<uint16_t>(editorsv_port),
+            GetEditorServerPort(),
             (enableNetworkingMetrics ? 1 : 0)
         );
         processLaunchInfo.m_showWindow = !editorsv_hidden;
@@ -581,7 +597,7 @@ namespace Multiplayer
         AZ_Assert(editorNetworkInterface, "MP Editor Network Interface was unregistered before Editor could connect.")
 
         const AZ::CVarFixedString remoteAddress = editorsv_serveraddr;
-        m_editorConnId = editorNetworkInterface->Connect(AzNetworking::IpAddress(remoteAddress.c_str(), editorsv_port, AzNetworking::ProtocolType::Tcp));
+        m_editorConnId = editorNetworkInterface->Connect(AzNetworking::IpAddress(remoteAddress.c_str(), GetEditorServerPort(), AzNetworking::ProtocolType::Tcp));
         if (m_editorConnId != AzNetworking::InvalidConnectionId)
         {
             AZ_TracePrintf("MultiplayerEditor", "Editor has connected to the editor-server.")
@@ -633,7 +649,7 @@ namespace Multiplayer
         {
             // Start hosting as a client-server
             const bool isDedicated = false;
-            AZ::Interface<IMultiplayer>::Get()->StartHosting(editorsv_port, isDedicated);
+            AZ::Interface<IMultiplayer>::Get()->StartHosting(GetEditorServerPort(), isDedicated);
             return;
         }
 

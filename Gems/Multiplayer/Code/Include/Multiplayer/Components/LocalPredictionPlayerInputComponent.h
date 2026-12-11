@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerUnifiedAPI.h>
+
 #include <Source/AutoGen/LocalPredictionPlayerInputComponent.AutoComponent.h>
 #include <Multiplayer/Components/NetBindComponent.h>
 #include <AzNetworking/Serialization/StringifySerializer.h>
@@ -20,12 +22,12 @@ namespace Multiplayer
     public:
         AZ_MULTIPLAYER_COMPONENT(Multiplayer::LocalPredictionPlayerInputComponent, s_localPredictionPlayerInputComponentConcreteUuid, Multiplayer::LocalPredictionPlayerInputComponentBase);
 
-        static void Reflect([[maybe_unused]] AZ::ReflectContext* context);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        MULTIPLAYER_UNIFIED_API static void Reflect([[maybe_unused]] AZ::ReflectContext* context);
+        MULTIPLAYER_UNIFIED_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
 
-        void OnInit() override;
-        void OnActivate([[maybe_unused]] Multiplayer::EntityIsMigrating entityIsMigrating) override;
-        void OnDeactivate([[maybe_unused]] Multiplayer::EntityIsMigrating entityIsMigrating) override;
+        MULTIPLAYER_UNIFIED_API void OnInit() override;
+        MULTIPLAYER_UNIFIED_API void OnActivate([[maybe_unused]] Multiplayer::EntityIsMigrating entityIsMigrating) override;
+        MULTIPLAYER_UNIFIED_API void OnDeactivate([[maybe_unused]] Multiplayer::EntityIsMigrating entityIsMigrating) override;
     };
 
     class LocalPredictionPlayerInputComponentController
@@ -34,18 +36,18 @@ namespace Multiplayer
     public:
         LocalPredictionPlayerInputComponentController(LocalPredictionPlayerInputComponent& parent);
 
-        void OnActivate([[maybe_unused]] Multiplayer::EntityIsMigrating entityIsMigrating) override;
-        void OnDeactivate([[maybe_unused]] Multiplayer::EntityIsMigrating entityIsMigrating) override;
+        MULTIPLAYER_UNIFIED_API void OnActivate([[maybe_unused]] Multiplayer::EntityIsMigrating entityIsMigrating) override;
+        MULTIPLAYER_UNIFIED_API void OnDeactivate([[maybe_unused]] Multiplayer::EntityIsMigrating entityIsMigrating) override;
 
 #if AZ_TRAIT_SERVER
-        void HandleSendClientInput
+        MULTIPLAYER_UNIFIED_API void HandleSendClientInput
         (
             AzNetworking::IConnection* invokingConnection,
             const Multiplayer::NetworkInputArray& inputArray,
             const AZ::HashValue32& stateHash
         ) override;
 
-        void HandleSendMigrateClientInput
+        MULTIPLAYER_UNIFIED_API void HandleSendMigrateClientInput
         (
             AzNetworking::IConnection* invokingConnection,
             const Multiplayer::NetworkInputMigrationVector& inputArray
@@ -53,7 +55,7 @@ namespace Multiplayer
 #endif
 
 #if AZ_TRAIT_CLIENT
-        void HandleSendClientInputCorrection
+        MULTIPLAYER_UNIFIED_API void HandleSendClientInputCorrection
         (
             AzNetworking::IConnection* invokingConnection,
             const Multiplayer::HostFrameId& inputHostFrameId,
@@ -63,11 +65,11 @@ namespace Multiplayer
 
         //! Forcibly enables ProcessInput to execute on the entity.
         //! Note that this function is quite dangerous and should normally never be used
-        void ForceEnableAutonomousUpdate();
+        MULTIPLAYER_UNIFIED_API void ForceEnableAutonomousUpdate();
 
         //! Forcibly disables ProcessInput from executing on the entity.
         //! Note that this function is quite dangerous and should normally never be used
-        void ForceDisableAutonomousUpdate();
+        MULTIPLAYER_UNIFIED_API void ForceDisableAutonomousUpdate();
 #endif
 
         //! Return true if we're currently migrating from one host to another.
@@ -75,7 +77,7 @@ namespace Multiplayer
         bool IsMigrating() const;
 
         ClientInputId GetLastInputId() const;
-        HostFrameId GetInputFrameId(const NetworkInput& input) const;
+        MULTIPLAYER_UNIFIED_API HostFrameId GetInputFrameId(const NetworkInput& input) const;
 
     private:
 

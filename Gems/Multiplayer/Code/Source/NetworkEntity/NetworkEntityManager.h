@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerUnifiedAPI.h>
+
 #include <AzCore/EBus/ScheduledEvent.h>
 #include <AzCore/Component/ComponentApplicationBus.h>
 #include <AzFramework/Spawnable/RootSpawnableInterface.h>
@@ -32,16 +34,16 @@ namespace Multiplayer
     public:
         static constexpr AZ::Crc32 NetworkEntityTag = AZ_CRC_CE("Network");
 
-        NetworkEntityManager();
-        ~NetworkEntityManager();
+        MULTIPLAYER_UNIFIED_API NetworkEntityManager();
+        MULTIPLAYER_UNIFIED_API ~NetworkEntityManager();
 
         //! INetworkEntityManager overrides.
         //! @{
-        void Initialize(const HostId& hostId, AZStd::unique_ptr<IEntityDomain> entityDomain) override;
-        bool IsInitialized() const override;
-        IEntityDomain* GetEntityDomain() const override;
-        NetworkEntityTracker* GetNetworkEntityTracker() override;
-        NetworkEntityAuthorityTracker* GetNetworkEntityAuthorityTracker() override;
+        MULTIPLAYER_UNIFIED_API void Initialize(const HostId& hostId, AZStd::unique_ptr<IEntityDomain> entityDomain) override;
+        MULTIPLAYER_UNIFIED_API bool IsInitialized() const override;
+        MULTIPLAYER_UNIFIED_API IEntityDomain* GetEntityDomain() const override;
+        MULTIPLAYER_UNIFIED_API NetworkEntityTracker* GetNetworkEntityTracker() override;
+        MULTIPLAYER_UNIFIED_API NetworkEntityAuthorityTracker* GetNetworkEntityAuthorityTracker() override;
         MultiplayerComponentRegistry* GetMultiplayerComponentRegistry() override;
         const HostId& GetHostId() const override;
         ConstNetworkEntityHandle GetEntity(NetEntityId netEntityId) const override;
@@ -77,7 +79,7 @@ namespace Multiplayer
         NetworkEntityHandle AddEntityToEntityMap(NetEntityId netEntityId, AZ::Entity* entity) override;
         void RemoveEntityFromEntityMap(NetEntityId netEntityId) override;
         void MarkForRemoval(const ConstNetworkEntityHandle& entityHandle) override;
-        bool IsMarkedForRemoval(const ConstNetworkEntityHandle& entityHandle) const override;
+        MULTIPLAYER_UNIFIED_API bool IsMarkedForRemoval(const ConstNetworkEntityHandle& entityHandle) const override;
         void ClearEntityFromRemovalList(const ConstNetworkEntityHandle& entityHandle) override;
         void ClearAllEntities() override;
         void AddEntityMarkedDirtyHandler(AZ::Event<>::Handler& entityMarkedDirtyHandle) override;
@@ -85,22 +87,22 @@ namespace Multiplayer
         void AddEntityExitDomainHandler(EntityExitDomainEvent::Handler& entityExitDomainHandler) override;
         void AddControllersActivatedHandler(ControllersActivatedEvent::Handler& controllersActivatedHandler) override;
         void AddControllersDeactivatedHandler(ControllersDeactivatedEvent::Handler& controllersDeactivatedHandler) override;
-        void NotifyEntitiesDirtied() override;
+        MULTIPLAYER_UNIFIED_API void NotifyEntitiesDirtied() override;
         void NotifyEntitiesChanged() override;
         void NotifyControllersActivated(const ConstNetworkEntityHandle& entityHandle, EntityIsMigrating entityIsMigrating) override;
         void NotifyControllersDeactivated(const ConstNetworkEntityHandle& entityHandle, EntityIsMigrating entityIsMigrating) override;
         void HandleLocalRpcMessage(NetworkEntityRpcMessage& message) override;
-        void HandleEntitiesExitDomain(const NetEntityIdSet& entitiesNotInDomain) override;
-        void ForceAssumeAuthority(const ConstNetworkEntityHandle& entityHandle) override;
-        void MarkAlwaysRelevantToClients(const ConstNetworkEntityHandle& entityHandle, bool alwaysRelevant) override;
-        void MarkAlwaysRelevantToServers(const ConstNetworkEntityHandle& entityHandle, bool alwaysRelevant) override;
-        const NetEntityHandleSet& GetAlwaysRelevantToClientsSet() const override;
-        const NetEntityHandleSet& GetAlwaysRelevantToServersSet() const override;
-        void SetMigrateTimeoutTimeMs(AZ::TimeMs timeoutTimeMs) override;
-        void DebugDraw() const override;
+        MULTIPLAYER_UNIFIED_API void HandleEntitiesExitDomain(const NetEntityIdSet& entitiesNotInDomain) override;
+        MULTIPLAYER_UNIFIED_API void ForceAssumeAuthority(const ConstNetworkEntityHandle& entityHandle) override;
+        MULTIPLAYER_UNIFIED_API void MarkAlwaysRelevantToClients(const ConstNetworkEntityHandle& entityHandle, bool alwaysRelevant) override;
+        MULTIPLAYER_UNIFIED_API void MarkAlwaysRelevantToServers(const ConstNetworkEntityHandle& entityHandle, bool alwaysRelevant) override;
+        MULTIPLAYER_UNIFIED_API const NetEntityHandleSet& GetAlwaysRelevantToClientsSet() const override;
+        MULTIPLAYER_UNIFIED_API const NetEntityHandleSet& GetAlwaysRelevantToServersSet() const override;
+        MULTIPLAYER_UNIFIED_API void SetMigrateTimeoutTimeMs(AZ::TimeMs timeoutTimeMs) override;
+        MULTIPLAYER_UNIFIED_API void DebugDraw() const override;
         //! @}
 
-        void DispatchLocalDeferredRpcMessages();
+        MULTIPLAYER_UNIFIED_API void DispatchLocalDeferredRpcMessages();
 
         //! RootSpawnableNotificationBus
         //! @{
@@ -117,7 +119,7 @@ namespace Multiplayer
         //! @}
 
         //! Used to release all memory prior to shutdown.
-        void Reset();
+        MULTIPLAYER_UNIFIED_API void Reset();
 
     private:
         void RemoveEntities();

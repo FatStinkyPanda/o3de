@@ -34,8 +34,13 @@
 namespace Multiplayer
 {
     AZ_CVAR_EXTERNED(AZ::CVarFixedString, sv_map);
-    AZ_CVAR_EXTERNED(bool, sv_versionMismatch_autoDisconnect);
-    AZ_CVAR_EXTERNED(bool, sv_versionMismatch_sendManifestToClient);
+    // the two console variables are defined by Multiplayer.Unified.Static; set them through the console (the
+    // fixture registers every loaded module's variables with it) instead of linking to the variables themselves
+    static void SetBoolCvar(const char* name, bool value)
+    {
+        const auto result = AZ::Interface<AZ::IConsole>::Get()->PerformCommand(name, { value ? "true" : "false" });
+        ASSERT_TRUE(result.IsSuccess()) << name << ": " << result.GetError().c_str();
+    }
 
 
     class MultiplayerSystemTests : public LeakDetectionFixture
@@ -53,6 +58,9 @@ namespace Multiplayer
 
             m_console.reset(aznew AZ::Console());
             AZ::Interface<AZ::IConsole>::Register(m_console.get());
+            // register the console variables of every loaded module with this console (as ComponentApplication does),
+            // so the tests can set them through it
+            m_console->LinkDeferredFunctors(AZ::ConsoleFunctorBase::GetDeferredHead());
 
             // register components involved in testing
             m_serializeContext = AZStd::make_unique<AZ::SerializeContext>();
@@ -578,25 +586,25 @@ namespace Multiplayer
         connection.SetUserData(&connectionUserData);
 
         // Mismatch, send client a mismatch packet will all our components
-        sv_versionMismatch_sendManifestToClient = true;
+        SetBoolCvar("sv_versionMismatch_sendManifestToClient", true);
         const auto ourMultiplayerComponentCount = aznumeric_cast<uint32_t>(GetMultiplayerComponentRegistry()->GetMultiplayerComponentVersionHashes().size());
         EXPECT_CALL(connection, SendReliablePacket(IsMismatchPacketWithComponentCount(ourMultiplayerComponentCount))).Times(1);
         m_mpComponent->HandleRequest(&connection, UdpPacketHeader(), connectPacket);
 
         // Mismatch, send client a mismatch packet but don't send all our components to the client
-        sv_versionMismatch_sendManifestToClient = false;
+        SetBoolCvar("sv_versionMismatch_sendManifestToClient", false);
         EXPECT_CALL(connection, SendReliablePacket(IsMismatchPacketWithComponentCount(uint32_t{ 0 }))).Times(1);
         m_mpComponent->HandleRequest(&connection, UdpPacketHeader(), connectPacket);
 
         // Test the client sending components back to the server
         // Receive a multiplayer version mismatch packet and disconnect
-        sv_versionMismatch_autoDisconnect = true;
+        SetBoolCvar("sv_versionMismatch_autoDisconnect", true);
         MultiplayerPackets::VersionMismatch mismatchPacket;
         EXPECT_CALL(connection, Disconnect(DisconnectReason::VersionMismatch, TerminationEndpoint::Local)).Times(1);
         m_mpComponent->HandleRequest(&connection, UdpPacketHeader(), mismatchPacket);
 
         // Receive a multiplayer version mismatch packet and but don't disconnect and instead accept
-        sv_versionMismatch_autoDisconnect = false;
+        SetBoolCvar("sv_versionMismatch_autoDisconnect", false);
         EXPECT_CALL(connection, Disconnect).Times(0);
         EXPECT_CALL(connection, SendReliablePacket(IsMultiplayerPacketType(MultiplayerPackets::Accept::Type))).Times(1);
         m_mpComponent->HandleRequest(&connection, UdpPacketHeader(), mismatchPacket);

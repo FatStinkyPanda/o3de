@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerUnifiedAPI.h>
+
 #include <Multiplayer/IMultiplayer.h>
 #include <Multiplayer/Session/ISessionHandlingRequests.h>
 #include <Multiplayer/Session/SessionNotifications.h>
@@ -50,7 +52,7 @@ namespace Multiplayer
 {
     //! The frustum of the view the renderer draws (the viewport's camera, orthographic or perspective),
     //! widened by margin world units, or nullopt when nothing is rendered. Net entities inside it are blended every frame.
-    AZStd::optional<AZ::Frustum> GetRenderedViewFrustum(float margin);
+    MULTIPLAYER_UNIFIED_API AZStd::optional<AZ::Frustum> GetRenderedViewFrustum(float margin);
 
     //! Multiplayer system component wraps the bridging logic between the game and transport layer.
     class MultiplayerSystemComponent final
@@ -66,78 +68,78 @@ namespace Multiplayer
     public:
         AZ_COMPONENT(MultiplayerSystemComponent, "{7C99C4C1-1103-43F9-AD62-8B91CF7C1981}");
 
-        static void Reflect(AZ::ReflectContext* context);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        MULTIPLAYER_UNIFIED_API static void Reflect(AZ::ReflectContext* context);
+        MULTIPLAYER_UNIFIED_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        MULTIPLAYER_UNIFIED_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        MULTIPLAYER_UNIFIED_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
 
-        MultiplayerSystemComponent();
-        ~MultiplayerSystemComponent() override;
+        MULTIPLAYER_UNIFIED_API MultiplayerSystemComponent();
+        MULTIPLAYER_UNIFIED_API ~MultiplayerSystemComponent() override;
 
         //! AZ::Component overrides.
         //! @{
-        void Activate() override;
-        void Deactivate() override;
+        MULTIPLAYER_UNIFIED_API void Activate() override;
+        MULTIPLAYER_UNIFIED_API void Deactivate() override;
         //! @}
 
         //! SessionNotificationBus::Handler overrides.
         //! @{
-        bool OnSessionHealthCheck() override;
+        MULTIPLAYER_UNIFIED_API bool OnSessionHealthCheck() override;
         bool OnCreateSessionBegin(const SessionConfig& sessionConfig) override;
-        void OnCreateSessionEnd() override;
+        MULTIPLAYER_UNIFIED_API void OnCreateSessionEnd() override;
         bool OnDestroySessionBegin() override;
-        void OnDestroySessionEnd() override;
-        void OnUpdateSessionBegin(const SessionConfig& sessionConfig, const AZStd::string& updateReason) override;
-        void OnUpdateSessionEnd() override;
+        MULTIPLAYER_UNIFIED_API void OnDestroySessionEnd() override;
+        MULTIPLAYER_UNIFIED_API void OnUpdateSessionBegin(const SessionConfig& sessionConfig, const AZStd::string& updateReason) override;
+        MULTIPLAYER_UNIFIED_API void OnUpdateSessionEnd() override;
         //! @}
 
         //! AZ::TickBus::Handler overrides.
         //! @{
-        void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
-        int GetTickOrder() override;
+        MULTIPLAYER_UNIFIED_API void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
+        MULTIPLAYER_UNIFIED_API int GetTickOrder() override;
         //! @}
 
-        bool IsHandshakeComplete(AzNetworking::IConnection* connection) const;
-        bool HandleRequest(AzNetworking::IConnection* connection, const AzNetworking::IPacketHeader& packetHeader, MultiplayerPackets::Connect& packet);
-        bool HandleRequest(AzNetworking::IConnection* connection, const AzNetworking::IPacketHeader& packetHeader, MultiplayerPackets::Accept& packet);
-        bool HandleRequest(AzNetworking::IConnection* connection, const AzNetworking::IPacketHeader& packetHeader, MultiplayerPackets::ReadyForEntityUpdates& packet);
-        bool HandleRequest(AzNetworking::IConnection* connection, const AzNetworking::IPacketHeader& packetHeader, MultiplayerPackets::SyncConsole& packet);
-        bool HandleRequest(AzNetworking::IConnection* connection, const AzNetworking::IPacketHeader& packetHeader, MultiplayerPackets::ConsoleCommand& packet);
-        bool HandleRequest(AzNetworking::IConnection* connection, const AzNetworking::IPacketHeader& packetHeader, MultiplayerPackets::EntityUpdates& packet);
-        bool HandleRequest(AzNetworking::IConnection* connection, const AzNetworking::IPacketHeader& packetHeader, MultiplayerPackets::EntityRpcs& packet);
-        bool HandleRequest(AzNetworking::IConnection* connection, const AzNetworking::IPacketHeader& packetHeader, MultiplayerPackets::RequestReplicatorReset& packet);
-        bool HandleRequest(AzNetworking::IConnection* connection, const AzNetworking::IPacketHeader& packetHeader, MultiplayerPackets::ClientMigration& packet);
-        bool HandleRequest(AzNetworking::IConnection* connection, const AzNetworking::IPacketHeader& packetHeader, MultiplayerPackets::VersionMismatch& packet);
+        MULTIPLAYER_UNIFIED_API bool IsHandshakeComplete(AzNetworking::IConnection* connection) const;
+        MULTIPLAYER_UNIFIED_API bool HandleRequest(AzNetworking::IConnection* connection, const AzNetworking::IPacketHeader& packetHeader, MultiplayerPackets::Connect& packet);
+        MULTIPLAYER_UNIFIED_API bool HandleRequest(AzNetworking::IConnection* connection, const AzNetworking::IPacketHeader& packetHeader, MultiplayerPackets::Accept& packet);
+        MULTIPLAYER_UNIFIED_API bool HandleRequest(AzNetworking::IConnection* connection, const AzNetworking::IPacketHeader& packetHeader, MultiplayerPackets::ReadyForEntityUpdates& packet);
+        MULTIPLAYER_UNIFIED_API bool HandleRequest(AzNetworking::IConnection* connection, const AzNetworking::IPacketHeader& packetHeader, MultiplayerPackets::SyncConsole& packet);
+        MULTIPLAYER_UNIFIED_API bool HandleRequest(AzNetworking::IConnection* connection, const AzNetworking::IPacketHeader& packetHeader, MultiplayerPackets::ConsoleCommand& packet);
+        MULTIPLAYER_UNIFIED_API bool HandleRequest(AzNetworking::IConnection* connection, const AzNetworking::IPacketHeader& packetHeader, MultiplayerPackets::EntityUpdates& packet);
+        MULTIPLAYER_UNIFIED_API bool HandleRequest(AzNetworking::IConnection* connection, const AzNetworking::IPacketHeader& packetHeader, MultiplayerPackets::EntityRpcs& packet);
+        MULTIPLAYER_UNIFIED_API bool HandleRequest(AzNetworking::IConnection* connection, const AzNetworking::IPacketHeader& packetHeader, MultiplayerPackets::RequestReplicatorReset& packet);
+        MULTIPLAYER_UNIFIED_API bool HandleRequest(AzNetworking::IConnection* connection, const AzNetworking::IPacketHeader& packetHeader, MultiplayerPackets::ClientMigration& packet);
+        MULTIPLAYER_UNIFIED_API bool HandleRequest(AzNetworking::IConnection* connection, const AzNetworking::IPacketHeader& packetHeader, MultiplayerPackets::VersionMismatch& packet);
 
         //! IConnectionListener interface
         //! @{
         AzNetworking::ConnectResult ValidateConnect(const AzNetworking::IpAddress& remoteAddress, const AzNetworking::IPacketHeader& packetHeader, AzNetworking::ISerializer& serializer) override;
-        void OnConnect(AzNetworking::IConnection* connection) override;
+        MULTIPLAYER_UNIFIED_API void OnConnect(AzNetworking::IConnection* connection) override;
         AzNetworking::PacketDispatchResult OnPacketReceived(AzNetworking::IConnection* connection, const AzNetworking::IPacketHeader& packetHeader, AzNetworking::ISerializer& serializer) override;
         void OnPacketLost(AzNetworking::IConnection* connection, AzNetworking::PacketId packetId) override;
-        void OnDisconnect(AzNetworking::IConnection* connection, AzNetworking::DisconnectReason reason, AzNetworking::TerminationEndpoint endpoint) override;
+        MULTIPLAYER_UNIFIED_API void OnDisconnect(AzNetworking::IConnection* connection, AzNetworking::DisconnectReason reason, AzNetworking::TerminationEndpoint endpoint) override;
         //! @}
 
         //! ISessionHandlingClientRequests interface
         //! @{
         bool RequestPlayerJoinSession(const SessionConnectionConfig& sessionConnectionConfig) override;
-        void RequestPlayerLeaveSession() override;
+        MULTIPLAYER_UNIFIED_API void RequestPlayerLeaveSession() override;
         //! @}
 
         //! IMultiplayer interface
         //! @{
-        MultiplayerAgentType GetAgentType() const override;
-        void InitializeMultiplayer(MultiplayerAgentType state) override;
+        MULTIPLAYER_UNIFIED_API MultiplayerAgentType GetAgentType() const override;
+        MULTIPLAYER_UNIFIED_API void InitializeMultiplayer(MultiplayerAgentType state) override;
         bool StartHosting(uint16_t port = UseDefaultHostPort, bool isDedicated = true) override;
         bool Connect(const AZStd::string& remoteAddress, uint16_t port, const AZStd::string& connectionTicket = "") override;
         void Terminate(AzNetworking::DisconnectReason reason) override;
         void AddClientMigrationStartEventHandler(ClientMigrationStartEvent::Handler& handler) override;
         void AddClientMigrationEndEventHandler(ClientMigrationEndEvent::Handler& handler) override;
-        void AddEndpointDisconnectedHandler(EndpointDisconnectedEvent::Handler& handler) override;
-        void AddEndpointDisconnectedWithReasonHandler(EndpointDisconnectedEventWithReason::Handler& handler) override;
+        MULTIPLAYER_UNIFIED_API void AddEndpointDisconnectedHandler(EndpointDisconnectedEvent::Handler& handler) override;
+        MULTIPLAYER_UNIFIED_API void AddEndpointDisconnectedWithReasonHandler(EndpointDisconnectedEventWithReason::Handler& handler) override;
         void AddNotifyClientMigrationHandler(NotifyClientMigrationEvent::Handler& handler) override;
         void AddNotifyEntityMigrationEventHandler(NotifyEntityMigrationEvent::Handler& handler) override;
-        void AddConnectionAcquiredHandler(ConnectionAcquiredEvent::Handler& handler) override;
+        MULTIPLAYER_UNIFIED_API void AddConnectionAcquiredHandler(ConnectionAcquiredEvent::Handler& handler) override;
         void AddNetworkInitHandler(NetworkInitEvent::Handler& handler) override;
 
         //! @deprecated If looking for an event when a multiplayer session is created, use SessionNotificationBus::OnCreateSessionBegin or
@@ -155,19 +157,19 @@ namespace Multiplayer
         void SendNotifyClientMigrationEvent(AzNetworking::ConnectionId connectionId, const HostId& hostId, uint64_t userIdentifier, ClientInputId lastClientInputId, NetEntityId controlledEntityId) override;
         void SendNotifyEntityMigrationEvent(const ConstNetworkEntityHandle& entityHandle, const HostId& remoteHostId) override;
         void SendReadyForEntityUpdates(bool readyForEntityUpdates) override;
-        AZ::TimeMs GetCurrentHostTimeMs() const override;
-        float GetCurrentBlendFactor() const override;
-        INetworkTime* GetNetworkTime() override;
+        MULTIPLAYER_UNIFIED_API AZ::TimeMs GetCurrentHostTimeMs() const override;
+        MULTIPLAYER_UNIFIED_API float GetCurrentBlendFactor() const override;
+        MULTIPLAYER_UNIFIED_API INetworkTime* GetNetworkTime() override;
         INetworkEntityManager* GetNetworkEntityManager() override;
-        void RegisterPlayerIdentifierForRejoin(uint64_t temporaryUserIdentifier, NetEntityId controlledEntityId) override;
+        MULTIPLAYER_UNIFIED_API void RegisterPlayerIdentifierForRejoin(uint64_t temporaryUserIdentifier, NetEntityId controlledEntityId) override;
         void CompleteClientMigration(uint64_t temporaryUserIdentifier, AzNetworking::ConnectionId connectionId, const HostId& publicHostId, ClientInputId migratedClientInputId) override;
-        void SetShouldSpawnNetworkEntities(bool value) override;
-        bool GetShouldSpawnNetworkEntities() const override;
+        MULTIPLAYER_UNIFIED_API void SetShouldSpawnNetworkEntities(bool value) override;
+        MULTIPLAYER_UNIFIED_API bool GetShouldSpawnNetworkEntities() const override;
         //! @}
 
         //! Console commands.
         //! @{
-        void DumpStats(const AZ::ConsoleCommandContainer& arguments);
+        MULTIPLAYER_UNIFIED_API void DumpStats(const AZ::ConsoleCommandContainer& arguments);
         //! @}
 
         //! AzFramework::RootSpawnableNotificationBus::Handler
