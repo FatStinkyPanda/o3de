@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <AzCore/Module/Module.h>
 #include <AzToolsFramework/ToolsComponents/EditorComponentBase.h>
 #include <AzToolsFramework/ToolsComponents/EditorVisibilityBus.h>
@@ -22,7 +24,7 @@ namespace SurfaceData
     public:
         using BaseClassType = LmbrCentral::EditorWrappedComponentBase<SurfaceDataMeshComponent, SurfaceDataMeshConfig>;
         AZ_EDITOR_COMPONENT(EditorSurfaceDataMeshComponent, "{4D73E979-5463-4B75-AE46-70B1E52CBF43}", BaseClassType);
-        static void Reflect(AZ::ReflectContext* context);
+        COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
         static constexpr const char* const s_categoryName = "Surface Data";
         static constexpr const char* const s_componentName = "Mesh Surface Tag Emitter";

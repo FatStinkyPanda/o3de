@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <AzToolsFramework/ToolsComponents/EditorComponentBase.h>
 #include "AttachmentComponent.h"
 
@@ -25,7 +27,7 @@ namespace AZ
             using Base = AzToolsFramework::Components::EditorComponentBase;
         public:
             AZ_COMPONENT(EditorAttachmentComponent, "{DA6072FD-E696-47D8-81D9-1F77D3464200}", Base);
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
             static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
             {
@@ -43,14 +45,14 @@ namespace AZ
             }
 
             ~EditorAttachmentComponent() override = default;
-            void BuildGameEntity(AZ::Entity* gameEntity) override;
+            COMMONFEATURESATOM_EDITOR_API void BuildGameEntity(AZ::Entity* gameEntity) override;
 
         protected:
 
             //////////////////////////////////////////////////////////////////////////
             // AZ::Component interface implementation
-            void Activate() override;
-            void Deactivate() override;
+            COMMONFEATURESATOM_EDITOR_API void Activate() override;
+            COMMONFEATURESATOM_EDITOR_API void Deactivate() override;
             //////////////////////////////////////////////////////////////////////////
 
             AZ::u32 OnTargetIdChanged();

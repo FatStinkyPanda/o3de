@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <AzToolsFramework/ToolsComponents/EditorComponentAdapter.h>
 #include <AtomLyIntegration/CommonFeatures/PostProcess/PostFxLayerComponentConstants.h>
 #include <PostProcess/PostFxLayerComponent.h>
@@ -24,13 +26,13 @@ namespace AZ
             using BaseClass = AzToolsFramework::Components::EditorComponentAdapter<PostFxLayerComponentController, PostFxLayerComponent, PostFxLayerComponentConfig>;
             AZ_EDITOR_COMPONENT(AZ::Render::EditorPostFxLayerComponent, EditorPostFxLayerComponentTypeId, BaseClass);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
             EditorPostFxLayerComponent() = default;
             EditorPostFxLayerComponent(const PostFxLayerComponentConfig& config);
 
             //! EditorRenderComponentAdapter overrides...
-            AZ::u32 OnConfigurationChanged() override;
+            COMMONFEATURESATOM_EDITOR_API AZ::u32 OnConfigurationChanged() override;
         };
 
     } // namespace Render

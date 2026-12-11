@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Component/Component.h>
 #include <AzFramework/Application/Application.h>
@@ -30,15 +32,15 @@ namespace AZ
         public:
             AZ_COMPONENT(EditorCommonFeaturesSystemComponent, "{D73D77CF-D5AF-428B-909B-324E96D3DEF5}");
 
-            EditorCommonFeaturesSystemComponent();
+            COMMONFEATURESATOM_EDITOR_API EditorCommonFeaturesSystemComponent();
             ~EditorCommonFeaturesSystemComponent();
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-            static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-            static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+            COMMONFEATURESATOM_EDITOR_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_EDITOR_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+            COMMONFEATURESATOM_EDITOR_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+            COMMONFEATURESATOM_EDITOR_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
 
         protected:
             // AZ::Component interface implementation

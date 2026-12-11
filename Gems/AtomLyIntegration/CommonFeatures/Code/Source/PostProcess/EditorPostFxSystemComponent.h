@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzFramework/Asset/AssetCatalogBus.h>
@@ -29,20 +31,20 @@ namespace AZ
         public:
             AZ_EDITOR_COMPONENT(EditorPostFxSystemComponent, "{D86D2F88-ACDC-49B3-89D3-AE2EC5B8FEBC}");
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
-            void Init() override;
-            void Activate() override;
-            void Deactivate() override;
+            COMMONFEATURESATOM_EDITOR_API void Init() override;
+            COMMONFEATURESATOM_EDITOR_API void Activate() override;
+            COMMONFEATURESATOM_EDITOR_API void Deactivate() override;
 
             // PostFxLayerCategoriesProviderRequestBus Override
-            void GetLayerCategories(PostFx::LayerCategoriesMap& layerCategories) const override;
+            COMMONFEATURESATOM_EDITOR_API void GetLayerCategories(PostFx::LayerCategoriesMap& layerCategories) const override;
 
             // AssetCatalogEventBus Overrides
-            void OnCatalogLoaded(const char* catalogFile) override;
-            void OnCatalogAssetChanged(const AZ::Data::AssetId& assetId) override;
-            void OnCatalogAssetAdded(const AZ::Data::AssetId& assetId) override;
-            void OnCatalogAssetRemoved(const AZ::Data::AssetId& assetId, const AZ::Data::AssetInfo& assetInfo) override;
+            COMMONFEATURESATOM_EDITOR_API void OnCatalogLoaded(const char* catalogFile) override;
+            COMMONFEATURESATOM_EDITOR_API void OnCatalogAssetChanged(const AZ::Data::AssetId& assetId) override;
+            COMMONFEATURESATOM_EDITOR_API void OnCatalogAssetAdded(const AZ::Data::AssetId& assetId) override;
+            COMMONFEATURESATOM_EDITOR_API void OnCatalogAssetRemoved(const AZ::Data::AssetId& assetId, const AZ::Data::AssetInfo& assetInfo) override;
             void UpdateLayerCategoriesAssetMap(const AZ::Data::AssetId& assetId);
 
             // Asset handler registration

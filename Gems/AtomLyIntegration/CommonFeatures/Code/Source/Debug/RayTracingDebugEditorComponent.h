@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <AtomLyIntegration/CommonFeatures/Debug/RayTracingDebugComponentConfig.h>
 #include <AzToolsFramework/ToolsComponents/EditorComponentAdapter.h>
 #include <Debug/RayTracingDebugComponent.h>
@@ -24,9 +26,9 @@ namespace AZ::Render
             EditorComponentAdapter<RayTracingDebugComponentController, RayTracingDebugComponent, RayTracingDebugComponentConfig>;
         AZ_EDITOR_COMPONENT(RayTracingDebugEditorComponent, "{352A6033-4127-4A8D-BE8A-3FA1267B02EB}", BaseClass);
 
-        static void Reflect(ReflectContext* context);
+        COMMONFEATURESATOM_EDITOR_API static void Reflect(ReflectContext* context);
 
         // EditorComponentAdapter overrides
-        u32 OnConfigurationChanged() override;
+        COMMONFEATURESATOM_EDITOR_API u32 OnConfigurationChanged() override;
     };
 } // namespace AZ::Render

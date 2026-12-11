@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <CoreLights/DirectionalLightComponent.h>
 #include <Atom/Feature/CoreLights/DirectionalLightShadowNotificationBus.h>
 #include <Atom/Feature/Utils/EditorRenderComponentAdapter.h>
@@ -28,22 +30,22 @@ namespace AZ
             using BaseClass = EditorRenderComponentAdapter<DirectionalLightComponentController, DirectionalLightComponent, DirectionalLightComponentConfig>;
             AZ_EDITOR_COMPONENT(AZ::Render::EditorDirectionalLightComponent, EditorDirectionalLightComponentTypeId, BaseClass);
 
-            static void Reflect(ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(ReflectContext* context);
 
             EditorDirectionalLightComponent() = default;
             EditorDirectionalLightComponent(const DirectionalLightComponentConfig& config);
 
-            void Activate() override;
-            void Deactivate() override;
+            COMMONFEATURESATOM_EDITOR_API void Activate() override;
+            COMMONFEATURESATOM_EDITOR_API void Deactivate() override;
 
             //! EditorRenderComponentAdapter overrides...
-            AZ::u32 OnConfigurationChanged() override;
+            COMMONFEATURESATOM_EDITOR_API AZ::u32 OnConfigurationChanged() override;
 
             // ShadowingDirectionalLightNotificationsBus overrides
-            void OnShadowingDirectionalLightChanged(const DirectionalLightFeatureProcessorInterface::LightHandle& handle) override;
+            COMMONFEATURESATOM_EDITOR_API void OnShadowingDirectionalLightChanged(const DirectionalLightFeatureProcessorInterface::LightHandle& handle) override;
 
             //! AzFramework::EntityDebugDisplayEventBus::Handler overrides...
-            void DisplayEntityViewport(
+            COMMONFEATURESATOM_EDITOR_API void DisplayEntityViewport(
                 const AzFramework::ViewportInfo& viewportInfo,
                 AzFramework::DebugDisplayRequests& debugDisplay) override;
         };

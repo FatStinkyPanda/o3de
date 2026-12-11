@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <AzToolsFramework/ToolsComponents/EditorComponentAdapter.h>
 #include <PostProcess/WhiteBalance/WhiteBalanceComponent.h>
 
@@ -29,13 +31,13 @@ namespace AZ
                 EditorComponentAdapter<WhiteBalanceComponentController, WhiteBalanceComponent, WhiteBalanceComponentConfig>;
             AZ_EDITOR_COMPONENT(AZ::Render::EditorWhiteBalanceComponent, WhiteBalance::EditorWhiteBalanceComponentTypeId, BaseClass);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
             EditorWhiteBalanceComponent() = default;
             EditorWhiteBalanceComponent(const WhiteBalanceComponentConfig& config);
 
             //! EditorRenderComponentAdapter overrides...
-            AZ::u32 OnConfigurationChanged() override;
+            COMMONFEATURESATOM_EDITOR_API AZ::u32 OnConfigurationChanged() override;
         };
 
     } // namespace Render

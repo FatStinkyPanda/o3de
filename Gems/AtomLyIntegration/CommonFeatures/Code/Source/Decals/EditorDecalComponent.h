@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <AzFramework/Entity/EntityDebugDisplayBus.h>
 #include <AzFramework/Visibility/BoundsBus.h>
 #include <AzToolsFramework/API/ComponentEntitySelectionBus.h>
@@ -30,29 +32,29 @@ namespace AZ
             using BaseClass = EditorRenderComponentAdapter<DecalComponentController, DecalComponent, DecalComponentConfig>;
             AZ_EDITOR_COMPONENT(AZ::Render::EditorDecalComponent, EditorDecalComponentTypeId, BaseClass);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
             EditorDecalComponent() = default;
             EditorDecalComponent(const DecalComponentConfig& config);
 
-            void Activate() override;
-            void Deactivate() override;
+            COMMONFEATURESATOM_EDITOR_API void Activate() override;
+            COMMONFEATURESATOM_EDITOR_API void Deactivate() override;
 
             // EntityDebugDisplayEventBus overrides ...
-            void DisplayEntityViewport(
+            COMMONFEATURESATOM_EDITOR_API void DisplayEntityViewport(
                 const AzFramework::ViewportInfo& viewportInfo,
                 AzFramework::DebugDisplayRequests& debugDisplay) override;
 
             // EditorComponentSelectionRequestsBus overrides ...
-            bool SupportsEditorRayIntersect() override;
+            COMMONFEATURESATOM_EDITOR_API bool SupportsEditorRayIntersect() override;
             // Returns true if the given ray hits the decal
-            bool EditorSelectionIntersectRayViewport(const AzFramework::ViewportInfo& viewportInfo, const AZ::Vector3& raySrc, const AZ::Vector3& rayDir, float& distance) override;
+            COMMONFEATURESATOM_EDITOR_API bool EditorSelectionIntersectRayViewport(const AzFramework::ViewportInfo& viewportInfo, const AZ::Vector3& raySrc, const AZ::Vector3& rayDir, float& distance) override;
             // Returns a coarse AABB that surrounds the decal
-            AZ::Aabb GetEditorSelectionBoundsViewport(const AzFramework::ViewportInfo& viewportInfo) override;
+            COMMONFEATURESATOM_EDITOR_API AZ::Aabb GetEditorSelectionBoundsViewport(const AzFramework::ViewportInfo& viewportInfo) override;
 
             // BoundsRequestBus overrides ...
-            AZ::Aabb GetWorldBounds() const override;
-            AZ::Aabb GetLocalBounds() const override;
+            COMMONFEATURESATOM_EDITOR_API AZ::Aabb GetWorldBounds() const override;
+            COMMONFEATURESATOM_EDITOR_API AZ::Aabb GetLocalBounds() const override;
 
         private:
 
@@ -63,7 +65,7 @@ namespace AZ
             AZ::Matrix3x4 GetWorldTransformWithNonUniformScale() const;
 
             //! EditorRenderComponentAdapter overrides ...
-            u32 OnConfigurationChanged() override;
+            COMMONFEATURESATOM_EDITOR_API u32 OnConfigurationChanged() override;
         };
     } // namespace Render
 } // namespace AZ

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <Atom/RPI.Reflect/Material/MaterialAsset.h>
 #include <Atom/RPI.Reflect/Model/ModelAsset.h>
 #include <Atom/RPI.Reflect/System/AnyAsset.h>
@@ -46,56 +48,56 @@ namespace AZ
         public:
             AZ_COMPONENT(EditorMaterialSystemComponent, "{96652157-DA0B-420F-B49C-0207C585144C}");
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
-            static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-            static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-            static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-            static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+            COMMONFEATURESATOM_EDITOR_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+            COMMONFEATURESATOM_EDITOR_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+            COMMONFEATURESATOM_EDITOR_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+            COMMONFEATURESATOM_EDITOR_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
 
         protected:
             // AZ::Component interface overrides...
-            void Init() override;
-            void Activate() override;
-            void Deactivate() override;
+            COMMONFEATURESATOM_EDITOR_API void Init() override;
+            COMMONFEATURESATOM_EDITOR_API void Activate() override;
+            COMMONFEATURESATOM_EDITOR_API void Deactivate() override;
 
         private:
             //! EditorMaterialSystemComponentRequestBus::Handler overrides...
-            void OpenMaterialEditor(const AZStd::string& sourcePath) override;
-            void OpenMaterialCanvas(const AZStd::string& sourcePath) override;
-            void OpenMaterialInspector(
+            COMMONFEATURESATOM_EDITOR_API void OpenMaterialEditor(const AZStd::string& sourcePath) override;
+            COMMONFEATURESATOM_EDITOR_API void OpenMaterialCanvas(const AZStd::string& sourcePath) override;
+            COMMONFEATURESATOM_EDITOR_API void OpenMaterialInspector(
                 const AZ::EntityId& primaryEntityId,
                 const AzToolsFramework::EntityIdSet& entityIdsToEdit,
                 const AZ::Render::MaterialAssignmentId& materialAssignmentId) override;
-            void RenderMaterialPreview(const AZ::EntityId& entityId, const AZ::Render::MaterialAssignmentId& materialAssignmentId) override;
-            QPixmap GetRenderedMaterialPreview(
+            COMMONFEATURESATOM_EDITOR_API void RenderMaterialPreview(const AZ::EntityId& entityId, const AZ::Render::MaterialAssignmentId& materialAssignmentId) override;
+            COMMONFEATURESATOM_EDITOR_API QPixmap GetRenderedMaterialPreview(
                 const AZ::EntityId& entityId, const AZ::Render::MaterialAssignmentId& materialAssignmentId) const override;
 
             // AZ::EntitySystemBus::Handler overrides...
-            void OnEntityDeactivated(const AZ::EntityId& entityId) override;
+            COMMONFEATURESATOM_EDITOR_API void OnEntityDeactivated(const AZ::EntityId& entityId) override;
 
             //! AZ::SystemTickBus::Handler interface overrides...
-            void OnSystemTick() override;
+            COMMONFEATURESATOM_EDITOR_API void OnSystemTick() override;
 
             //! EditorMaterialSystemComponentNotificationBus::Handler overrides...
-            void OnRenderMaterialPreviewRendered(
+            COMMONFEATURESATOM_EDITOR_API void OnRenderMaterialPreviewRendered(
                 const AZ::EntityId& entityId, const AZ::Render::MaterialAssignmentId& materialAssignmentId, const QPixmap& pixmap) override;
 
             //! MaterialComponentNotificationBus::Router overrides...
-            void OnMaterialSlotLayoutChanged() override;
+            COMMONFEATURESATOM_EDITOR_API void OnMaterialSlotLayoutChanged() override;
 
             //! AssetBrowserInteractionNotificationBus::Handler overrides...
-            AzToolsFramework::AssetBrowser::SourceFileDetails GetSourceFileDetails(const char* fullSourceFileName) override;
+            COMMONFEATURESATOM_EDITOR_API AzToolsFramework::AssetBrowser::SourceFileDetails GetSourceFileDetails(const char* fullSourceFileName) override;
 
             // AztoolsFramework::EditorEvents::Bus::Handler overrides...
-            void NotifyRegisterViews() override;
+            COMMONFEATURESATOM_EDITOR_API void NotifyRegisterViews() override;
 
             // AzToolsFramework::ToolsApplicationNotificationBus::Handler overrides...
-            void AfterEntitySelectionChanged(const AzToolsFramework::EntityIdList& newlySelectedEntities, const AzToolsFramework::EntityIdList&) override;
+            COMMONFEATURESATOM_EDITOR_API void AfterEntitySelectionChanged(const AzToolsFramework::EntityIdList& newlySelectedEntities, const AzToolsFramework::EntityIdList&) override;
 
             // AzToolsFramework::ActionManagerRegistrationNotificationBus::Handler...
-            void OnActionRegistrationHook() override;
-            void OnMenuBindingHook() override;
+            COMMONFEATURESATOM_EDITOR_API void OnActionRegistrationHook() override;
+            COMMONFEATURESATOM_EDITOR_API void OnMenuBindingHook() override;
 
             void PurgePreviews();
 

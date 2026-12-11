@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <AzToolsFramework/ToolsComponents/EditorComponentAdapter.h>
 #include <ScreenSpace/DeferredFogComponent.h>
 
@@ -29,13 +31,13 @@ namespace AZ
             using BaseClass = AzToolsFramework::Components::EditorComponentAdapter<DeferredFogComponentController, DeferredFogComponent, DeferredFogComponentConfig>;
             AZ_EDITOR_COMPONENT(AZ::Render::EditorDeferredFogComponent, DeferredFog::EditorDeferredFogComponentTypeId, BaseClass);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
             EditorDeferredFogComponent() = default;
             EditorDeferredFogComponent(const DeferredFogComponentConfig& config);
 
             //! EditorRenderComponentAdapter overrides...
-            AZ::u32 OnConfigurationChanged() override;
+            COMMONFEATURESATOM_EDITOR_API AZ::u32 OnConfigurationChanged() override;
         };
 
     } // namespace Render

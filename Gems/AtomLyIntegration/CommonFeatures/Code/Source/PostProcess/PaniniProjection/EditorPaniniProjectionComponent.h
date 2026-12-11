@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <Atom/Feature/PostProcess/DepthOfField/DepthOfFieldConstants.h>
 #include <AzToolsFramework/ToolsComponents/EditorComponentAdapter.h>
 #include <PostProcess/PaniniProjection/PaniniProjectionComponent.h>
@@ -30,13 +32,13 @@ namespace AZ
                 EditorComponentAdapter<PaniniProjectionComponentController, PaniniProjectionComponent, PaniniProjectionComponentConfig>;
             AZ_EDITOR_COMPONENT(AZ::Render::EditorPaniniProjectionComponent, PaniniProjection::EditorPaniniProjectionComponentTypeId, BaseClass);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
             EditorPaniniProjectionComponent() = default;
             EditorPaniniProjectionComponent(const PaniniProjectionComponentConfig& config);
 
             //! EditorRenderComponentAdapter overrides...
-            AZ::u32 OnConfigurationChanged() override;
+            COMMONFEATURESATOM_EDITOR_API AZ::u32 OnConfigurationChanged() override;
         };
 
     } // namespace Render

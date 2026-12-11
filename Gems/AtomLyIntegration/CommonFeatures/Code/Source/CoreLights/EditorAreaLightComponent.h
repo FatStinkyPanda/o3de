@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <AzCore/PlatformDef.h>
 #include <AzFramework/Entity/EntityDebugDisplayBus.h>
 #include <AzFramework/Visibility/BoundsBus.h>
@@ -28,33 +30,33 @@ namespace AZ
             using BaseClass = EditorRenderComponentAdapter<AreaLightComponentController, AreaLightComponent, AreaLightComponentConfig>;
             AZ_EDITOR_COMPONENT(AZ::Render::EditorAreaLightComponent, EditorAreaLightComponentTypeId, BaseClass);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
             EditorAreaLightComponent() = default;
-            EditorAreaLightComponent(const AreaLightComponentConfig& config);
+            COMMONFEATURESATOM_EDITOR_API EditorAreaLightComponent(const AreaLightComponentConfig& config);
 
-            void Activate() override;
-            void Deactivate() override;
+            COMMONFEATURESATOM_EDITOR_API void Activate() override;
+            COMMONFEATURESATOM_EDITOR_API void Deactivate() override;
 
             // BoundsRequestBus overrides ...
-            AZ::Aabb GetWorldBounds() const override;
-            AZ::Aabb GetLocalBounds() const override;
+            COMMONFEATURESATOM_EDITOR_API AZ::Aabb GetWorldBounds() const override;
+            COMMONFEATURESATOM_EDITOR_API AZ::Aabb GetLocalBounds() const override;
 
         private:
             // AzFramework::EntityDebugDisplayEventBus::Handler overrides...
-            void DisplayEntityViewport(
+            COMMONFEATURESATOM_EDITOR_API void DisplayEntityViewport(
                 const AzFramework::ViewportInfo& viewportInfo,
                 AzFramework::DebugDisplayRequests& debugDisplay) override;
 
             // AzToolsFramework::EditorEntityVisibilityNotificationBus::Handler overrides (inherited from EditorRenderComponentAdapter)
-            void OnEntityVisibilityChanged(bool visibility) override;
+            COMMONFEATURESATOM_EDITOR_API void OnEntityVisibilityChanged(bool visibility) override;
 
             // EditorRenderComponentAdapter overrides...
-            bool ShouldActivateController() const override;
+            COMMONFEATURESATOM_EDITOR_API bool ShouldActivateController() const override;
 
             bool HandleLightTypeChange();
 
-            u32 OnConfigurationChanged() override;
+            COMMONFEATURESATOM_EDITOR_API u32 OnConfigurationChanged() override;
 
             AreaLightComponentConfig::LightType m_lightType {AreaLightComponentConfig::LightType::Unknown}; // Used to detect when the configuration's light type changes.
         };

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <Atom/RPI.Reflect/Material/MaterialAsset.h>
 #include <AtomLyIntegration/CommonFeatures/Material/EditorMaterialSystemComponentNotificationBus.h>
 #include <AtomLyIntegration/CommonFeatures/Material/MaterialAssignment.h>
@@ -37,7 +39,7 @@ namespace AZ
 
             EditorMaterialComponentSlot() = default;
             EditorMaterialComponentSlot(const AZ::EntityId& entityId, const MaterialAssignmentId& materialAssignmentId);
-            ~EditorMaterialComponentSlot();
+            COMMONFEATURESATOM_EDITOR_API ~EditorMaterialComponentSlot();
 
             //! Get cached preview image as a buffer to use as an RPE attribute
             //! If a cached image isn't avalible then a request will be made to render one
@@ -98,11 +100,11 @@ namespace AZ
             void OnDataChanged(const AzToolsFramework::EntityIdSet& entityIdsToEdit, bool updateAsset);
 
             //! EditorMaterialSystemComponentNotificationBus::Handler overrides...
-            void OnRenderMaterialPreviewReady(
+            COMMONFEATURESATOM_EDITOR_API void OnRenderMaterialPreviewReady(
                 const AZ::EntityId& entityId, const AZ::Render::MaterialAssignmentId& materialAssignmentId, const QPixmap& pixmap) override;
 
             //! AZ::Data::AssetBus::Handler overrides...
-            void OnAssetReloaded(Data::Asset<Data::AssetData> asset) override;
+            COMMONFEATURESATOM_EDITOR_API void OnAssetReloaded(Data::Asset<Data::AssetData> asset) override;
 
             void UpdatePreview() const;
 

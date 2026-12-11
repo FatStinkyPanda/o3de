@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <AzCore/std/parallel/atomic.h>
 #include <AzCore/Component/TickBus.h>
 #include <AzFramework/Entity/EntityDebugDisplayBus.h>
@@ -34,22 +36,22 @@ namespace AZ
             using BaseClass = EditorRenderComponentAdapter<ReflectionProbeComponentController, ReflectionProbeComponent, ReflectionProbeComponentConfig>;
             AZ_EDITOR_COMPONENT(AZ::Render::EditorReflectionProbeComponent, EditorReflectionProbeComponentTypeId, BaseClass);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
             EditorReflectionProbeComponent() = default;
             EditorReflectionProbeComponent(const ReflectionProbeComponentConfig& config);
 
             // AZ::Component overrides
-            void Activate() override;
-            void Deactivate() override;
+            COMMONFEATURESATOM_EDITOR_API void Activate() override;
+            COMMONFEATURESATOM_EDITOR_API void Deactivate() override;
 
             // AzFramework::EntityDebugDisplayEventBus::Handler overrides
-            void DisplayEntityViewport(const AzFramework::ViewportInfo& viewportInfo, AzFramework::DebugDisplayRequests& debugDisplay) override;
+            COMMONFEATURESATOM_EDITOR_API void DisplayEntityViewport(const AzFramework::ViewportInfo& viewportInfo, AzFramework::DebugDisplayRequests& debugDisplay) override;
 
         private:
 
             // AZ::TickBus overrides
-            void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
+            COMMONFEATURESATOM_EDITOR_API void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
 
             // validation
             AZ::Outcome<void, AZStd::string> OnUseBakedCubemapValidate(void* newValue, const AZ::Uuid& valueType);
@@ -64,11 +66,11 @@ namespace AZ
             AZ::u32 GetAuthoredCubemapVisibilitySetting();
 
             // initiate the reflection probe cubemap generation, returns the refresh value for the ChangeNotify UIElement attribute 
-            AZ::u32 BakeReflectionProbe() override;
+            COMMONFEATURESATOM_EDITOR_API AZ::u32 BakeReflectionProbe() override;
 
             // EditorComponentSelectionRequestsBus overrides
-            AZ::Aabb GetEditorSelectionBoundsViewport(const AzFramework::ViewportInfo& viewportInfo) override;
-            bool SupportsEditorRayIntersect() override;
+            COMMONFEATURESATOM_EDITOR_API AZ::Aabb GetEditorSelectionBoundsViewport(const AzFramework::ViewportInfo& viewportInfo) override;
+            COMMONFEATURESATOM_EDITOR_API bool SupportsEditorRayIntersect() override;
 
             // UI settings
             // the user can select between a baked cubemap or an authored cubemap asset

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <GradientGlobalIllumination/GradientGlobalIlluminationComponent.h>
 #include <Atom/Feature/Utils/EditorRenderComponentAdapter.h>
 #include <AtomLyIntegration/CommonFeatures/GradientGlobalIllumination/GradientGlobalIlluminationComponentConstants.h>
@@ -22,13 +24,13 @@ namespace AZ::Render
         using BaseClass = EditorRenderComponentAdapter<GradientGlobalIlluminationComponentController, GradientGlobalIlluminationComponent, GradientGlobalIlluminationComponentConfig>;
         AZ_EDITOR_COMPONENT(AZ::Render::EditorGradientGlobalIlluminationComponent, EditorGradientGlobalIlluminationComponentTypeId, BaseClass);
 
-        static void Reflect(AZ::ReflectContext* context);
+        COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
         EditorGradientGlobalIlluminationComponent() = default;
         EditorGradientGlobalIlluminationComponent(const GradientGlobalIlluminationComponentConfig& config);
 
     private:
         //! Snap CPU resolution before reactivation and inspector refresh.
-        AZ::u32 OnConfigurationChanged() override;
+        COMMONFEATURESATOM_EDITOR_API AZ::u32 OnConfigurationChanged() override;
     };
 } // namespace AZ::Render

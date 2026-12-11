@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <Atom/Feature/Utils/EditorRenderComponentAdapter.h>
 #include <Atom/Feature/SkyBox/SkyboxConstants.h>
 #include <SkyBox/HDRiSkyboxComponent.h>
@@ -24,7 +26,7 @@ namespace AZ
             using BaseClass = EditorRenderComponentAdapter<HDRiSkyboxComponentController, HDRiSkyboxComponent, HDRiSkyboxComponentConfig>;
             AZ_EDITOR_COMPONENT(AZ::Render::EditorHDRiSkyboxComponent, EditorHDRiSkyboxComponentTypeId, BaseClass);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
             EditorHDRiSkyboxComponent() = default;
             EditorHDRiSkyboxComponent(const HDRiSkyboxComponentConfig& config);

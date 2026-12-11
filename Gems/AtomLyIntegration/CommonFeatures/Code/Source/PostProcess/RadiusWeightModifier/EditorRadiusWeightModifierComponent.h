@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <AzToolsFramework/ToolsComponents/EditorComponentAdapter.h>
 #include <PostProcess/RadiusWeightModifier/RadiusWeightModifierComponent.h>
 
@@ -22,12 +24,12 @@ namespace AZ
             using BaseClass = AzToolsFramework::Components::EditorComponentAdapter<RadiusWeightModifierComponentController, RadiusWeightModifierComponent, RadiusWeightModifierComponentConfig>;
             AZ_EDITOR_COMPONENT(AZ::Render::EditorRadiusWeightModifierComponent, EditorRadiusWeightModifierComponentTypeId, BaseClass);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
             EditorRadiusWeightModifierComponent() = default;
             EditorRadiusWeightModifierComponent(const RadiusWeightModifierComponentConfig& config);
 
-            AZ::u32 OnConfigurationChanged() override;
+            COMMONFEATURESATOM_EDITOR_API AZ::u32 OnConfigurationChanged() override;
         };
     }
 }

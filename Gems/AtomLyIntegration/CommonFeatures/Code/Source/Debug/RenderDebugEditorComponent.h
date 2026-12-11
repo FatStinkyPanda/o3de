@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <AzToolsFramework/ToolsComponents/EditorComponentAdapter.h>
 #include <Atom/Feature/Debug/RenderDebugConstants.h>
 #include <Debug/RenderDebugComponent.h>
@@ -27,13 +29,13 @@ namespace AZ::Render
         using BaseClass = AzToolsFramework::Components::EditorComponentAdapter<RenderDebugComponentController, RenderDebugComponent, RenderDebugComponentConfig>;
         AZ_EDITOR_COMPONENT(AZ::Render::RenderDebugEditorComponent, RenderDebug::RenderDebugEditorComponentTypeId, BaseClass);
 
-        static void Reflect(AZ::ReflectContext* context);
+        COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
         RenderDebugEditorComponent() = default;
         RenderDebugEditorComponent(const RenderDebugComponentConfig& config);
 
         //! EditorRenderComponentAdapter overrides...
-        AZ::u32 OnConfigurationChanged() override;
+        COMMONFEATURESATOM_EDITOR_API AZ::u32 OnConfigurationChanged() override;
     };
 
 }

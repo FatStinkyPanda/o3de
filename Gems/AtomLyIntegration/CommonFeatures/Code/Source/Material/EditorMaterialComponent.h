@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <Atom/Feature/Utils/EditorRenderComponentAdapter.h>
 #include <AtomLyIntegration/CommonFeatures/Material/MaterialComponentBus.h>
 #include <AtomLyIntegration/CommonFeatures/Material/MaterialComponentConstants.h>
@@ -29,7 +31,7 @@ namespace AZ
             using BaseClass = EditorRenderComponentAdapter<MaterialComponentController, MaterialComponent, MaterialComponentConfig>;
             AZ_EDITOR_COMPONENT(EditorMaterialComponent, EditorMaterialComponentTypeId, BaseClass);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
             static bool ConvertVersion(AZ::SerializeContext& context, AZ::SerializeContext::DataElementNode& classElement);
 
             EditorMaterialComponent() = default;
@@ -37,22 +39,22 @@ namespace AZ
 
         private:
             // BaseClass overrides ...
-            void Activate() override;
-            void Deactivate() override;
+            COMMONFEATURESATOM_EDITOR_API void Activate() override;
+            COMMONFEATURESATOM_EDITOR_API void Deactivate() override;
 
-            void AddContextMenuActions(QMenu* menu) override;
+            COMMONFEATURESATOM_EDITOR_API void AddContextMenuActions(QMenu* menu) override;
 
             //! Called when you want to change the game asset through code (like when creating components based on assets).
-            void SetPrimaryAsset(const AZ::Data::AssetId& assetId) override;
+            COMMONFEATURESATOM_EDITOR_API void SetPrimaryAsset(const AZ::Data::AssetId& assetId) override;
 
-            AZ::u32 OnConfigurationChanged() override;
+            COMMONFEATURESATOM_EDITOR_API AZ::u32 OnConfigurationChanged() override;
 
             //! MaterialComponentNotificationBus::Handler overrides...
-            void OnMaterialSlotLayoutChanged() override;
-            void OnMaterialsCreated(const MaterialAssignmentMap& materials) override;
+            COMMONFEATURESATOM_EDITOR_API void OnMaterialSlotLayoutChanged() override;
+            COMMONFEATURESATOM_EDITOR_API void OnMaterialsCreated(const MaterialAssignmentMap& materials) override;
 
             // AzToolsFramework::EditorEntityVisibilityNotificationBus::Handler overrides
-            void OnEntityVisibilityChanged(bool visibility) override;
+            COMMONFEATURESATOM_EDITOR_API void OnEntityVisibilityChanged(bool visibility) override;
 
             // Regenerates the editor component material slots based on the material and
             // LOD mapping from the model or other consumer of materials.

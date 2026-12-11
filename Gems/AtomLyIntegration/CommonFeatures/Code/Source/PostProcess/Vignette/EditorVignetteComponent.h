@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <Atom/Feature/PostProcess/DepthOfField/DepthOfFieldConstants.h>
 #include <AzToolsFramework/ToolsComponents/EditorComponentAdapter.h>
 #include <PostProcess/Vignette/VignetteComponent.h>
@@ -30,13 +32,13 @@ namespace AZ
                 EditorComponentAdapter<VignetteComponentController, VignetteComponent, VignetteComponentConfig>;
             AZ_EDITOR_COMPONENT(AZ::Render::EditorVignetteComponent, Vignette::EditorVignetteComponentTypeId, BaseClass);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
             EditorVignetteComponent() = default;
             EditorVignetteComponent(const VignetteComponentConfig& config);
 
             //! EditorRenderComponentAdapter overrides...
-            AZ::u32 OnConfigurationChanged() override;
+            COMMONFEATURESATOM_EDITOR_API AZ::u32 OnConfigurationChanged() override;
         };
 
     } // namespace Render

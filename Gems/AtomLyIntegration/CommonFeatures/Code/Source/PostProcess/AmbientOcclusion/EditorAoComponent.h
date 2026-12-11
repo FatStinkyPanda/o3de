@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <AzToolsFramework/ToolsComponents/EditorComponentAdapter.h>
 #include <Atom/Feature/PostProcess/AmbientOcclusion/AoConstants.h>
 #include <Atom/Feature/PostProcess/AmbientOcclusion/SsaoConstants.h>
@@ -31,13 +33,13 @@ namespace AZ
             using BaseClass = AzToolsFramework::Components::EditorComponentAdapter<AoComponentController, AoComponent, AoComponentConfig>;
             AZ_EDITOR_COMPONENT(AZ::Render::EditorAoComponent, Ao::EditorAoComponentTypeId, BaseClass);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
             EditorAoComponent() = default;
             EditorAoComponent(const AoComponentConfig& config);
 
             //! EditorRenderComponentAdapter overrides...
-            AZ::u32 OnConfigurationChanged() override;
+            COMMONFEATURESATOM_EDITOR_API AZ::u32 OnConfigurationChanged() override;
         };
 
     } // namespace Render

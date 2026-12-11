@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <AzCore/Component/TickBus.h>
 #include <AzToolsFramework/ToolsComponents/EditorComponentAdapter.h>
 #include <Atom/Feature/Utils/FrameCaptureBus.h>
@@ -34,27 +36,27 @@ namespace AZ
             using BaseClass = AzToolsFramework::Components::EditorComponentAdapter<HDRColorGradingComponentController, HDRColorGradingComponent, HDRColorGradingComponentConfig>;
             AZ_EDITOR_COMPONENT(AZ::Render::EditorHDRColorGradingComponent, "{C1FAB0B1-5847-4533-B08E-7314AC807B8E}", BaseClass);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
             EditorHDRColorGradingComponent() = default;
             EditorHDRColorGradingComponent(const HDRColorGradingComponentConfig& config);
 
-            void Activate() override;
-            void Deactivate() override;
+            COMMONFEATURESATOM_EDITOR_API void Activate() override;
+            COMMONFEATURESATOM_EDITOR_API void Deactivate() override;
 
             //! EditorRenderComponentAdapter overrides...
-            AZ::u32 OnConfigurationChanged() override;
+            COMMONFEATURESATOM_EDITOR_API AZ::u32 OnConfigurationChanged() override;
 
         private:
             // AZ::TickBus overrides ...
-            void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
+            COMMONFEATURESATOM_EDITOR_API void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
 
             // FrameCaptureNotificationBus overrides ...
-            void OnFrameCaptureFinished(AZ::Render::FrameCaptureResult result, const AZStd::string& info) override;
+            COMMONFEATURESATOM_EDITOR_API void OnFrameCaptureFinished(AZ::Render::FrameCaptureResult result, const AZStd::string& info) override;
 
             //! EditorHDRColorGradingRequestBus overrides...
-            void GenerateLutAsync() override;
-            void ActivateLutAsync() override;
+            COMMONFEATURESATOM_EDITOR_API void GenerateLutAsync() override;
+            COMMONFEATURESATOM_EDITOR_API void ActivateLutAsync() override;
 
             void GenerateLut();
             AZ::u32 ActivateLut();

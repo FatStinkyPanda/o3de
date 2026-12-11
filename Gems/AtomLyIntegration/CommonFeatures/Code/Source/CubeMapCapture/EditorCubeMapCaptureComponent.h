@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <CubeMapCapture/CubeMapCaptureComponent.h>
 #include <CubeMapCapture/CubeMapCaptureComponentConstants.h>
 #include <CubeMapCapture/EditorCubeMapRenderer.h>
@@ -27,18 +29,18 @@ namespace AZ
             using BaseClass = EditorRenderComponentAdapter<CubeMapCaptureComponentController, CubeMapCaptureComponent, CubeMapCaptureComponentConfig>;
             AZ_EDITOR_COMPONENT(AZ::Render::EditorCubeMapCaptureComponent, EditorCubeMapCaptureComponentTypeId, BaseClass);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
             EditorCubeMapCaptureComponent() = default;
             EditorCubeMapCaptureComponent(const CubeMapCaptureComponentConfig& config);
 
             // AZ::Component overrides
-            void Activate() override;
-            void Deactivate() override;
+            COMMONFEATURESATOM_EDITOR_API void Activate() override;
+            COMMONFEATURESATOM_EDITOR_API void Deactivate() override;
 
         private:
             // initiate the cubemap capture, returns the refresh value for the ChangeNotify UIElement attribute 
-            AZ::u32 CaptureCubeMap() override;
+            COMMONFEATURESATOM_EDITOR_API AZ::u32 CaptureCubeMap() override;
         };
 
     } // namespace Render

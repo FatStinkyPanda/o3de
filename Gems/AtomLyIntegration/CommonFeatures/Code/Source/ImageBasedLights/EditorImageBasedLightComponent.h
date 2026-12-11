@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <ImageBasedLights/ImageBasedLightComponent.h>
 #include <Atom/Feature/Utils/EditorRenderComponentAdapter.h>
 #include <AtomLyIntegration/CommonFeatures/ImageBasedLights/ImageBasedLightComponentConstants.h>
@@ -25,13 +27,13 @@ namespace AZ
             using BaseClass = EditorRenderComponentAdapter<ImageBasedLightComponentController, ImageBasedLightComponent, ImageBasedLightComponentConfig>;
             AZ_EDITOR_COMPONENT(AZ::Render::EditorImageBasedLightComponent, EditorImageBasedLightComponentTypeId, BaseClass);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
             EditorImageBasedLightComponent() = default;
             EditorImageBasedLightComponent(const ImageBasedLightComponentConfig& config);
 
             // AZ::Component overrides
-            void Activate() override;
+            COMMONFEATURESATOM_EDITOR_API void Activate() override;
 
             AZ::u32 OnDiffuseImageAssetChanged();
             AZ::u32 OnSpecularImageAssetChanged();

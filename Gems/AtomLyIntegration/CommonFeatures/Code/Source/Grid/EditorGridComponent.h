@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <Grid/GridComponent.h>
 #include <AtomLyIntegration/CommonFeatures/Grid/GridComponentConstants.h>
 #include <AtomLyIntegration/CommonFeatures/Grid/GridComponentBus.h>
@@ -25,7 +27,7 @@ namespace AZ
             using BaseClass = EditorRenderComponentAdapter<GridComponentController, GridComponent, GridComponentConfig>;
             AZ_EDITOR_COMPONENT(AZ::Render::EditorGridComponent, EditorGridComponentTypeId, BaseClass);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
             EditorGridComponent() = default;
             EditorGridComponent(const GridComponentConfig& config);

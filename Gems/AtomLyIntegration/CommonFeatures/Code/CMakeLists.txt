@@ -121,7 +121,7 @@ ly_create_alias(NAME Gem::AtomLyIntegration_CommonFeatures.Unified NAMESPACE Gem
 
 if(PAL_TRAIT_BUILD_HOST_TOOLS)
     ly_add_target(
-        NAME ${gem_name}.Editor.Static STATIC
+        NAME ${gem_name}.Editor.Static ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
         NAMESPACE Gem
         AUTOUIC
         AUTOMOC
@@ -140,6 +140,7 @@ if(PAL_TRAIT_BUILD_HOST_TOOLS)
         COMPILE_DEFINITIONS
             PRIVATE
                 ATOMLYINTEGRATION_FEATURE_COMMON_EDITOR
+                COMMONFEATURESATOM_EDITOR_EXPORTS
         BUILD_DEPENDENCIES
             PUBLIC
                 Gem::${gem_name}.Static

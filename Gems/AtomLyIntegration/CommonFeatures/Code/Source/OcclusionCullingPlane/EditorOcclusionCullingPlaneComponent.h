@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <AzFramework/Entity/EntityDebugDisplayBus.h>
 #include <AzToolsFramework/API/ComponentEntitySelectionBus.h>
 #include <OcclusionCullingPlane/OcclusionCullingPlaneComponent.h>
@@ -26,10 +28,10 @@ namespace AZ
             using BaseClass = EditorRenderComponentAdapter<OcclusionCullingPlaneComponentController, OcclusionCullingPlaneComponent, OcclusionCullingPlaneComponentConfig>;
             AZ_EDITOR_COMPONENT(AZ::Render::EditorOcclusionCullingPlaneComponent, EditorOcclusionCullingPlaneComponentTypeId, BaseClass);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
-            EditorOcclusionCullingPlaneComponent();
-            EditorOcclusionCullingPlaneComponent(const OcclusionCullingPlaneComponentConfig& config);
+            COMMONFEATURESATOM_EDITOR_API EditorOcclusionCullingPlaneComponent();
+            COMMONFEATURESATOM_EDITOR_API EditorOcclusionCullingPlaneComponent(const OcclusionCullingPlaneComponentConfig& config);
 
             // AZ::Component overrides
             void Activate() override;

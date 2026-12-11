@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <Atom/Feature/PostProcess/DepthOfField/DepthOfFieldConstants.h>
 #include <AzToolsFramework/ToolsComponents/EditorComponentAdapter.h>
 #include <PostProcess/ChromaticAberration/ChromaticAberrationComponent.h>
@@ -30,13 +32,13 @@ namespace AZ
                 EditorComponentAdapter<ChromaticAberrationComponentController, ChromaticAberrationComponent, ChromaticAberrationComponentConfig>;
             AZ_EDITOR_COMPONENT(AZ::Render::EditorChromaticAberrationComponent, ChromaticAberration::EditorChromaticAberrationComponentTypeId, BaseClass);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
             EditorChromaticAberrationComponent() = default;
             EditorChromaticAberrationComponent(const ChromaticAberrationComponentConfig& config);
 
             //! EditorRenderComponentAdapter overrides...
-            AZ::u32 OnConfigurationChanged() override;
+            COMMONFEATURESATOM_EDITOR_API AZ::u32 OnConfigurationChanged() override;
         };
 
     } // namespace Render

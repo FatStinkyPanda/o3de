@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <Atom/Feature/PostProcess/DepthOfField/DepthOfFieldConstants.h>
 #include <AzToolsFramework/ToolsComponents/EditorComponentAdapter.h>
 #include <PostProcess/MotionBlur/MotionBlurComponent.h>
@@ -30,13 +32,13 @@ namespace AZ
                 EditorComponentAdapter<MotionBlurComponentController, MotionBlurComponent, MotionBlurComponentConfig>;
             AZ_EDITOR_COMPONENT(AZ::Render::EditorMotionBlurComponent, MotionBlur::EditorMotionBlurComponentTypeId, BaseClass);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
             EditorMotionBlurComponent() = default;
             EditorMotionBlurComponent(const MotionBlurComponentConfig& config);
 
             //! EditorRenderComponentAdapter overrides...
-            AZ::u32 OnConfigurationChanged() override;
+            COMMONFEATURESATOM_EDITOR_API AZ::u32 OnConfigurationChanged() override;
         };
 
     } // namespace Render

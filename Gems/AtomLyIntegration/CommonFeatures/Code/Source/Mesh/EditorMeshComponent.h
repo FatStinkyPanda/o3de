@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AtomLyIntegration/CommonFeatures/CommonFeaturesAtomEditorAPI.h>
+
 #include <AzFramework/Entity/EntityDebugDisplayBus.h>
 #include <AzToolsFramework/ToolsComponents/EditorVisibilityBus.h>
 #include <AzToolsFramework/API/ComponentEntitySelectionBus.h>
@@ -35,38 +37,38 @@ namespace AZ
             using BaseClass = EditorRenderComponentAdapter<MeshComponentController, MeshComponent, MeshComponentConfig>;
             AZ_EDITOR_COMPONENT(AZ::Render::EditorMeshComponent, EditorMeshComponentTypeId, BaseClass);
 
-            static void Reflect(AZ::ReflectContext* context);
+            COMMONFEATURESATOM_EDITOR_API static void Reflect(AZ::ReflectContext* context);
 
             EditorMeshComponent() = default;
             explicit EditorMeshComponent(const MeshComponentConfig& config);
 
             // AZ::Component overrides ...
-            void Activate() override;
-            void Deactivate() override;
+            COMMONFEATURESATOM_EDITOR_API void Activate() override;
+            COMMONFEATURESATOM_EDITOR_API void Deactivate() override;
 
             /// Called when you want to change the game asset through code (like when creating components based on assets).
-            void SetPrimaryAsset(const AZ::Data::AssetId& assetId) override;
+            COMMONFEATURESATOM_EDITOR_API void SetPrimaryAsset(const AZ::Data::AssetId& assetId) override;
 
         private:
 
             // EditorComponentSelectionRequestsBus overrides ...
-            AZ::Aabb GetEditorSelectionBoundsViewport(const AzFramework::ViewportInfo& viewportInfo) override;
-            bool EditorSelectionIntersectRayViewport(const AzFramework::ViewportInfo& viewportInfo, const AZ::Vector3& src, const AZ::Vector3& dir, float& distance) override;
-            bool SupportsEditorRayIntersect() override;
+            COMMONFEATURESATOM_EDITOR_API AZ::Aabb GetEditorSelectionBoundsViewport(const AzFramework::ViewportInfo& viewportInfo) override;
+            COMMONFEATURESATOM_EDITOR_API bool EditorSelectionIntersectRayViewport(const AzFramework::ViewportInfo& viewportInfo, const AZ::Vector3& src, const AZ::Vector3& dir, float& distance) override;
+            COMMONFEATURESATOM_EDITOR_API bool SupportsEditorRayIntersect() override;
 
             // EntityDebugDisplayEventBus overrides ...
-            void DisplayEntityViewport(const AzFramework::ViewportInfo&, AzFramework::DebugDisplayRequests&) override;
+            COMMONFEATURESATOM_EDITOR_API void DisplayEntityViewport(const AzFramework::ViewportInfo&, AzFramework::DebugDisplayRequests&) override;
 
             // MeshComponentNotificationBus overrides ...
-            void OnModelReady(const Data::Asset<RPI::ModelAsset>& modelAsset, const Data::Instance<RPI::Model>& model) override;
+            COMMONFEATURESATOM_EDITOR_API void OnModelReady(const Data::Asset<RPI::ModelAsset>& modelAsset, const Data::Instance<RPI::Model>& model) override;
 
             // AzToolsFramework::EditorEntityVisibilityNotificationBus::Handler overrides
-            void OnEntityVisibilityChanged(bool visibility) override;
+            COMMONFEATURESATOM_EDITOR_API void OnEntityVisibilityChanged(bool visibility) override;
 
             // AzToolsFramework::Components::EditorComponentAdapter overrides
-            bool ShouldActivateController() const override;
+            COMMONFEATURESATOM_EDITOR_API bool ShouldActivateController() const override;
 
-            AZ::u32 OnConfigurationChanged() override;
+            COMMONFEATURESATOM_EDITOR_API AZ::u32 OnConfigurationChanged() override;
 
             AZ::Crc32 AddEditorMaterialComponent();
             bool HasEditorMaterialComponent() const;
