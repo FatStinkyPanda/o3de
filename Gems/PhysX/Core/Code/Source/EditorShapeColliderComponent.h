@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXEditorAPI.h>
+
 #include <AzCore/std/smart_ptr/make_shared.h>
 #include <AzCore/Component/TransformBus.h>
 #include <AzCore/Component/NonUniformScaleBus.h>
@@ -75,9 +77,9 @@ namespace PhysX
         static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
         static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
 
-        EditorShapeColliderComponent();
+        PHYSX5_EDITOR_API EditorShapeColliderComponent();
 
-        const AZStd::vector<AZ::Vector3>& GetSamplePoints() const;
+        PHYSX5_EDITOR_API const AZStd::vector<AZ::Vector3>& GetSamplePoints() const;
 
         // These functions are made virtual because we call them from other modules
         virtual const Physics::ColliderConfiguration& GetColliderConfiguration() const;

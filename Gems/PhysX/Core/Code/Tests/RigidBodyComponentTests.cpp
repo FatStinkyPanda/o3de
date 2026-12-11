@@ -17,11 +17,6 @@
 #include <Tests/EditorTestUtilities.h>
 #include <Tests/PhysXTestCommon.h>
 
-namespace PhysX
-{
-    bool IsDefaultSceneCcdEnabled();
-}
-
 namespace PhysXEditorTests
 {
     TEST_F(PhysXEditorFixture, EditorRigidBodyComponent_EntityLocalScaleChangedAndPhysicsUpdateHappened_RigidBodyScaleWasUpdated)

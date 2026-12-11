@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXEditorAPI.h>
+
 #include <AzToolsFramework/ToolsComponents/EditorComponentBase.h>
 
 namespace PhysX
@@ -29,6 +31,6 @@ namespace PhysX
         static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
 
         // EditorComponentBase
-        void BuildGameEntity(AZ::Entity* gameEntity) override;
+        PHYSX5_EDITOR_API void BuildGameEntity(AZ::Entity* gameEntity) override;
     };
 } // namespace PhysX

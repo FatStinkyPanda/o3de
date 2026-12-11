@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXEditorAPI.h>
+
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/std/smart_ptr/unique_ptr.h>
 
@@ -70,5 +72,28 @@ namespace PhysX::Pipeline
         const Vector& yAxis,
         const Vector& zAxis,
         const Vector& halfRanges
+    );
+
+    // The explicit instantiations in AbstractShapeParameterization.cpp, exported by the PhysX5.Editor.Static library
+    extern template PHYSX5_EDITOR_API AbstractShapeParameterization::Ptr CreateAbstractShape<SphereParameterization>(
+        const Vector&,
+        const Vector&,
+        const Vector&,
+        const Vector&,
+        const Vector&
+    );
+    extern template PHYSX5_EDITOR_API AbstractShapeParameterization::Ptr CreateAbstractShape<BoxParameterization>(
+        const Vector&,
+        const Vector&,
+        const Vector&,
+        const Vector&,
+        const Vector&
+    );
+    extern template PHYSX5_EDITOR_API AbstractShapeParameterization::Ptr CreateAbstractShape<CapsuleParameterization>(
+        const Vector&,
+        const Vector&,
+        const Vector&,
+        const Vector&,
+        const Vector&
     );
 } // PhysX::Pipeline

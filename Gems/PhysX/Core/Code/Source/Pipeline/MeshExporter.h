@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXEditorAPI.h>
+
 #include <AzCore/Math/Vector3.h>
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/std/string/string.h>
@@ -89,7 +91,7 @@ namespace PhysX
         } // namespace Utils
 
         //! Cooks the geometry into a memory buffer based on the rules set in the mesh group (defined in MeshExporter.cpp).
-        bool CookPhysXMesh(
+        PHYSX5_EDITOR_API bool CookPhysXMesh(
             const AZStd::vector<AZ::Vector3>& vertices,
             const AZStd::vector<AZ::u32>& indices,
             const AZStd::vector<AZ::u16>& faceMaterials,

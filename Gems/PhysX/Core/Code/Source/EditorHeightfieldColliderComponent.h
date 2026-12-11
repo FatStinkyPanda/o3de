@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXEditorAPI.h>
+
 #include <AzToolsFramework/ToolsComponents/EditorComponentBase.h>
 #include <AzToolsFramework/API/ToolsApplicationAPI.h>
 #include <Editor/DebugDraw.h>
@@ -40,7 +42,7 @@ namespace PhysX
         static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
         static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
 
-        EditorHeightfieldColliderComponent();
+        PHYSX5_EDITOR_API EditorHeightfieldColliderComponent();
         ~EditorHeightfieldColliderComponent();
 
         // AZ::Component
@@ -50,7 +52,7 @@ namespace PhysX
         // EditorComponentBase
         void BuildGameEntity(AZ::Entity* gameEntity) override;
 
-        void BlockOnPendingJobs();
+        PHYSX5_EDITOR_API void BlockOnPendingJobs();
     protected:
 
         // AzToolsFramework::EntitySelectionEvents

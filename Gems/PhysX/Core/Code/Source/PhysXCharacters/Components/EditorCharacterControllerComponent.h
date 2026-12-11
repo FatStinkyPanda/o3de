@@ -7,6 +7,8 @@
  */
 
 #pragma once
+
+#include <PhysX/PhysXEditorAPI.h>
 #include <AzToolsFramework/ToolsComponents/EditorComponentBase.h>
 #include <AzToolsFramework/API/ToolsApplicationAPI.h>
 #include <AzFramework/Entity/EntityDebugDisplayBus.h>
@@ -74,7 +76,7 @@ namespace PhysX
         {
         }
 
-        EditorCharacterControllerComponent();
+        PHYSX5_EDITOR_API EditorCharacterControllerComponent();
 
         const CharacterControllerConfiguration& GetCharacterConfiguration() const
         {

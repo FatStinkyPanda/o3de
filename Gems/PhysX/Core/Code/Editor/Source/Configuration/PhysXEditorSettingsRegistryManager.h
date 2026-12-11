@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <PhysX/PhysXEditorAPI.h>
+
 #include <AzCore/IO/Path/Path.h>
 
 #include <Configuration/PhysXSettingsRegistryManager.h>
@@ -17,7 +19,7 @@ namespace PhysX
     class PhysXEditorSettingsRegistryManager : public PhysXSettingsRegistryManager
     {
     public:
-        PhysXEditorSettingsRegistryManager();
+        PHYSX5_EDITOR_API PhysXEditorSettingsRegistryManager();
 
         // PhysXSystemSettingsRegistry ...
         void SaveSystemConfiguration(const PhysXSystemConfiguration& config, const OnPhysXConfigSaveComplete& saveCallback) const override;

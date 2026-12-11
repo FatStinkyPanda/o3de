@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXEditorAPI.h>
+
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/Math/Vector3.h>
 #include <PhysX/MeshAsset.h>
@@ -35,7 +37,7 @@ namespace PhysX::Pipeline
     //! @return An instance of \ref MeshAssetData::ShapeConfigurationPair.
     //!   The \ref Physics::ShapeConfiguration pointer inside \ref MeshAssetData::ShapeConfigurationPair will be null if
     //!   no shape could be fitted or if an error occurred.
-    MeshAssetData::ShapeConfigurationPair FitPrimitiveShape(
+    PHYSX5_EDITOR_API MeshAssetData::ShapeConfigurationPair FitPrimitiveShape(
         const AZStd::string& meshName,
         const AZStd::vector<AZ::Vector3>& vertices,
         const double volumeTermWeight,

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXEditorAPI.h>
+
 #include <AzCore/Component/NonUniformScaleBus.h>
 #include <AzCore/Component/TransformBus.h>
 #include <AzCore/Component/EntityBus.h>
@@ -54,9 +56,9 @@ namespace PhysX
         AZ_EDITOR_COMPONENT(EditorRigidBodyComponent, "{F2478E6B-001A-4006-9D7E-DCB5A6B041DD}", AzToolsFramework::Components::EditorComponentBase);
         static void Reflect(AZ::ReflectContext* context);
 
-        EditorRigidBodyComponent();
-        explicit EditorRigidBodyComponent(const EditorRigidBodyConfiguration& configuration);
-        EditorRigidBodyComponent(const EditorRigidBodyConfiguration& configuration, const RigidBodyConfiguration& physxSpecificConfiguration);
+        PHYSX5_EDITOR_API EditorRigidBodyComponent();
+        PHYSX5_EDITOR_API explicit EditorRigidBodyComponent(const EditorRigidBodyConfiguration& configuration);
+        PHYSX5_EDITOR_API EditorRigidBodyComponent(const EditorRigidBodyConfiguration& configuration, const RigidBodyConfiguration& physxSpecificConfiguration);
         ~EditorRigidBodyComponent() = default;
 
         static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
@@ -95,7 +97,7 @@ namespace PhysX
         // EditorComponentBase
         void BuildGameEntity(AZ::Entity* gameEntity) override;
 
-        const AzPhysics::RigidBody* GetRigidBody() const;
+        PHYSX5_EDITOR_API const AzPhysics::RigidBody* GetRigidBody() const;
 
     private:
         // AzFramework::EntityDebugDisplayEventBus
@@ -153,4 +155,8 @@ namespace PhysX
         AZ::NonUniformScaleChangedEvent::Handler m_nonUniformScaleChangedHandler; //!< Responds to changes in non-uniform scale.
         AzPhysics::SystemEvents::OnDefaultSceneConfigurationChangedEvent::Handler m_sceneConfigChangedHandler; //!< Responds to changes in Scene Config.
     };
+
+    //! Whether continuous collision detection is enabled in the default scene configuration (defined in
+    //! EditorRigidBodyComponent.cpp; declared here for the unit tests).
+    PHYSX5_EDITOR_API bool IsDefaultSceneCcdEnabled();
 } // namespace PhysX

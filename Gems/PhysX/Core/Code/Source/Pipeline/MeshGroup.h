@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXEditorAPI.h>
+
 #include <AzCore/Memory/Memory.h>
 #include <AzCore/RTTI/RTTI.h>
 #include <AzFramework/Physics/Common/PhysicsEvents.h>
@@ -188,8 +190,8 @@ namespace PhysX
             AZ_RTTI(MeshGroup, "{5B03C8E6-8CEE-4DA0-A7FA-CD88689DD45B}", AZ::SceneAPI::DataTypes::ISceneNodeGroup);
             AZ_CLASS_ALLOCATOR_DECL
 
-            MeshGroup();
-            ~MeshGroup() override;
+            PHYSX5_EDITOR_API MeshGroup();
+            PHYSX5_EDITOR_API ~MeshGroup() override;
 
             static void Reflect(AZ::ReflectContext* context);
 

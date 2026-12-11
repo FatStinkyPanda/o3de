@@ -8,12 +8,14 @@
 
 #pragma once
 
+#include <PhysX/PhysXEditorAPI.h>
+
 #include <AzCore/Math/Vector3.h>
 #include <AzFramework/Physics/Common/PhysicsTypes.h>
 
 namespace PhysX
 {
     //! Sweep the free editor camera through a physics scene, sliding along blocking surfaces.
-    AZ::Vector3 ResolveCameraCollision(
+    PHYSX5_EDITOR_API AZ::Vector3 ResolveCameraCollision(
         AzPhysics::SceneHandle sceneHandle, const AZ::Vector3& previousPosition, const AZ::Vector3& desiredPosition);
 } // namespace PhysX

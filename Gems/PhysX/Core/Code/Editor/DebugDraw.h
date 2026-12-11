@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXEditorAPI.h>
+
 #include <AzFramework/Entity/EntityDebugDisplayBus.h>
 #include <AzFramework/Physics/ShapeConfiguration.h>
 #include <AzFramework/Physics/Shape.h>
@@ -58,7 +60,7 @@ namespace PhysX
             AZ_RTTI(Collider, "{7DE9CA01-DF1E-4D72-BBF4-76C9136BE6A2}");
             static void Reflect(AZ::ReflectContext* context);
 
-            Collider();
+            PHYSX5_EDITOR_API Collider();
 
             void Connect(AZ::EntityId entityId);
             void SetDisplayCallback(const DisplayCallback* callback);

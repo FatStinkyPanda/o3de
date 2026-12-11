@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXEditorAPI.h>
+
 #include <AzCore/Component/TransformBus.h>
 #include <AzCore/Component/NonUniformScaleBus.h>
 #include <AzCore/Math/Quaternion.h>
@@ -141,7 +143,7 @@ namespace PhysX
         static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
 
         EditorColliderComponent() = default;
-        EditorColliderComponent(
+        PHYSX5_EDITOR_API EditorColliderComponent(
             const Physics::ColliderConfiguration& colliderConfiguration,
             const Physics::ShapeConfiguration& shapeConfiguration);
 
@@ -153,33 +155,33 @@ namespace PhysX
         bool IsDebugDrawDisplayFlagEnabled() const;
 
         // BoundsRequestBus overrides ...
-        AZ::Aabb GetWorldBounds() const override;
-        AZ::Aabb GetLocalBounds() const override;
+        PHYSX5_EDITOR_API AZ::Aabb GetWorldBounds() const override;
+        PHYSX5_EDITOR_API AZ::Aabb GetLocalBounds() const override;
 
         // EditorComponentSelectionRequestsBus overrides ...
-        AZ::Aabb GetEditorSelectionBoundsViewport(const AzFramework::ViewportInfo& viewportInfo) override;
-        bool EditorSelectionIntersectRayViewport(
+        PHYSX5_EDITOR_API AZ::Aabb GetEditorSelectionBoundsViewport(const AzFramework::ViewportInfo& viewportInfo) override;
+        PHYSX5_EDITOR_API bool EditorSelectionIntersectRayViewport(
             const AzFramework::ViewportInfo& viewportInfo, const AZ::Vector3& src, const AZ::Vector3& dir, float& distance) override;
-        bool SupportsEditorRayIntersect() override;
+        PHYSX5_EDITOR_API bool SupportsEditorRayIntersect() override;
 
-        void BuildGameEntity(AZ::Entity* gameEntity) override;
+        PHYSX5_EDITOR_API void BuildGameEntity(AZ::Entity* gameEntity) override;
 
     private:
         AZ_DISABLE_COPY_MOVE(EditorColliderComponent);
 
         // AZ::Component overrides ...
-        void Init() override;
-        void Activate() override;
-        void Deactivate() override;
+        PHYSX5_EDITOR_API void Init() override;
+        PHYSX5_EDITOR_API void Activate() override;
+        PHYSX5_EDITOR_API void Deactivate() override;
 
         void UpdateShapeConfiguration();
 
         // AzToolsFramework::EntitySelectionEvents overrides ...
-        void OnSelected() override;
-        void OnDeselected() override;
+        PHYSX5_EDITOR_API void OnSelected() override;
+        PHYSX5_EDITOR_API void OnDeselected() override;
 
         // DisplayCallback overrides ...
-        void Display(const AzFramework::ViewportInfo& viewportInfo,
+        PHYSX5_EDITOR_API void Display(const AzFramework::ViewportInfo& viewportInfo,
             AzFramework::DebugDisplayRequests& debugDisplay) const override;
 
         void DisplayCylinderCollider(AzFramework::DebugDisplayRequests& debugDisplay) const;
@@ -187,50 +189,50 @@ namespace PhysX
         void DisplayScaledPrimitiveCollider(AzFramework::DebugDisplayRequests& debugDisplay) const;
 
         // TransformBus overrides ...
-        void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+        PHYSX5_EDITOR_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
 
         // non-uniform scale handling
         void OnNonUniformScaleChanged(const AZ::Vector3& nonUniformScale);
 
         // AzToolsFramework::BoxManipulatorRequestBus overrides ...
-        AZ::Vector3 GetDimensions() const override;
-        void SetDimensions(const AZ::Vector3& dimensions) override;
-        AZ::Transform GetCurrentLocalTransform() const override;
+        PHYSX5_EDITOR_API AZ::Vector3 GetDimensions() const override;
+        PHYSX5_EDITOR_API void SetDimensions(const AZ::Vector3& dimensions) override;
+        PHYSX5_EDITOR_API AZ::Transform GetCurrentLocalTransform() const override;
 
         // AzToolsFramework::ShapeManipulatorRequestBus overrides ...
-        AZ::Vector3 GetTranslationOffset() const override;
-        void SetTranslationOffset(const AZ::Vector3& translationOffset) override;
-        AZ::Transform GetManipulatorSpace() const override;
-        AZ::Quaternion GetRotationOffset() const override;
+        PHYSX5_EDITOR_API AZ::Vector3 GetTranslationOffset() const override;
+        PHYSX5_EDITOR_API void SetTranslationOffset(const AZ::Vector3& translationOffset) override;
+        PHYSX5_EDITOR_API AZ::Transform GetManipulatorSpace() const override;
+        PHYSX5_EDITOR_API AZ::Quaternion GetRotationOffset() const override;
 
         // PhysX::ColliderShapeBus overrides ...
-        AZ::Aabb GetColliderShapeAabb() override;
-        bool IsTrigger() override;
+        PHYSX5_EDITOR_API AZ::Aabb GetColliderShapeAabb() override;
+        PHYSX5_EDITOR_API bool IsTrigger() override;
 
         // PhysX::EditorColliderComponentRequestBus overrides ...
-        void SetColliderOffset(const AZ::Vector3& offset) override;
-        AZ::Vector3 GetColliderOffset() const override;
-        void SetColliderRotation(const AZ::Quaternion& rotation) override;
-        AZ::Quaternion GetColliderRotation() const override;
-        AZ::Transform GetColliderWorldTransform() const override;
-        Physics::ShapeType GetShapeType() const override;
+        PHYSX5_EDITOR_API void SetColliderOffset(const AZ::Vector3& offset) override;
+        PHYSX5_EDITOR_API AZ::Vector3 GetColliderOffset() const override;
+        PHYSX5_EDITOR_API void SetColliderRotation(const AZ::Quaternion& rotation) override;
+        PHYSX5_EDITOR_API AZ::Quaternion GetColliderRotation() const override;
+        PHYSX5_EDITOR_API AZ::Transform GetColliderWorldTransform() const override;
+        PHYSX5_EDITOR_API Physics::ShapeType GetShapeType() const override;
         
         // PhysX::EditorPrimitiveColliderComponentRequestBus overrides ...
-        void SetShapeType(Physics::ShapeType shapeType) override;
-        void SetBoxDimensions(const AZ::Vector3& dimensions) override;
-        AZ::Vector3 GetBoxDimensions() const override;
-        void SetSphereRadius(float radius) override;
-        float GetSphereRadius() const override;
-        void SetCapsuleRadius(float radius) override;
-        float GetCapsuleRadius() const override;
-        void SetCapsuleHeight(float height) override;
-        float GetCapsuleHeight() const override;
-        void SetCylinderRadius(float radius) override;
-        float GetCylinderRadius() const override;
-        void SetCylinderHeight(float height) override;
-        float GetCylinderHeight() const override;
-        void SetCylinderSubdivisionCount(AZ::u8 subdivisionCount) override;
-        AZ::u8 GetCylinderSubdivisionCount() const override;
+        PHYSX5_EDITOR_API void SetShapeType(Physics::ShapeType shapeType) override;
+        PHYSX5_EDITOR_API void SetBoxDimensions(const AZ::Vector3& dimensions) override;
+        PHYSX5_EDITOR_API AZ::Vector3 GetBoxDimensions() const override;
+        PHYSX5_EDITOR_API void SetSphereRadius(float radius) override;
+        PHYSX5_EDITOR_API float GetSphereRadius() const override;
+        PHYSX5_EDITOR_API void SetCapsuleRadius(float radius) override;
+        PHYSX5_EDITOR_API float GetCapsuleRadius() const override;
+        PHYSX5_EDITOR_API void SetCapsuleHeight(float height) override;
+        PHYSX5_EDITOR_API float GetCapsuleHeight() const override;
+        PHYSX5_EDITOR_API void SetCylinderRadius(float radius) override;
+        PHYSX5_EDITOR_API float GetCylinderRadius() const override;
+        PHYSX5_EDITOR_API void SetCylinderHeight(float height) override;
+        PHYSX5_EDITOR_API float GetCylinderHeight() const override;
+        PHYSX5_EDITOR_API void SetCylinderSubdivisionCount(AZ::u8 subdivisionCount) override;
+        PHYSX5_EDITOR_API AZ::u8 GetCylinderSubdivisionCount() const override;
 
         AZ::Transform GetColliderLocalTransform() const;
 
@@ -238,13 +240,13 @@ namespace PhysX
         void UpdateShapeConfigurationScale();
 
         // AzPhysics::SimulatedBodyComponentRequestsBus::Handler overrides ...
-        void EnablePhysics() override;
-        void DisablePhysics() override;
-        bool IsPhysicsEnabled() const override;
-        AZ::Aabb GetAabb() const override;
-        AzPhysics::SimulatedBody* GetSimulatedBody() override;
-        AzPhysics::SimulatedBodyHandle GetSimulatedBodyHandle() const override;
-        AzPhysics::SceneQueryHit RayCast(const AzPhysics::RayCastRequest& request) override;
+        PHYSX5_EDITOR_API void EnablePhysics() override;
+        PHYSX5_EDITOR_API void DisablePhysics() override;
+        PHYSX5_EDITOR_API bool IsPhysicsEnabled() const override;
+        PHYSX5_EDITOR_API AZ::Aabb GetAabb() const override;
+        PHYSX5_EDITOR_API AzPhysics::SimulatedBody* GetSimulatedBody() override;
+        PHYSX5_EDITOR_API AzPhysics::SimulatedBodyHandle GetSimulatedBodyHandle() const override;
+        PHYSX5_EDITOR_API AzPhysics::SceneQueryHit RayCast(const AzPhysics::RayCastRequest& request) override;
 
         // Cylinder collider
         void UpdateCylinderCookedMesh();

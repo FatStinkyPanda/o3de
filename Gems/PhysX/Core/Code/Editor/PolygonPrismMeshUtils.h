@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXEditorAPI.h>
+
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/std/containers/queue.h>
 #include <AzCore/Math/Vector2.h>
@@ -22,7 +24,7 @@ namespace PolygonPrismMeshUtils
     static const int MaxPolygonPrismEdges = 127;
 
     //! Calculates the three internal angles in a triangle.
-    AZ::Vector3 CalculateAngles(p2t::Triangle& triangle);
+    PHYSX5_EDITOR_API AZ::Vector3 CalculateAngles(p2t::Triangle& triangle);
 
     struct HalfEdge;
 
@@ -74,26 +76,26 @@ namespace PolygonPrismMeshUtils
     {
     public:
         //! Populates this mesh from a set of triangles obtained from poly2tri.
-        void CreateFromPoly2Tri(const std::vector<p2t::Triangle*>& triangles);
+        PHYSX5_EDITOR_API void CreateFromPoly2Tri(const std::vector<p2t::Triangle*>& triangles);
 
         //! Populates this mesh from a simple convex polygon.
-        void CreateFromSimpleConvexPolygon(const AZStd::vector<AZ::Vector2>& vertices);
+        PHYSX5_EDITOR_API void CreateFromSimpleConvexPolygon(const AZStd::vector<AZ::Vector2>& vertices);
 
         //! Removes an internal edge of the mesh.
         //! The first of the two faces connected to the edge is updated in place to hold the merged face.
         //! The other face is marked as removed, but not deleted from the collection.
-        void RemoveInternalEdge(const InternalEdge& internalEdge);
+        PHYSX5_EDITOR_API void RemoveInternalEdge(const InternalEdge& internalEdge);
 
         //! Iteratively merges faces in the mesh if it is possible to do so while maintaining convexity.
         //! Internal edges of the mesh are considered for removal in an order based on 
         //! @return The number of faces which have been removed during the merging process.
-        size_t ConvexMerge();
+        PHYSX5_EDITOR_API size_t ConvexMerge();
 
-        const AZStd::vector<Face>& GetFaces() const;
+        PHYSX5_EDITOR_API const AZStd::vector<Face>& GetFaces() const;
 
-        const InternalEdgePriorityQueue& GetInternalEdges() const;
+        PHYSX5_EDITOR_API const InternalEdgePriorityQueue& GetInternalEdges() const;
 
-        const AZStd::vector<AZ::Vector3>& GetDebugDrawPoints(float height, const AZ::Vector3& nonUniformScale) const;
+        PHYSX5_EDITOR_API const AZStd::vector<AZ::Vector3>& GetDebugDrawPoints(float height, const AZ::Vector3& nonUniformScale) const;
 
         void SetDebugDrawDirty();
 

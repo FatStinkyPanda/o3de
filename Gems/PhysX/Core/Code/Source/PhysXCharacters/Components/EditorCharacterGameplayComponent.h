@@ -7,6 +7,8 @@
  */
 
 #pragma once
+
+#include <PhysX/PhysXEditorAPI.h>
 #include <AzToolsFramework/ToolsComponents/EditorComponentBase.h>
 #include <PhysXCharacters/Components/CharacterGameplayComponent.h>
 
@@ -30,11 +32,11 @@ namespace PhysX
 
     protected:
         // AZ::Component
-        void Activate() override;
-        void Deactivate() override;
+        PHYSX5_EDITOR_API void Activate() override;
+        PHYSX5_EDITOR_API void Deactivate() override;
 
         // EditorComponentBase
-        void BuildGameEntity(AZ::Entity* gameEntity) override;
+        PHYSX5_EDITOR_API void BuildGameEntity(AZ::Entity* gameEntity) override;
 
     private:
         CharacterGameplayConfiguration m_gameplayConfig;

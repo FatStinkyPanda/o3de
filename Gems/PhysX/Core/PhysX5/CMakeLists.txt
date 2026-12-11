@@ -122,7 +122,7 @@ ly_create_alias(NAME ${legacy_gem_name_alias}.Unified NAMESPACE Gem TARGETS Gem:
 if(PAL_TRAIT_BUILD_HOST_TOOLS)
 
     ly_add_target(
-        NAME ${gem_name}.Editor.Static STATIC
+        NAME ${gem_name}.Editor.Static ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
         NAMESPACE Gem
         AUTOMOC
         AUTOUIC
@@ -131,6 +131,8 @@ if(PAL_TRAIT_BUILD_HOST_TOOLS)
         PLATFORM_INCLUDE_FILES
             ${CMAKE_CURRENT_LIST_DIR}/Source/Platform/Common/${PAL_TRAIT_COMPILER_ID}/physx_editor_static_${PAL_TRAIT_COMPILER_ID_LOWERCASE}.cmake
         COMPILE_DEFINITIONS
+            PRIVATE
+                PHYSX5_EDITOR_EXPORTS
             PUBLIC
                 PHYSX_EDITOR
                 ENABLE_NON_COMPILED_CGF

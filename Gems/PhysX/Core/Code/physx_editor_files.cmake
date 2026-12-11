@@ -7,6 +7,7 @@
 #
 
 set(FILES
+    Include/PhysX/PhysXEditorAPI.h
     Include/PhysX/EditorColliderComponentRequestBus.h
     Include/PhysX/EditorHeightfieldColliderRequestBus.h
     Include/PhysX/EditorJointBus.h

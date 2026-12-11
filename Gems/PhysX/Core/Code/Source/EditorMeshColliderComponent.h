@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXEditorAPI.h>
+
 #include <AzCore/Component/TransformBus.h>
 #include <AzCore/Component/NonUniformScaleBus.h>
 #include <AzCore/Math/Quaternion.h>
@@ -109,11 +111,11 @@ namespace PhysX
         static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
 
         EditorMeshColliderComponent() = default;
-        EditorMeshColliderComponent(
+        PHYSX5_EDITOR_API EditorMeshColliderComponent(
             const Physics::ColliderConfiguration& colliderConfiguration,
             const EditorProxyAssetShapeConfig& proxyAssetShapeConfig,
             bool debugDrawDisplayFlagEnabled = true);
-        EditorMeshColliderComponent(
+        PHYSX5_EDITOR_API EditorMeshColliderComponent(
             const Physics::ColliderConfiguration& colliderConfiguration, const Physics::PhysicsAssetShapeConfiguration& assetShapeConfig);
 
         const EditorProxyAssetShapeConfig& GetShapeConfiguration() const;
@@ -124,73 +126,73 @@ namespace PhysX
         bool IsDebugDrawDisplayFlagEnabled() const;
 
         // BoundsRequestBus overrides ...
-        AZ::Aabb GetWorldBounds() const override;
-        AZ::Aabb GetLocalBounds() const override;
+        PHYSX5_EDITOR_API AZ::Aabb GetWorldBounds() const override;
+        PHYSX5_EDITOR_API AZ::Aabb GetLocalBounds() const override;
 
         // EditorComponentSelectionRequestsBus overrides ...
-        AZ::Aabb GetEditorSelectionBoundsViewport(const AzFramework::ViewportInfo& viewportInfo) override;
-        bool EditorSelectionIntersectRayViewport(
+        PHYSX5_EDITOR_API AZ::Aabb GetEditorSelectionBoundsViewport(const AzFramework::ViewportInfo& viewportInfo) override;
+        PHYSX5_EDITOR_API bool EditorSelectionIntersectRayViewport(
             const AzFramework::ViewportInfo& viewportInfo, const AZ::Vector3& src, const AZ::Vector3& dir, float& distance) override;
-        bool SupportsEditorRayIntersect() override;
+        PHYSX5_EDITOR_API bool SupportsEditorRayIntersect() override;
 
-        void BuildGameEntity(AZ::Entity* gameEntity) override;
+        PHYSX5_EDITOR_API void BuildGameEntity(AZ::Entity* gameEntity) override;
 
     private:
         AZ_DISABLE_COPY_MOVE(EditorMeshColliderComponent);
 
         // AZ::Component overrides ...
-        void Activate() override;
-        void Deactivate() override;
+        PHYSX5_EDITOR_API void Activate() override;
+        PHYSX5_EDITOR_API void Deactivate() override;
 
         void UpdateShapeConfiguration();
 
         // AzToolsFramework::EntitySelectionEvents overrides ...
-        void OnSelected() override;
-        void OnDeselected() override;
+        PHYSX5_EDITOR_API void OnSelected() override;
+        PHYSX5_EDITOR_API void OnDeselected() override;
 
         // DisplayCallback overrides ...
-        void Display(const AzFramework::ViewportInfo& viewportInfo,
+        PHYSX5_EDITOR_API void Display(const AzFramework::ViewportInfo& viewportInfo,
             AzFramework::DebugDisplayRequests& debugDisplay) const override;
 
         void DisplayMeshCollider(AzFramework::DebugDisplayRequests& debugDisplay) const;
 
         // AZ::Data::AssetBus::Handler overrides ...
-        void OnAssetReady(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
-        void OnAssetReloaded(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
+        PHYSX5_EDITOR_API void OnAssetReady(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
+        PHYSX5_EDITOR_API void OnAssetReloaded(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
 
         // PhysXMeshColliderComponentRequestBus overrides ...
-        AZ::Data::Asset<Pipeline::MeshAsset> GetMeshAsset() const override;
-        void SetMeshAsset(const AZ::Data::AssetId& id) override;
+        PHYSX5_EDITOR_API AZ::Data::Asset<Pipeline::MeshAsset> GetMeshAsset() const override;
+        PHYSX5_EDITOR_API void SetMeshAsset(const AZ::Data::AssetId& id) override;
         void UpdateMaterialSlotsFromMeshAsset();
 
         // TransformBus overrides ...
-        void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+        PHYSX5_EDITOR_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
 
         // non-uniform scale handling
         void OnNonUniformScaleChanged(const AZ::Vector3& nonUniformScale);
 
         // AZ::Render::MeshComponentNotificationBus overrides ...
-        void OnModelReady(const AZ::Data::Asset<AZ::RPI::ModelAsset>& modelAsset,
+        PHYSX5_EDITOR_API void OnModelReady(const AZ::Data::Asset<AZ::RPI::ModelAsset>& modelAsset,
             const AZ::Data::Instance<AZ::RPI::Model>& model) override;
 
         // PhysX::ColliderShapeBus overrides ...
-        AZ::Aabb GetColliderShapeAabb() override;
-        bool IsTrigger() override;
+        PHYSX5_EDITOR_API AZ::Aabb GetColliderShapeAabb() override;
+        PHYSX5_EDITOR_API bool IsTrigger() override;
 
         // PhysX::EditorColliderComponentRequestBus overrides ...
-        void SetColliderOffset(const AZ::Vector3& offset) override;
-        AZ::Vector3 GetColliderOffset() const override;
-        void SetColliderRotation(const AZ::Quaternion& rotation) override;
-        AZ::Quaternion GetColliderRotation() const override;
-        AZ::Transform GetColliderWorldTransform() const override;
+        PHYSX5_EDITOR_API void SetColliderOffset(const AZ::Vector3& offset) override;
+        PHYSX5_EDITOR_API AZ::Vector3 GetColliderOffset() const override;
+        PHYSX5_EDITOR_API void SetColliderRotation(const AZ::Quaternion& rotation) override;
+        PHYSX5_EDITOR_API AZ::Quaternion GetColliderRotation() const override;
+        PHYSX5_EDITOR_API AZ::Transform GetColliderWorldTransform() const override;
         Physics::ShapeType GetShapeType() const override { return Physics::ShapeType::PhysicsAsset; }
 
         // PhysX::EditorMeshColliderComponentRequestBus overrides ...
-        void SetAssetScale(const AZ::Vector3& scale) override;
-        AZ::Vector3 GetAssetScale() const override;
+        PHYSX5_EDITOR_API void SetAssetScale(const AZ::Vector3& scale) override;
+        PHYSX5_EDITOR_API AZ::Vector3 GetAssetScale() const override;
 
         // PhysX::EditorMeshColliderValidationRequestBus overrides ...
-        void ValidateRigidBodyMeshGeometryType() override;
+        PHYSX5_EDITOR_API void ValidateRigidBodyMeshGeometryType() override;
 
         AZ::Transform GetColliderLocalTransform() const;
 
@@ -198,13 +200,13 @@ namespace PhysX
         void UpdateShapeConfigurationScale();
 
         // AzPhysics::SimulatedBodyComponentRequestsBus::Handler overrides ...
-        void EnablePhysics() override;
-        void DisablePhysics() override;
-        bool IsPhysicsEnabled() const override;
-        AZ::Aabb GetAabb() const override;
-        AzPhysics::SimulatedBody* GetSimulatedBody() override;
-        AzPhysics::SimulatedBodyHandle GetSimulatedBodyHandle() const override;
-        AzPhysics::SceneQueryHit RayCast(const AzPhysics::RayCastRequest& request) override;
+        PHYSX5_EDITOR_API void EnablePhysics() override;
+        PHYSX5_EDITOR_API void DisablePhysics() override;
+        PHYSX5_EDITOR_API bool IsPhysicsEnabled() const override;
+        PHYSX5_EDITOR_API AZ::Aabb GetAabb() const override;
+        PHYSX5_EDITOR_API AzPhysics::SimulatedBody* GetSimulatedBody() override;
+        PHYSX5_EDITOR_API AzPhysics::SimulatedBodyHandle GetSimulatedBodyHandle() const override;
+        PHYSX5_EDITOR_API AzPhysics::SceneQueryHit RayCast(const AzPhysics::RayCastRequest& request) override;
 
         // Mesh collider
         void UpdateMeshAsset();

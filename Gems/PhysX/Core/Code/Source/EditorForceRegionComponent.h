@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <PhysX/PhysXEditorAPI.h>
+
 #include <AzFramework/Entity/EntityDebugDisplayBus.h>
 #include <AzToolsFramework/ToolsComponents/EditorComponentBase.h>
 #include <AzCore/Component/NonUniformScaleBus.h>
@@ -27,7 +29,7 @@ namespace PhysX
         AZ_EDITOR_COMPONENT(EditorForceRegionComponent, EditorForceRegionComponentTypeId, AzToolsFramework::Components::EditorComponentBase);
         static void Reflect(AZ::ReflectContext* context);
 
-        EditorForceRegionComponent();
+        PHYSX5_EDITOR_API EditorForceRegionComponent();
 
         // EditorComponentBase
         void BuildGameEntity(AZ::Entity* gameEntity) override;

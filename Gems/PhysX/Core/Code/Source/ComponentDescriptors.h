@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXEditorAPI.h>
+
 #include <AzCore/std/containers/list.h>
 
 namespace AZ
@@ -17,5 +19,5 @@ namespace AZ
 
 namespace PhysX
 {
-    AZStd::list<AZ::ComponentDescriptor*> GetDescriptors();
+    PHYSX5_EDITOR_API AZStd::list<AZ::ComponentDescriptor*> GetDescriptors();
 } // namespace PhysX

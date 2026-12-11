@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <PhysX/PhysXEditorAPI.h>
+
 #include <AzToolsFramework/ComponentMode/EditorBaseComponentMode.h>
 #include <AzToolsFramework/Viewport/ViewportMessages.h>
 #include <AzToolsFramework/ViewportUi/ViewportUiRequestBus.h>
@@ -25,10 +27,10 @@ namespace PhysX
         , public ColliderComponentModeUiRequestBus::Handler
     {
     public:
-        AZ_CLASS_ALLOCATOR_DECL;
+        AZ_CLASS_ALLOCATOR_DECL_API(PHYSX5_EDITOR_API);
         AZ_RTTI(ColliderComponentMode, "{07DA4C6A-743E-4703-8A31-98E276903C75}", EditorBaseComponentMode)
 
-        ColliderComponentMode(const AZ::EntityComponentIdPair& entityComponentIdPair, AZ::Uuid componentType);
+        PHYSX5_EDITOR_API ColliderComponentMode(const AZ::EntityComponentIdPair& entityComponentIdPair, AZ::Uuid componentType);
         ~ColliderComponentMode();
 
         static void Reflect(AZ::ReflectContext* context);

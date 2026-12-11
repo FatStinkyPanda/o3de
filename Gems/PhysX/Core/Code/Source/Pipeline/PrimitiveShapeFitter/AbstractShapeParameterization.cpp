@@ -414,7 +414,7 @@ namespace PhysX::Pipeline
     }
 
     // Explicitly template instantiation for spheres.
-    template AbstractShapeParameterization::Ptr CreateAbstractShape<SphereParameterization>(
+    template PHYSX5_EDITOR_API AbstractShapeParameterization::Ptr CreateAbstractShape<SphereParameterization>(
         const Vector&,
         const Vector&,
         const Vector&,
@@ -423,7 +423,7 @@ namespace PhysX::Pipeline
     );
 
     // Explicitly template instantiation for boxes.
-    template AbstractShapeParameterization::Ptr CreateAbstractShape<BoxParameterization>(
+    template PHYSX5_EDITOR_API AbstractShapeParameterization::Ptr CreateAbstractShape<BoxParameterization>(
         const Vector&,
         const Vector&,
         const Vector&,
@@ -432,7 +432,7 @@ namespace PhysX::Pipeline
     );
 
     // Explicitly template instantiation for capsules.
-    template AbstractShapeParameterization::Ptr CreateAbstractShape<CapsuleParameterization>(
+    template PHYSX5_EDITOR_API AbstractShapeParameterization::Ptr CreateAbstractShape<CapsuleParameterization>(
         const Vector&,
         const Vector&,
         const Vector&,
