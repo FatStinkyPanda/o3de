@@ -8,7 +8,7 @@
 
 #include <VegetationProfiler.h>
 #include "DebugComponent.h"
-#include "AreaSystemComponent.h"
+#include "AreaSystemConfig.h"
 #include "InstanceSystemComponent.h"
 
 #include <Atom/RPI.Public/ViewportContext.h>
@@ -28,6 +28,8 @@
 #include <Vegetation/Ebuses/InstanceSystemRequestBus.h>
 
 #include <AzCore/std/sort.h>
+
+#include <BaseTypes.h>
 
 namespace Vegetation
 {

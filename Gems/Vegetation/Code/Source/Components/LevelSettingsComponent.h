@@ -8,7 +8,7 @@
 #pragma once
 
 #include <AzCore/Component/Component.h>
-#include <AreaSystemComponent.h>
+#include <AreaSystemConfig.h>
 #include <InstanceSystemComponent.h>
 #include <Vegetation/Ebuses/LevelSettingsRequestBus.h>
 

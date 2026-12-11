@@ -47,6 +47,8 @@ set(FILES
     Include/Vegetation/Ebuses/MeshBlockerRequestBus.h
     Include/Vegetation/Ebuses/SpawnerRequestBus.h
     Include/Vegetation/Ebuses/DescriptorListRequestBus.h
+    Source/AreaSystemConfig.cpp
+    Source/AreaSystemConfig.h
     Source/Components/AreaBlenderComponent.cpp
     Source/Components/AreaBlenderComponent.h
     Source/Components/AreaComponentBase.cpp
