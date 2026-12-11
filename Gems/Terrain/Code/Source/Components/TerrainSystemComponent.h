@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Terrain/TerrainAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <Atom/RPI.Public/Pass/PassSystemInterface.h>
 
@@ -21,19 +23,19 @@ namespace Terrain
     public:
         AZ_COMPONENT(TerrainSystemComponent, "{CD5A517E-3BD8-49AE-8F9B-33C6FC47EC67}");
 
-        static void Reflect(AZ::ReflectContext* context);
+        TERRAIN_API static void Reflect(AZ::ReflectContext* context);
 
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
-        static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
+        TERRAIN_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        TERRAIN_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        TERRAIN_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
+        TERRAIN_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent);
 
     protected:
         ////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Init() override;
-        void Activate() override;
-        void Deactivate() override;
+        TERRAIN_API void Init() override;
+        TERRAIN_API void Activate() override;
+        TERRAIN_API void Deactivate() override;
         ////////////////////////////////////////////////////////////////////////
 
         TerrainSystem* m_terrainSystem{ nullptr };

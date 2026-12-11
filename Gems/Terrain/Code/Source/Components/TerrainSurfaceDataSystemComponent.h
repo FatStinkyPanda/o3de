@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Terrain/TerrainAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/Entity.h>
 #include <AzCore/EBus/EBus.h>
@@ -36,18 +38,18 @@ namespace Terrain
         , private SurfaceData::SurfaceDataTagProviderRequestBus::Handler
     {
         friend class EditorTerrainSurfaceDataSystemComponent;
-        TerrainSurfaceDataSystemComponent(const TerrainSurfaceDataSystemConfig&);
+        TERRAIN_API TerrainSurfaceDataSystemComponent(const TerrainSurfaceDataSystemConfig&);
 
     public:
-        TerrainSurfaceDataSystemComponent();
+        TERRAIN_API TerrainSurfaceDataSystemComponent();
 
         //////////////////////////////////////////////////////////////////////////
         // Component static
         AZ_COMPONENT(TerrainSurfaceDataSystemComponent, "{0C821DA4-6DB1-4860-BE25-CB57B3E3F4D4}", AZ::Component);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        TERRAIN_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void Reflect(AZ::ReflectContext* context);
 
         //////////////////////////////////////////////////////////////////////////
         // Component

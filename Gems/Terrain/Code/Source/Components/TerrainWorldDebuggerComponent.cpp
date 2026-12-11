@@ -21,8 +21,9 @@
 #include <Atom/RPI.Public/View.h>
 #include <Atom/RPI.Public/ViewportContext.h>
 #include <Atom/RPI.Public/ViewportContextBus.h>
+#include <Terrain/TerrainAPI.h>
 
-AZ_DECLARE_BUDGET(Terrain);
+TERRAIN_API AZ_DECLARE_BUDGET(Terrain);
 
 namespace Terrain
 {

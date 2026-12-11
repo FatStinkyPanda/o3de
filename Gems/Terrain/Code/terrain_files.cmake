@@ -7,6 +7,7 @@
 #
 
 set(FILES
+    Include/Terrain/TerrainAPI.h
     Include/Terrain/Ebuses/TerrainAreaSurfaceRequestBus.h
     Include/Terrain/TerrainDataConstants.h
     Source/Components/TerrainHeightGradientListComponent.cpp

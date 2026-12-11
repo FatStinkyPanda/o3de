@@ -8,8 +8,9 @@
 #pragma once
 
 #include <AzCore/Debug/Profiler.h>
+#include <Terrain/TerrainAPI.h>
 
-AZ_DECLARE_BUDGET(Terrain);
+TERRAIN_API AZ_DECLARE_BUDGET(Terrain);
 
 //#define ENABLE_TERRAIN_PROFILE_VERBOSE
 #ifdef ENABLE_TERRAIN_PROFILE_VERBOSE

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Terrain/TerrainAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Math/Vector3.h>
@@ -64,29 +66,29 @@ namespace Terrain
         template<typename, typename>
         friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(TerrainLayerSpawnerComponent, TerrainLayerSpawnerComponentTypeId);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        TERRAIN_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void Reflect(AZ::ReflectContext* context);
 
-        TerrainLayerSpawnerComponent(const TerrainLayerSpawnerConfig& configuration);
+        TERRAIN_API TerrainLayerSpawnerComponent(const TerrainLayerSpawnerConfig& configuration);
         TerrainLayerSpawnerComponent() = default;
         ~TerrainLayerSpawnerComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        TERRAIN_API void Activate() override;
+        TERRAIN_API void Deactivate() override;
+        TERRAIN_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        TERRAIN_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
     protected:
         // ShapeComponentNotificationsBus
-        void OnShapeChanged(ShapeChangeReasons changeReason) override;
+        TERRAIN_API void OnShapeChanged(ShapeChangeReasons changeReason) override;
 
         // TerrainSpawnerRequestBus
-        void GetPriority(uint32_t& outLayer, int32_t& outPriority) override;
-        bool GetUseGroundPlane() override;
+        TERRAIN_API void GetPriority(uint32_t& outLayer, int32_t& outPriority) override;
+        TERRAIN_API bool GetUseGroundPlane() override;
         
         void RefreshArea();
 

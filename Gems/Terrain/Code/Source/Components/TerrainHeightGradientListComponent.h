@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Terrain/TerrainAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/EntityBus.h>
@@ -57,35 +59,35 @@ namespace Terrain
         template<typename, typename>
         friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(TerrainHeightGradientListComponent, TerrainHeightGradientListComponentTypeId);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        TERRAIN_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void Reflect(AZ::ReflectContext* context);
 
-        TerrainHeightGradientListComponent(const TerrainHeightGradientListConfig& configuration);
+        TERRAIN_API TerrainHeightGradientListComponent(const TerrainHeightGradientListConfig& configuration);
         TerrainHeightGradientListComponent() = default;
         ~TerrainHeightGradientListComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // TerrainAreaHeightRequestBus
-        void GetHeight(const AZ::Vector3& inPosition, AZ::Vector3& outPosition, bool& terrainExists) override;
-        void GetHeights(AZStd::span<AZ::Vector3> inOutPositionList, AZStd::span<bool> terrainExistsList) override;
+        TERRAIN_API void GetHeight(const AZ::Vector3& inPosition, AZ::Vector3& outPosition, bool& terrainExists) override;
+        TERRAIN_API void GetHeights(AZStd::span<AZ::Vector3> inOutPositionList, AZStd::span<bool> terrainExistsList) override;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        TERRAIN_API void Activate() override;
+        TERRAIN_API void Deactivate() override;
+        TERRAIN_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        TERRAIN_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // LmbrCentral::DependencyNotificationBus
-        void OnCompositionChanged() override;
-        void OnCompositionRegionChanged(const AZ::Aabb& dirtyRegion) override;
+        TERRAIN_API void OnCompositionChanged() override;
+        TERRAIN_API void OnCompositionRegionChanged(const AZ::Aabb& dirtyRegion) override;
 
         //////////////////////////////////////////////////////////////////////////
         // AzFramework::Terrain::TerrainDataNotificationBus
-        void OnTerrainDataChanged(const AZ::Aabb& dirtyRegion, TerrainDataChangedMask dataChangedMask) override;
+        TERRAIN_API void OnTerrainDataChanged(const AZ::Aabb& dirtyRegion, TerrainDataChangedMask dataChangedMask) override;
 
     private:
         TerrainHeightGradientListConfig m_configuration;

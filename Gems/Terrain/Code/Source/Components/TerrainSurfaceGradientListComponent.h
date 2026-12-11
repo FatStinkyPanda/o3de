@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Terrain/TerrainAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/std/parallel/shared_mutex.h>
@@ -71,33 +73,33 @@ namespace Terrain
         template<typename, typename>
         friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(TerrainSurfaceGradientListComponent, "{51F97C95-6B8A-4B06-B394-BD25BFCC8B7E}");
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        TERRAIN_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void Reflect(AZ::ReflectContext* context);
 
-        TerrainSurfaceGradientListComponent(const TerrainSurfaceGradientListConfig& configuration);
+        TERRAIN_API TerrainSurfaceGradientListComponent(const TerrainSurfaceGradientListConfig& configuration);
         TerrainSurfaceGradientListComponent() = default;
         ~TerrainSurfaceGradientListComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        TERRAIN_API void Activate() override;
+        TERRAIN_API void Deactivate() override;
+        TERRAIN_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        TERRAIN_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         // TerrainAreaSurfaceRequestBus
-        void GetSurfaceWeights(const AZ::Vector3& inPosition, AzFramework::SurfaceData::SurfaceTagWeightList& outSurfaceWeights) const override;
-        void GetSurfaceWeightsFromList(
+        TERRAIN_API void GetSurfaceWeights(const AZ::Vector3& inPosition, AzFramework::SurfaceData::SurfaceTagWeightList& outSurfaceWeights) const override;
+        TERRAIN_API void GetSurfaceWeightsFromList(
             AZStd::span<const AZ::Vector3> inPositionList,
             AZStd::span<AzFramework::SurfaceData::SurfaceTagWeightList> outSurfaceWeightsList) const override;
 
     private:
         //////////////////////////////////////////////////////////////////////////
         // LmbrCentral::DependencyNotificationBus
-        void OnCompositionChanged() override;
-        void OnCompositionRegionChanged(const AZ::Aabb& dirtyRegion) override;
+        TERRAIN_API void OnCompositionChanged() override;
+        TERRAIN_API void OnCompositionRegionChanged(const AZ::Aabb& dirtyRegion) override;
 
         TerrainSurfaceGradientListConfig m_configuration;
         LmbrCentral::DependencyMonitor m_dependencyMonitor;

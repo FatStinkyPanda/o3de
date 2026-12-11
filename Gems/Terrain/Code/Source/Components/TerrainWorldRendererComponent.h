@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Terrain/TerrainAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <TerrainRenderer/TerrainFeatureProcessor.h>
 
@@ -44,21 +46,21 @@ namespace Terrain
         template<typename, typename>
         friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(TerrainWorldRendererComponent, "{3B0DB71E-5944-437C-8C88-70F8B405BFC7}");
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        TERRAIN_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void Reflect(AZ::ReflectContext* context);
 
-        TerrainWorldRendererComponent(const TerrainWorldRendererConfig& configuration);
+        TERRAIN_API TerrainWorldRendererComponent(const TerrainWorldRendererConfig& configuration);
         TerrainWorldRendererComponent() = default;
-        ~TerrainWorldRendererComponent() override;
+        TERRAIN_API ~TerrainWorldRendererComponent() override;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        TERRAIN_API void Activate() override;
+        TERRAIN_API void Deactivate() override;
+        TERRAIN_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        TERRAIN_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
     protected:
 

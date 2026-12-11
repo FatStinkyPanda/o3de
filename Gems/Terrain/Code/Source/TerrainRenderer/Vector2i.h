@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Terrain/TerrainAPI.h>
+
 #include <AzCore/base.h>
 #include <AzCore/Math/Vector2.h>
 
@@ -18,14 +20,14 @@ namespace Terrain
     public:
 
         Vector2i() = default;
-        Vector2i(int32_t x, int32_t y);
-        Vector2i(uint32_t value);
-        Vector2i(int32_t value);
+        TERRAIN_API Vector2i(int32_t x, int32_t y);
+        TERRAIN_API Vector2i(uint32_t value);
+        TERRAIN_API Vector2i(int32_t value);
 
         AZ::Vector2 ToVector2();
 
         Vector2i operator+(const Vector2i& rhs) const;
-        Vector2i& operator+=(const Vector2i& rhs);
+        TERRAIN_API Vector2i& operator+=(const Vector2i& rhs);
         Vector2i operator-(const Vector2i& rhs) const;
         Vector2i& operator-=(const Vector2i& rhs);
         Vector2i operator-() const;

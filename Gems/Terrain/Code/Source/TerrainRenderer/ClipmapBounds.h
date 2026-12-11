@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Terrain/TerrainAPI.h>
+
 #include <AzCore/base.h>
 #include <AzCore/Math/Aabb.h>
 #include <AzCore/Math/Vector2.h>
@@ -48,7 +50,7 @@ namespace Terrain
         //! Min inclusive, max exclusive.
         Aabb2i m_localAabb;
 
-        bool operator==(const ClipmapBoundsRegion& other) const;
+        TERRAIN_API bool operator==(const ClipmapBoundsRegion& other) const;
         bool operator!=(const ClipmapBoundsRegion& other) const;
     };
 
@@ -92,7 +94,7 @@ namespace Terrain
     public:
 
         ClipmapBounds() = default;
-        explicit ClipmapBounds(const ClipmapBoundsDescriptor& desc);
+        TERRAIN_API explicit ClipmapBounds(const ClipmapBoundsDescriptor& desc);
         ~ClipmapBounds() = default;
 
         //! Updates the clipmap bounds using a world coordinate center position and returns
@@ -103,7 +105,7 @@ namespace Terrain
         //! clipmap but not updated by the center moving. This can be useful in cases where part
         //! of the bounds of the clipmap is dirty, but areas that will already be updated due
         //! to the center moving shouldn't be updated twice.
-        ClipmapBoundsRegionList UpdateCenter(const AZ::Vector2& newCenter, AZ::Aabb* untouchedRegion = nullptr);
+        TERRAIN_API ClipmapBoundsRegionList UpdateCenter(const AZ::Vector2& newCenter, AZ::Aabb* untouchedRegion = nullptr);
         
         //! Updates the clipmap bounds using a position in clipmap space (no scaling) and returns
         //! 0-6 regions that need to be updated due to moving beyond the margins. These update
@@ -113,23 +115,23 @@ namespace Terrain
         //! clipmap but not updated by the center moving. This can be useful in cases where part
         //! of the bounds of the clipmap is dirty, but areas that will already be updated due
         //! to the center moving shouldn't be updated twice.
-        ClipmapBoundsRegionList UpdateCenter(const Vector2i& newCenter, AZ::Aabb* untouchedRegion = nullptr);
+        TERRAIN_API ClipmapBoundsRegionList UpdateCenter(const Vector2i& newCenter, AZ::Aabb* untouchedRegion = nullptr);
 
         //! The biggest possible number of regions can return when calling UpdateCenter();
         static constexpr uint32_t MaxUpdateRegions = 6;
 
         //! Takes in a single world space aabb and transforms it into 0-4 regions in the clipmap clamped
         //! to the bounds of the clipmap.
-        ClipmapBoundsRegionList TransformRegion(AZ::Aabb worldSpaceRegion);
+        TERRAIN_API ClipmapBoundsRegionList TransformRegion(AZ::Aabb worldSpaceRegion);
         //! Takes in a single world space min and max 2d bounds and transforms it into 0-4 regions in the clipmap clamped
         //! to the bounds of the clipmap.
-        ClipmapBoundsRegionList TransformRegion(const AZ::Vector2& worldSpaceMin, const AZ::Vector2& worldSpaceMax);
+        TERRAIN_API ClipmapBoundsRegionList TransformRegion(const AZ::Vector2& worldSpaceMin, const AZ::Vector2& worldSpaceMax);
         //! Takes in a single unscaled clipmap space region and transforms it into 0-4 regions in the clipmap clamped
         //! to the bounds of the clipmap.
-        ClipmapBoundsRegionList TransformRegion(Aabb2i clipSpaceRegion);
+        TERRAIN_API ClipmapBoundsRegionList TransformRegion(Aabb2i clipSpaceRegion);
 
         //! Returns the bounds covered by this clipmap in world space. Z component is always 0.
-        AZ::Aabb GetWorldBounds() const;
+        TERRAIN_API AZ::Aabb GetWorldBounds() const;
 
         //! Returns the safe x and y distance from the center in world space. This is based on the scale,
         //! clipmap size, and m_clipmapUpdateMultiple. For example, a clipmap size 1024 with scale

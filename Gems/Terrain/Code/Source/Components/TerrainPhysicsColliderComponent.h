@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Terrain/TerrainAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Math/Aabb.h>
 #include <AzCore/Asset/AssetCommon.h>
@@ -71,14 +73,14 @@ namespace Terrain
         friend class EditorTerrainPhysicsColliderComponent;
         AZ_COMPONENT(TerrainPhysicsColliderComponent, "{33C20287-1D37-44D0-96A0-2C3766E23624}");
 
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        TERRAIN_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void Reflect(AZ::ReflectContext* context);
 
-        TerrainPhysicsColliderComponent(const TerrainPhysicsColliderConfig& configuration);
-        TerrainPhysicsColliderComponent();
+        TERRAIN_API TerrainPhysicsColliderComponent(const TerrainPhysicsColliderConfig& configuration);
+        TERRAIN_API TerrainPhysicsColliderComponent();
         ~TerrainPhysicsColliderComponent() = default;
 
         // HeightfieldProviderRequestsBus
@@ -111,7 +113,7 @@ namespace Terrain
             size_t numColumns,
             size_t numRows) const override;
 
-        void UpdateConfiguration(const TerrainPhysicsColliderConfig& newConfiguration);
+        TERRAIN_API void UpdateConfiguration(const TerrainPhysicsColliderConfig& newConfiguration);
 
     protected:
         //////////////////////////////////////////////////////////////////////////

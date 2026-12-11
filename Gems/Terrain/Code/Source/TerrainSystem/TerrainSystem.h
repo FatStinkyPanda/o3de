@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Terrain/TerrainAPI.h>
+
 #include <AzCore/std/containers/fixed_vector.h>
 #include <AzCore/Math/Vector3.h>
 #include <AzCore/std/algorithm.h>
@@ -27,7 +29,7 @@
 #include <TerrainRaycast/TerrainRaycastContext.h>
 #include <TerrainSystem/TerrainSystemBus.h>
 
-AZ_DECLARE_BUDGET(Terrain);
+TERRAIN_API AZ_DECLARE_BUDGET(Terrain);
 
 namespace Terrain
 {
@@ -42,7 +44,7 @@ namespace Terrain
         , private AZ::TickBus::Handler
     {
     public:
-        TerrainSystem();
+        TERRAIN_API TerrainSystem();
         ~TerrainSystem();
 
         ///////////////////////////////////////////

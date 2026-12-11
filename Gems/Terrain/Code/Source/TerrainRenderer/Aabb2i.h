@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Terrain/TerrainAPI.h>
+
 #include <TerrainRenderer/Vector2i.h>
 #include <AzCore/std/limits.h>
 
@@ -18,13 +20,13 @@ namespace Terrain
     public:
 
         Aabb2i() = default;
-        Aabb2i(const Vector2i& min, const Vector2i& max);
+        TERRAIN_API Aabb2i(const Vector2i& min, const Vector2i& max);
 
         Aabb2i operator+(const Vector2i& offset) const;
         Aabb2i& operator+=(const Vector2i& offset);
         Aabb2i operator-(const Vector2i& offset) const;
         Aabb2i& operator-=(const Vector2i& offset);
-        bool operator==(const Aabb2i& other) const;
+        TERRAIN_API bool operator==(const Aabb2i& other) const;
         bool operator!=(const Aabb2i& other) const;
 
         Aabb2i GetClamped(Aabb2i rhs) const;

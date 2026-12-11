@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Terrain/TerrainAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Math/Vector3.h>
@@ -90,38 +92,38 @@ namespace Terrain
         template<typename, typename>
         friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(TerrainWorldDebuggerComponent, "{ECA1F4CB-5395-41FD-B6ED-FFD2C80096E2}");
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        TERRAIN_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void Reflect(AZ::ReflectContext* context);
 
-        TerrainWorldDebuggerComponent(const TerrainWorldDebuggerConfig& configuration);
+        TERRAIN_API TerrainWorldDebuggerComponent(const TerrainWorldDebuggerConfig& configuration);
         TerrainWorldDebuggerComponent() = default;
-        ~TerrainWorldDebuggerComponent() override;
+        TERRAIN_API ~TerrainWorldDebuggerComponent() override;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        TERRAIN_API void Activate() override;
+        TERRAIN_API void Deactivate() override;
+        TERRAIN_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        TERRAIN_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // EntityDebugDisplayEventBus
 
         // Ideally this would use ViewportDebugDisplayEventBus::DisplayViewport, but that doesn't currently work in game mode,
         // so instead we use this plus the BoundsRequestBus with a large AABB to get ourselves rendered.
-        void DisplayEntityViewport(
+        TERRAIN_API void DisplayEntityViewport(
             const AzFramework::ViewportInfo& viewportInfo, AzFramework::DebugDisplayRequests& debugDisplay) override;
 
         //////////////////////////////////////////////////////////////////////////
         // BoundsRequestBus
-        AZ::Aabb GetWorldBounds() const override;
-        AZ::Aabb GetLocalBounds() const override;
+        TERRAIN_API AZ::Aabb GetWorldBounds() const override;
+        TERRAIN_API AZ::Aabb GetLocalBounds() const override;
 
         //////////////////////////////////////////////////////////////////////////
         // AzFramework::Terrain::TerrainDataNotificationBus
-        void OnTerrainDataChanged(const AZ::Aabb& dirtyRegion, TerrainDataChangedMask dataChangedMask) override;
+        TERRAIN_API void OnTerrainDataChanged(const AZ::Aabb& dirtyRegion, TerrainDataChangedMask dataChangedMask) override;
 
     private:
 
@@ -133,8 +135,8 @@ namespace Terrain
         {
             WireframeSector() = default;
             ~WireframeSector() = default;
-            WireframeSector(const WireframeSector& other);
-            WireframeSector(WireframeSector&& other);
+            TERRAIN_API WireframeSector(const WireframeSector& other);
+            TERRAIN_API WireframeSector(WireframeSector&& other);
             WireframeSector& operator=(const WireframeSector& other);
             WireframeSector& operator=(WireframeSector&& other);
 

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Terrain/TerrainAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Math/Aabb.h>
@@ -34,9 +36,9 @@ namespace Terrain
         AZ_RTTI(TerrainMacroMaterialConfig, "{9DBAFFF0-FD20-4594-8884-E3266D8CCAC8}", AZ::ComponentConfig);
         static void Reflect(AZ::ReflectContext* context);
 
-        bool NormalMapAttributesAreReadOnly() const;
-        AZStd::string GetMacroColorAssetPropertyName() const;
-        void SetMacroColorAssetPropertyName(const AZStd::string& macroColorAssetPropertyName);
+        TERRAIN_API bool NormalMapAttributesAreReadOnly() const;
+        TERRAIN_API AZStd::string GetMacroColorAssetPropertyName() const;
+        TERRAIN_API void SetMacroColorAssetPropertyName(const AZStd::string& macroColorAssetPropertyName);
 
         AZ::Data::Asset<AZ::RPI::StreamingImageAsset> m_macroColorAsset = { AZ::Data::AssetLoadBehavior::QueueLoad };
         AZ::Data::Asset<AZ::RPI::StreamingImageAsset> m_macroNormalAsset = { AZ::Data::AssetLoadBehavior::QueueLoad };
@@ -62,55 +64,55 @@ namespace Terrain
     public:
         friend class EditorTerrainMacroMaterialComponent;
         AZ_COMPONENT(TerrainMacroMaterialComponent, "{F82379FB-E2AE-4F75-A6F4-1AE5F5DA42E8}");
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        TERRAIN_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void Reflect(AZ::ReflectContext* context);
 
-        TerrainMacroMaterialComponent(const TerrainMacroMaterialConfig& configuration);
+        TERRAIN_API TerrainMacroMaterialComponent(const TerrainMacroMaterialConfig& configuration);
         TerrainMacroMaterialComponent() = default;
         ~TerrainMacroMaterialComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        TERRAIN_API void Activate() override;
+        TERRAIN_API void Deactivate() override;
+        TERRAIN_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        TERRAIN_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         // TerrainMacroMaterialRequestBus overrides...
-        MacroMaterialData GetTerrainMacroMaterialData() override;
-        AZ::RHI::Size GetMacroColorImageSize() const override;
-        AZ::Vector2 GetMacroColorImagePixelsPerMeter() const override;
+        TERRAIN_API MacroMaterialData GetTerrainMacroMaterialData() override;
+        TERRAIN_API AZ::RHI::Size GetMacroColorImageSize() const override;
+        TERRAIN_API AZ::Vector2 GetMacroColorImagePixelsPerMeter() const override;
 
         // TerrainMacroColorModificationBus overrides...
-        void StartMacroColorImageModification() override;
-        void EndMacroColorImageModification() override;
-        void GetMacroColorPixelValuesByPosition(AZStd::span<const AZ::Vector3> positions, AZStd::span<AZ::Color> outValues) const override;
-        void GetMacroColorPixelIndicesForPositions(AZStd::span<const AZ::Vector3> positions, AZStd::span<PixelIndex> outIndices) const override;
-        void GetMacroColorPixelValuesByPixelIndex(AZStd::span<const PixelIndex> positions, AZStd::span<AZ::Color> outValues) const override;
-        void StartMacroColorPixelModifications() override;
-        void EndMacroColorPixelModifications() override;
-        void SetMacroColorPixelValuesByPixelIndex(AZStd::span<const PixelIndex> positions, AZStd::span<const AZ::Color> values) override;
+        TERRAIN_API void StartMacroColorImageModification() override;
+        TERRAIN_API void EndMacroColorImageModification() override;
+        TERRAIN_API void GetMacroColorPixelValuesByPosition(AZStd::span<const AZ::Vector3> positions, AZStd::span<AZ::Color> outValues) const override;
+        TERRAIN_API void GetMacroColorPixelIndicesForPositions(AZStd::span<const AZ::Vector3> positions, AZStd::span<PixelIndex> outIndices) const override;
+        TERRAIN_API void GetMacroColorPixelValuesByPixelIndex(AZStd::span<const PixelIndex> positions, AZStd::span<AZ::Color> outValues) const override;
+        TERRAIN_API void StartMacroColorPixelModifications() override;
+        TERRAIN_API void EndMacroColorPixelModifications() override;
+        TERRAIN_API void SetMacroColorPixelValuesByPixelIndex(AZStd::span<const PixelIndex> positions, AZStd::span<const AZ::Color> values) override;
 
-        bool MacroColorImageIsModified() const;
+        TERRAIN_API bool MacroColorImageIsModified() const;
 
     protected:
         void NotifyTerrainSystemOfColorChange(const AZ::Aabb& bounds);
 
-        AZ::Data::Asset<AZ::RPI::StreamingImageAsset> GetMacroColorAsset() const;
-        void SetMacroColorAsset(const AZ::Data::Asset<AZ::RPI::StreamingImageAsset>& asset);
+        TERRAIN_API AZ::Data::Asset<AZ::RPI::StreamingImageAsset> GetMacroColorAsset() const;
+        TERRAIN_API void SetMacroColorAsset(const AZ::Data::Asset<AZ::RPI::StreamingImageAsset>& asset);
 
         //! Get the macro color modification buffer.
         //! This is *only* exposed so that the editor component has the ability to save the buffer as an asset.
-        AZStd::span<const uint32_t> GetMacroColorImageModificationBuffer() const;
+        TERRAIN_API AZStd::span<const uint32_t> GetMacroColorImageModificationBuffer() const;
 
         // PaintBrushNotificationBus overrides...
         // Most of the bus is overridden in the MacroMaterialImageModifier.
         // These two notifications are caught here so that we can create and destroy the MacroMaterialImageModifier.
-        void OnPaintModeBegin() override;
-        void OnPaintModeEnd() override;
-        AZ::Color OnGetColor(const AZ::Vector3& brushCenter) const override;
+        TERRAIN_API void OnPaintModeBegin() override;
+        TERRAIN_API void OnPaintModeEnd() override;
+        TERRAIN_API AZ::Color OnGetColor(const AZ::Vector3& brushCenter) const override;
 
         static inline constexpr uint32_t InvalidMipLevel = AZStd::numeric_limits<uint32_t>::max();
 
@@ -124,12 +126,12 @@ namespace Terrain
     private:
         ////////////////////////////////////////////////////////////////////////
         // ShapeComponentNotificationsBus
-        void OnShapeChanged(ShapeComponentNotifications::ShapeChangeReasons reasons) override;
+        TERRAIN_API void OnShapeChanged(ShapeComponentNotifications::ShapeChangeReasons reasons) override;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Data::AssetBus::Handler
-        void OnAssetReady(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
-        void OnAssetReloaded(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
+        TERRAIN_API void OnAssetReady(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
+        TERRAIN_API void OnAssetReloaded(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
 
         void HandleMaterialStateChange();
 

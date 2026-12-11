@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Terrain/TerrainAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TickBus.h>
@@ -49,7 +51,7 @@ namespace Terrain
         AZ_RTTI(TerrainSurfaceMaterialsListConfig, "{68A1CB1B-C835-4C3A-8D1C-08692E07711A}", AZ::ComponentConfig);
         static void Reflect(AZ::ReflectContext* context);
 
-        TerrainSurfaceMaterialsListConfig();
+        TERRAIN_API TerrainSurfaceMaterialsListConfig();
 
         TerrainSurfaceMaterialMapping m_defaultSurfaceMaterial;
         AZStd::vector<TerrainSurfaceMaterialMapping> m_surfaceMaterials;
@@ -70,41 +72,41 @@ namespace Terrain
         template<typename, typename>
         friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(TerrainSurfaceMaterialsListComponent, "{93CF3938-FBC3-4E55-B825-27BA94A5CD35}");
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        TERRAIN_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        TERRAIN_API static void Reflect(AZ::ReflectContext* context);
 
-        TerrainSurfaceMaterialsListComponent(const TerrainSurfaceMaterialsListConfig& configuration);
+        TERRAIN_API TerrainSurfaceMaterialsListComponent(const TerrainSurfaceMaterialsListConfig& configuration);
         TerrainSurfaceMaterialsListComponent() = default;
         ~TerrainSurfaceMaterialsListComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        TERRAIN_API void Activate() override;
+        TERRAIN_API void Deactivate() override;
+        TERRAIN_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        TERRAIN_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
     private:
         ////////////////////////////////////////////////////////////////////////
         // ShapeComponentNotificationsBus
-        void OnShapeChanged(ShapeComponentNotifications::ShapeChangeReasons reasons) override;
+        TERRAIN_API void OnShapeChanged(ShapeComponentNotifications::ShapeChangeReasons reasons) override;
 
         //////////////////////////////////////////////////////////////////////////
         // TerrainAreaMaterialRequestBus
-        const AZ::Aabb& GetTerrainSurfaceMaterialRegion() const override;
-        const AZStd::vector<TerrainSurfaceMaterialMapping>& GetSurfaceMaterialMappings() const override;
-        const TerrainSurfaceMaterialMapping& GetDefaultMaterial() const override;
+        TERRAIN_API const AZ::Aabb& GetTerrainSurfaceMaterialRegion() const override;
+        TERRAIN_API const AZStd::vector<TerrainSurfaceMaterialMapping>& GetSurfaceMaterialMappings() const override;
+        TERRAIN_API const TerrainSurfaceMaterialMapping& GetDefaultMaterial() const override;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::TickBus::Handler
-        void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
+        TERRAIN_API void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Data::AssetBus::Handler
-        void OnAssetReady(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
-        void OnAssetReloaded(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
+        TERRAIN_API void OnAssetReady(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
+        TERRAIN_API void OnAssetReloaded(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
 
         void OnAssetReadyPostTick(AZ::Data::Asset<AZ::Data::AssetData> asset);
         void OnAssetReloadedPostTick(AZ::Data::Asset<AZ::Data::AssetData> asset);

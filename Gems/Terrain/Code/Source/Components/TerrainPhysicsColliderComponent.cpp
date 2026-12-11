@@ -24,8 +24,9 @@
 
 #include <AzFramework/Terrain/TerrainDataRequestBus.h>
 #include <AzFramework/Physics/HeightfieldProviderBus.h>
+#include <Terrain/TerrainAPI.h>
 
-AZ_DECLARE_BUDGET(Terrain);
+TERRAIN_API AZ_DECLARE_BUDGET(Terrain);
 
 namespace Terrain
 {
