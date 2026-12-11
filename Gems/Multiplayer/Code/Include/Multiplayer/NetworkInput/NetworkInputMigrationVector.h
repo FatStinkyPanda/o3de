@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerCommonAPI.h>
+
 #include <Multiplayer/NetworkInput/NetworkInput.h>
 #include <Multiplayer/NetworkEntity/NetworkEntityHandle.h>
 #include <AzCore/std/containers/array.h>
@@ -22,16 +24,16 @@ namespace Multiplayer
     public:
         static constexpr uint32_t MaxElements = 90; // Never try to migrate a list larger than this amount, bumped up to handle DTLS connection time
 
-        NetworkInputMigrationVector();
-        NetworkInputMigrationVector(const ConstNetworkEntityHandle& entityHandle);
+        MULTIPLAYER_COMMON_API NetworkInputMigrationVector();
+        MULTIPLAYER_COMMON_API NetworkInputMigrationVector(const ConstNetworkEntityHandle& entityHandle);
         virtual ~NetworkInputMigrationVector() = default;
 
-        uint32_t GetSize() const;
-        NetworkInput& operator[](uint32_t index);
-        const NetworkInput& operator[](uint32_t index) const;
-        bool PushBack(const NetworkInput& networkInput);
+        MULTIPLAYER_COMMON_API uint32_t GetSize() const;
+        MULTIPLAYER_COMMON_API NetworkInput& operator[](uint32_t index);
+        MULTIPLAYER_COMMON_API const NetworkInput& operator[](uint32_t index) const;
+        MULTIPLAYER_COMMON_API bool PushBack(const NetworkInput& networkInput);
 
-        bool Serialize(AzNetworking::ISerializer& serializer);
+        MULTIPLAYER_COMMON_API bool Serialize(AzNetworking::ISerializer& serializer);
 
     private:
 

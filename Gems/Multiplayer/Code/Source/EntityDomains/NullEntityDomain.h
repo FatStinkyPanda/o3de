@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerCommonAPI.h>
+
 #include <Multiplayer/EntityDomains/IEntityDomain.h>
 
 namespace Multiplayer 
@@ -21,11 +23,11 @@ namespace Multiplayer
 
         //! IEntityDomain overrides.
         //! @{
-        void SetAabb(const AZ::Aabb& aabb) override;
-        const AZ::Aabb& GetAabb() const override;
-        bool IsInDomain(const ConstNetworkEntityHandle& entityHandle) const override;
-        void HandleLossOfAuthoritativeReplicator(const ConstNetworkEntityHandle& entityHandle) override;
-        void DebugDraw() const override;
+        MULTIPLAYER_COMMON_API void SetAabb(const AZ::Aabb& aabb) override;
+        MULTIPLAYER_COMMON_API const AZ::Aabb& GetAabb() const override;
+        MULTIPLAYER_COMMON_API bool IsInDomain(const ConstNetworkEntityHandle& entityHandle) const override;
+        MULTIPLAYER_COMMON_API void HandleLossOfAuthoritativeReplicator(const ConstNetworkEntityHandle& entityHandle) override;
+        MULTIPLAYER_COMMON_API void DebugDraw() const override;
         //! @}
     };
 }

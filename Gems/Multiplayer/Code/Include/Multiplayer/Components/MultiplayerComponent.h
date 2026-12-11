@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerCommonAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzNetworking/Serialization/ISerializer.h>
 #include <AzNetworking/DataStructures/FixedSizeBitsetView.h>
@@ -37,17 +39,17 @@ namespace Multiplayer
         AZ_CLASS_ALLOCATOR(MultiplayerComponent, AZ::SystemAllocator);
         AZ_RTTI(MultiplayerComponent, "{B7F5B743-CCD3-4981-8F1A-FC2B95CE22D7}", AZ::Component);
 
-        static void Reflect(AZ::ReflectContext* context);
+        MULTIPLAYER_COMMON_API static void Reflect(AZ::ReflectContext* context);
         static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required);
 
-        MultiplayerComponent();
+        MULTIPLAYER_COMMON_API MultiplayerComponent();
         ~MultiplayerComponent() override = default;
 
         //! Returns the NetBindComponent responsible for network binding for this entity.
         //! @return the NetBindComponent responsible for network binding for this entity
         //! @{
-        const NetBindComponent* GetNetBindComponent() const;
-        NetBindComponent* GetNetBindComponent();
+        MULTIPLAYER_COMMON_API const NetBindComponent* GetNetBindComponent() const;
+        MULTIPLAYER_COMMON_API NetBindComponent* GetNetBindComponent();
         //! @}
 
         //! Linearly searches the components attached to the entity and returns the requested component.
@@ -59,14 +61,14 @@ namespace Multiplayer
         ComponentType* FindComponent();
         //! @}
 
-        NetEntityId GetNetEntityId() const;
-        bool IsNetEntityRoleAuthority() const;
-        bool IsNetEntityRoleAutonomous() const;
-        bool IsNetEntityRoleServer() const;
+        MULTIPLAYER_COMMON_API NetEntityId GetNetEntityId() const;
+        MULTIPLAYER_COMMON_API bool IsNetEntityRoleAuthority() const;
+        MULTIPLAYER_COMMON_API bool IsNetEntityRoleAutonomous() const;
+        MULTIPLAYER_COMMON_API bool IsNetEntityRoleServer() const;
         bool IsNetEntityRoleClient() const;
         ConstNetworkEntityHandle GetEntityHandle() const;
         NetworkEntityHandle GetEntityHandle();
-        void MarkDirty();
+        MULTIPLAYER_COMMON_API void MarkDirty();
 
         //! Override to run component logic when the NetworkEntity has completed network activation
         //! Invoked when the NetworkEntity is attached and has RPCs bound via m_networkActivatedHandler

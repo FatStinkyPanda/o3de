@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerCommonAPI.h>
+
 #include <Multiplayer/MultiplayerTypes.h>
 #include <Multiplayer/NetworkEntity/NetworkEntityHandle.h>
 #include <AzCore/std/containers/unordered_map.h>
@@ -34,32 +36,32 @@ namespace Multiplayer
         //! Adds a networked entity to the tracker.
         //! @param netEntityId the networkId of the entity to add
         //! @param entity pointer to the entity corresponding to the networkId
-        void Add(NetEntityId netEntityId, AZ::Entity* entity);
+        MULTIPLAYER_COMMON_API void Add(NetEntityId netEntityId, AZ::Entity* entity);
 
         //! Registers a new NetBindComponent with the NetworkEntityTracker.
         //! @param entity    pointer to the entity we are registering the NetBindComponent for
         //! @param component pointer to the NetBindComponent being registered
-        void RegisterNetBindComponent(AZ::Entity* entity, NetBindComponent* component);
+        MULTIPLAYER_COMMON_API void RegisterNetBindComponent(AZ::Entity* entity, NetBindComponent* component);
 
         //! Unregisters a NetBindComponent from the NetworkEntityTracker.
         //! @param component pointer to the NetBindComponent being removed
         void UnregisterNetBindComponent(NetBindComponent* component);
 
         //! Returns an entity handle which can validate entity existence.
-        NetworkEntityHandle Get(NetEntityId netEntityId);
-        ConstNetworkEntityHandle Get(NetEntityId netEntityId) const;
+        MULTIPLAYER_COMMON_API NetworkEntityHandle Get(NetEntityId netEntityId);
+        MULTIPLAYER_COMMON_API ConstNetworkEntityHandle Get(NetEntityId netEntityId) const;
 
         //! Returns Net Entity ID for a given AZ Entity ID.
-        NetEntityId Get(const AZ::EntityId& entityId) const;
+        MULTIPLAYER_COMMON_API NetEntityId Get(const AZ::EntityId& entityId) const;
 
         //! Returns true if the netEntityId exists.
-        bool Exists(NetEntityId netEntityId) const;
+        MULTIPLAYER_COMMON_API bool Exists(NetEntityId netEntityId) const;
 
         //! Get a raw pointer of an entity.
-        AZ::Entity *GetRaw(NetEntityId netEntityId) const;
+        MULTIPLAYER_COMMON_API AZ::Entity *GetRaw(NetEntityId netEntityId) const;
 
         //! Moves the given iterator out of the entity holder and returns the ptr.
-        AZ::Entity *Move(EntityMap::iterator iter);
+        MULTIPLAYER_COMMON_API AZ::Entity *Move(EntityMap::iterator iter);
 
         //! Retrieves the NetBindComponent for the provided AZ::Entity, nullptr if the entity does not have netbinding.
         //! @param entity pointer to the entity to retrieve the NetBindComponent for
@@ -74,8 +76,8 @@ namespace Multiplayer
         const_iterator end() const;
         iterator find(NetEntityId netEntityId);
         const_iterator find(NetEntityId netEntityId) const;
-        void erase(NetEntityId netEntityId);
-        iterator erase(EntityMap::iterator iter);
+        MULTIPLAYER_COMMON_API void erase(NetEntityId netEntityId);
+        MULTIPLAYER_COMMON_API iterator erase(EntityMap::iterator iter);
         AZStd::size_t size() const;
         void clear();
         //! @}

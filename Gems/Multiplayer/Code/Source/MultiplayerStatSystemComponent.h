@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerCommonAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/EBus/ScheduledEvent.h>
 #include <AzCore/IO/Streamer/Statistics.h>
@@ -25,11 +27,11 @@ namespace Multiplayer
     public:
         AZ_COMPONENT(MultiplayerStatSystemComponent, "{890831db-3ca4-4d8c-a43e-d53d1197044d}");
 
-        static void Reflect(AZ::ReflectContext* context);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        MULTIPLAYER_COMMON_API static void Reflect(AZ::ReflectContext* context);
+        MULTIPLAYER_COMMON_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        MULTIPLAYER_COMMON_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
 
-        MultiplayerStatSystemComponent();
+        MULTIPLAYER_COMMON_API MultiplayerStatSystemComponent();
         ~MultiplayerStatSystemComponent() override;
 
         //! AZ::Component overrides.

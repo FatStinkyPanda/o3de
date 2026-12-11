@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerCommonAPI.h>
+
 #include <Multiplayer/NetworkEntity/NetworkEntityHandle.h>
 #include <AzCore/Math/Aabb.h>
 
@@ -30,7 +32,7 @@ namespace Multiplayer
             Last = 100000
         };
 
-        MultiplayerController(MultiplayerComponent& owner);
+        MULTIPLAYER_COMMON_API MultiplayerController(MultiplayerComponent& owner);
         virtual ~MultiplayerController() = default;
 
         //! Activates the controller.
@@ -41,44 +43,44 @@ namespace Multiplayer
 
         //! Returns the networkId for the entity that owns this controller.
         //! @return the networkId for the entity that owns this controller
-        NetEntityId GetNetEntityId() const;
+        MULTIPLAYER_COMMON_API NetEntityId GetNetEntityId() const;
 
         //! Returns true if this controller has authority.
         //! @return boolean true if this controller has authority
-        bool IsNetEntityRoleAuthority() const;
+        MULTIPLAYER_COMMON_API bool IsNetEntityRoleAuthority() const;
 
         //! Returns true if this controller has autonomy (can locally predict).
         //! @return boolean true if this controller has autonomy
-        bool IsNetEntityRoleAutonomous() const;
+        MULTIPLAYER_COMMON_API bool IsNetEntityRoleAutonomous() const;
 
         //! Returns the raw AZ::Entity pointer for the entity that owns this controller.
         //! @return the raw AZ::Entity pointer for the entity that owns this controller
-        AZ::Entity* GetEntity() const;
+        MULTIPLAYER_COMMON_API AZ::Entity* GetEntity() const;
         
         //! @return the AZ::EntityId of the entity that owns this controller
-        AZ::EntityId GetEntityId() const;
+        MULTIPLAYER_COMMON_API AZ::EntityId GetEntityId() const;
 
         //! Returns the network entity handle for the entity that owns this controller.
         //! @return the network entity handle for the entity that owns this controller
-        ConstNetworkEntityHandle GetEntityHandle() const;
+        MULTIPLAYER_COMMON_API ConstNetworkEntityHandle GetEntityHandle() const;
 
         //! Returns the network entity handle for the entity that owns this controller.
         //! @return the network entity handle for the entity that owns this controller
-        NetworkEntityHandle GetEntityHandle();
+        MULTIPLAYER_COMMON_API NetworkEntityHandle GetEntityHandle();
 
     protected:
 
         //! Returns the NetBindComponent responsible for net binding for this controller
         //! @{
-        const NetBindComponent* GetNetBindComponent() const;
-        NetBindComponent* GetNetBindComponent();
+        MULTIPLAYER_COMMON_API const NetBindComponent* GetNetBindComponent() const;
+        MULTIPLAYER_COMMON_API NetBindComponent* GetNetBindComponent();
         //! @}
 
         //! Returns the MultiplayerComponent that owns this controller instance.
         //! @return the MultiplayerComponent that owns this controller instance
         //! @{
-        const MultiplayerComponent& GetOwner() const;
-        MultiplayerComponent& GetOwner();
+        MULTIPLAYER_COMMON_API const MultiplayerComponent& GetOwner() const;
+        MULTIPLAYER_COMMON_API MultiplayerComponent& GetOwner();
         //! @}
 
         //! Returns true if the owning entity is currently inside ProcessInput scope.

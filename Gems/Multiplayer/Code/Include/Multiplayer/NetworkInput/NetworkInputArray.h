@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerCommonAPI.h>
+
 #include <Multiplayer/NetworkInput/NetworkInput.h>
 #include <Multiplayer/NetworkEntity/NetworkEntityHandle.h>
 #include <AzCore/std/containers/array.h>
@@ -22,14 +24,14 @@ namespace Multiplayer
     public:
         static constexpr uint32_t MaxElements = 8; // Never try to replicate a list larger than this amount
 
-        NetworkInputArray();
-        NetworkInputArray(const ConstNetworkEntityHandle& entityHandle);
+        MULTIPLAYER_COMMON_API NetworkInputArray();
+        MULTIPLAYER_COMMON_API NetworkInputArray(const ConstNetworkEntityHandle& entityHandle);
         ~NetworkInputArray() = default;
 
-        NetworkInput& operator[](uint32_t index);
-        const NetworkInput& operator[](uint32_t index) const;
+        MULTIPLAYER_COMMON_API NetworkInput& operator[](uint32_t index);
+        MULTIPLAYER_COMMON_API const NetworkInput& operator[](uint32_t index) const;
 
-        bool Serialize(AzNetworking::ISerializer& serializer);
+        MULTIPLAYER_COMMON_API bool Serialize(AzNetworking::ISerializer& serializer);
 
     private:
 

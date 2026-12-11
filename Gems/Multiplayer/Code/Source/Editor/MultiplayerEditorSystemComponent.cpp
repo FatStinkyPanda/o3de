@@ -72,7 +72,6 @@ namespace Multiplayer
         "Whether Editor should print its server's logs to the Editor console. Useful for seeing server prints, warnings, and errors without having to open up the server console or server.log file. Note: Must be set before entering the editor play mode.");
 
     AZ_CVAR_EXTERNED(uint16_t, editorsv_port);
-    AZ_CVAR_EXTERNED(bool, bg_enableNetworkingMetrics);
 
     //////////////////////////////////////////////////////////////////////////
     void PyEnterGameMode()
@@ -321,13 +320,27 @@ namespace Multiplayer
             server_rhi = static_cast<AZ::CVarFixedString>(editorsv_rhi_override);
         }
 
+        // bg_enableNetworkingMetrics is defined by Multiplayer.Common.Static; read it through the console (one
+        // registered variable, whichever module defines it) instead of linking to the variable itself
+        bool enableNetworkingMetrics = false;
+        if (const auto console = AZ::Interface<AZ::IConsole>::Get())
+        {
+            const AZ::GetValueResult result = console->GetCvarValue("bg_enableNetworkingMetrics", enableNetworkingMetrics);
+            AZ_Error("MultiplayerEditor", result == AZ::GetValueResult::Success,
+                "Could not read the console variable bg_enableNetworkingMetrics (%s)", AZ::GetEnumString(result));
+        }
+        else
+        {
+            AZ_Error("MultiplayerEditor", false, "No console: cannot read bg_enableNetworkingMetrics");
+        }
+
         processLaunchInfo.m_commandlineParameters = AZStd::string::format(
             R"("%s" --project-path "%s" --editorsv_isDedicated true --bg_ConnectToAssetProcessor false --rhi "%s" --editorsv_port %i --bg_enableNetworkingMetrics %i --sv_dedicated_host_onstartup false)",
             serverPath.c_str(),
             AZ::Utils::GetProjectPath().c_str(),
             server_rhi.GetCStr(),
             static_cast<uint16_t>(editorsv_port),
-            (bg_enableNetworkingMetrics ? 1 : 0)
+            (enableNetworkingMetrics ? 1 : 0)
         );
         processLaunchInfo.m_showWindow = !editorsv_hidden;
         processLaunchInfo.m_processPriority = AzFramework::ProcessPriority::PROCESSPRIORITY_NORMAL;

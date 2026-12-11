@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerCommonAPI.h>
+
 #include <AzCore/Name/Name.h>
 #include <AzCore/std/containers/unordered_map.h>
 #include <Multiplayer/NetworkInput/IMultiplayerComponentInput.h>
@@ -34,7 +36,7 @@ namespace Multiplayer
         //! Registers a multiplayer component with the multiplayer system.
         //! @param  componentData the data associated with the component being registered
         //! @return the NetComponentId assigned to this particular component
-        NetComponentId RegisterMultiplayerComponent(const ComponentData& componentData);
+        MULTIPLAYER_COMMON_API NetComponentId RegisterMultiplayerComponent(const ComponentData& componentData);
 
         //! Allocates a new component input for the provided netComponentId.
         //! @param  netComponentId the NetComponentId to allocate a component input for
@@ -44,24 +46,24 @@ namespace Multiplayer
         //! Returns the gem name associated with the provided NetComponentId.
         //! @param  netComponentId the NetComponentId to return the gem name of
         //! @return the name of the gem that contains the requested component
-        const char* GetComponentGemName(NetComponentId netComponentId) const;
+        MULTIPLAYER_COMMON_API const char* GetComponentGemName(NetComponentId netComponentId) const;
 
         //! Returns the component name associated with the provided NetComponentId.
         //! @param  netComponentId the NetComponentId to return the component name of
         //! @return the name of the component
-        const char* GetComponentName(NetComponentId netComponentId) const;
+        MULTIPLAYER_COMMON_API const char* GetComponentName(NetComponentId netComponentId) const;
 
         //! Returns the property name associated with the provided NetComponentId and propertyIndex.
         //! @param  netComponentId the NetComponentId to return the property name of
         //! @param  propertyIndex  the index off the network property to return the property name of
         //! @return the name of the network property
-        const char* GetComponentPropertyName(NetComponentId netComponentId, PropertyIndex propertyIndex) const;
+        MULTIPLAYER_COMMON_API const char* GetComponentPropertyName(NetComponentId netComponentId, PropertyIndex propertyIndex) const;
 
         //! Returns the Rpc name associated with the provided NetComponentId and rpcId.
         //! @param  netComponentId the NetComponentId to return the property name of
         //! @param  rpcIndex       the index of the rpc to return the rpc name of
         //! @return the name of the requested rpc
-        const char* GetComponentRpcName(NetComponentId netComponentId, RpcIndex rpcIndex) const;
+        MULTIPLAYER_COMMON_API const char* GetComponentRpcName(NetComponentId netComponentId, RpcIndex rpcIndex) const;
 
         //! Retrieves the stored component data for a given NetComponentId.
         //! @param  netComponentId the NetComponentId to return component data for
@@ -70,19 +72,19 @@ namespace Multiplayer
 
         //! Returns the combined hashes of all the multiplayer components creating a single system version hash that can be quickly compared between the server and client app.
         //! @return a 64-bit system-wide hash value representing of all of the multiplayer components
-        AZ::HashValue64 GetSystemVersionHash() const;
+        MULTIPLAYER_COMMON_API AZ::HashValue64 GetSystemVersionHash() const;
 
         //! Gets the mapping of all the multiplayer components by AZ::Name and hash version value.
         //! @return a map of all the multiplayer components by name and hash version value
-        const Multiplayer::ComponentVersionMap& GetMultiplayerComponentVersionHashes() const;
+        MULTIPLAYER_COMMON_API const Multiplayer::ComponentVersionMap& GetMultiplayerComponentVersionHashes() const;
 
         //! Finds the multiplayer component version hash by name.
         //! @param hash value that will be set if the component is found.
         //! @return True if we found the multiplayer component and filled out the hash value; otherwise false.
-        bool FindComponentVersionHashByName(const AZ::Name& multiplayerComponentName, AZ::HashValue64& hash) const;
+        MULTIPLAYER_COMMON_API bool FindComponentVersionHashByName(const AZ::Name& multiplayerComponentName, AZ::HashValue64& hash) const;
 
         //! This releases all owned memory, should only be called during multiplayer shutdown.
-        void Reset();
+        MULTIPLAYER_COMMON_API void Reset();
 
     private:
         NetComponentId m_nextNetComponentId = NetComponentId{ 0 };

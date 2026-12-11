@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerCommonAPI.h>
+
 #include <Multiplayer/NetworkInput/NetworkInput.h>
 #include <AzCore/std/containers/deque.h>
 
@@ -18,14 +20,14 @@ namespace Multiplayer
     class NetworkInputHistory final
     {
     public:
-        AZStd::size_t Size() const;
+        MULTIPLAYER_COMMON_API AZStd::size_t Size() const;
 
-        const NetworkInput& operator[](AZStd::size_t index) const;
-        NetworkInput& operator[](AZStd::size_t index);
+        MULTIPLAYER_COMMON_API const NetworkInput& operator[](AZStd::size_t index) const;
+        MULTIPLAYER_COMMON_API NetworkInput& operator[](AZStd::size_t index);
 
-        void PushBack(NetworkInput& networkInput);
-        void PopFront();
-        const NetworkInput& Front() const;
+        MULTIPLAYER_COMMON_API void PushBack(NetworkInput& networkInput);
+        MULTIPLAYER_COMMON_API void PopFront();
+        MULTIPLAYER_COMMON_API const NetworkInput& Front() const;
 
     private:
 

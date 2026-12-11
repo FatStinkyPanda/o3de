@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerCommonAPI.h>
+
 #include <Multiplayer/NetworkInput/NetworkInput.h>
 
 namespace Multiplayer
@@ -22,16 +24,16 @@ namespace Multiplayer
         NetworkInputChild(const NetworkInputChild& rhs) = default;
         NetworkInputChild(const ConstNetworkEntityHandle& entityHandle);
 
-        NetworkInputChild& operator= (const NetworkInputChild& rhs);
-        bool operator==(const NetworkInputChild& rhs) const;
+        MULTIPLAYER_COMMON_API NetworkInputChild& operator= (const NetworkInputChild& rhs);
+        MULTIPLAYER_COMMON_API bool operator==(const NetworkInputChild& rhs) const;
         bool operator!=(const NetworkInputChild& rhs) const;
 
-        void Attach(const ConstNetworkEntityHandle& entityHandle);
-        const ConstNetworkEntityHandle& GetOwner() const;
-        const NetworkInput& GetNetworkInput() const;
-        NetworkInput& GetNetworkInput();
+        MULTIPLAYER_COMMON_API void Attach(const ConstNetworkEntityHandle& entityHandle);
+        MULTIPLAYER_COMMON_API const ConstNetworkEntityHandle& GetOwner() const;
+        MULTIPLAYER_COMMON_API const NetworkInput& GetNetworkInput() const;
+        MULTIPLAYER_COMMON_API NetworkInput& GetNetworkInput();
 
-        bool Serialize(AzNetworking::ISerializer& serializer);
+        MULTIPLAYER_COMMON_API bool Serialize(AzNetworking::ISerializer& serializer);
     private:
         ConstNetworkEntityHandle m_owner;
         NetworkInput m_networkInput;

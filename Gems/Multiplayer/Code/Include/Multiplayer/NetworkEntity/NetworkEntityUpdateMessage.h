@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerCommonAPI.h>
+
 #include <AzNetworking/Serialization/ISerializer.h>
 #include <AzNetworking/DataStructures/ByteBuffer.h>
 #include <AzCore/Name/Name.h>
@@ -23,8 +25,8 @@ namespace Multiplayer
         AZ_TYPE_INFO(NetworkEntityUpdateMessage, "{CFCA08F7-547B-4B89-9794-37A8679608DF}");
 
         NetworkEntityUpdateMessage() = default;
-        NetworkEntityUpdateMessage(NetworkEntityUpdateMessage&& rhs);
-        NetworkEntityUpdateMessage(const NetworkEntityUpdateMessage& rhs);
+        MULTIPLAYER_COMMON_API NetworkEntityUpdateMessage(NetworkEntityUpdateMessage&& rhs);
+        MULTIPLAYER_COMMON_API NetworkEntityUpdateMessage(const NetworkEntityUpdateMessage& rhs);
 
         //! Constructor for add/update/delete message.
         //! The prefab id isn't required by the constructor because it doesn't change for an entity,
@@ -34,61 +36,61 @@ namespace Multiplayer
         //! @param entityId   the networkId of the entity being replicated
         //! @param isDeleted  true if deleted as a part of the update
         //! @param isMigrated true if migrated, false if not.
-        explicit NetworkEntityUpdateMessage(NetEntityRole entityRole, NetEntityId entityId, bool isDeleted, bool isMigrated);
+        MULTIPLAYER_COMMON_API explicit NetworkEntityUpdateMessage(NetEntityRole entityRole, NetEntityId entityId, bool isDeleted, bool isMigrated);
 
-        NetworkEntityUpdateMessage& operator =(NetworkEntityUpdateMessage&& rhs);
-        NetworkEntityUpdateMessage& operator =(const NetworkEntityUpdateMessage& rhs);
-        bool operator ==(const NetworkEntityUpdateMessage& rhs) const;
-        bool operator !=(const NetworkEntityUpdateMessage& rhs) const;
+        MULTIPLAYER_COMMON_API NetworkEntityUpdateMessage& operator =(NetworkEntityUpdateMessage&& rhs);
+        MULTIPLAYER_COMMON_API NetworkEntityUpdateMessage& operator =(const NetworkEntityUpdateMessage& rhs);
+        MULTIPLAYER_COMMON_API bool operator ==(const NetworkEntityUpdateMessage& rhs) const;
+        MULTIPLAYER_COMMON_API bool operator !=(const NetworkEntityUpdateMessage& rhs) const;
 
         //! Returns an estimated serialization footprint for this NetworkEntityUpdateMessage.
         //! @return an estimated serialization footprint for this NetworkEntityUpdateMessage
-        uint32_t GetEstimatedSerializeSize() const;
+        MULTIPLAYER_COMMON_API uint32_t GetEstimatedSerializeSize() const;
 
         //! Gets the current value of NetworkRole.
         //! @return the current value of NetworkRole
-        NetEntityRole GetNetworkRole() const;
+        MULTIPLAYER_COMMON_API NetEntityRole GetNetworkRole() const;
 
         //! Gets the entity's networkId.
         //! @return the entity's networkId
-        NetEntityId GetEntityId() const;
+        MULTIPLAYER_COMMON_API NetEntityId GetEntityId() const;
 
         //! Gets the current value of IsDelete (true if this represents a DeleteProxy message).
         //! @return the current value of IsDelete
-        bool GetIsDelete() const;
+        MULTIPLAYER_COMMON_API bool GetIsDelete() const;
 
         //! Returns whether or not the entity was migrated.
         //! @return whether or not the entity was migrated
-        bool GetWasMigrated() const;
+        MULTIPLAYER_COMMON_API bool GetWasMigrated() const;
 
         //! Gets the current value of HasValidPrefabId.
         //! @return the current value of HasValidPrefabId
-        bool GetHasValidPrefabId() const;
+        MULTIPLAYER_COMMON_API bool GetHasValidPrefabId() const;
 
         //! Sets the current value for PrefabEntityId.
         //! @param value the value to set PrefabEntityId to
-        void SetPrefabEntityId(const PrefabEntityId& value);
+        MULTIPLAYER_COMMON_API void SetPrefabEntityId(const PrefabEntityId& value);
 
         //! Gets the current value of PrefabEntityId.
         //! @return the current value of PrefabEntityId
-        const PrefabEntityId& GetPrefabEntityId() const;
+        MULTIPLAYER_COMMON_API const PrefabEntityId& GetPrefabEntityId() const;
 
         //! Sets the current value for Data
         //! @param value the value to set Data to
-        void SetData(const AzNetworking::PacketEncodingBuffer& value);
+        MULTIPLAYER_COMMON_API void SetData(const AzNetworking::PacketEncodingBuffer& value);
 
         //! Gets the current value of Data.
         //! @return the current value of Data
-        const AzNetworking::PacketEncodingBuffer* GetData() const;
+        MULTIPLAYER_COMMON_API const AzNetworking::PacketEncodingBuffer* GetData() const;
 
         //! Retrieves a non-const reference to the value of Data.
         //! @return a non-const reference to the value of Data
-        AzNetworking::PacketEncodingBuffer& ModifyData();
+        MULTIPLAYER_COMMON_API AzNetworking::PacketEncodingBuffer& ModifyData();
 
         //! Base serialize method for all serializable structures or classes to implement.
         //! @param serializer ISerializer instance to use for serialization
         //! @return boolean true for success, false for serialization failure
-        bool Serialize(AzNetworking::ISerializer& serializer);
+        MULTIPLAYER_COMMON_API bool Serialize(AzNetworking::ISerializer& serializer);
 
     private:
 

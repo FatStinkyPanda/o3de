@@ -23,10 +23,13 @@ ly_add_target(
 )
 
 ly_add_target(
-    NAME ${gem_name}.Common.Static STATIC
+    NAME ${gem_name}.Common.Static ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
     NAMESPACE Gem
     FILES_CMAKE
         multiplayer_files.cmake
+    COMPILE_DEFINITIONS
+        PRIVATE
+            MULTIPLAYER_COMMON_EXPORTS
     INCLUDE_DIRECTORIES
         PRIVATE
             ${pal_source_dir}

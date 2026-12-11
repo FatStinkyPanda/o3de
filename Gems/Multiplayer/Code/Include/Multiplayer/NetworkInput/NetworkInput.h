@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerCommonAPI.h>
+
 #include <Multiplayer/NetworkEntity/NetworkEntityHandle.h>
 #include <Multiplayer/NetworkInput/IMultiplayerComponentInput.h>
 #include <Multiplayer/IMultiplayerDebug.h>
@@ -31,23 +33,23 @@ namespace Multiplayer
         friend class NetworkInputHistory;
         friend class NetworkInputChild;
 
-        NetworkInput(const NetworkInput&);
-        NetworkInput& operator= (const NetworkInput&);
+        MULTIPLAYER_COMMON_API NetworkInput(const NetworkInput&);
+        MULTIPLAYER_COMMON_API NetworkInput& operator= (const NetworkInput&);
 
-        void SetClientInputId(ClientInputId inputId);
-        ClientInputId GetClientInputId() const;
-        ClientInputId& ModifyClientInputId();
+        MULTIPLAYER_COMMON_API void SetClientInputId(ClientInputId inputId);
+        MULTIPLAYER_COMMON_API ClientInputId GetClientInputId() const;
+        MULTIPLAYER_COMMON_API ClientInputId& ModifyClientInputId();
 
-        void SetHostFrameId(HostFrameId hostFrameId);
-        HostFrameId GetHostFrameId() const;
-        HostFrameId& ModifyHostFrameId();
+        MULTIPLAYER_COMMON_API void SetHostFrameId(HostFrameId hostFrameId);
+        MULTIPLAYER_COMMON_API HostFrameId GetHostFrameId() const;
+        MULTIPLAYER_COMMON_API HostFrameId& ModifyHostFrameId();
 
-        void SetHostTimeMs(AZ::TimeMs hostTimeMs);
-        AZ::TimeMs GetHostTimeMs() const;
-        AZ::TimeMs& ModifyHostTimeMs();
+        MULTIPLAYER_COMMON_API void SetHostTimeMs(AZ::TimeMs hostTimeMs);
+        MULTIPLAYER_COMMON_API AZ::TimeMs GetHostTimeMs() const;
+        MULTIPLAYER_COMMON_API AZ::TimeMs& ModifyHostTimeMs();
 
-        void SetHostBlendFactor(float hostBlendFactor);
-        float GetHostBlendFactor() const;
+        MULTIPLAYER_COMMON_API void SetHostBlendFactor(float hostBlendFactor);
+        MULTIPLAYER_COMMON_API float GetHostBlendFactor() const;
 
         void AttachNetBindComponent(NetBindComponent* netBindComponent);
 
@@ -56,14 +58,14 @@ namespace Multiplayer
         //! Fetches a vector of datums detailing which values per component input were
         //! not the default
         //! @return A vector of datums detailing inputs and their non-default values
-        AZStd::vector<MultiplayerAuditingElement> GetComponentInputDeltaLogs() const;
+        MULTIPLAYER_COMMON_API AZStd::vector<MultiplayerAuditingElement> GetComponentInputDeltaLogs() const;
 
         //! Returns the name of the owner entity of this input
         //! @return An AZStd::string of the owning entity's name
-        const AZStd::string GetOwnerName() const;
+        MULTIPLAYER_COMMON_API const AZStd::string GetOwnerName() const;
 
-        const IMultiplayerComponentInput* FindComponentInput(NetComponentId componentId) const;
-        IMultiplayerComponentInput* FindComponentInput(NetComponentId componentId);
+        MULTIPLAYER_COMMON_API const IMultiplayerComponentInput* FindComponentInput(NetComponentId componentId) const;
+        MULTIPLAYER_COMMON_API IMultiplayerComponentInput* FindComponentInput(NetComponentId componentId);
 
         template <class InputType>
         const InputType* FindComponentInput() const

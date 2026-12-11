@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerCommonAPI.h>
+
 #include <AzCore/std/containers/array.h>
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/Time/ITime.h>
@@ -49,25 +51,25 @@ namespace Multiplayer
         };
         AZStd::vector<ComponentStats> m_componentStats;
 
-        void ReserveComponentStats(NetComponentId netComponentId, uint16_t propertyCount, uint16_t rpcCount);
+        MULTIPLAYER_COMMON_API void ReserveComponentStats(NetComponentId netComponentId, uint16_t propertyCount, uint16_t rpcCount);
         void RecordEntitySerializeStart(AzNetworking::SerializerMode mode, AZ::EntityId entityId, const char* entityName);
         void RecordComponentSerializeEnd(AzNetworking::SerializerMode mode, NetComponentId netComponentId);
         void RecordEntitySerializeStop(AzNetworking::SerializerMode mode, AZ::EntityId entityId, const char* entityName);
-        void RecordPropertySent(NetComponentId netComponentId, PropertyIndex propertyId, uint32_t totalBytes);
-        void RecordPropertyReceived(NetComponentId netComponentId, PropertyIndex propertyId, uint32_t totalBytes);
-        void RecordRpcSent(AZ::EntityId entityId, const char* entityName, NetComponentId netComponentId, RpcIndex rpcId, uint32_t totalBytes);
-        void RecordRpcReceived(AZ::EntityId entityId, const char* entityName, NetComponentId netComponentId, RpcIndex rpcId, uint32_t totalBytes);
-        void RecordFrameTime(AZ::TimeUs networkFrameTime);
-        void TickStats(AZ::TimeMs metricFrameTimeMs);
+        MULTIPLAYER_COMMON_API void RecordPropertySent(NetComponentId netComponentId, PropertyIndex propertyId, uint32_t totalBytes);
+        MULTIPLAYER_COMMON_API void RecordPropertyReceived(NetComponentId netComponentId, PropertyIndex propertyId, uint32_t totalBytes);
+        MULTIPLAYER_COMMON_API void RecordRpcSent(AZ::EntityId entityId, const char* entityName, NetComponentId netComponentId, RpcIndex rpcId, uint32_t totalBytes);
+        MULTIPLAYER_COMMON_API void RecordRpcReceived(AZ::EntityId entityId, const char* entityName, NetComponentId netComponentId, RpcIndex rpcId, uint32_t totalBytes);
+        MULTIPLAYER_COMMON_API void RecordFrameTime(AZ::TimeUs networkFrameTime);
+        MULTIPLAYER_COMMON_API void TickStats(AZ::TimeMs metricFrameTimeMs);
 
-        Metric CalculateComponentPropertyUpdateSentMetrics(NetComponentId netComponentId) const;
-        Metric CalculateComponentPropertyUpdateRecvMetrics(NetComponentId netComponentId) const;
-        Metric CalculateComponentRpcsSentMetrics(NetComponentId netComponentId) const;
-        Metric CalculateComponentRpcsRecvMetrics(NetComponentId netComponentId) const;
-        Metric CalculateTotalPropertyUpdateSentMetrics() const;
-        Metric CalculateTotalPropertyUpdateRecvMetrics() const;
-        Metric CalculateTotalRpcsSentMetrics() const;
-        Metric CalculateTotalRpcsRecvMetrics() const;
+        MULTIPLAYER_COMMON_API Metric CalculateComponentPropertyUpdateSentMetrics(NetComponentId netComponentId) const;
+        MULTIPLAYER_COMMON_API Metric CalculateComponentPropertyUpdateRecvMetrics(NetComponentId netComponentId) const;
+        MULTIPLAYER_COMMON_API Metric CalculateComponentRpcsSentMetrics(NetComponentId netComponentId) const;
+        MULTIPLAYER_COMMON_API Metric CalculateComponentRpcsRecvMetrics(NetComponentId netComponentId) const;
+        MULTIPLAYER_COMMON_API Metric CalculateTotalPropertyUpdateSentMetrics() const;
+        MULTIPLAYER_COMMON_API Metric CalculateTotalPropertyUpdateRecvMetrics() const;
+        MULTIPLAYER_COMMON_API Metric CalculateTotalRpcsSentMetrics() const;
+        MULTIPLAYER_COMMON_API Metric CalculateTotalRpcsRecvMetrics() const;
 
         struct Events
         {
@@ -93,6 +95,6 @@ namespace Multiplayer
             AZ::Event<AZ::EntityId, const char*, NetComponentId, RpcIndex, uint32_t>::Handler m_rpcReceived;
         };
 
-        void ConnectHandlers(EventHandlers& handlers);
+        MULTIPLAYER_COMMON_API void ConnectHandlers(EventHandlers& handlers);
     };
 }

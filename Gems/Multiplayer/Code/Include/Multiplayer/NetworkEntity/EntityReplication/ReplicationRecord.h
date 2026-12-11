@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerCommonAPI.h>
+
 #include <AzNetworking/DataStructures/FixedSizeVectorBitset.h>
 #include <AzNetworking/Serialization/ISerializer.h>
 #include <AzNetworking/Utilities/NetworkCommon.h>
@@ -41,36 +43,36 @@ namespace Multiplayer
         static constexpr uint32_t MaxRecordBits = 2048;
 
         ReplicationRecord() = default;
-        ReplicationRecord(NetEntityRole remoteNetEntityRole);
+        MULTIPLAYER_COMMON_API ReplicationRecord(NetEntityRole remoteNetEntityRole);
 
-        void SetRemoteNetworkRole(NetEntityRole remoteNetEntityRole);
-        NetEntityRole GetRemoteNetworkRole() const;
+        MULTIPLAYER_COMMON_API void SetRemoteNetworkRole(NetEntityRole remoteNetEntityRole);
+        MULTIPLAYER_COMMON_API NetEntityRole GetRemoteNetworkRole() const;
 
         bool AreAllBitsConsumed() const;
-        void ResetConsumedBits();
+        MULTIPLAYER_COMMON_API void ResetConsumedBits();
 
-        void Clear();
+        MULTIPLAYER_COMMON_API void Clear();
 
-        void Append(const ReplicationRecord &rhs);
-        void Subtract(const ReplicationRecord &rhs);
-        bool HasChanges() const;
+        MULTIPLAYER_COMMON_API void Append(const ReplicationRecord &rhs);
+        MULTIPLAYER_COMMON_API void Subtract(const ReplicationRecord &rhs);
+        MULTIPLAYER_COMMON_API bool HasChanges() const;
 
-        bool Serialize(AzNetworking::ISerializer& serializer);
+        MULTIPLAYER_COMMON_API bool Serialize(AzNetworking::ISerializer& serializer);
 
-        void ConsumeAuthorityToClientBits(uint32_t consumedBits);
-        void ConsumeAuthorityToServerBits(uint32_t consumedBits);
-        void ConsumeAuthorityToAutonomousBits(uint32_t consumedBits);
-        void ConsumeAutonomousToAuthorityBits(uint32_t consumedBits);
+        MULTIPLAYER_COMMON_API void ConsumeAuthorityToClientBits(uint32_t consumedBits);
+        MULTIPLAYER_COMMON_API void ConsumeAuthorityToServerBits(uint32_t consumedBits);
+        MULTIPLAYER_COMMON_API void ConsumeAuthorityToAutonomousBits(uint32_t consumedBits);
+        MULTIPLAYER_COMMON_API void ConsumeAutonomousToAuthorityBits(uint32_t consumedBits);
 
-        bool ContainsAuthorityToClientBits() const;
-        bool ContainsAuthorityToServerBits() const;
-        bool ContainsAuthorityToAutonomousBits() const;
-        bool ContainsAutonomousToAuthorityBits() const;
+        MULTIPLAYER_COMMON_API bool ContainsAuthorityToClientBits() const;
+        MULTIPLAYER_COMMON_API bool ContainsAuthorityToServerBits() const;
+        MULTIPLAYER_COMMON_API bool ContainsAuthorityToAutonomousBits() const;
+        MULTIPLAYER_COMMON_API bool ContainsAutonomousToAuthorityBits() const;
 
-        uint32_t GetRemainingAuthorityToClientBits() const;
-        uint32_t GetRemainingAuthorityToServerBits() const;
-        uint32_t GetRemainingAuthorityToAutonomousBits() const;
-        uint32_t GetRemainingAutonomousToAuthorityBits() const;
+        MULTIPLAYER_COMMON_API uint32_t GetRemainingAuthorityToClientBits() const;
+        MULTIPLAYER_COMMON_API uint32_t GetRemainingAuthorityToServerBits() const;
+        MULTIPLAYER_COMMON_API uint32_t GetRemainingAuthorityToAutonomousBits() const;
+        MULTIPLAYER_COMMON_API uint32_t GetRemainingAutonomousToAuthorityBits() const;
 
         ReplicationRecordStats GetStats() const;
 

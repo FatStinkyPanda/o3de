@@ -7,6 +7,7 @@
 #
 
 set(FILES
+    Include/Multiplayer/MultiplayerCommonAPI.h
     Include/Multiplayer/IMultiplayer.h
     Include/Multiplayer/IMultiplayerDebug.h
     Include/Multiplayer/IMultiplayerSpawner.h

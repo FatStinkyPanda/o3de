@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerCommonAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <Multiplayer/IMultiplayerSpawner.h>
 #include <Multiplayer/Components/ISimplePlayerSpawner.h>
@@ -29,29 +31,29 @@ namespace Multiplayer
         /*
         * Reflects component data into the reflection contexts, including the serialization, edit, and behavior contexts.
         */
-        static void Reflect(AZ::ReflectContext* context);
+        MULTIPLAYER_COMMON_API static void Reflect(AZ::ReflectContext* context);
 
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        MULTIPLAYER_COMMON_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        MULTIPLAYER_COMMON_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
 
         ////////////////////////////////////////////////////////////////////////
         // ISimplePlayerSpawner implementation...
-        AZ::Transform GetNextSpawnPoint() const override;
-        const AZStd::vector<AZ::EntityId>& GetSpawnPoints() const override;
-        uint32_t GetSpawnPointCount() const override;
-        uint32_t GetNextSpawnPointIndex() const override;
-        void SetNextSpawnPointIndex(uint32_t index) override;
+        MULTIPLAYER_COMMON_API AZ::Transform GetNextSpawnPoint() const override;
+        MULTIPLAYER_COMMON_API const AZStd::vector<AZ::EntityId>& GetSpawnPoints() const override;
+        MULTIPLAYER_COMMON_API uint32_t GetSpawnPointCount() const override;
+        MULTIPLAYER_COMMON_API uint32_t GetNextSpawnPointIndex() const override;
+        MULTIPLAYER_COMMON_API void SetNextSpawnPointIndex(uint32_t index) override;
         ////////////////////////////////////////////////////////////////////////
 
     protected:
 
-        void Activate() override;
-        void Deactivate() override;
+        MULTIPLAYER_COMMON_API void Activate() override;
+        MULTIPLAYER_COMMON_API void Deactivate() override;
 
         ////////////////////////////////////////////////////////////////////////
         // IMultiplayerSpawner interface implementation
-        NetworkEntityHandle OnPlayerJoin(uint64_t userId, const MultiplayerAgentDatum& agentDatum) override;
-        void OnPlayerLeave(ConstNetworkEntityHandle entityHandle, const ReplicationSet& replicationSet, AzNetworking::DisconnectReason reason) override;
+        MULTIPLAYER_COMMON_API NetworkEntityHandle OnPlayerJoin(uint64_t userId, const MultiplayerAgentDatum& agentDatum) override;
+        MULTIPLAYER_COMMON_API void OnPlayerLeave(ConstNetworkEntityHandle entityHandle, const ReplicationSet& replicationSet, AzNetworking::DisconnectReason reason) override;
         ////////////////////////////////////////////////////////////////////////
 
     private:

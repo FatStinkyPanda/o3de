@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Multiplayer/MultiplayerCommonAPI.h>
+
 #include <AzCore/Component/Entity.h>
 #include <Multiplayer/MultiplayerTypes.h>
 
@@ -31,21 +33,21 @@ namespace Multiplayer
         //! @param entity        pointer to the entity to construct a ConstNetworkEntityHandle for
         //! @param entityTracker pointer to the entity tracker that tracks the entity
         //!                      can optionally be null in which case the entity tracker will be looked up
-        ConstNetworkEntityHandle(AZ::Entity* entity, const NetworkEntityTracker* entityTracker = nullptr);
+        MULTIPLAYER_COMMON_API ConstNetworkEntityHandle(AZ::Entity* entity, const NetworkEntityTracker* entityTracker = nullptr);
 
         ConstNetworkEntityHandle(const ConstNetworkEntityHandle&) = default;
 
         //! Access the AZ::Entity if it safely exists, nullptr or false is returned if the entity does not exist.
         //! @{
-        bool Exists() const;
-        AZ::Entity* GetEntity();
-        const AZ::Entity* GetEntity() const;
+        MULTIPLAYER_COMMON_API bool Exists() const;
+        MULTIPLAYER_COMMON_API AZ::Entity* GetEntity();
+        MULTIPLAYER_COMMON_API const AZ::Entity* GetEntity() const;
         //! @}
 
         //! Operators providing pointer semantics.
         //! @{
-        bool operator ==(const ConstNetworkEntityHandle& rhs) const;
-        bool operator !=(const ConstNetworkEntityHandle& rhs) const;
+        MULTIPLAYER_COMMON_API bool operator ==(const ConstNetworkEntityHandle& rhs) const;
+        MULTIPLAYER_COMMON_API bool operator !=(const ConstNetworkEntityHandle& rhs) const;
         friend bool operator ==(const ConstNetworkEntityHandle& lhs, AZStd::nullptr_t);
         friend bool operator ==(AZStd::nullptr_t, const ConstNetworkEntityHandle& rhs);
         friend bool operator !=(const ConstNetworkEntityHandle& lhs, AZStd::nullptr_t);
@@ -56,13 +58,13 @@ namespace Multiplayer
         friend bool operator !=(const AZ::Entity* lhs, const ConstNetworkEntityHandle& rhs);
         //! @}
 
-        bool operator <(const ConstNetworkEntityHandle& rhs) const;
+        MULTIPLAYER_COMMON_API bool operator <(const ConstNetworkEntityHandle& rhs) const;
 
-        explicit operator bool() const;
+        MULTIPLAYER_COMMON_API explicit operator bool() const;
 
         //! Resets the handle to a nullptr state.
-        void Reset();
-        void Reset(const ConstNetworkEntityHandle& handle);
+        MULTIPLAYER_COMMON_API void Reset();
+        MULTIPLAYER_COMMON_API void Reset(const ConstNetworkEntityHandle& handle);
 
         //! Returns the networkEntityId of the entity this handle points to.
         //! @return the networkEntityId of the entity this handle points to
@@ -70,12 +72,12 @@ namespace Multiplayer
 
         //! Returns the cached netBindComponent for this entity, or nullptr if it doesn't exist.
         //! @return the cached netBindComponent for this entity, or nullptr if it doesn't exist
-        NetBindComponent* GetNetBindComponent() const;
+        MULTIPLAYER_COMMON_API NetBindComponent* GetNetBindComponent() const;
 
         //! Returns a specific component on of entity given a typeId.
         //! @param typeId the typeId of the component to find and return
         //! @return pointer to the requested component, or nullptr if it doesn't exist on the entity
-        const AZ::Component* FindComponent(const AZ::TypeId& typeId) const;
+        MULTIPLAYER_COMMON_API const AZ::Component* FindComponent(const AZ::TypeId& typeId) const;
 
         //! Returns a specific component on of entity by class type.
         //! @return pointer to the requested component, or nullptr if it doesn't exist on the entity
@@ -111,13 +113,13 @@ namespace Multiplayer
         void Deactivate();
 
         //! Gets the BaseController from the first component on an Entity with the supplied typeId AND which inherits from Multiplayer::BaseComponent
-        MultiplayerController* FindController(const AZ::TypeId& typeId);
+        MULTIPLAYER_COMMON_API MultiplayerController* FindController(const AZ::TypeId& typeId);
 
         template <typename Controller>
         Controller* FindController();
 
         using ConstNetworkEntityHandle::FindComponent;
-        AZ::Component* FindComponent(const AZ::TypeId& typeId);
+        MULTIPLAYER_COMMON_API AZ::Component* FindComponent(const AZ::TypeId& typeId);
 
         template <typename ComponentType>
         ComponentType* FindComponent();
