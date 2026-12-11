@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AzNetworking/AzNetworkingAPI.h>
+
 #include <AzNetworking/UdpTransport/UdpPacketHeader.h>
 #include <AzNetworking/UdpTransport/UdpConnectionSet.h>
 #include <AzNetworking/UdpTransport/UdpHeartbeatThread.h>
@@ -95,8 +97,8 @@ namespace AzNetworking
         //! @param connectionListener reference to the connection listener responsible for handling all connection events
         //! @param trustZone          the trust level assigned to this network interface, server to server or client to server
         //! @param readerThread       pointer to the reader thread to be bound to this network interface
-        UdpNetworkInterface(const AZ::Name& name, IConnectionListener& connectionListener, TrustZone trustZone, UdpReaderThread& readerThread, UdpHeartbeatThread& heartbeatThread);
-        ~UdpNetworkInterface() override;
+        AZNETWORKING_API UdpNetworkInterface(const AZ::Name& name, IConnectionListener& connectionListener, TrustZone trustZone, UdpReaderThread& readerThread, UdpHeartbeatThread& heartbeatThread);
+        AZNETWORKING_API ~UdpNetworkInterface() override;
 
         //! INetworkInterface interface.
         //! @{
@@ -104,20 +106,20 @@ namespace AzNetworking
         ProtocolType GetType() const override;
         TrustZone GetTrustZone() const override;
         uint16_t GetPort() const override;
-        IConnectionSet& GetConnectionSet() override;
+        AZNETWORKING_API IConnectionSet& GetConnectionSet() override;
         IConnectionListener& GetConnectionListener() override;
-        bool Listen(uint16_t port) override;
-        ConnectionId Connect(const IpAddress& remoteAddress, uint16_t localPort = 0) override;
-        void Update() override;
+        AZNETWORKING_API bool Listen(uint16_t port) override;
+        AZNETWORKING_API ConnectionId Connect(const IpAddress& remoteAddress, uint16_t localPort = 0) override;
+        AZNETWORKING_API void Update() override;
         bool SendReliablePacket(ConnectionId connectionId, const IPacket& packet) override;
         PacketId SendUnreliablePacket(ConnectionId connectionId, const IPacket& packet) override;
         bool WasPacketAcked(ConnectionId connectionId, PacketId packetId) override;
-        bool StopListening() override;
+        AZNETWORKING_API bool StopListening() override;
         bool Disconnect(ConnectionId connectionId, DisconnectReason reason) override;
         void SetTimeoutMs(AZ::TimeMs timeoutMs) override;
         AZ::TimeMs GetTimeoutMs() const override;
-        bool IsEncrypted() const override;
-        bool IsOpen() const override;
+        AZNETWORKING_API bool IsEncrypted() const override;
+        AZNETWORKING_API bool IsOpen() const override;
         //! @}
 
         AZStd::atomic<AZ::TimeMs> GetLastSystemTickUpdate() const;

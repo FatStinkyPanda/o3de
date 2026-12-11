@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AzNetworking/AzNetworkingAPI.h>
+
 #include <AzNetworking/Utilities/TimedThread.h>
 
 namespace AzNetworking
@@ -21,8 +23,8 @@ namespace AzNetworking
     {
     public:
 
-        UdpHeartbeatThread();
-        ~UdpHeartbeatThread() override;
+        AZNETWORKING_API UdpHeartbeatThread();
+        AZNETWORKING_API ~UdpHeartbeatThread() override;
         void RegisterNetworkInterface(UdpNetworkInterface* udpNetworkInterface);
         void UnregisterNetworkInterface(UdpNetworkInterface* udpNetworkInterface);
 

@@ -9,6 +9,7 @@
 set(FILES
     AzNetworkingModule.cpp
     AzNetworkingModule.h
+    AzNetworkingAPI.h
     AutoGen/AutoPacketDispatcher_Header.jinja
     AutoGen/AutoPacketDispatcher_Inline.jinja
     AutoGen/AutoPackets_Header.jinja

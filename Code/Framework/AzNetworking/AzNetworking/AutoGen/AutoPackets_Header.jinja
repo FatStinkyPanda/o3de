@@ -11,7 +11,7 @@ AZStd::array<{{ element.attrib['Type'] }}, {{ element.attrib['Count'] }}>{% elif
 AZStd::fixed_vector<{{ element.attrib['Type'] }}, {{ element.attrib['Count'] }}>{% endif %}
 {%- endmacro %}
 {% macro CamelCase(text) %}{{ text[0] | upper}}{{ text[1:] }}{% endmacro %}
-{%  macro DeclarePacket(name, packetNode, type) %}
+{%  macro DeclarePacket(name, packetNode, type, api='') %}
     //! @class {{ name }}
     //! @brief {{ packetNode.attrib['Desc'] }}.
     class {{ name }} final
@@ -22,7 +22,7 @@ AZStd::fixed_vector<{{ element.attrib['Type'] }}, {{ element.attrib['Count'] }}>
 
         {{ name }}() = default;
 {%  if packetNode | len > 0 %}
-        explicit {{ name }}
+        {{ api }}explicit {{ name }}
         (
 {%          for Member in packetNode %}
         {% if loop.first %}    {% else %},   {% endif %}{{ ElementType(Member) }} {{ Member.attrib['Name'] }}
@@ -34,7 +34,7 @@ AZStd::fixed_vector<{{ element.attrib['Type'] }}, {{ element.attrib['Count'] }}>
         //! Equality operator, returns true if the current instance is equal to rhs.
         //! @param rhs the {{ name }} instance to test for equality against
         //! @return boolean true if equal, false if not
-        bool operator ==(const {{ name }}& rhs) const;
+        {{ api }}bool operator ==(const {{ name }}& rhs) const;
 
         //! Inequality operator, returns true if the current instance is not equal to rhs.
         //! @param rhs the {{ name }} instance to test for inequality against
@@ -57,9 +57,9 @@ AZStd::fixed_vector<{{ element.attrib['Type'] }}, {{ element.attrib['Count'] }}>
 {% endfor %}
         //! IPacket interface
         //! @{
-        AzNetworking::PacketType GetPacketType() const override;
-        AZStd::unique_ptr<AzNetworking::IPacket> Clone() const override;
-        bool Serialize(AzNetworking::ISerializer& serializer) override;
+        {{ api }}AzNetworking::PacketType GetPacketType() const override;
+        {{ api }}AZStd::unique_ptr<AzNetworking::IPacket> Clone() const override;
+        {{ api }}bool Serialize(AzNetworking::ISerializer& serializer) override;
         //! @}
 {%  if packetNode | len > 0 %}
 
@@ -98,7 +98,7 @@ namespace {{ xml.attrib['Name'] }}
     );
 
 {%  for Packet in xml.iter('Packet') %}
-{{     DeclarePacket(Packet.attrib['Name'], Packet, "PacketType::" + Packet.attrib['Name']) -}}
+{{     DeclarePacket(Packet.attrib['Name'], Packet, "PacketType::" + Packet.attrib['Name'], (xml.attrib['ApiMacro'] ~ ' ') if xml.attrib.get('ApiMacro') else '') -}}
 {%  endfor %}
 }
 {%  endfor %}

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AzNetworking/AzNetworkingAPI.h>
+
 #include <AzNetworking/DataStructures/FixedSizeBitset.h>
 #include <AzNetworking/DataStructures/TimeoutQueue.h>
 #include <AzNetworking/ConnectionLayer/IConnection.h>
@@ -23,8 +25,8 @@ namespace AzNetworking
     {
     public:
 
-        UdpPacketTracker();
-        ~UdpPacketTracker();
+        AZNETWORKING_API UdpPacketTracker();
+        AZNETWORKING_API ~UdpPacketTracker();
 
         //! Resets all internal state for this packet tracker.
         void Reset();
@@ -37,7 +39,7 @@ namespace AzNetworking
         //! @param connection the connection this packet was received on, used for ack callbacks
         //! @param header     the packet header received to process
         //! @return boolean true on successful handling of the received header
-        bool ProcessReceived(UdpConnection* connection, UdpPacketHeader& header);
+        AZNETWORKING_API bool ProcessReceived(UdpConnection* connection, UdpPacketHeader& header);
 
         //! Returns whether or not a particular packet was confirmed received by the remote connection.
         //! @param sequenceId the sequence number of the packet to check the ack status of

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AzNetworking/AzNetworkingAPI.h>
+
 #include <AzCore/Name/Name.h>
 #include <AzNetworking/Framework/ICompressor.h>
 #include <AzNetworking/Framework/INetworking.h>
@@ -33,12 +35,12 @@ namespace AzNetworking
     public:
         AZ_COMPONENT(NetworkingSystemComponent, "{29914D25-5E8F-49C9-8C57-5125ABD3D489}");
 
-        static void Reflect(AZ::ReflectContext* context);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
+        AZNETWORKING_API static void Reflect(AZ::ReflectContext* context);
+        AZNETWORKING_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided);
+        AZNETWORKING_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible);
 
-        NetworkingSystemComponent();
-        ~NetworkingSystemComponent() override;
+        AZNETWORKING_API NetworkingSystemComponent();
+        AZNETWORKING_API ~NetworkingSystemComponent() override;
 
         //! AZ::Component overrides.
         //! @{
@@ -48,7 +50,7 @@ namespace AzNetworking
 
         //! AZ::SystemTickBus::Handler overrides.
         //! @{
-        void OnSystemTick() override;
+        AZNETWORKING_API void OnSystemTick() override;
         //! @}
 
         //! INetworking overrides.
@@ -64,7 +66,7 @@ namespace AzNetworking
         AZ::TimeMs GetTcpListenThreadUpdateTime() const override;
         uint32_t GetUdpReaderThreadSocketCount() const override;
         AZ::TimeMs GetUdpReaderThreadUpdateTime() const override;
-        void ForceUpdate() override;
+        AZNETWORKING_API void ForceUpdate() override;
         //! @}
 
         //! Console commands.

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AzNetworking/AzNetworkingAPI.h>
+
 #include <stdint.h>
 #include <AzCore/std/hash.h>
 #include <AzCore/std/string/fixed_string.h>
@@ -44,12 +46,12 @@ namespace AzNetworking
         //! Construct from a string hostname.
         //! @param hostname hostname to convert to an IpAddress "amazon.com" or "127.0.0.1"
         //! @param service  service or port number "80" or "http"
-        IpAddress(const char* hostname, const char* service, ProtocolType type);
+        AZNETWORKING_API IpAddress(const char* hostname, const char* service, ProtocolType type);
 
         //! Construct from a string hostname.
         //! @param hostname hostname to convert to an IpAddress "amazon.com" or "127.0.0.1"
         //! @param port     the port number
-        IpAddress(const char* hostname, uint16_t port, ProtocolType type);
+        AZNETWORKING_API IpAddress(const char* hostname, uint16_t port, ProtocolType type);
 
         //! Construct from a set of Ipv4 quads.
         //! @param quadA first quad of the address
@@ -57,23 +59,23 @@ namespace AzNetworking
         //! @param quadC third quad of the address
         //! @param quadD forth quad of the address
         //! @param port  port number given in host byte order
-        IpAddress(uint8_t quadA, uint8_t quadB, uint8_t quadC, uint8_t quadD, uint16_t port);
+        AZNETWORKING_API IpAddress(uint8_t quadA, uint8_t quadB, uint8_t quadC, uint8_t quadD, uint16_t port);
 
         //! Construct from an IPv4Address and port number given in the provided byte order.
         //! @param byteOrder the byte order of the provided parameters
         //! @param address   IPv4Address given in host byte order
         //! @param port      port number given in host byte order
-        IpAddress(ByteOrder byteOrder, uint32_t address, uint16_t port);
+        AZNETWORKING_API IpAddress(ByteOrder byteOrder, uint32_t address, uint16_t port);
 
         virtual ~IpAddress() = default;
 
         //! Returns the address in requested byte order
         //! @return internal IPv4Address in requested byte order
-        uint32_t GetAddress(ByteOrder byteOrder) const;
+        AZNETWORKING_API uint32_t GetAddress(ByteOrder byteOrder) const;
 
         //! Returns the port number in requested byte order
         //! @return internal port number in requested byte order
-        uint16_t GetPort(ByteOrder byteOrder) const;
+        AZNETWORKING_API uint16_t GetPort(ByteOrder byteOrder) const;
 
         //! Return the first dotted quad of the internal Ipv4Address
         //! @return first dotted quad of the internal Ipv4Address
@@ -93,15 +95,15 @@ namespace AzNetworking
 
         //! Returns the address in a human readable string form.
         //! @return the address in a human readable string form
-        IpString GetString() const;
+        AZNETWORKING_API IpString GetString() const;
 
         //! Returns just the ip address with no port number in a human readable string form.
         //! @return just the ip address with no port number in a human readable string form
-        IpString GetIpString() const;
+        AZNETWORKING_API IpString GetIpString() const;
 
         //! Returns whether or not this IP address is valid.
         //! @return true if the IPv4 address and port are valid; otherwise false.
-        bool IsValid() const;
+        AZNETWORKING_API bool IsValid() const;
 
         //! Equality operator.
         //! @param rhs base type value to compare against
@@ -136,7 +138,7 @@ namespace AzNetworking
         //! Serializes the ipAddress using the provided serializer instance.
         //! @param serializer ISerializer instance to use for serialization
         //! @return boolean true for success, false for serialization failure
-        bool Serialize(ISerializer& serializer);
+        AZNETWORKING_API bool Serialize(ISerializer& serializer);
 
     private:
 

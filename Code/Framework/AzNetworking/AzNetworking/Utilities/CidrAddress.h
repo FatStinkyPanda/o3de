@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AzNetworking/AzNetworkingAPI.h>
+
 #include <AzCore/std/string/string.h>
 
 namespace AzNetworking
@@ -24,7 +26,7 @@ namespace AzNetworking
 
         //! Construct from an input string.
         //! @param cidrAddress the input string to parse as a CIDR address (dotted quad/mask, ie 127.0.0.1/32)
-        CidrAddress(const AZStd::string& cidrAddress);
+        AZNETWORKING_API CidrAddress(const AZStd::string& cidrAddress);
 
         //! Parse the address from the provided string.
         //! @param cidrAddress the input string to parse as a CIDR address (dotted quad/mask, ie 127.0.0.1/32)
@@ -34,12 +36,12 @@ namespace AzNetworking
         //! Check to see if a AzNetworking uint IP matches this CIDR address instance.
         //! @param address input IpAddress to validate
         //! @return boolean true if the address matches, false if it fails
-        bool IsMatch(const IpAddress& address) const;
+        AZNETWORKING_API bool IsMatch(const IpAddress& address) const;
 
         //! Check to see if a AzNetworking uint IP matches this CIDR address instance.
         //! @param address input IPv4 address as a uint32_t ** must be in host byte order **
         //! @return boolean true if the address matches, false if it fails
-        bool IsMatch(uint32_t address) const;
+        AZNETWORKING_API bool IsMatch(uint32_t address) const;
 
         //! Returns the IP of this CIDR address in host byte order.
         //! @return the IP of this CIDR address in host byte order
@@ -47,7 +49,7 @@ namespace AzNetworking
 
         //! Returns the mask of this CIDR address.
         //! @return the mask of this CIDR address
-        uint32_t GetMask() const;
+        AZNETWORKING_API uint32_t GetMask() const;
 
     protected:
 

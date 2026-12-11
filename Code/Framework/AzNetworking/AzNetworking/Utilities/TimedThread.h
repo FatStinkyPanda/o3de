@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AzNetworking/AzNetworkingAPI.h>
+
 #include <AzCore/std/parallel/thread.h>
 #include <AzCore/Time/ITime.h>
 
@@ -19,19 +21,19 @@ namespace AzNetworking
     {
     public:
         //! Starts the thread.
-        void Start();
+        AZNETWORKING_API void Start();
 
         //! Stops the thread.
-        void Stop();
+        AZNETWORKING_API void Stop();
 
         //! Joins the thread.
-        void Join();
+        AZNETWORKING_API void Join();
 
         //! Returns true if the thread is running.
         //! @return boolean true if the thread is running, false otherwise
-        bool IsRunning() const;
+        AZNETWORKING_API bool IsRunning() const;
 
-        TimedThread(const char* name, AZ::TimeMs updateRate);
+        AZNETWORKING_API TimedThread(const char* name, AZ::TimeMs updateRate);
         virtual ~TimedThread() { AZ_Assert(!IsRunning(), "You must stop and join your thread before destructing it"); };
 
     protected:

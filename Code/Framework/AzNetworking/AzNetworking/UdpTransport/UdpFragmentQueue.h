@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AzNetworking/AzNetworkingAPI.h>
+
 #include <AzNetworking/PacketLayer/IPacket.h>
 #include <AzNetworking/PacketLayer/IPacketHeader.h>
 #include <AzNetworking/AutoGen/CorePackets.AutoPackets.h>
@@ -32,7 +34,7 @@ namespace AzNetworking
         virtual ~UdpFragmentQueue() = default;
 
         //! Updates the UdpFragmentQueue timeout queue.
-        void Update();
+        AZNETWORKING_API void Update();
 
         //! Resets all internal state.
         void Reset();
@@ -46,7 +48,7 @@ namespace AzNetworking
         //! @param header             the chunk packet header
         //! @param serializer         the serializer containing the chunk body
         //! @return PacketDispatchResult result of processing the chunk
-        PacketDispatchResult ProcessReceivedChunk(UdpConnection* connection, IConnectionListener& connectionListener, UdpPacketHeader& header, ISerializer& serializer);
+        AZNETWORKING_API PacketDispatchResult ProcessReceivedChunk(UdpConnection* connection, IConnectionListener& connectionListener, UdpPacketHeader& header, ISerializer& serializer);
 
     private:
 

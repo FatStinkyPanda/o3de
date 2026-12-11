@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AzNetworking/AzNetworkingAPI.h>
+
 #include <AzCore/Module/Module.h>
 
 namespace AzNetworking
@@ -19,7 +21,7 @@ namespace AzNetworking
         AZ_RTTI(AzNetworkingModule, "{4118D37D-233D-4CD5-ACE7-747FBAF2615D}", AZ::Module);
         AZ_CLASS_ALLOCATOR(AzNetworkingModule, AZ::OSAllocator);
 
-        AzNetworkingModule();
+        AZNETWORKING_API AzNetworkingModule();
         ~AzNetworkingModule() override = default;
 
         AZ::ComponentTypeList GetRequiredSystemComponents() const override;

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AzNetworking/AzNetworkingAPI.h>
+
 #include <AzNetworking/Utilities/IpAddress.h>
 #include <AzNetworking/Utilities/NetworkCommon.h>
 #include <AzNetworking/ConnectionLayer/IConnection.h>
@@ -84,5 +86,5 @@ namespace AzNetworking
 
     //! Returns a 64-bit random number using the crypto random generator.
     //! @return 64-bit unsigned random number
-    uint64_t CryptoRand64();
+    AZNETWORKING_API uint64_t CryptoRand64();
 }

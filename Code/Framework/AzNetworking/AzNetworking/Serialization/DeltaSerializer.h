@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AzNetworking/AzNetworkingAPI.h>
+
 #include <AzNetworking/Serialization/ISerializer.h>
 #include <AzNetworking/Serialization/AbstractValue.h>
 #include <AzNetworking/Serialization/NetworkInputSerializer.h>
@@ -25,7 +27,7 @@ namespace AzNetworking
     {
     public:
 
-        SerializerDelta();
+        AZNETWORKING_API SerializerDelta();
 
         uint32_t GetNumDirtyBits() const;
         bool GetDirtyBit(uint32_t index) const;
@@ -35,9 +37,9 @@ namespace AzNetworking
         uint32_t GetBufferSize() const;
         uint32_t GetBufferCapacity() const;
 
-        void SetBufferSize(uint32_t size);
+        AZNETWORKING_API void SetBufferSize(uint32_t size);
 
-        bool Serialize(ISerializer& serializer);
+        AZNETWORKING_API bool Serialize(ISerializer& serializer);
 
     private:
 
@@ -54,14 +56,14 @@ namespace AzNetworking
     {
     public:
 
-        DeltaSerializerCreate(SerializerDelta& delta);
-        ~DeltaSerializerCreate() override;
+        AZNETWORKING_API DeltaSerializerCreate(SerializerDelta& delta);
+        AZNETWORKING_API ~DeltaSerializerCreate() override;
 
         template <typename TYPE>
         bool CreateDelta(TYPE& base, TYPE& current);
 
         // ISerializer interfaces
-        SerializerMode GetSerializerMode() const override;
+        AZNETWORKING_API SerializerMode GetSerializerMode() const override;
         bool Serialize(bool& value, const char* name) override;
         bool Serialize(int8_t& value, const char* name, int8_t minValue, int8_t maxValue) override;
         bool Serialize(int16_t& value, const char* name, int16_t minValue, int16_t maxValue) override;
@@ -76,12 +78,12 @@ namespace AzNetworking
         bool Serialize(float& value, const char* name, float minValue, float maxValue) override;
         bool Serialize(double& value, const char* name, double minValue, double maxValue) override;
         bool SerializeBytes(uint8_t* buffer, uint32_t bufferCapacity, bool isString, uint32_t& outSize, const char* name) override;
-        bool BeginObject(const char* name) override;
-        bool EndObject(const char* name) override;
+        AZNETWORKING_API bool BeginObject(const char* name) override;
+        AZNETWORKING_API bool EndObject(const char* name) override;
 
-        const uint8_t* GetBuffer() const override;
-        uint32_t GetCapacity() const override;
-        uint32_t GetSize() const override;
+        AZNETWORKING_API const uint8_t* GetBuffer() const override;
+        AZNETWORKING_API uint32_t GetCapacity() const override;
+        AZNETWORKING_API uint32_t GetSize() const override;
         void ClearTrackedChangesFlag() override {}
         bool GetTrackedChangesFlag() const override { return false; }
         // ISerializer interfaces
@@ -115,14 +117,14 @@ namespace AzNetworking
     {
     public:
 
-        DeltaSerializerApply(SerializerDelta& delta);
-        ~DeltaSerializerApply() override;
+        AZNETWORKING_API DeltaSerializerApply(SerializerDelta& delta);
+        AZNETWORKING_API ~DeltaSerializerApply() override;
 
         template <typename TYPE>
         bool ApplyDelta(TYPE& output);
 
         // ISerializer interfaces
-        SerializerMode GetSerializerMode() const override;
+        AZNETWORKING_API SerializerMode GetSerializerMode() const override;
         bool Serialize(bool& value, const char* name) override;
         bool Serialize(int8_t& value, const char* name, int8_t minValue, int8_t maxValue) override;
         bool Serialize(int16_t& value, const char* name, int16_t minValue, int16_t maxValue) override;
@@ -137,12 +139,12 @@ namespace AzNetworking
         bool Serialize(float& value, const char* name, float minValue, float maxValue) override;
         bool Serialize(double& value, const char* name, double minValue, double maxValue) override;
         bool SerializeBytes(uint8_t* buffer, uint32_t bufferCapacity, bool isString, uint32_t& outSize, const char* name) override;
-        bool BeginObject(const char* name) override;
-        bool EndObject(const char* name) override;
+        AZNETWORKING_API bool BeginObject(const char* name) override;
+        AZNETWORKING_API bool EndObject(const char* name) override;
 
-        const uint8_t* GetBuffer() const override;
-        uint32_t GetCapacity() const override;
-        uint32_t GetSize() const override;
+        AZNETWORKING_API const uint8_t* GetBuffer() const override;
+        AZNETWORKING_API uint32_t GetCapacity() const override;
+        AZNETWORKING_API uint32_t GetSize() const override;
         void ClearTrackedChangesFlag() override {}
         bool GetTrackedChangesFlag() const override { return false; }
         // ISerializer interfaces

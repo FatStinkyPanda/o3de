@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<PacketGroup Name="CorePackets" PacketStart="0">
+<PacketGroup Name="CorePackets" PacketStart="0" ApiMacro="AZNETWORKING_API">
+    <Include File="AzNetworking/AzNetworkingAPI.h" />
     <Packet Name="InitiateConnectionPacket" Desc="This packet is used to initiate a new connection">
         <Member Type="AzNetworking::UdpPacketEncodingBuffer" Name="handshakeBuffer" />
     </Packet>

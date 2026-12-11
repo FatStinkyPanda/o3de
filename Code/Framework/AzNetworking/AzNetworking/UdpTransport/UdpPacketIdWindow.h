@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AzNetworking/AzNetworkingAPI.h>
+
 #include <AzNetworking/DataStructures/RingBufferBitset.h>
 #include <AzNetworking/Utilities/NetworkCommon.h>
 #include <AzNetworking/UdpTransport/UdpPacketHeader.h>
@@ -36,16 +38,16 @@ namespace AzNetworking
 
         using PacketAckContainer = RingbufferBitset<PacketWindowAckCount>;
 
-        UdpPacketIdWindow();
+        AZNETWORKING_API UdpPacketIdWindow();
         ~UdpPacketIdWindow();
 
         //! Resets the packet ack window, putting it back into a default initialized state.
-        void Reset();
+        AZNETWORKING_API void Reset();
 
         //! Retrieves the latest ack status for a given PacketId.
         //! @param packetId the identifier of the packet to lookup the latest ack status of
         //! @return the current status for the given PacketId
-        PacketAckState GetPacketAckStatus(PacketId packetId) const;
+        AZNETWORKING_API PacketAckState GetPacketAckStatus(PacketId packetId) const;
 
         //! Returns the latest known SequenceId managed by this UdpPacketIdWindow instance.
         //! @return the latest known SequenceId managed by this UdpPacketIdWindow instance
@@ -58,7 +60,7 @@ namespace AzNetworking
         //! Returns the latest ack vector contained in this UdpPacketIdWindow.
         //! @param outWindow the window to store the most recent ack state in
         //! @return reference to the window where the ack vector was stored
-        BitsetChunk& GetMostRecentAckState(BitsetChunk& outWindow) const;
+        AZNETWORKING_API BitsetChunk& GetMostRecentAckState(BitsetChunk& outWindow) const;
 
         //! Returns the underlying packet ack container used for retaining packet ack status.
         //! @return the underlying packet ack container used for retaining packet ack status
@@ -72,7 +74,7 @@ namespace AzNetworking
         //! Updates the internal ack state to replicate the received remote ack status.
         //! @param connection the connection this packet was received on, used for ack callbacks
         //! @param header     the packet header received to process
-        void UpdateForRemoteAckStatus(UdpConnection* connection, UdpPacketHeader& header);
+        AZNETWORKING_API void UpdateForRemoteAckStatus(UdpConnection* connection, UdpPacketHeader& header);
 
         //! Prints the most recent ack window status to the Logger.
         void PrintStatus() const;

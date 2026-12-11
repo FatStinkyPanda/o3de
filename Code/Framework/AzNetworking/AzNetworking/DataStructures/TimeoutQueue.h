@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AzNetworking/AzNetworkingAPI.h>
+
 #include <AzCore/Time/ITime.h>
 #include <AzCore/RTTI/TypeSafeIntegral.h>
 #include <AzCore/std/containers/map.h>
@@ -51,7 +53,7 @@ namespace AzNetworking
         //! @param userData  value to register a timeout callback for
         //! @param timeoutMs number of milliseconds to trigger the callback after
         //! @return boolean true if registration was successful
-        TimeoutId RegisterItem(uint64_t userData, AZ::TimeMs timeoutMs);
+        AZNETWORKING_API TimeoutId RegisterItem(uint64_t userData, AZ::TimeMs timeoutMs);
 
         //! Returns the provided timeout item if it exists, also refreshes the timeout value.
         //! @param timeoutId the identifier of the item to fetch
@@ -60,13 +62,13 @@ namespace AzNetworking
 
         //! Removes an item from the TimeoutQueue.
         //! @param timeoutId the identifier of the item to remove
-        void RemoveItem(TimeoutId timeoutId);
+        AZNETWORKING_API void RemoveItem(TimeoutId timeoutId);
 
         //! Updates timeouts for all items, invokes the provided timeout functor if required.
         //! @param timeoutHandler lambda to invoke for all timeouts
         //! @param maxTimeouts    the maximum number of timeouts to process before breaking iteration
         using TimeoutHandler = AZStd::function<TimeoutResult(TimeoutQueue::TimeoutItem&)>;
-        void UpdateTimeouts(const TimeoutHandler& timeoutHandler, int32_t maxTimeouts = -1);
+        AZNETWORKING_API void UpdateTimeouts(const TimeoutHandler& timeoutHandler, int32_t maxTimeouts = -1);
 
     private:
 

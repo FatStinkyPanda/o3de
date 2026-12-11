@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <AzNetworking/AzNetworkingAPI.h>
+
 #include <AzNetworking/Utilities/IpAddress.h>
 #include <AzNetworking/DataStructures/ByteBuffer.h>
 #include <AzNetworking/Utilities/TimedThread.h>
@@ -40,7 +42,7 @@ namespace AzNetworking
 
         using ReceivedPackets = AZStd::fixed_vector<ReceivedPacket, MaxUdpReceivePacketCount>;
 
-        UdpReaderThread();
+        AZNETWORKING_API UdpReaderThread();
         ~UdpReaderThread() override;
 
         //! Adds the provided socket to the socket reader for processing.
@@ -57,7 +59,7 @@ namespace AzNetworking
         const ReceivedPackets* GetReceivedPackets(UdpSocket* socket) const;
 
         //! Should be called immediately before any registered sockets have processed their received packets.
-        void SwapBuffers();
+        AZNETWORKING_API void SwapBuffers();
 
         //! Returns the number of active sockets bound to this thread.
         //! @return the number of active sockets bound to this thread
