@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 #include <AzCore/RTTI/RTTI.h>
 #include <AzCore/Math/Aabb.h>
 #include <AzCore/Math/Quaternion.h>
@@ -50,7 +52,7 @@ namespace Vegetation
                 lhs.m_descriptorPtr == rhs.m_descriptorPtr;
         }
 
-        static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
     };
 
 } // namespace Vegetation

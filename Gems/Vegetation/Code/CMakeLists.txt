@@ -7,11 +7,13 @@
 #
 
 ly_add_target(
-    NAME ${gem_name}.Static STATIC
+    NAME ${gem_name}.Static ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
     NAMESPACE Gem
     FILES_CMAKE
         vegetation_files.cmake
     COMPILE_DEFINITIONS
+        PRIVATE
+            VEGETATION_EXPORTS
         PUBLIC
             # if we are in debug or profile, enable VEG_PROFILE_ENABLED
             $<$<IN_LIST:$<CONFIG>,debug;profile>:VEG_PROFILE_ENABLED>

@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 
 #include <AzCore/RTTI/RTTI.h>
 #include <AzCore/Asset/AssetCommon.h>
@@ -65,9 +67,9 @@ namespace Vegetation
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(DebugComponent, "{E62A9E15-E763-4069-8AE5-93276F1E7AC7}");
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
 
         DebugComponent(const DebugConfig& configuration) : m_configuration(configuration) {}
         DebugComponent() = default;
@@ -75,44 +77,44 @@ namespace Vegetation
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        VEGETATION_API void Activate() override;
+        VEGETATION_API void Deactivate() override;
+        VEGETATION_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        VEGETATION_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // EntityDebugDisplayEventBus
 
         // Ideally this would use ViewportDebugDisplayEventBus::DisplayViewport, but that doesn't currently work in game mode,
         // so instead we use this plus the BoundsRequestBus with a large AABB to get ourselves rendered.
-        void DisplayEntityViewport(
+        VEGETATION_API void DisplayEntityViewport(
             const AzFramework::ViewportInfo& viewportInfo, AzFramework::DebugDisplayRequests& debugDisplay) override;
 
         //////////////////////////////////////////////////////////////////////////
         // DebugNotifications
-        void FillSectorStart(int sectorX, int sectorY, TimePoint timePoint) override;
-        void FillSectorEnd(int sectorX, int sectorY, TimePoint timePoint, AZ::u32 unusedClaimPointCount) override;
-        void FillAreaStart(AZ::EntityId areaId, TimePoint timePoint) override;
-        void MarkAreaRejectedByMask(AZ::EntityId areaId) override;
-        void FillAreaEnd(AZ::EntityId areaId, TimePoint timePoint, AZ::u32 unusedClaimPointCount) override;
+        VEGETATION_API void FillSectorStart(int sectorX, int sectorY, TimePoint timePoint) override;
+        VEGETATION_API void FillSectorEnd(int sectorX, int sectorY, TimePoint timePoint, AZ::u32 unusedClaimPointCount) override;
+        VEGETATION_API void FillAreaStart(AZ::EntityId areaId, TimePoint timePoint) override;
+        VEGETATION_API void MarkAreaRejectedByMask(AZ::EntityId areaId) override;
+        VEGETATION_API void FillAreaEnd(AZ::EntityId areaId, TimePoint timePoint, AZ::u32 unusedClaimPointCount) override;
 
-        void FilterInstance(AZ::EntityId areaId, AZStd::string_view filterReason) override;
-        void CreateInstance(InstanceId instanceId, AZ::Vector3 position, AZ::EntityId areaId) override;
-        void DeleteInstance(InstanceId instanceId) override;
-        void DeleteAllInstances() override;
+        VEGETATION_API void FilterInstance(AZ::EntityId areaId, AZStd::string_view filterReason) override;
+        VEGETATION_API void CreateInstance(InstanceId instanceId, AZ::Vector3 position, AZ::EntityId areaId) override;
+        VEGETATION_API void DeleteInstance(InstanceId instanceId) override;
+        VEGETATION_API void DeleteAllInstances() override;
 
-        void ExportCurrentReport() override;
-        void ToggleVisualization() override;
+        VEGETATION_API void ExportCurrentReport() override;
+        VEGETATION_API void ToggleVisualization() override;
 
         //////////////////////////////////////////////////////////////////////////
         // DebugRequests
-        void GetPerformanceReport(PerformanceReport& report) const override;
-        void DumpPerformanceReport(const PerformanceReport& report, FilterTypeLevel filter, SortType sort) const override;
-        void ClearPerformanceReport() override;
+        VEGETATION_API void GetPerformanceReport(PerformanceReport& report) const override;
+        VEGETATION_API void DumpPerformanceReport(const PerformanceReport& report, FilterTypeLevel filter, SortType sort) const override;
+        VEGETATION_API void ClearPerformanceReport() override;
 
         //////////////////////////////////////////////////////////////////////////
         // SystemConfigurationRequestBus
-        void UpdateSystemConfig(const AZ::ComponentConfig* config) override;
+        VEGETATION_API void UpdateSystemConfig(const AZ::ComponentConfig* config) override;
         void GetSystemConfig([[maybe_unused]] AZ::ComponentConfig* config) const override {}; // ignore this call
 
         //////////////////////////////////////////////////////////////////////////

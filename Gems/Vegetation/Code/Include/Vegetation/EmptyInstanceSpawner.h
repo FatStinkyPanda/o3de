@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 #include <Vegetation/InstanceSpawner.h>
 
 namespace Vegetation
@@ -20,7 +22,7 @@ namespace Vegetation
     public:
         AZ_RTTI(EmptyInstanceSpawner, "{23C40FD4-A55F-4BD3-BE5B-DC5423F217C2}", InstanceSpawner);
         AZ_CLASS_ALLOCATOR(EmptyInstanceSpawner, AZ::SystemAllocator);
-        static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
 
         EmptyInstanceSpawner() = default;
         virtual ~EmptyInstanceSpawner() = default;
@@ -65,7 +67,7 @@ namespace Vegetation
         void DestroyInstance([[maybe_unused]] InstanceId id, [[maybe_unused]] InstancePtr instance) override {}
 
     private:
-        bool DataIsEquivalent(const InstanceSpawner& rhs) const override;
+        VEGETATION_API bool DataIsEquivalent(const InstanceSpawner& rhs) const override;
     };
 
 } // namespace Vegetation

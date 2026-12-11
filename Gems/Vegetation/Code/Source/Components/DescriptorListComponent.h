@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Component/Component.h>
 #include <LmbrCentral/Dependency/DependencyMonitor.h>
@@ -66,56 +68,56 @@ namespace Vegetation
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(DescriptorListComponent, DescriptorListComponentTypeId);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
 
-        DescriptorListComponent(const DescriptorListConfig& configuration);
+        VEGETATION_API DescriptorListComponent(const DescriptorListConfig& configuration);
         DescriptorListComponent() = default;
         ~DescriptorListComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        VEGETATION_API void Activate() override;
+        VEGETATION_API void Deactivate() override;
+        VEGETATION_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        VEGETATION_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // DescriptorProviderRequestBus
-        void GetDescriptors(DescriptorPtrVec& descriptors) const override;
+        VEGETATION_API void GetDescriptors(DescriptorPtrVec& descriptors) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // SurfaceData::SurfaceDataTagEnumeratorRequestBus
-        void GetInclusionSurfaceTags(SurfaceData::SurfaceTagVector& tags, bool& includeAll) const override;
-        void GetExclusionSurfaceTags(SurfaceData::SurfaceTagVector& tags) const override;
+        VEGETATION_API void GetInclusionSurfaceTags(SurfaceData::SurfaceTagVector& tags, bool& includeAll) const override;
+        VEGETATION_API void GetExclusionSurfaceTags(SurfaceData::SurfaceTagVector& tags) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Data::AssetBus::Handler
-        void OnAssetReady(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
-        void OnAssetReloaded(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
+        VEGETATION_API void OnAssetReady(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
+        VEGETATION_API void OnAssetReloaded(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
 
     private:
         //////////////////////////////////////////////////////////////////////////
         // DescriptorListRequestBus
-        DescriptorListSourceType GetDescriptorListSourceType() const override;
-        void SetDescriptorListSourceType(DescriptorListSourceType sourceType) override;
+        VEGETATION_API DescriptorListSourceType GetDescriptorListSourceType() const override;
+        VEGETATION_API void SetDescriptorListSourceType(DescriptorListSourceType sourceType) override;
 
         //////////////////////////////////////////////////////////////////////////
         // DescriptorNotificationBus
-        void OnDescriptorAssetsLoaded() override;
-        void OnDescriptorAssetsUnloaded() override;
+        VEGETATION_API void OnDescriptorAssetsLoaded() override;
+        VEGETATION_API void OnDescriptorAssetsUnloaded() override;
 
 
-        AZStd::string GetDescriptorAssetPath() const override;
-        void SetDescriptorAssetPath(const AZStd::string& assetPath) override;
+        VEGETATION_API AZStd::string GetDescriptorAssetPath() const override;
+        VEGETATION_API void SetDescriptorAssetPath(const AZStd::string& assetPath) override;
 
-        size_t GetNumDescriptors() const override;
-        Descriptor* GetDescriptor(int index) override;
-        void RemoveDescriptor(int index) override;
-        void SetDescriptor(int index, Descriptor* descriptor) override;
-        void AddDescriptor(Descriptor* descriptor) override;
+        VEGETATION_API size_t GetNumDescriptors() const override;
+        VEGETATION_API Descriptor* GetDescriptor(int index) override;
+        VEGETATION_API void RemoveDescriptor(int index) override;
+        VEGETATION_API void SetDescriptor(int index, Descriptor* descriptor) override;
+        VEGETATION_API void AddDescriptor(Descriptor* descriptor) override;
 
         void LoadAssets(AZStd::vector<Descriptor>& descriptors);
         void LoadAssets();

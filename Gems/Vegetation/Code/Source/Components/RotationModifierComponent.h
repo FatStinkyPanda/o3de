@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Math/Vector3.h>
 #include <Vegetation/Ebuses/ModifierRequestBus.h>
@@ -58,38 +60,38 @@ namespace Vegetation
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(RotationModifierComponent, RotationModifierComponentTypeId);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
 
-        RotationModifierComponent(const RotationModifierConfig& configuration);
+        VEGETATION_API RotationModifierComponent(const RotationModifierConfig& configuration);
         RotationModifierComponent() = default;
         ~RotationModifierComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        VEGETATION_API void Activate() override;
+        VEGETATION_API void Deactivate() override;
+        VEGETATION_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        VEGETATION_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // VegetationModifierRequestBus
-        void Execute(InstanceData& instanceData) const override;
+        VEGETATION_API void Execute(InstanceData& instanceData) const override;
 
     protected:
         //////////////////////////////////////////////////////////////////////////
         // RotationModifierRequestBus
-        bool GetAllowOverrides() const override;
-        void SetAllowOverrides(bool value) override;
-        AZ::Vector3 GetRangeMin() const override;
-        void SetRangeMin(AZ::Vector3 rangeMin) override;
-        AZ::Vector3 GetRangeMax() const override;
-        void SetRangeMax(AZ::Vector3 rangeMax) override;
-        GradientSignal::GradientSampler& GetGradientSamplerX() override;
-        GradientSignal::GradientSampler& GetGradientSamplerY() override;
-        GradientSignal::GradientSampler& GetGradientSamplerZ() override;
+        VEGETATION_API bool GetAllowOverrides() const override;
+        VEGETATION_API void SetAllowOverrides(bool value) override;
+        VEGETATION_API AZ::Vector3 GetRangeMin() const override;
+        VEGETATION_API void SetRangeMin(AZ::Vector3 rangeMin) override;
+        VEGETATION_API AZ::Vector3 GetRangeMax() const override;
+        VEGETATION_API void SetRangeMax(AZ::Vector3 rangeMax) override;
+        VEGETATION_API GradientSignal::GradientSampler& GetGradientSamplerX() override;
+        VEGETATION_API GradientSignal::GradientSampler& GetGradientSamplerY() override;
+        VEGETATION_API GradientSignal::GradientSampler& GetGradientSamplerZ() override;
     private:
         RotationModifierConfig m_configuration;
         LmbrCentral::DependencyMonitor m_dependencyMonitor;

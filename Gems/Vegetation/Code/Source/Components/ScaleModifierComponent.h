@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Math/Vector3.h>
 #include <Vegetation/Ebuses/ModifierRequestBus.h>
@@ -49,36 +51,36 @@ namespace Vegetation
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(ScaleModifierComponent, ScaleModifierComponentTypeId);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
 
-        ScaleModifierComponent(const ScaleModifierConfig& configuration);
+        VEGETATION_API ScaleModifierComponent(const ScaleModifierConfig& configuration);
         ScaleModifierComponent() = default;
         ~ScaleModifierComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        VEGETATION_API void Activate() override;
+        VEGETATION_API void Deactivate() override;
+        VEGETATION_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        VEGETATION_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // VegetationModifierRequestBus
-        void Execute(InstanceData& instanceData) const override;
+        VEGETATION_API void Execute(InstanceData& instanceData) const override;
 
     protected:
         //////////////////////////////////////////////////////////////////////////
         // ScaleModifierRequestBus
-        bool GetAllowOverrides() const override;
-        void SetAllowOverrides(bool value) override;
-        float GetRangeMin() const override;
-        void SetRangeMin(float rangeMin) override;
-        float GetRangeMax() const override;
-        void SetRangeMax(float rangeMax) override;
-        GradientSignal::GradientSampler& GetGradientSampler() override;
+        VEGETATION_API bool GetAllowOverrides() const override;
+        VEGETATION_API void SetAllowOverrides(bool value) override;
+        VEGETATION_API float GetRangeMin() const override;
+        VEGETATION_API void SetRangeMin(float rangeMin) override;
+        VEGETATION_API float GetRangeMax() const override;
+        VEGETATION_API void SetRangeMax(float rangeMax) override;
+        VEGETATION_API GradientSignal::GradientSampler& GetGradientSampler() override;
 
 
     private:

@@ -7,6 +7,7 @@
 #
 
 set(FILES
+    Include/Vegetation/VegetationAPI.h
     Include/Vegetation/DescriptorListAsset.h
     Include/Vegetation/Descriptor.h
     Include/Vegetation/InstanceData.h

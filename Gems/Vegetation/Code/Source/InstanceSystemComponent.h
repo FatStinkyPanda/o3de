@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 #include <AzCore/Component/Entity.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/ComponentBus.h>
@@ -46,7 +48,7 @@ namespace Vegetation
     public:
         AZ_CLASS_ALLOCATOR(InstanceSystemConfig, AZ::SystemAllocator);
         AZ_RTTI(InstanceSystemConfig, "{63984856-F883-4F8C-9049-5A8F26477B76}", AZ::ComponentConfig);
-        static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
 
         // the timeout maximum number of microseconds to process the vegetation instance construction & removal operations
         int m_maxInstanceProcessTimeMicroseconds = 500;
@@ -68,50 +70,50 @@ namespace Vegetation
         friend class EditorInstanceSystemComponent;
 
     public:
-        InstanceSystemComponent(const InstanceSystemConfig&);
+        VEGETATION_API InstanceSystemComponent(const InstanceSystemConfig&);
         InstanceSystemComponent() = default;
-        virtual ~InstanceSystemComponent();
+        VEGETATION_API virtual ~InstanceSystemComponent();
 
         // Component static
         AZ_COMPONENT(InstanceSystemComponent, "{BCBD2475-A38B-40D3-9477-0D6CA723F874}", AZ::Component);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
 
     private:
         InstanceSystemConfig m_configuration;
 
         // Component
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        VEGETATION_API void Activate() override;
+        VEGETATION_API void Deactivate() override;
+        VEGETATION_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        VEGETATION_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         // InstanceSystemRequestBus
-        DescriptorPtr RegisterUniqueDescriptor(const Descriptor& descriptor) override;
-        void ReleaseUniqueDescriptor(DescriptorPtr descriptorPtr) override;
+        VEGETATION_API DescriptorPtr RegisterUniqueDescriptor(const Descriptor& descriptor) override;
+        VEGETATION_API void ReleaseUniqueDescriptor(DescriptorPtr descriptorPtr) override;
         bool IsDescriptorValid(DescriptorPtr descriptorPtr) const;
         void GarbageCollectUniqueDescriptors();
 
-        void CreateInstance(InstanceData& instanceData) override;
-        void DestroyInstance(InstanceId instanceId) override;
-        void DestroyAllInstances() override;
-        void Cleanup() override;
+        VEGETATION_API void CreateInstance(InstanceData& instanceData) override;
+        VEGETATION_API void DestroyInstance(InstanceId instanceId) override;
+        VEGETATION_API void DestroyAllInstances() override;
+        VEGETATION_API void Cleanup() override;
 
         // InstanceSystemStatsRequestBus
-        AZ::u32 GetInstanceCount() const override;
-        AZ::u32 GetTotalTaskCount() const override;
-        AZ::u32 GetCreateTaskCount() const override;
-        AZ::u32 GetDestroyTaskCount() const override;
+        VEGETATION_API AZ::u32 GetInstanceCount() const override;
+        VEGETATION_API AZ::u32 GetTotalTaskCount() const override;
+        VEGETATION_API AZ::u32 GetCreateTaskCount() const override;
+        VEGETATION_API AZ::u32 GetDestroyTaskCount() const override;
 
         // AZ::TickBus
-        void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
+        VEGETATION_API void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
 
         //////////////////////////////////////////////////////////////////
         // SystemConfigurationRequestBus
-        void UpdateSystemConfig(const AZ::ComponentConfig* config) override;
-        void GetSystemConfig(AZ::ComponentConfig* config) const override;
+        VEGETATION_API void UpdateSystemConfig(const AZ::ComponentConfig* config) override;
+        VEGETATION_API void GetSystemConfig(AZ::ComponentConfig* config) const override;
 
         ////////////////////////////////////////////////////////////////
         // vegetation instance id management

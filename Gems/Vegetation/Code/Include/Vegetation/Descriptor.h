@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 #include <AzCore/RTTI/RTTI.h>
 #include <AzCore/std/any.h>
 #include <AzCore/Asset/AssetCommon.h>
@@ -63,8 +65,8 @@ namespace Vegetation
         AZ_TYPE_INFO(Descriptor, VegetationDescriptorTypeId);
         static void Reflect(AZ::ReflectContext* context);
 
-        Descriptor();
-        ~Descriptor();
+        VEGETATION_API Descriptor();
+        VEGETATION_API ~Descriptor();
 
         bool operator==(const Descriptor& rhs) const;
         bool HasEquivalentInstanceSpawners(const Descriptor& rhs) const;
@@ -177,9 +179,9 @@ namespace Vegetation
         void RemoveExclusiveSurfaceFilterTag(int tagIndex);
         void AddExclusiveSurfaceFilterTag(const AZStd::string& tag);
 
-        AZStd::vector<AZStd::pair<AZ::TypeId, AZStd::string>> GetSpawnerTypeList() const;
-        AZ::u32 SpawnerTypeChanged();
-        void RefreshSpawnerTypeList() const;
+        VEGETATION_API AZStd::vector<AZStd::pair<AZ::TypeId, AZStd::string>> GetSpawnerTypeList() const;
+        VEGETATION_API AZ::u32 SpawnerTypeChanged();
+        VEGETATION_API void RefreshSpawnerTypeList() const;
     private:
         AZ::TypeId GetSpawnerType() const;
         void SetSpawnerType(const AZ::TypeId& spawnerType);

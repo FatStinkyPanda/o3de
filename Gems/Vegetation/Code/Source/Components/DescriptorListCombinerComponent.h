@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <LmbrCentral/Dependency/DependencyMonitor.h>
 #include <SurfaceData/SurfaceDataTagEnumeratorRequestBus.h>
@@ -53,39 +55,39 @@ namespace Vegetation
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(DescriptorListCombinerComponent, DescriptorListCombinerComponentTypeId);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
 
-        DescriptorListCombinerComponent(const DescriptorListCombinerConfig& configuration);
+        VEGETATION_API DescriptorListCombinerComponent(const DescriptorListCombinerConfig& configuration);
         DescriptorListCombinerComponent() = default;
         ~DescriptorListCombinerComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        VEGETATION_API void Activate() override;
+        VEGETATION_API void Deactivate() override;
+        VEGETATION_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        VEGETATION_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // DescriptorProviderRequestBus
-        void GetDescriptors(DescriptorPtrVec& descriptors) const override;
+        VEGETATION_API void GetDescriptors(DescriptorPtrVec& descriptors) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // SurfaceData::SurfaceDataTagEnumeratorRequestBus
-        void GetInclusionSurfaceTags(SurfaceData::SurfaceTagVector& tags, bool& includeAll) const override;
-        void GetExclusionSurfaceTags(SurfaceData::SurfaceTagVector& tags) const override;
+        VEGETATION_API void GetInclusionSurfaceTags(SurfaceData::SurfaceTagVector& tags, bool& includeAll) const override;
+        VEGETATION_API void GetExclusionSurfaceTags(SurfaceData::SurfaceTagVector& tags) const override;
 
     protected:
         //////////////////////////////////////////////////////////////////////////
         // DescriptorListCombinerRequestBus
-        size_t GetNumDescriptors() const override;
-        AZ::EntityId GetDescriptorEntityId(int index) const override;
-        void RemoveDescriptorEntityId(int index) override;
-        void SetDescriptorEntityId(int index, AZ::EntityId entityId) override;
-        void AddDescriptorEntityId(AZ::EntityId entityId) override;
+        VEGETATION_API size_t GetNumDescriptors() const override;
+        VEGETATION_API AZ::EntityId GetDescriptorEntityId(int index) const override;
+        VEGETATION_API void RemoveDescriptorEntityId(int index) override;
+        VEGETATION_API void SetDescriptorEntityId(int index, AZ::EntityId entityId) override;
+        VEGETATION_API void AddDescriptorEntityId(AZ::EntityId entityId) override;
 
     private:
         DescriptorListCombinerConfig m_configuration;

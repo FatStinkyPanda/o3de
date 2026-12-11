@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <Vegetation/Descriptor.h>
 #include <Vegetation/Ebuses/FilterRequestBus.h>
@@ -50,37 +52,37 @@ namespace Vegetation
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(DistanceBetweenFilterComponent, DistanceBetweenFilterComponentTypeId);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
 
-        DistanceBetweenFilterComponent(const DistanceBetweenFilterConfig& configuration);
+        VEGETATION_API DistanceBetweenFilterComponent(const DistanceBetweenFilterConfig& configuration);
         DistanceBetweenFilterComponent() = default;
         ~DistanceBetweenFilterComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        VEGETATION_API void Activate() override;
+        VEGETATION_API void Deactivate() override;
+        VEGETATION_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        VEGETATION_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // VegetationFilterRequestBus
-        bool Evaluate(const InstanceData& instanceData) const override;
-        FilterStage GetFilterStage() const override;
-        void SetFilterStage(FilterStage filterStage) override;
+        VEGETATION_API bool Evaluate(const InstanceData& instanceData) const override;
+        VEGETATION_API FilterStage GetFilterStage() const override;
+        VEGETATION_API void SetFilterStage(FilterStage filterStage) override;
 
     protected:
         //////////////////////////////////////////////////////////////////////////
         // DistanceBetweenFilterRequestBus
-        bool GetAllowOverrides() const override;
-        void SetAllowOverrides(bool value) override;
-        BoundMode GetBoundMode() const override;
-        void SetBoundMode(BoundMode boundMode) override;
-        float GetRadiusMin() const override;
-        void SetRadiusMin(float radiusMin) override;
+        VEGETATION_API bool GetAllowOverrides() const override;
+        VEGETATION_API void SetAllowOverrides(bool value) override;
+        VEGETATION_API BoundMode GetBoundMode() const override;
+        VEGETATION_API void SetBoundMode(BoundMode boundMode) override;
+        VEGETATION_API float GetRadiusMin() const override;
+        VEGETATION_API void SetRadiusMin(float radiusMin) override;
 
     private:
         AZ::Aabb GetInstanceBounds(const InstanceData& instanceData) const;

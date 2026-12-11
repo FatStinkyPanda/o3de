@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 #include <LmbrCentral/Dependency/DependencyMonitor.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
@@ -54,48 +56,48 @@ namespace Vegetation
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(AreaBlenderComponent, AreaBlenderComponentTypeId, AreaComponentBase);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
 
-        AreaBlenderComponent(const AreaBlenderConfig& configuration);
+        VEGETATION_API AreaBlenderComponent(const AreaBlenderConfig& configuration);
         AreaBlenderComponent() = default;
         ~AreaBlenderComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        VEGETATION_API void Activate() override;
+        VEGETATION_API void Deactivate() override;
+        VEGETATION_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        VEGETATION_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // AreaRequestBus
-        bool PrepareToClaim(EntityIdStack& stackIds) override;
-        void ClaimPositions(EntityIdStack& stackIds, ClaimContext& context) override;
-        void UnclaimPosition(const ClaimHandle handle) override;
+        VEGETATION_API bool PrepareToClaim(EntityIdStack& stackIds) override;
+        VEGETATION_API void ClaimPositions(EntityIdStack& stackIds, ClaimContext& context) override;
+        VEGETATION_API void UnclaimPosition(const ClaimHandle handle) override;
 
         // AreaInfoBus
-        AZ::Aabb GetEncompassingAabb() const override;
-        AZ::u32 GetProductCount() const override;
+        VEGETATION_API AZ::Aabb GetEncompassingAabb() const override;
+        VEGETATION_API AZ::u32 GetProductCount() const override;
 
     protected:
         //////////////////////////////////////////////////////////////////////////
         // AreaBlenderRequestBus
-        AZ::u32 GetAreaPriority() const override;
-        void SetAreaPriority(AZ::u32 priority) override;
-        AZ::u32 GetAreaLayer() const override;
-        void SetAreaLayer(AZ::u32 layer) override;
-        AZ::u32 GetAreaProductCount() const override;
-        bool GetInheritBehavior() const override;
-        void SetInheritBehavior(bool value) override;
-        bool GetPropagateBehavior() const override;
-        void SetPropagateBehavior(bool value) override;
-        size_t GetNumAreas() const override;
-        AZ::EntityId GetAreaEntityId(int index) const override;
-        void RemoveAreaEntityId(int index) override;
-        void AddAreaEntityId(AZ::EntityId entityId) override;
+        VEGETATION_API AZ::u32 GetAreaPriority() const override;
+        VEGETATION_API void SetAreaPriority(AZ::u32 priority) override;
+        VEGETATION_API AZ::u32 GetAreaLayer() const override;
+        VEGETATION_API void SetAreaLayer(AZ::u32 layer) override;
+        VEGETATION_API AZ::u32 GetAreaProductCount() const override;
+        VEGETATION_API bool GetInheritBehavior() const override;
+        VEGETATION_API void SetInheritBehavior(bool value) override;
+        VEGETATION_API bool GetPropagateBehavior() const override;
+        VEGETATION_API void SetPropagateBehavior(bool value) override;
+        VEGETATION_API size_t GetNumAreas() const override;
+        VEGETATION_API AZ::EntityId GetAreaEntityId(int index) const override;
+        VEGETATION_API void RemoveAreaEntityId(int index) override;
+        VEGETATION_API void AddAreaEntityId(AZ::EntityId entityId) override;
 
     private:
         AreaBlenderConfig m_configuration;

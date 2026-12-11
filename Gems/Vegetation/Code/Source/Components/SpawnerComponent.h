@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/TransformBus.h>
@@ -62,58 +64,58 @@ namespace Vegetation
         friend class EditorSpawnerComponent;
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(SpawnerComponent, SpawnerComponentTypeId, AreaComponentBase);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
 
-        SpawnerComponent(const SpawnerConfig& configuration);
+        VEGETATION_API SpawnerComponent(const SpawnerConfig& configuration);
         SpawnerComponent() = default;
         ~SpawnerComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
        // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        VEGETATION_API void Activate() override;
+        VEGETATION_API void Deactivate() override;
+        VEGETATION_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        VEGETATION_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // AreaRequestBus
-        bool PrepareToClaim(EntityIdStack& stackIds) override;
-        void ClaimPositions(EntityIdStack& stackIds, ClaimContext& context) override;
-        void UnclaimPosition(const ClaimHandle handle) override;
+        VEGETATION_API bool PrepareToClaim(EntityIdStack& stackIds) override;
+        VEGETATION_API void ClaimPositions(EntityIdStack& stackIds, ClaimContext& context) override;
+        VEGETATION_API void UnclaimPosition(const ClaimHandle handle) override;
 
         //////////////////////////////////////////////////////////////////////////
         // AreaInfoBus
-        AZ::Aabb GetEncompassingAabb() const override;
-        AZ::u32 GetProductCount() const override;
+        VEGETATION_API AZ::Aabb GetEncompassingAabb() const override;
+        VEGETATION_API AZ::u32 GetProductCount() const override;
 
         //////////////////////////////////////////////////////////////////////////
         // AreaNotificationBus
-        void OnCompositionChanged() override;
+        VEGETATION_API void OnCompositionChanged() override;
 
 
     protected:
         //////////////////////////////////////////////////////////////////////////
         // AreaComponentBase
-        void OnRegisterArea() override;
-        void OnUnregisterArea() override;
+        VEGETATION_API void OnRegisterArea() override;
+        VEGETATION_API void OnUnregisterArea() override;
 
         //////////////////////////////////////////////////////////////////////////
         // SpawnerRequestBus
 
-        AZ::u32 GetAreaPriority() const override;
-        void SetAreaPriority(AZ::u32 priority) override;
-        AZ::u32 GetAreaLayer() const override;
-        void SetAreaLayer(AZ::u32 type) override;
-        AZ::u32 GetAreaProductCount() const override;
-        bool GetInheritBehavior() const override;
-        void SetInheritBehavior(bool value) override;
-        bool GetAllowEmptyMeshes() const override;
-        void SetAllowEmptyMeshes(bool value) override;
-        FilterStage GetFilterStage() const override;
-        void SetFilterStage(FilterStage filterStage) override;
+        VEGETATION_API AZ::u32 GetAreaPriority() const override;
+        VEGETATION_API void SetAreaPriority(AZ::u32 priority) override;
+        VEGETATION_API AZ::u32 GetAreaLayer() const override;
+        VEGETATION_API void SetAreaLayer(AZ::u32 type) override;
+        VEGETATION_API AZ::u32 GetAreaProductCount() const override;
+        VEGETATION_API bool GetInheritBehavior() const override;
+        VEGETATION_API void SetInheritBehavior(bool value) override;
+        VEGETATION_API bool GetAllowEmptyMeshes() const override;
+        VEGETATION_API void SetAllowEmptyMeshes(bool value) override;
+        VEGETATION_API FilterStage GetFilterStage() const override;
+        VEGETATION_API void SetFilterStage(FilterStage filterStage) override;
 
     private:
         void ClearSelectableDescriptors();

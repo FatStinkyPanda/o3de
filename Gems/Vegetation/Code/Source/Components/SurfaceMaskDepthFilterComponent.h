@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <Vegetation/Ebuses/FilterRequestBus.h>
 #include <SurfaceData/SurfaceDataTypes.h>
@@ -60,41 +62,41 @@ namespace Vegetation
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(SurfaceMaskDepthFilterComponent, SurfaceMaskDepthFilterComponentTypeId);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
 
-        SurfaceMaskDepthFilterComponent(const SurfaceMaskDepthFilterConfig& configuration);
+        VEGETATION_API SurfaceMaskDepthFilterComponent(const SurfaceMaskDepthFilterConfig& configuration);
         SurfaceMaskDepthFilterComponent() = default;
         ~SurfaceMaskDepthFilterComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        VEGETATION_API void Activate() override;
+        VEGETATION_API void Deactivate() override;
+        VEGETATION_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        VEGETATION_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // VegetationFilterRequestBus
-        bool Evaluate(const InstanceData& instanceData) const override;
-        FilterStage GetFilterStage() const override;
-        void SetFilterStage(FilterStage filterStage) override;
+        VEGETATION_API bool Evaluate(const InstanceData& instanceData) const override;
+        VEGETATION_API FilterStage GetFilterStage() const override;
+        VEGETATION_API void SetFilterStage(FilterStage filterStage) override;
 
     protected:
         //////////////////////////////////////////////////////////////////////////
         // SurfaceMaskDepthFilterRequestBus
-        bool GetAllowOverrides() const override;
-        void SetAllowOverrides(bool value) override;
-        float GetLowerDistance() const override;
-        void SetLowerDistance(float lowerDistance) override;
-        float GetUpperDistance() const override;
-        void SetUpperDistance(float upperDistance) override;
-        size_t GetNumTags() const override;
-        AZ::Crc32 GetTag(int tagIndex) const override;
-        void RemoveTag(int tagIndex) override;
-        void AddTag(AZStd::string tag) override;
+        VEGETATION_API bool GetAllowOverrides() const override;
+        VEGETATION_API void SetAllowOverrides(bool value) override;
+        VEGETATION_API float GetLowerDistance() const override;
+        VEGETATION_API void SetLowerDistance(float lowerDistance) override;
+        VEGETATION_API float GetUpperDistance() const override;
+        VEGETATION_API void SetUpperDistance(float upperDistance) override;
+        VEGETATION_API size_t GetNumTags() const override;
+        VEGETATION_API AZ::Crc32 GetTag(int tagIndex) const override;
+        VEGETATION_API void RemoveTag(int tagIndex) override;
+        VEGETATION_API void AddTag(AZStd::string tag) override;
 
 
     private:

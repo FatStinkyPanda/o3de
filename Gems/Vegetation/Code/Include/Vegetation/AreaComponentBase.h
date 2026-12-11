@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <LmbrCentral/Dependency/DependencyNotificationBus.h>
 #include <Vegetation/Ebuses/AreaConfigRequestBus.h>
@@ -63,34 +65,34 @@ namespace Vegetation
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        VEGETATION_API void Activate() override;
+        VEGETATION_API void Deactivate() override;
+        VEGETATION_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        VEGETATION_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // AreaInfoBus
-        AZ::u32 GetLayer() const override;
-        AZ::u32 GetPriority() const override;
-        AZ::u32 GetChangeIndex() const override;
+        VEGETATION_API AZ::u32 GetLayer() const override;
+        VEGETATION_API AZ::u32 GetPriority() const override;
+        VEGETATION_API AZ::u32 GetChangeIndex() const override;
 
         //////////////////////////////////////////////////////////////////////////
         // LmbrCentral::DependencyNotificationBus
-        void OnCompositionChanged() override;
+        VEGETATION_API void OnCompositionChanged() override;
 
         //////////////////////////////////////////////////////////////////////////
         // AreaNotificationBus
-        void OnAreaConnect() override;
-        void OnAreaDisconnect() override;
-        void OnAreaRefreshed() override;
+        VEGETATION_API void OnAreaConnect() override;
+        VEGETATION_API void OnAreaDisconnect() override;
+        VEGETATION_API void OnAreaRefreshed() override;
 
         //////////////////////////////////////////////////////////////////////////
         // TransformNotificationBus
-        void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
+        VEGETATION_API void OnTransformChanged(const AZ::Transform& local, const AZ::Transform& world) override;
 
         ////////////////////////////////////////////////////////////////////////
         // ShapeComponentNotificationsBus
-        void OnShapeChanged(ShapeComponentNotifications::ShapeChangeReasons reasons) override;
+        VEGETATION_API void OnShapeChanged(ShapeComponentNotifications::ShapeChangeReasons reasons) override;
 
     protected:
         // Give subclasses the ability to do work whenever areas are registered and unregistered

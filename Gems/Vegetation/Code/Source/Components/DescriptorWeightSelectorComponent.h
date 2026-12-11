@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <Vegetation/Ebuses/DescriptorSelectorRequestBus.h>
 #include <Vegetation/Ebuses/DescriptorWeightSelectorRequestBus.h>
@@ -47,32 +49,32 @@ namespace Vegetation
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(DescriptorWeightSelectorComponent, DescriptorWeightSelectorComponentTypeId);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
 
-        DescriptorWeightSelectorComponent(const DescriptorWeightSelectorConfig& configuration);
+        VEGETATION_API DescriptorWeightSelectorComponent(const DescriptorWeightSelectorConfig& configuration);
         DescriptorWeightSelectorComponent() = default;
         ~DescriptorWeightSelectorComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        VEGETATION_API void Activate() override;
+        VEGETATION_API void Deactivate() override;
+        VEGETATION_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        VEGETATION_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // DescriptorSelectorRequestBus
-        void SelectDescriptors(const DescriptorSelectorParams& params, DescriptorPtrVec& descriptors) const override;
+        VEGETATION_API void SelectDescriptors(const DescriptorSelectorParams& params, DescriptorPtrVec& descriptors) const override;
 
     protected:
         //////////////////////////////////////////////////////////////////////////
         // DescriptorWeightSelectorRequestBus
-        SortBehavior GetSortBehavior() const override;
-        void SetSortBehavior(SortBehavior behavior) override;
-        GradientSignal::GradientSampler& GetGradientSampler() override;
+        VEGETATION_API SortBehavior GetSortBehavior() const override;
+        VEGETATION_API void SetSortBehavior(SortBehavior behavior) override;
+        VEGETATION_API GradientSignal::GradientSampler& GetGradientSampler() override;
 
     private:
         DescriptorWeightSelectorConfig m_configuration;

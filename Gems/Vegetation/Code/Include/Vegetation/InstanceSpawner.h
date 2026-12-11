@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 #include <AzCore/RTTI/TypeInfoSimple.h>
 #include <AzCore/RTTI/RTTIMacros.h>
 #include <AzCore/std/string/string_view.h>
@@ -38,7 +40,7 @@ namespace Vegetation
         AZ_RTTI(InstanceSpawner, "{01AD0758-B04A-4B43-BC2B-BDCD77F4EF6A}");
         AZ_CLASS_ALLOCATOR(InstanceSpawner, AZ::SystemAllocator);
 
-        static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
 
         InstanceSpawner() = default;
         virtual ~InstanceSpawner() = default;

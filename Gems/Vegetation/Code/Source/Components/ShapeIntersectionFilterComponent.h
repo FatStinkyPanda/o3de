@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 #include <LmbrCentral/Dependency/DependencyMonitor.h>
 #include <AzCore/Component/Component.h>
 #include <AzCore/Component/EntityId.h>
@@ -46,33 +48,33 @@ namespace Vegetation
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(ShapeIntersectionFilterComponent, ShapeIntersectionFilterComponentTypeId);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
 
-        ShapeIntersectionFilterComponent(const ShapeIntersectionFilterConfig& configuration);
+        VEGETATION_API ShapeIntersectionFilterComponent(const ShapeIntersectionFilterConfig& configuration);
         ShapeIntersectionFilterComponent() = default;
         ~ShapeIntersectionFilterComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        VEGETATION_API void Activate() override;
+        VEGETATION_API void Deactivate() override;
+        VEGETATION_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        VEGETATION_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // VegetationFilterRequestBus
-        bool Evaluate(const InstanceData& instanceData) const override;
-        FilterStage GetFilterStage() const override;
-        void SetFilterStage(FilterStage filterStage) override;
+        VEGETATION_API bool Evaluate(const InstanceData& instanceData) const override;
+        VEGETATION_API FilterStage GetFilterStage() const override;
+        VEGETATION_API void SetFilterStage(FilterStage filterStage) override;
 
     protected:
         //////////////////////////////////////////////////////////////////////////
         // ShapeIntersectionFilterRequestBus
-        AZ::EntityId GetShapeEntityId() const override;
-        void SetShapeEntityId(AZ::EntityId shapeEntityId) override;
+        VEGETATION_API AZ::EntityId GetShapeEntityId() const override;
+        VEGETATION_API void SetShapeEntityId(AZ::EntityId shapeEntityId) override;
 
     private:
         ShapeIntersectionFilterConfig m_configuration;

@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 #include <LmbrCentral/Dependency/DependencyMonitor.h>
 #include <AzCore/Component/Component.h>
 #include <Vegetation/Ebuses/FilterRequestBus.h>
@@ -31,7 +33,7 @@ namespace Vegetation
     public:
         AZ_CLASS_ALLOCATOR(SurfaceMaskFilterConfig, AZ::SystemAllocator);
         AZ_RTTI(SurfaceMaskFilterConfig, "{5B085DA7-CDC9-47C7-B2DB-BA5DD5AA2FB5}", AZ::ComponentConfig);
-        SurfaceMaskFilterConfig();
+        VEGETATION_API SurfaceMaskFilterConfig();
         static void Reflect(AZ::ReflectContext* context);
         FilterStage m_filterStage = FilterStage::Default;
         bool m_allowOverrides = false;
@@ -67,54 +69,54 @@ namespace Vegetation
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(SurfaceMaskFilterComponent, SurfaceMaskFilterComponentTypeId);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
 
-        SurfaceMaskFilterComponent(const SurfaceMaskFilterConfig& configuration);
+        VEGETATION_API SurfaceMaskFilterComponent(const SurfaceMaskFilterConfig& configuration);
         SurfaceMaskFilterComponent() = default;
         ~SurfaceMaskFilterComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        VEGETATION_API void Activate() override;
+        VEGETATION_API void Deactivate() override;
+        VEGETATION_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        VEGETATION_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // SurfaceData::SurfaceDataTagEnumeratorRequestBus
-        void GetInclusionSurfaceTags(SurfaceData::SurfaceTagVector& tags, bool& includeAll) const override;
-        void GetExclusionSurfaceTags(SurfaceData::SurfaceTagVector& tags) const override;
+        VEGETATION_API void GetInclusionSurfaceTags(SurfaceData::SurfaceTagVector& tags, bool& includeAll) const override;
+        VEGETATION_API void GetExclusionSurfaceTags(SurfaceData::SurfaceTagVector& tags) const override;
 
         //////////////////////////////////////////////////////////////////////////
         // VegetationFilterRequestBus
-        bool Evaluate(const InstanceData& instanceData) const override;
-        FilterStage GetFilterStage() const override;
-        void SetFilterStage(FilterStage filterStage) override;
+        VEGETATION_API bool Evaluate(const InstanceData& instanceData) const override;
+        VEGETATION_API FilterStage GetFilterStage() const override;
+        VEGETATION_API void SetFilterStage(FilterStage filterStage) override;
 
     protected:
         //////////////////////////////////////////////////////////////////////////
         // SurfaceMaskFilterRequestBus
-        bool GetAllowOverrides() const override;
-        void SetAllowOverrides(bool value) override;
-        size_t GetNumInclusiveTags() const override;
-        AZ::Crc32 GetInclusiveTag(int tagIndex) const override;
-        void RemoveInclusiveTag(int tagIndex) override;
-        void AddInclusiveTag(AZStd::string tag) override;
-        size_t GetNumExclusiveTags() const override;
-        AZ::Crc32 GetExclusiveTag(int tagIndex) const override;
-        void RemoveExclusiveTag(int tagIndex) override;
-        void AddExclusiveTag(AZStd::string tag) override;
-        float GetInclusiveWeightMin() const override;
-        void SetInclusiveWeightMin(float value) override;
-        float GetInclusiveWeightMax() const override;
-        void SetInclusiveWeightMax(float value) override;
-        float GetExclusiveWeightMin() const override;
-        void SetExclusiveWeightMin(float value) override;
-        float GetExclusiveWeightMax() const override;
-        void SetExclusiveWeightMax(float value) override;
+        VEGETATION_API bool GetAllowOverrides() const override;
+        VEGETATION_API void SetAllowOverrides(bool value) override;
+        VEGETATION_API size_t GetNumInclusiveTags() const override;
+        VEGETATION_API AZ::Crc32 GetInclusiveTag(int tagIndex) const override;
+        VEGETATION_API void RemoveInclusiveTag(int tagIndex) override;
+        VEGETATION_API void AddInclusiveTag(AZStd::string tag) override;
+        VEGETATION_API size_t GetNumExclusiveTags() const override;
+        VEGETATION_API AZ::Crc32 GetExclusiveTag(int tagIndex) const override;
+        VEGETATION_API void RemoveExclusiveTag(int tagIndex) override;
+        VEGETATION_API void AddExclusiveTag(AZStd::string tag) override;
+        VEGETATION_API float GetInclusiveWeightMin() const override;
+        VEGETATION_API void SetInclusiveWeightMin(float value) override;
+        VEGETATION_API float GetInclusiveWeightMax() const override;
+        VEGETATION_API void SetInclusiveWeightMax(float value) override;
+        VEGETATION_API float GetExclusiveWeightMin() const override;
+        VEGETATION_API void SetExclusiveWeightMin(float value) override;
+        VEGETATION_API float GetExclusiveWeightMax() const override;
+        VEGETATION_API void SetExclusiveWeightMax(float value) override;
 
     private:
         SurfaceMaskFilterConfig m_configuration;

@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AreaSystemConfig.h>
 #include <InstanceSystemComponent.h>
@@ -47,22 +49,22 @@ namespace Vegetation
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(LevelSettingsComponent, LevelSettingsComponentTypeId);
-        static void Reflect(AZ::ReflectContext* context);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
 
-        LevelSettingsComponent(const LevelSettingsConfig& configuration);
+        VEGETATION_API LevelSettingsComponent(const LevelSettingsConfig& configuration);
         LevelSettingsComponent() = default;
-        ~LevelSettingsComponent() override;
+        VEGETATION_API ~LevelSettingsComponent() override;
 
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Init() override;
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        VEGETATION_API void Init() override;
+        VEGETATION_API void Activate() override;
+        VEGETATION_API void Deactivate() override;
+        VEGETATION_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        VEGETATION_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
     protected:
         void UpdateSystemConfig();
@@ -74,8 +76,8 @@ namespace Vegetation
 
         //////////////////////////////////////////////////////////////////////////
         // LevelSettingsRequestBus
-        AreaSystemConfig* GetAreaSystemConfig() override;
-        InstanceSystemConfig* GetInstanceSystemConfig() override;
+        VEGETATION_API AreaSystemConfig* GetAreaSystemConfig() override;
+        VEGETATION_API InstanceSystemConfig* GetInstanceSystemConfig() override;
 
         bool m_active = false;
     };

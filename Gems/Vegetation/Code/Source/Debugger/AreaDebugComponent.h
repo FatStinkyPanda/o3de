@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 #include <AzCore/RTTI/RTTI.h>
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzCore/Casting/lossy_cast.h>
@@ -43,7 +45,7 @@ namespace Vegetation
     public:
         AZ_CLASS_ALLOCATOR(AreaDebugConfig, AZ::SystemAllocator);
         AZ_RTTI(AreaDebugConfig, "{A504D6DA-2825-4A0E-A65E-3FC76FC8AFAC}", AZ::ComponentConfig);
-        static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
 
         AZ::Color m_debugColor = GetDebugColor();
         float m_debugCubeSize = 0.25f;
@@ -58,29 +60,29 @@ namespace Vegetation
     public:
         template<typename, typename> friend class LmbrCentral::EditorWrappedComponentBase;
         AZ_COMPONENT(AreaDebugComponent, "{FEF676D4-BC1C-428E-BC9A-C85CF6CF19A5}", AZ::Component);
-        static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
-        static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& services);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
 
-        AreaDebugComponent(const AreaDebugConfig& configuration);
+        VEGETATION_API AreaDebugComponent(const AreaDebugConfig& configuration);
         AreaDebugComponent() = default;
         ~AreaDebugComponent() = default;
 
         //////////////////////////////////////////////////////////////////////////
         // AZ::Component interface implementation
-        void Activate() override;
-        void Deactivate() override;
-        bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
-        bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
+        VEGETATION_API void Activate() override;
+        VEGETATION_API void Deactivate() override;
+        VEGETATION_API bool ReadInConfig(const AZ::ComponentConfig* baseConfig) override;
+        VEGETATION_API bool WriteOutConfig(AZ::ComponentConfig* outBaseConfig) const override;
 
     private:
         //////////////////////////////////////////////////////////////////////////
         // AreaDebugBus impl
-        AreaDebugDisplayData GetBaseDebugDisplayData() const override;
-        void ResetBlendedDebugDisplayData() override;
-        void AddBlendedDebugDisplayData(const AreaDebugDisplayData& data) override;
-        AreaDebugDisplayData GetBlendedDebugDisplayData() const override;
+        VEGETATION_API AreaDebugDisplayData GetBaseDebugDisplayData() const override;
+        VEGETATION_API void ResetBlendedDebugDisplayData() override;
+        VEGETATION_API void AddBlendedDebugDisplayData(const AreaDebugDisplayData& data) override;
+        VEGETATION_API AreaDebugDisplayData GetBlendedDebugDisplayData() const override;
 
         bool m_hasBlendedDebugDisplayData = false;
         AreaDebugDisplayData m_blendedDebugDisplayData;

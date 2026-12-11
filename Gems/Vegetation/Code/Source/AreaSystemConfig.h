@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 #include <AzCore/Component/Component.h>
 #include <AzCore/Memory/SystemAllocator.h>
 #include <AzCore/Outcome/Outcome.h>
@@ -31,7 +33,7 @@ namespace Vegetation
     public:
         AZ_CLASS_ALLOCATOR(AreaSystemConfig, AZ::SystemAllocator);
         AZ_RTTI(AreaSystemConfig, "{14CCBE43-52DD-4F56-92A8-2BB011A0F7A2}", AZ::ComponentConfig);
-        static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
 
         bool operator == (const AreaSystemConfig& other) const
         {

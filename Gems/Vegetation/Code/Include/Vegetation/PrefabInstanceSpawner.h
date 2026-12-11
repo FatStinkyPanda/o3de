@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <Vegetation/VegetationAPI.h>
+
 #include <Vegetation/InstanceSpawner.h>
 #include <AzCore/Asset/AssetCommon.h>
 #include <AzFramework/Entity/EntityContextBus.h>
@@ -24,43 +26,43 @@ namespace Vegetation
     public:
         AZ_RTTI(PrefabInstanceSpawner, "{74BEEDB5-81CF-409F-B375-0D93D81EF2E3}", InstanceSpawner);
         AZ_CLASS_ALLOCATOR(PrefabInstanceSpawner, AZ::SystemAllocator);
-        static void Reflect(AZ::ReflectContext* context);
+        VEGETATION_API static void Reflect(AZ::ReflectContext* context);
 
-        PrefabInstanceSpawner();
-        virtual ~PrefabInstanceSpawner();
+        VEGETATION_API PrefabInstanceSpawner();
+        VEGETATION_API virtual ~PrefabInstanceSpawner();
 
         //! Start loading any assets that the spawner will need.
         void LoadAssets() override;
 
         //! Unload any assets that the spawner loaded.
-        void UnloadAssets() override;
+        VEGETATION_API void UnloadAssets() override;
 
         //! Perform any extra initialization needed at the point of registering with the vegetation system.
-        void OnRegisterUniqueDescriptor() override;
+        VEGETATION_API void OnRegisterUniqueDescriptor() override;
 
         //! Perform any extra cleanup needed at the point of unregistering with the vegetation system.
-        void OnReleaseUniqueDescriptor() override;
+        VEGETATION_API void OnReleaseUniqueDescriptor() override;
 
         //! Does this exist but have empty asset references?
-        bool HasEmptyAssetReferences() const override;
+        VEGETATION_API bool HasEmptyAssetReferences() const override;
 
         //! Has this finished loading any assets that are needed?
-        bool IsLoaded() const override;
+        VEGETATION_API bool IsLoaded() const override;
 
         //! Are the assets loaded, initialized, and spawnable?
-        bool IsSpawnable() const override;
+        VEGETATION_API bool IsSpawnable() const override;
 
         //! Display name of the instances that will be spawned.
         AZStd::string GetName() const override;
 
         //! Create a single instance.
-        InstancePtr CreateInstance(const InstanceData& instanceData) override;
+        VEGETATION_API InstancePtr CreateInstance(const InstanceData& instanceData) override;
 
         //! Destroy a single instance.
-        void DestroyInstance(InstanceId id, InstancePtr instance) override;
+        VEGETATION_API void DestroyInstance(InstanceId id, InstancePtr instance) override;
 
         AZStd::string GetSpawnableAssetPath() const;
-        void SetSpawnableAssetPath(const AZStd::string& assetPath);
+        VEGETATION_API void SetSpawnableAssetPath(const AZStd::string& assetPath);
 
         AZ::Data::AssetId GetSpawnableAssetId() const;
         void SetSpawnableAssetId(const AZ::Data::AssetId& assetId);
