@@ -8,14 +8,16 @@
 
 #pragma once
 
+#include <particle/core/SimuCoreParticleAPI.h>
+
 #include <cstdint>
 #include "particle/core/Particle.h"
 
 namespace SimuCore::ParticleCore {
     struct ParticleEventHandler {
         using DataType = ParticleEventHandler;
-        static void Execute(const ParticleEventHandler* data, const EmitInfo& info, EmitSpawnParam& emitSpawnParam);
-        static void UpdateDistPtr(const ParticleEventHandler* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const ParticleEventHandler* data, const EmitInfo& info, EmitSpawnParam& emitSpawnParam);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(const ParticleEventHandler* data, const Distribution& distribution);
 
         AZ::u32 emitterIndex = UINT32_MAX;
         AZ::u32 eventType = UINT32_MAX;
@@ -26,8 +28,8 @@ namespace SimuCore::ParticleCore {
 
     struct InheritanceHandler {
         using DataType = InheritanceHandler;
-        static void Execute(const InheritanceHandler* data, const EmitInfo& info, EmitSpawnParam& emitSpawnParam);
-        static void UpdateDistPtr(const InheritanceHandler* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const InheritanceHandler* data, const EmitInfo& info, EmitSpawnParam& emitSpawnParam);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(const InheritanceHandler* data, const Distribution& distribution);
 
         AZ::Vector3 positionOffset;
         AZ::Vector3 velocityRatio;

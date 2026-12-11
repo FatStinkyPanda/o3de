@@ -8,13 +8,15 @@
 
 #pragma once
 
+#include <particle/core/SimuCoreParticleAPI.h>
+
 #include "particle/core/Particle.h"
 
 namespace SimuCore::ParticleCore {
     struct SpawnSize {
         using DataType = SpawnSize;
-        static void Execute(const SpawnSize* data, const SpawnInfo& info, Particle& particle);
-        static void UpdateDistPtr(SpawnSize* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const SpawnSize* data, const SpawnInfo& info, Particle& particle);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(SpawnSize* data, const Distribution& distribution);
 
         ValueObjVec3 size { { 1.f, 1.f, 1.f } };
     };

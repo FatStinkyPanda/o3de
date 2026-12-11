@@ -8,33 +8,35 @@
 
 #pragma once
 
+#include <particle/core/SimuCoreParticleAPI.h>
+
 #include "particle/core/Particle.h"
 
 namespace SimuCore::ParticleCore {
     struct UpdateLocationEvent {
         using DataType = UpdateLocationEvent;
-        static void Execute(const UpdateLocationEvent* data, const EventInfo& info);
+        SIMUCORE_PARTICLE_API static void Execute(const UpdateLocationEvent* data, const EventInfo& info);
 
         bool whetherSendEvent = true;
     };
 
     struct UpdateDeathEvent {
         using DataType = UpdateDeathEvent;
-        static void Execute(const UpdateDeathEvent* data, const EventInfo& info);
+        SIMUCORE_PARTICLE_API static void Execute(const UpdateDeathEvent* data, const EventInfo& info);
 
         bool whetherSendEvent = true;
     };
 
     struct UpdateCollisionEvent {
         using DataType = UpdateCollisionEvent;
-        static void Execute(const UpdateCollisionEvent* data, const EventInfo& info);
+        SIMUCORE_PARTICLE_API static void Execute(const UpdateCollisionEvent* data, const EventInfo& info);
 
         bool whetherSendEvent = true;
     };
 
     struct UpdateInheritanceEvent {
         using DataType = UpdateInheritanceEvent;
-        static void Execute(const UpdateInheritanceEvent* data, const EventInfo& info);
+        SIMUCORE_PARTICLE_API static void Execute(const UpdateInheritanceEvent* data, const EventInfo& info);
 
         bool whetherSendEvent = true;
     };

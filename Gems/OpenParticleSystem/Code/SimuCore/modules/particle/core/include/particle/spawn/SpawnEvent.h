@@ -8,13 +8,15 @@
 
 #pragma once
 
+#include <particle/core/SimuCoreParticleAPI.h>
+
 #include "particle/core/Particle.h"
 
 namespace SimuCore::ParticleCore {
     struct SpawnLocationEvent {
         using DataType = SpawnLocationEvent;
-        static void Execute(const SpawnLocationEvent* data, const SpawnInfo& info, const Particle& particle);
-        static void UpdateDistPtr(const SpawnLocationEvent* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const SpawnLocationEvent* data, const SpawnInfo& info, const Particle& particle);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(const SpawnLocationEvent* data, const Distribution& distribution);
 
         bool whetherSendEvent = true;
     };

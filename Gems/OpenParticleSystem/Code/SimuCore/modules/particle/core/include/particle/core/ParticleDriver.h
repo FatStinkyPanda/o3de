@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <particle/core/SimuCoreParticleAPI.h>
+
 #include "particle/core/Particle.h"
 #include "particle/core/ParticleDelegate.h"
 
@@ -41,8 +43,8 @@ namespace SimuCore::ParticleCore {
             bufferDestroyFn.template Connect<Func, Driver>();
         }
 
-        static BufferCreateDelegate bufferCreateFn;
-        static BufferUpdateDelegate bufferUpdateFn;
-        static BufferDestroyDelegate bufferDestroyFn;
+        SIMUCORE_PARTICLE_API static BufferCreateDelegate bufferCreateFn;
+        SIMUCORE_PARTICLE_API static BufferUpdateDelegate bufferUpdateFn;
+        SIMUCORE_PARTICLE_API static BufferDestroyDelegate bufferDestroyFn;
     };
 }

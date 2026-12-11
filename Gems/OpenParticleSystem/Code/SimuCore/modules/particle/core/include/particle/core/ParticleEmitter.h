@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <particle/core/SimuCoreParticleAPI.h>
+
 #include <AzCore/std/parallel/atomic.h>
 #include <AzCore/std/containers/vector.h>
 #include "particle/core/Particle.h"
@@ -156,53 +158,53 @@ namespace SimuCore::ParticleCore {
             areaStream = area;
         }
 
-        ParticleRender* SetParticleRender(AZ::u32 data, RenderType type);
+        SIMUCORE_PARTICLE_API ParticleRender* SetParticleRender(AZ::u32 data, RenderType type);
 
-        RenderType GetRenderType() const;
+        SIMUCORE_PARTICLE_API RenderType GetRenderType() const;
 
         float Simulate(float delta);
 
         void Tick(float delta);
 
-        void Render(AZ::u8* driver, const WorldInfo& world, DrawItem& item);
+        SIMUCORE_PARTICLE_API void Render(AZ::u8* driver, const WorldInfo& world, DrawItem& item);
 
         float EndTime() const;
 
-        const AZStd::vector<ParticleEffectorInfo<ParticleEmitEffector>>& GetEmitEffectors() const;
+        SIMUCORE_PARTICLE_API const AZStd::vector<ParticleEffectorInfo<ParticleEmitEffector>>& GetEmitEffectors() const;
 
-        const AZStd::vector<ParticleEffectorInfo<ParticleSpawnEffector>>& GetSpawnEffectors() const;
+        SIMUCORE_PARTICLE_API const AZStd::vector<ParticleEffectorInfo<ParticleSpawnEffector>>& GetSpawnEffectors() const;
 
-        const AZStd::vector<ParticleEffectorInfo<ParticleUpdateEffector>>& GetUpdateEffectors() const;
+        SIMUCORE_PARTICLE_API const AZStd::vector<ParticleEffectorInfo<ParticleUpdateEffector>>& GetUpdateEffectors() const;
 
-        const AZStd::vector<ParticleEffectorInfo<ParticleEventEffector>>& GetEventEffectors() const;
+        SIMUCORE_PARTICLE_API const AZStd::vector<ParticleEffectorInfo<ParticleEventEffector>>& GetEventEffectors() const;
 
-        const std::pair<ParticleRender*, AZ::u32>& GetRender() const;
+        SIMUCORE_PARTICLE_API const std::pair<ParticleRender*, AZ::u32>& GetRender() const;
 
-        AZ::u32 GetConfig() const;
+        SIMUCORE_PARTICLE_API AZ::u32 GetConfig() const;
 
         ParticleEmitter::Config* GetEmitterConfig() const;
 
-        void SetMoveDistance(float distance);
+        SIMUCORE_PARTICLE_API void SetMoveDistance(float distance);
 
-        void SetEmitterTransform(const AZ::Transform& transform);
+        SIMUCORE_PARTICLE_API void SetEmitterTransform(const AZ::Transform& transform);
 
-        void GatherSimpleLight(AZStd::vector<LightParticle>& outParticleLights);
+        SIMUCORE_PARTICLE_API void GatherSimpleLight(AZStd::vector<LightParticle>& outParticleLights);
 
-        const AZ::u32 GetEmitterId() const;
+        SIMUCORE_PARTICLE_API const AZ::u32 GetEmitterId() const;
 
         const AZ::Transform& GetEmitterTransform() const;
 
         const AZ::u32 GetRenderSort() const;
 
-        void SetMeshSampleType(MeshSampleType meshType);
+        SIMUCORE_PARTICLE_API void SetMeshSampleType(MeshSampleType meshType);
 
-        const MeshSampleType GetMeshSampleType() const;
+        SIMUCORE_PARTICLE_API const MeshSampleType GetMeshSampleType() const;
 
-        bool HasSkeletonModule() const;
+        SIMUCORE_PARTICLE_API bool HasSkeletonModule() const;
 
-        bool HasLightModule() const;
+        SIMUCORE_PARTICLE_API bool HasLightModule() const;
 
-        void SetAabbExtends(const AZ::Vector3& max, const AZ::Vector3& min);
+        SIMUCORE_PARTICLE_API void SetAabbExtends(const AZ::Vector3& max, const AZ::Vector3& min);
 
         void SetWorldFront(const AZ::Vector3& front);
 

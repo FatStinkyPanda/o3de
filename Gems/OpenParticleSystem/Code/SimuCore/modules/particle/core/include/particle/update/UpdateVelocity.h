@@ -8,13 +8,15 @@
 
 #pragma once
 
+#include <particle/core/SimuCoreParticleAPI.h>
+
 #include "particle/core/Particle.h"
 
 namespace SimuCore::ParticleCore {
     struct UpdateVelocity {
         using DataType = UpdateVelocity;
-        static void Execute(const UpdateVelocity* data, const UpdateInfo& info, Particle& particle);
-        static void UpdateDistPtr(UpdateVelocity* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const UpdateVelocity* data, const UpdateInfo& info, Particle& particle);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(UpdateVelocity* data, const Distribution& distribution);
 
         ValueObjVec3 direction { { 0.f, 0.f, 0.f } };
         AZ::u64 padding0 = 0;

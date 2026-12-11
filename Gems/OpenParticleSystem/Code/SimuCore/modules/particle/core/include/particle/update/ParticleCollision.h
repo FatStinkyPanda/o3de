@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <particle/core/SimuCoreParticleAPI.h>
+
 #include "particle/core/Particle.h"
 
 namespace SimuCore::ParticleCore {
@@ -57,8 +59,8 @@ namespace SimuCore::ParticleCore {
 
     struct ParticleCollision {
         using DataType = ParticleCollision;
-        static void Execute(const ParticleCollision* data, const UpdateInfo& info, Particle& particle);
-        static void UpdateDistPtr(const ParticleCollision* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const ParticleCollision* data, const UpdateInfo& info, Particle& particle);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(const ParticleCollision* data, const Distribution& distribution);
 
         CpuCollisionType collisionType = CpuCollisionType::PLANE;
         CollisionRadius collisionRadius;

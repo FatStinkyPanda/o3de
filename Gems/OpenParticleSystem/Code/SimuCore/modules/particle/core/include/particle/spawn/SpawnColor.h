@@ -8,13 +8,15 @@
 
 #pragma once
 
+#include <particle/core/SimuCoreParticleAPI.h>
+
 #include "particle/core/Particle.h"
 
 namespace SimuCore::ParticleCore {
     struct SpawnColor {
         using DataType = SpawnColor;
-        static void Execute(const SpawnColor* data, const SpawnInfo& info, Particle& particle);
-        static void UpdateDistPtr(SpawnColor* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const SpawnColor* data, const SpawnInfo& info, Particle& particle);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(SpawnColor* data, const Distribution& distribution);
 
         ValueObjColor startColor { { 1.f, 1.f, 1.f, 1.f } };
     };

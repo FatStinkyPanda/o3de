@@ -8,13 +8,15 @@
 
 #pragma once
 
+#include <particle/core/SimuCoreParticleAPI.h>
+
 #include "particle/core/Particle.h"
 
 namespace SimuCore::ParticleCore {
     struct SpawnLocBox {
         using DataType = SpawnLocBox;
-        static void Execute(const SpawnLocBox* data, const SpawnInfo& info, Particle& particle);
-        static void UpdateDistPtr(const SpawnLocBox* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const SpawnLocBox* data, const SpawnInfo& info, Particle& particle);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(const SpawnLocBox* data, const Distribution& distribution);
 
         AZ::Vector3 center = { 0.f, 0.f, 0.f };
         AZ::Vector3 size = { 1.f, 1.f, 1.f };
@@ -22,16 +24,16 @@ namespace SimuCore::ParticleCore {
 
     struct SpawnLocPoint {
         using DataType = SpawnLocPoint;
-        static void Execute(const SpawnLocPoint* data, const SpawnInfo& info, Particle& particle);
-        static void UpdateDistPtr(SpawnLocPoint* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const SpawnLocPoint* data, const SpawnInfo& info, Particle& particle);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(SpawnLocPoint* data, const Distribution& distribution);
 
         ValueObjVec3 pos { { 0.f, 0.f, 0.f } };
     };
 
     struct SpawnLocSphere {
         using DataType = SpawnLocSphere;
-        static void Execute(const SpawnLocSphere* data, const SpawnInfo& info, Particle& particle);
-        static void UpdateDistPtr(const SpawnLocSphere* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const SpawnLocSphere* data, const SpawnInfo& info, Particle& particle);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(const SpawnLocSphere* data, const Distribution& distribution);
 
         AZ::Vector3 center = { 0.f, 0.f, 0.f };
         float radius = 1.f;
@@ -43,8 +45,8 @@ namespace SimuCore::ParticleCore {
 
     struct SpawnLocSkeleton {
         using DataType = SpawnLocSkeleton;
-        static void Execute(const SpawnLocSkeleton* data, const SpawnInfo& info, Particle& particle);
-        static void UpdateDistPtr(const SpawnLocSkeleton* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const SpawnLocSkeleton* data, const SpawnInfo& info, Particle& particle);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(const SpawnLocSkeleton* data, const Distribution& distribution);
 
         AZ::Vector3 scale {1.f, 1.f, 1.f};
         MeshSampleType sampleType = MeshSampleType::BONE;
@@ -54,8 +56,8 @@ namespace SimuCore::ParticleCore {
 
     struct SpawnLocCylinder {
         using DataType = SpawnLocCylinder;
-        static void Execute(const SpawnLocCylinder* data, const SpawnInfo& info, Particle& particle);
-        static void UpdateDistPtr(const SpawnLocCylinder* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const SpawnLocCylinder* data, const SpawnInfo& info, Particle& particle);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(const SpawnLocCylinder* data, const Distribution& distribution);
 
         AZ::Vector3 center = { 0.f, 0.f, 0.f };
         float radius = 1.f; // length
@@ -68,8 +70,8 @@ namespace SimuCore::ParticleCore {
 
     struct SpawnLocTorus {
         using DataType = SpawnLocTorus;
-        static void Execute(const SpawnLocTorus* data, const SpawnInfo& info, Particle& particle);
-        static void UpdateDistPtr(const SpawnLocTorus* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const SpawnLocTorus* data, const SpawnInfo& info, Particle& particle);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(const SpawnLocTorus* data, const Distribution& distribution);
 
         AZ::Vector3 center = { 0.f, 0.f, 0.f };
         AZ::Vector3 torusAxis = { 0.f, 0.f, 1.f };

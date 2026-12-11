@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <particle/core/SimuCoreParticleAPI.h>
+
 #include <algorithm>
 #include <functional>
 #include <AzCore/std/containers/vector.h>
@@ -20,7 +22,7 @@ namespace SimuCore::ParticleCore {
         ParticleCurve() = default;
         ~ParticleCurve() = default;
 
-        static std::function<float(const float)> GetInterpFunc(const KeyPointInterpMode& mode);
+        SIMUCORE_PARTICLE_API static std::function<float(const float)> GetInterpFunc(const KeyPointInterpMode& mode);
         static float GetInterpVal(const KeyPointInterpMode& mode, float interTime);
 
         void SetTickMode(const CurveTickMode& mode);
@@ -32,16 +34,16 @@ namespace SimuCore::ParticleCore {
         float GetValueFactor() const;
         void SetTimeFactor(float factor);
         float GetTimeFactor() const;
-        void AddKeyPoint(float time, float value, const KeyPointInterpMode& mode);
-        void NormalizeKeyPoints();
+        SIMUCORE_PARTICLE_API void AddKeyPoint(float time, float value, const KeyPointInterpMode& mode);
+        SIMUCORE_PARTICLE_API void NormalizeKeyPoints();
         void UpdateKeyPointTime(AZ::u32 index, float time);
         void SetKeyPointValue(AZ::u32 index, float value);
         void SetKeyPointInterpMode(AZ::u32 index, const KeyPointInterpMode& mode);
         void DeleteKeyPoint(AZ::u32 index);
         const AZStd::vector<KeyPoint>& GetKeyPoints() const;
 
-        float Tick(const BaseInfo& info) override;
-        float Tick(const BaseInfo& info, const Particle& particle) override;
+        SIMUCORE_PARTICLE_API float Tick(const BaseInfo& info) override;
+        SIMUCORE_PARTICLE_API float Tick(const BaseInfo& info, const Particle& particle) override;
 
     private:
         float ClampTime(float time) const;

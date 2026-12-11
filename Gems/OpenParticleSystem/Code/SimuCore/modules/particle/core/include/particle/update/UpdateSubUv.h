@@ -8,14 +8,16 @@
 
 #pragma once
 
+#include <particle/core/SimuCoreParticleAPI.h>
+
 #include <cstdint>
 #include "particle/core/Particle.h"
 
 namespace SimuCore::ParticleCore {
     struct UpdateSubUv {
         using DataType = UpdateSubUv;
-        static void Execute(const UpdateSubUv* data, const UpdateInfo& info, Particle& particle);
-        static void UpdateDistPtr(const UpdateSubUv* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const UpdateSubUv* data, const UpdateInfo& info, Particle& particle);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(const UpdateSubUv* data, const Distribution& distribution);
 
         AZ::u32 framePerSecond = 30;
         AZ::u32 frameNum = 1;

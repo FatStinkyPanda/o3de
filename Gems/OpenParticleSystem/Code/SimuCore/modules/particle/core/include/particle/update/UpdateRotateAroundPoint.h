@@ -7,13 +7,15 @@
  */
 #pragma once
 
+#include <particle/core/SimuCoreParticleAPI.h>
+
 #include "particle/core/Particle.h"
 
 namespace SimuCore::ParticleCore {
     struct UpdateRotateAroundPoint {
         using DataType = UpdateRotateAroundPoint;
-        static void Execute(const UpdateRotateAroundPoint* data, const UpdateInfo& info, Particle& particle);
-        static void UpdateDistPtr(const UpdateRotateAroundPoint* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const UpdateRotateAroundPoint* data, const UpdateInfo& info, Particle& particle);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(const UpdateRotateAroundPoint* data, const Distribution& distribution);
 
         AZ::Vector3 xAxis = { 1.f, 0.f, 0.f };   // Two axes determine a plane.
         AZ::Vector3 yAxis = { 0.f, 1.f, 0.f };   // The rotation axis is obtained by multiplying two axes.

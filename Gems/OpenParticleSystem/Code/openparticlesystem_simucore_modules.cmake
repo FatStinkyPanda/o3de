@@ -7,6 +7,7 @@
 #
 
 set(FILES
+    SimuCore/modules/particle/core/include/particle/core/SimuCoreParticleAPI.h
     SimuCore/modules/particle/core/include/particle/core/Particle.h
     SimuCore/modules/particle/core/include/particle/core/ParticleCurve.h
     SimuCore/modules/particle/core/include/particle/core/ParticleDataPool.h

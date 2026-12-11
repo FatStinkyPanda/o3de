@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <particle/core/SimuCoreParticleAPI.h>
+
 #include "particle/core/ParticleDistribution.h"
 #include "core/math/Random.h"
 
@@ -19,8 +21,8 @@ namespace SimuCore::ParticleCore {
         ParticleRandom(float min, float max, const RandomTickMode& mode, AZ::u32 maxParticleNum);
         ~ParticleRandom() = default;
 
-        float Tick(const BaseInfo& info) override;
-        float Tick(const BaseInfo& info, const Particle& particle) override;
+        SIMUCORE_PARTICLE_API float Tick(const BaseInfo& info) override;
+        SIMUCORE_PARTICLE_API float Tick(const BaseInfo& info, const Particle& particle) override;
     private:
         static constexpr AZ::u32 MAX_CACHE_SIZE{100000};
         float RandomTick(AZ::u64 index);

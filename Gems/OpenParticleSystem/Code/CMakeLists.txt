@@ -26,10 +26,13 @@ ly_add_target(
 )
 
 ly_add_target(
-    NAME SimuCoreParticleModules.Static STATIC
+    NAME SimuCoreParticleModules.Static ${PAL_TRAIT_MONOLITHIC_DRIVEN_LIBRARY_TYPE}
     NAMESPACE Gem
     FILES_CMAKE
         openparticlesystem_simucore_modules.cmake
+    COMPILE_DEFINITIONS
+        PRIVATE
+            SIMUCORE_PARTICLE_EXPORTS
     NO_UNITY
     INCLUDE_DIRECTORIES
         PUBLIC

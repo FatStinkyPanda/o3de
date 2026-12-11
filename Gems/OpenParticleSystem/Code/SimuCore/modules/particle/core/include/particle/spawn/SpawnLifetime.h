@@ -8,13 +8,15 @@
 
 #pragma once
 
+#include <particle/core/SimuCoreParticleAPI.h>
+
 #include "particle/core/Particle.h"
 
 namespace SimuCore::ParticleCore {
     struct SpawnLifetime {
         using DataType = SpawnLifetime;
-        static void Execute(const SpawnLifetime* data, const SpawnInfo& info, Particle& particle);
-        static void UpdateDistPtr(SpawnLifetime* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const SpawnLifetime* data, const SpawnInfo& info, Particle& particle);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(SpawnLifetime* data, const Distribution& distribution);
 
         ValueObjFloat lifeTime { 0.0f };
     };

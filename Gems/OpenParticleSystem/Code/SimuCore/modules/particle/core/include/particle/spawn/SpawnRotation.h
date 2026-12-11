@@ -8,13 +8,15 @@
 
 #pragma once
 
+#include <particle/core/SimuCoreParticleAPI.h>
+
 #include "particle/core/Particle.h"
 
 namespace SimuCore::ParticleCore {
     struct SpawnRotation {
         using DataType = SpawnRotation;
-        static void Execute(const SpawnRotation* data, const SpawnInfo& info, Particle& particle);
-        static void UpdateDistPtr(SpawnRotation* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const SpawnRotation* data, const SpawnInfo& info, Particle& particle);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(SpawnRotation* data, const Distribution& distribution);
 
         ValueObjFloat initAngle { 0.f };
         ValueObjFloat rotateSpeed { 0.f };

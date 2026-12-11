@@ -8,13 +8,15 @@
 
 #pragma once
 
+#include <particle/core/SimuCoreParticleAPI.h>
+
 #include "particle/core/Particle.h"
 
 namespace SimuCore::ParticleCore {
     struct UpdateColor {
         using DataType = UpdateColor;
-        static void Execute(const UpdateColor* data, const UpdateInfo& info, Particle& particle);
-        static void UpdateDistPtr(UpdateColor* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const UpdateColor* data, const UpdateInfo& info, Particle& particle);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(UpdateColor* data, const Distribution& distribution);
 
         ValueObjColor currentColor { { 1.f, 1.f, 1.f, 1.f } };
     };

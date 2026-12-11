@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <particle/core/SimuCoreParticleAPI.h>
+
 #include <AzCore/std/containers/array.h>
 #include "particle/core/Particle.h"
 
@@ -23,8 +25,8 @@ namespace SimuCore::ParticleCore {
 
     struct EmitBurstList {
         using DataType = EmitBurstList;
-        static void Execute(const EmitBurstList* data, const EmitInfo& info, EmitSpawnParam& emitSpawnParam);
-        static void UpdateDistPtr([[maybe_unused]] EmitBurstList* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const EmitBurstList* data, const EmitInfo& info, EmitSpawnParam& emitSpawnParam);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr([[maybe_unused]] EmitBurstList* data, const Distribution& distribution);
 
         AZStd::array<SingleBurst, BURST_MAX_NUMBER> burstList;
         size_t arrSize = 0u;
@@ -33,8 +35,8 @@ namespace SimuCore::ParticleCore {
 
     struct EmitSpawn {
         using DataType = EmitSpawn;
-        static void Execute(EmitSpawn* data, const EmitInfo& info, EmitSpawnParam& emitSpawnParam);
-        static void UpdateDistPtr(EmitSpawn* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(EmitSpawn* data, const EmitInfo& info, EmitSpawnParam& emitSpawnParam);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(EmitSpawn* data, const Distribution& distribution);
 
         ValueObjFloat spawnRate { 10.f };
         float current = 0.f;
@@ -43,8 +45,8 @@ namespace SimuCore::ParticleCore {
 
     struct EmitSpawnOverMoving {
         using DataType = EmitSpawnOverMoving;
-        static void Execute(EmitSpawnOverMoving* data, const EmitInfo& info, EmitSpawnParam& emitSpawnParam);
-        static void UpdateDistPtr(EmitSpawnOverMoving* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(EmitSpawnOverMoving* data, const EmitInfo& info, EmitSpawnParam& emitSpawnParam);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(EmitSpawnOverMoving* data, const Distribution& distribution);
 
         ValueObjFloat spawnRatePerUnit { 10.f };
         float currentNum = 0.f;

@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <particle/core/SimuCoreParticleAPI.h>
+
 #include <AzCore/std/string/string.h>
 #include <memory>
 #include <AzCore/std/containers/vector.h>
@@ -38,13 +40,13 @@ namespace SimuCore::ParticleCore {
 
         ParticleSystem() {}
 
-        ~ParticleSystem();
+        SIMUCORE_PARTICLE_API ~ParticleSystem();
 
         using DrawItemMap = AZStd::unordered_map<ParticleEmitter*, AZStd::vector<DrawItem>>;
 
-        ParticleEmitter* AddEmitter(const ParticleEmitter::Config& cfg);
+        SIMUCORE_PARTICLE_API ParticleEmitter* AddEmitter(const ParticleEmitter::Config& cfg);
 
-        ParticleEmitter* AddEmitter(AZ::u32 cfg);
+        SIMUCORE_PARTICLE_API ParticleEmitter* AddEmitter(AZ::u32 cfg);
 
         void RemoveEmitter(ParticleEmitter* emitter);
 
@@ -52,46 +54,46 @@ namespace SimuCore::ParticleCore {
 
         ParticleEmitter* GetEmitter(AZ::u32 emitterId);
 
-        const AZStd::unordered_map<AZ::u32, ParticleEmitter*> GetAllEmitters() const;
+        SIMUCORE_PARTICLE_API const AZStd::unordered_map<AZ::u32, ParticleEmitter*> GetAllEmitters() const;
 
-        const AZStd::vector<ParticleEmitter*> GetVisibleEmitters() const;
+        SIMUCORE_PARTICLE_API const AZStd::vector<ParticleEmitter*> GetVisibleEmitters() const;
 
-        void SetLODs(const AZStd::vector<ParticleCore::LevelsOfDetail>& levelOfDetails);
+        SIMUCORE_PARTICLE_API void SetLODs(const AZStd::vector<ParticleCore::LevelsOfDetail>& levelOfDetails);
 
-        ParticleCurve* AddCurve(const CurveExtrapMode& left, const CurveExtrapMode& right,
+        SIMUCORE_PARTICLE_API ParticleCurve* AddCurve(const CurveExtrapMode& left, const CurveExtrapMode& right,
             float timeFactor, float valueFactor, const CurveTickMode& mode);
 
-        void AddRandom(float min, float max, const RandomTickMode& mode, AZ::u32 maxParticleNum);
+        SIMUCORE_PARTICLE_API void AddRandom(float min, float max, const RandomTickMode& mode, AZ::u32 maxParticleNum);
 
-        void UpdateDistribution();
+        SIMUCORE_PARTICLE_API void UpdateDistribution();
 
-        void SetConfig(AZ::u32 data);
+        SIMUCORE_PARTICLE_API void SetConfig(AZ::u32 data);
 
         const ParticleDataPool& GetDataPool() const;
 
-        AZ::u8* Data(AZ::u32 size, AZ::u32 index);
+        SIMUCORE_PARTICLE_API AZ::u8* Data(AZ::u32 size, AZ::u32 index);
 
-        const AZ::u8* Data(AZ::u32 size, AZ::u32 index) const;
+        SIMUCORE_PARTICLE_API const AZ::u8* Data(AZ::u32 size, AZ::u32 index) const;
 
-        void EmplaceData(AZ::u32 stride, const AZ::u8* data, AZ::u32 dataSize);
+        SIMUCORE_PARTICLE_API void EmplaceData(AZ::u32 stride, const AZ::u8* data, AZ::u32 dataSize);
 
         AZStd::vector<RenderType> GetRenderTypes() const;
 
-        AZ::u32 GetConfig() const;
+        SIMUCORE_PARTICLE_API AZ::u32 GetConfig() const;
 
         ParticleSystem::Config* GetSystemConfig();
 
-        void Play();
+        SIMUCORE_PARTICLE_API void Play();
 
         void Pause();
 
         void Stop();
 
-        void Reset();
+        SIMUCORE_PARTICLE_API void Reset();
 
-        void Simulate(float delta);
+        SIMUCORE_PARTICLE_API void Simulate(float delta);
 
-        void UpdateWorldInfo(const AZ::Transform& cameraTrans, const AZ::Transform& systemTrans, const AZ::Vector3& worldFront);
+        SIMUCORE_PARTICLE_API void UpdateWorldInfo(const AZ::Transform& cameraTrans, const AZ::Transform& systemTrans, const AZ::Vector3& worldFront);
 
         template<typename Func>
         void ForEachEmitter(Func&& f)
@@ -101,17 +103,17 @@ namespace SimuCore::ParticleCore {
             }
         }
 
-        void SetPreWarm(const PreWarm& warmUp);
+        SIMUCORE_PARTICLE_API void SetPreWarm(const PreWarm& warmUp);
 
-        void SetPreWarm(AZ::u32 warmUp);
+        SIMUCORE_PARTICLE_API void SetPreWarm(AZ::u32 warmUp);
 
-        AZ::u32 GetPreWarm() const;
+        SIMUCORE_PARTICLE_API AZ::u32 GetPreWarm() const;
 
-        void WarmUp();
+        SIMUCORE_PARTICLE_API void WarmUp();
 
-        void UseGlobalSpace();
+        SIMUCORE_PARTICLE_API void UseGlobalSpace();
 
-        AZ::u32 GetMaxParticleNum();
+        SIMUCORE_PARTICLE_API AZ::u32 GetMaxParticleNum();
 
     private:
         enum class Status {

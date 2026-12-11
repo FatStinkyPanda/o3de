@@ -8,30 +8,32 @@
 
 #pragma once
 
+#include <particle/core/SimuCoreParticleAPI.h>
+
 #include <cstdint>
 #include "particle/core/Particle.h"
 
 namespace SimuCore::ParticleCore {
     struct UpdateConstForce {
         using DataType = UpdateConstForce;
-        static void Execute(const UpdateConstForce* data, const UpdateInfo& info, Particle& particle);
-        static void UpdateDistPtr(UpdateConstForce* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const UpdateConstForce* data, const UpdateInfo& info, Particle& particle);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(UpdateConstForce* data, const Distribution& distribution);
 
         ValueObjVec3 force { { 0.f, 0.f, 0.f } };
     };
 
     struct UpdateDragForce {
         using DataType = UpdateDragForce;
-        static void Execute(const UpdateDragForce* data, const UpdateInfo& info, Particle& particle);
-        static void UpdateDistPtr(UpdateDragForce* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const UpdateDragForce* data, const UpdateInfo& info, Particle& particle);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(UpdateDragForce* data, const Distribution& distribution);
 
         ValueObjFloat dragCoefficient { 1.f };
     };
 
     struct UpdateCurlNoiseForce {
         using DataType = UpdateCurlNoiseForce;
-        static void Execute(const UpdateCurlNoiseForce* data, const UpdateInfo& info, Particle& particle);
-        static void UpdateDistPtr(const UpdateCurlNoiseForce* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const UpdateCurlNoiseForce* data, const UpdateInfo& info, Particle& particle);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(const UpdateCurlNoiseForce* data, const Distribution& distribution);
 
         AZ::Vector3 panNoiseField;
         AZ::Vector3 randomizationVector;
@@ -53,8 +55,8 @@ namespace SimuCore::ParticleCore {
 
     struct UpdateVortexForce {
         using DataType = UpdateVortexForce;
-        static void Execute(const UpdateVortexForce* data, const UpdateInfo& info, Particle& particle);
-        static void UpdateDistPtr(UpdateVortexForce* data, const Distribution& distribution);
+        SIMUCORE_PARTICLE_API static void Execute(const UpdateVortexForce* data, const UpdateInfo& info, Particle& particle);
+        SIMUCORE_PARTICLE_API static void UpdateDistPtr(UpdateVortexForce* data, const Distribution& distribution);
 
         ValueObjFloat originPull { 1.f };
         ValueObjFloat vortexRate { 1.f };

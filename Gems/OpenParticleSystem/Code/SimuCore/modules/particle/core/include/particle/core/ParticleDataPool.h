@@ -7,6 +7,8 @@
  */
 #pragma once
 
+#include <particle/core/SimuCoreParticleAPI.h>
+
 #include <map>
 #include <cstdint>
 #include <AzCore/std/containers/vector.h>
@@ -116,9 +118,9 @@ namespace SimuCore::ParticleCore
 
         void Free(AZ::u32 size, AZ::u32 index);
 
-        AZ::u8* Data(AZ::u32 size, AZ::u32 index);
+        SIMUCORE_PARTICLE_API AZ::u8* Data(AZ::u32 size, AZ::u32 index);
 
-        static AZ::u32 AlignSize(AZ::u32 size);
+        SIMUCORE_PARTICLE_API static AZ::u32 AlignSize(AZ::u32 size);
 
         template<typename T>
         T* Data(AZ::u32 index)
@@ -126,7 +128,7 @@ namespace SimuCore::ParticleCore
             return reinterpret_cast<T*>(Data(sizeof(T), index));
         }
 
-        const AZ::u8* Data(AZ::u32 size, AZ::u32 index) const;
+        SIMUCORE_PARTICLE_API const AZ::u8* Data(AZ::u32 size, AZ::u32 index) const;
 
         template<typename T>
         const T* Data(AZ::u32 index) const
