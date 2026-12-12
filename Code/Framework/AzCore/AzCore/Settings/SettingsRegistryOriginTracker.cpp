@@ -165,9 +165,8 @@ namespace AZ
         // i.e foo.setreg -> bar.setreg -> ... -> foo.setreg
         // This makes sure the origin stack only contains one entry
         // for any settings key, file origin pair
-        RemoveOrigin(key, originPath);
-
         AZ::Dom::Path domPath(key);
+        RemoveOrigin(domPath, originPath, false);
         do
         {
             // If a tracking filter callback exist, invoke it
@@ -245,7 +244,11 @@ namespace AZ
 
     void SettingsRegistryOriginTracker::RemoveOrigin(AZStd::string_view key, AZ::IO::PathView originPath, bool recurseChildren)
     {
-        const AZ::Dom::Path jsonPath = AZ::Dom::Path(key);
+        RemoveOrigin(AZ::Dom::Path(key), originPath, recurseChildren);
+    }
+
+    void SettingsRegistryOriginTracker::RemoveOrigin(const AZ::Dom::Path& jsonPath, AZ::IO::PathView originPath, bool recurseChildren)
+    {
         // Remove origin does not remove any ancestor settings paths, so ExcludeParentPaths is set
         // If recurseChildren is set, then a depth first search traversal is done
         // to allow deletion of children settings paths entries safely.
