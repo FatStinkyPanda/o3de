@@ -286,6 +286,74 @@ namespace AZ
         RemovePropertySetterNameArtifacts(name);
     }
 
+    namespace
+    {
+        // True when ReplaceCppArtifacts returns sourceName unchanged: only Lua name characters and no "allocator".
+        bool IsUnchangedByReplaceCppArtifacts(AZStd::string_view sourceName, const std::ctype<char>& ctype)
+        {
+            for (char ch : sourceName)
+            {
+                if (ch != '_' && !ctype.is(std::ctype_base::alnum, ch))
+                {
+                    return false;
+                }
+            }
+            return sourceName.find("allocator") == AZStd::string_view::npos;
+        }
+    }
+
+    void AppendCppArtifactsReplaced(AZStd::string& out, AZStd::string_view sourceName)
+    {
+        const std::locale locale;
+        if (IsUnchangedByReplaceCppArtifacts(sourceName, std::use_facet<std::ctype<char>>(locale)))
+        {
+            out.append(sourceName.data(), sourceName.size());
+        }
+        else
+        {
+            out += ReplaceCppArtifacts(sourceName);
+        }
+    }
+
+    void BuildScriptMethodDescription(const BehaviorMethod& method, AZStd::string& out, AZStd::string& typeNameScratch)
+    {
+        out.clear();
+        if (method.HasResult())
+        {
+            typeNameScratch = method.GetResult()->m_name;
+            // strip all qualifiers from the result name
+            StripQualifiers(typeNameScratch);
+
+            out += "[=";
+            AppendCppArtifactsReplaced(out, typeNameScratch); // converted to a Lua compatible name (as it will be called from Lua)
+            out += "]";
+            if (method.GetNumArguments() > 0)
+            {
+                out += " ";
+            }
+        }
+
+        for (size_t i = 0; i < method.GetNumArguments(); ++i)
+        {
+            typeNameScratch = method.GetArgument(i)->m_name;
+            // strip all qualifiers from the param name
+            StripQualifiers(typeNameScratch);
+
+            AppendCppArtifactsReplaced(out, typeNameScratch); // converted to a Lua compatible name (as it will be called from Lua)
+            if (i != method.GetNumArguments() - 1)
+            {
+                out += ", ";
+            }
+        }
+
+        // ScriptDataContext is the parameter when we have generic input/out, the user should provide info what actually are
+        // input/output parameters
+        if (AZ::StringFunc::Replace(out, "ScriptDataContext", "...", true))
+        {
+            out.insert(0, "[=...] ");
+        }
+    }
+
     AZStd::string ReplaceCppArtifacts(AZStd::string_view sourceName)
     {
         using namespace AZ::StringFunc;
@@ -303,16 +371,7 @@ namespace AZ
         // Most names are already valid Lua names. Nothing below changes a name made only of Lua name characters that
         // does not contain "allocator": every other pattern replaced contains a character outside that set, and the
         // final filter keeps all of them.
-        bool onlyLuaNameChars = true;
-        for (char ch : sourceName)
-        {
-            if (!isLuaNameChar(ch))
-            {
-                onlyLuaNameChars = false;
-                break;
-            }
-        }
-        if (onlyLuaNameChars && sourceName.find("allocator") == AZStd::string_view::npos)
+        if (IsUnchangedByReplaceCppArtifacts(sourceName, ctype))
         {
             return AZStd::string(sourceName);
         }

@@ -74,6 +74,14 @@ namespace AZ
 
     AZCORE_API AZStd::string ReplaceCppArtifacts(AZStd::string_view sourceName);
 
+    //! Appends sourceName as ReplaceCppArtifacts converts it, without a temporary string when it needs no change.
+    AZCORE_API void AppendCppArtifactsReplaced(AZStd::string& out, AZStd::string_view sourceName);
+
+    //! Writes into out the description that script shows for a method without a debug description: "[=Result] Arg1, Arg2"
+    //! with the type names stripped of qualifiers and converted by ReplaceCppArtifacts, and "[=...] " in front with "..."
+    //! for ScriptDataContext. typeNameScratch is working space; passing the same strings for many methods saves allocations.
+    AZCORE_API void BuildScriptMethodDescription(const BehaviorMethod& method, AZStd::string& out, AZStd::string& typeNameScratch);
+
     AZCORE_API void StripQualifiers(AZStd::string& name);
 
     /// returns true iff a and b have the same type and traits

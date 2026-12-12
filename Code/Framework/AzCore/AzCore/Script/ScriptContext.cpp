@@ -4324,6 +4324,10 @@ LUA_API const Node* lua_getDummyNode()
 
         class ScriptContextImpl : public BehaviorContextBus::Handler
         {
+            // working space of BindMethodOnStack, kept between methods so that their descriptions are built without new allocations
+            AZStd::string m_methodDescription;
+            AZStd::string m_methodDescriptionTypeName;
+
         public:
             typedef ScriptProperty* (*ScriptTypeFactory)(ScriptDataContext& context, int valueIndex, const char* name);
 
@@ -4696,44 +4700,9 @@ LUA_API const Node* lua_getDummyNode()
                 {
                     // There is no substitution for developer debug description, as we will
                     // get context on the issue. When this is missing we will list the types
-                    // of the parameters we expect to pass from Lua
-                    AZStd::string functionName;
-                    if (method->HasResult())
-                    {
-                        AZStd::string resultName = method->GetResult()->m_name;
-                        // strip all qualifiers from the result name, or look it up by type in the behavior context
-                        AZ::StripQualifiers(resultName);
-
-                        functionName += "[=";
-                        functionName += AZ::ReplaceCppArtifacts(resultName); // make sure the name is converted to a lua compatible name (so it looks as it will be called from Lua)
-                        functionName += "]";
-                        if (method->GetNumArguments() > 0)
-                        {
-                            functionName += " ";
-                        }
-                    }
-
-                    for (size_t i = 0; i < method->GetNumArguments(); ++i)
-                    {
-                        AZStd::string paramName = method->GetArgument(i)->m_name;
-                        // strip all qualifiers from the param name, or look it up by type in the behavior context
-                        AZ::StripQualifiers(paramName);
-
-                        functionName += AZ::ReplaceCppArtifacts(paramName); // make sure param name is converted to a lua compatible name (so it looks as it will be called from Lua)
-                        if (i != method->GetNumArguments() - 1)
-                        {
-                            functionName += ", ";
-                        }
-                    }
-
-                    // ScriptDataContext is the parameter when we have generic input/out, the user should provide info what actually are input/output parameters
-
-                    if (AZ::StringFunc::Replace(functionName, "ScriptDataContext", "...", true))
-                    {
-                        functionName.insert(0, "[=...] ");
-                    }
-
-                    binder->PushClosure(m_lua, functionName.c_str());
+                    // of the parameters we expect to pass from Lua. The two strings are reused for every method bound.
+                    BuildScriptMethodDescription(*method, m_methodDescription, m_methodDescriptionTypeName);
+                    binder->PushClosure(m_lua, m_methodDescription.c_str());
                 }
             }
 
