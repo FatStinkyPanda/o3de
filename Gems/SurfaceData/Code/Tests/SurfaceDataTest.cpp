@@ -28,6 +28,8 @@
 #include <SurfaceData/SurfaceDataProviderRequestBus.h>
 #include <SurfaceData/SurfaceDataModifierRequestBus.h>
 #include <SurfaceData/SurfaceTag.h>
+#include <SurfaceData/SurfacePointList.h>
+#include <AzCore/UnitTest/TestTypes.h>
 #include <SurfaceData/Utility/SurfaceDataUtility.h>
 #include <Tests/SurfaceDataTestFixtures.h>
 
@@ -1043,4 +1045,100 @@ TEST_F(SurfaceDataTestApp, SurfaceData_FirstPointFilteredOut_SurfacePointListRem
 }
 
 // This uses custom test / benchmark hooks so that we can load LmbrCentral and use Shape components in our unit tests and benchmarks.
+
+namespace SurfacePointListKnownAnswers
+{
+    // FNV-1a over raw bytes (floats by their bits).
+    struct Digest
+    {
+        AZ::u64 m_hash = 0xCBF29CE484222325ull;
+        void Add(const void* data, size_t size)
+        {
+            const unsigned char* bytes = static_cast<const unsigned char*>(data);
+            for (size_t i = 0; i < size; ++i)
+            {
+                m_hash = (m_hash ^ bytes[i]) * 0x100000001B3ull;
+            }
+        }
+        template<class T> void AddValue(const T& value) { Add(&value, sizeof(T)); }
+    };
+
+    // Builds a list from seeded points - pointsPerInput distinct heights per input position plus one near-duplicate of the
+    // first point (exercising the merge of similar points) - and digests everything EnumeratePoints and GetSize report.
+    AZ::u64 BuildAndDigest(size_t inputCount, size_t pointsPerInput, AZ::u64 seed)
+    {
+        auto next = [&seed]()
+        {
+            AZ::u64 z = (seed += 0x9E3779B97F4A7C15ull);
+            z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;
+            z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;
+            return z ^ (z >> 31);
+        };
+        AZStd::vector<AZ::Vector3> inputs;
+        for (size_t i = 0; i < inputCount; ++i)
+        {
+            inputs.emplace_back(static_cast<float>(i % 16), static_cast<float>(i / 16), 0.0f);
+        }
+        SurfaceData::SurfacePointList list;
+        list.StartListConstruction(inputs, pointsPerInput + 1, {});
+        for (size_t i = 0; i < inputCount; ++i)
+        {
+            for (size_t p = 0; p <= pointsPerInput; ++p)
+            {
+                const bool duplicate = (p == pointsPerInput);
+                const float height = duplicate ? 1.0f : static_cast<float>(1 + p) + static_cast<float>(next() % 1000) / 4096.0f;
+                SurfaceData::SurfaceTagWeights weights;
+                const size_t tagCount = 1 + next() % 3;
+                for (size_t t = 0; t < tagCount; ++t)
+                {
+                    weights.AddSurfaceTagWeight(AZ::Crc32(static_cast<AZ::u32>(0x1000 + next() % 6)), static_cast<float>(next() % 256) / 256.0f);
+                }
+                list.AddSurfacePoint(AZ::EntityId(1000 + p), inputs[i], AZ::Vector3(inputs[i].GetX(), inputs[i].GetY(), height),
+                    AZ::Vector3::CreateAxisZ(), weights);
+            }
+        }
+        list.EndListConstruction();
+
+        Digest digest;
+        digest.AddValue(list.GetSize());
+        for (size_t i = 0; i < inputCount; ++i)
+        {
+            digest.AddValue(list.GetSize(i));
+        }
+        list.EnumeratePoints(
+            [&digest](size_t inputIndex, const AZ::Vector3& position, const AZ::Vector3& normal, const SurfaceData::SurfaceTagWeights& weights)
+            {
+                digest.AddValue(inputIndex);
+                const float values[6] = { position.GetX(), position.GetY(), position.GetZ(), normal.GetX(), normal.GetY(), normal.GetZ() };
+                digest.Add(values, sizeof(values));
+                weights.EnumerateWeights(
+                    [&digest](AZ::Crc32 tag, float weight)
+                    {
+                        digest.AddValue(static_cast<AZ::u32>(tag));
+                        digest.AddValue(weight);
+                        return true;
+                    });
+                return true;
+            });
+        return digest.m_hash;
+    }
+}
+
+// A plain fixture, as the other SurfacePointList tests in this file use: run first in a process, the leak-detection fixture
+// reports memory that the test environment frees during the first case (39,400 bytes, only on the first run; it. 678).
+using SurfacePointListKnownAnswerTest = ::testing::Test;
+
+TEST_F(SurfacePointListKnownAnswerTest, ListContents_MatchTheKnownAnswers)
+{
+    // known answers recorded from the AZStd::vector storage; sizes on both sides of small inline capacities and a large batch
+    struct Case { size_t inputs; size_t pointsPerInput; AZ::u64 expected; };
+    const Case cases[] = { { 1, 1, 0x653F519D974D8A2Eull }, { 1, 3, 0x2649C7F48AF371BEull }, { 1, 8, 0x3775074A8C8BFBA5ull }, { 1, 9, 0x297213A87335E3B9ull }, { 2, 4, 0x0025E17F925292BAull }, { 5, 7, 0x0947D31A43AB7B32ull }, { 64, 4, 0xE8D3229D5438D276ull } };
+    for (const Case& c : cases)
+    {
+        const AZ::u64 digest = SurfacePointListKnownAnswers::BuildAndDigest(c.inputs, c.pointsPerInput, 0x5F1157ull + c.inputs * 31 + c.pointsPerInput);
+        EXPECT_EQ(digest, c.expected) << c.inputs << " x " << c.pointsPerInput << ": digest 0x"
+            << AZStd::string::format("%016llX", digest).c_str();
+    }
+}
+
 AZ_UNIT_TEST_HOOK(new UnitTest::SurfaceDataTestEnvironment, UnitTest::SurfaceDataBenchmarkEnvironment);

@@ -170,9 +170,8 @@ namespace SurfaceData
             size_t startIndex = surfacePointInsertIndex;
             size_t endIndex = surfacePointStartIndex + m_numSurfacePointsPerInput[inPositionIndex];
 
-            AZStd::move_backward(
-                m_sortedSurfacePointIndices.begin() + startIndex, m_sortedSurfacePointIndices.begin() + endIndex,
-                m_sortedSurfacePointIndices.begin() + endIndex + 1);
+            const auto sortedIndices = m_sortedSurfacePointIndices.span();
+            AZStd::move_backward(sortedIndices.begin() + startIndex, sortedIndices.begin() + endIndex, sortedIndices.begin() + endIndex + 1);
         }
 
         m_numSurfacePointsPerInput[inPositionIndex]++;
@@ -193,7 +192,7 @@ namespace SurfaceData
 
         SurfaceDataModifierRequestBus::Event( surfaceModifierHandle,
             &SurfaceDataModifierRequestBus::Events::ModifySurfacePoints,
-            m_surfacePositionList, m_surfaceCreatorIdList, m_surfaceWeightsList);
+            m_surfacePositionList.span(), m_surfaceCreatorIdList.span(), m_surfaceWeightsList.span());
     }
 
     void SurfacePointList::FilterPoints(AZStd::span<const SurfaceTag> desiredTags)

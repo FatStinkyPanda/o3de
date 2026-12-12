@@ -9,6 +9,7 @@
 #pragma once
 
 #include <SurfaceData/SurfaceDataAPI.h>
+#include <AzCore/std/containers/small_vector.h>
 
 #include <AzCore/Math/Aabb.h>
 #include <AzCore/Math/Crc.h>
@@ -175,6 +176,11 @@ namespace SurfaceData
         // During list construction, keep track of the tags to filter the output points to.
         // These will be used at the end of list construction to remove any output points that don't contain any of these tags.
         // (If the list is empty, all output points will be retained)
+        // Inline capacities: a query for one input position with a few surface providers fits without any heap allocation
+        // (larger queries move to the heap when the list is constructed, through reserve/resize).
+        static constexpr size_t InlineInputPositions = 4;
+        static constexpr size_t InlineSurfacePoints = 8;
+
         AZStd::span<const SurfaceTag> m_filterTags;
 
         // During list construction, keep track of all the input positions that we'll generate outputs for.
@@ -196,7 +202,7 @@ namespace SurfaceData
 
         // This list is the size of m_inputPositions.size() and contains the number of output surface points that we've generated for
         // each input point.
-        AZStd::vector<size_t> m_numSurfacePointsPerInput;
+        AZStd::small_vector<size_t, InlineInputPositions> m_numSurfacePointsPerInput;
 
         // The AABB surrounding all the surface points. We build this up incrementally as we add each surface point into the list.
         AZ::Aabb m_surfacePointBounds = AZ::Aabb::CreateNull();
@@ -213,15 +219,15 @@ namespace SurfaceData
         // The surface points are stored sequentially in creation order in the storage vectors.
         // This should be thought of as a nested array - m_sortedSurfacePointIndices[m_inputPositionSize][m_maxSurfacePointsPerInput].
         // For each input position, the list of indices are kept sorted in decreasing Z order.
-        AZStd::vector<size_t> m_sortedSurfacePointIndices;
+        AZStd::small_vector<size_t, InlineSurfacePoints> m_sortedSurfacePointIndices;
 
         // Storage vectors for keeping track of all the created surface point data.
         // These are kept in separate parallel vectors instead of a single struct so that it's possible to pass just specific data
         // "channels" into other methods as span<> without having to pass the full struct into the span<>. Specifically, we want to be
         // able to pass spans of the positions down through nesting gradient/surface calls.
-        AZStd::vector<AZ::Vector3> m_surfacePositionList;
-        AZStd::vector<AZ::Vector3> m_surfaceNormalList;
-        AZStd::vector<SurfaceTagWeights> m_surfaceWeightsList;
-        AZStd::vector<AZ::EntityId> m_surfaceCreatorIdList;
+        AZStd::small_vector<AZ::Vector3, InlineSurfacePoints> m_surfacePositionList;
+        AZStd::small_vector<AZ::Vector3, InlineSurfacePoints> m_surfaceNormalList;
+        AZStd::small_vector<SurfaceTagWeights, InlineSurfacePoints> m_surfaceWeightsList;
+        AZStd::small_vector<AZ::EntityId, InlineSurfacePoints> m_surfaceCreatorIdList;
     };
 }
