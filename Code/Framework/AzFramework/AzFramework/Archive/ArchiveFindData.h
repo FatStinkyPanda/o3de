@@ -69,7 +69,18 @@ namespace AZ::IO
     {
     public:
         AZ_CLASS_ALLOCATOR(FindData, AZ::SystemAllocator);
+        //! Whether the FileDesc of each file found on disk is filled in (four file-system queries per file), or left unset
+        //! for a caller that reads only the names. The entries found, and their order, are the same either way.
+        enum class FileDescs
+        {
+            Fill,
+            LeaveUnsetOnDisk
+        };
         FindData() = default;
+        explicit FindData(FileDescs fileDescs)
+            : m_fileDescs(fileDescs)
+        {
+        }
         ArchiveFileIterator Fetch();
         void Scan(IArchive* archive, AZStd::string_view path, bool bAllowUseFS = false, bool bScanZips = true);
 
@@ -103,6 +114,7 @@ namespace AZ::IO
 
         using FileSet = AZStd::unordered_set<ArchiveFile, ArchiveFileHash>;
         FileSet m_fileSet;
+        FileDescs m_fileDescs = FileDescs::Fill;
     };
 
 }

@@ -16,6 +16,7 @@
 #include <AzCore/std/parallel/thread.h>
 #include <AzCore/std/parallel/semaphore.h>
 #include <AzCore/std/functional.h> // for function<> in the find files callback.
+#include <AzCore/std/sort.h>
 #include <AzCore/UserSettings/UserSettingsComponent.h>
 #include <AzFramework/Application/Application.h>
 #include <AzFramework/IO/LocalFileIO.h>
@@ -753,6 +754,88 @@ namespace UnitTest
         EXPECT_TRUE(!cpfio.Exists("@log@/unittesttemp/realfileforunittest.xml"));
         EXPECT_TRUE(!cpfio.Exists("@log@/unittesttemp"));
         EXPECT_TRUE(!archive->IsFileExist("testfile.xml"));
+    }
+
+    // FindFirstNamesOnly finds the same entries, in the same order, as FindFirst (it only leaves the FileDesc of files on
+    // disk unset), and ArchiveFileIO::FindFiles, which uses it, reports those entries.
+    TEST_F(ArchiveTestFixture, FindFirstNamesOnly_FindsWhatFindFirstFinds_LooseAndPackedEntries)
+    {
+        using namespace AZ::IO;
+        IArchive* archive = AZ::Interface<IArchive>::Get();
+        ASSERT_NE(nullptr, archive);
+        ArchiveFileIO cpfio(archive);
+
+        constexpr const char* folder = "@log@/unittestnamesonly";
+        constexpr const char* packPath = "@usercache@/testnamesonly.pak";
+        const char* dataString = "HELLO WORLD";
+        const AZ::u64 dataLen = strlen(dataString);
+
+        archive->ClosePack(packPath);
+        cpfio.Remove(packPath);
+        cpfio.DestroyPath(folder);
+        ASSERT_EQ(ResultCode::Success, cpfio.CreatePath((AZStd::string(folder) + "/subfolder").c_str()));
+        for (const char* name : { "loose.xml", "other.txt", "readonly.xml" })
+        {
+            HandleType handle = InvalidHandle;
+            ASSERT_EQ(ResultCode::Success, cpfio.Open((AZStd::string(folder) + "/" + name).c_str(), OpenMode::ModeWrite | OpenMode::ModeBinary, handle));
+            EXPECT_EQ(ResultCode::Success, cpfio.Write(handle, dataString, dataLen));
+            EXPECT_EQ(ResultCode::Success, cpfio.Close(handle));
+        }
+        AZ::IO::FixedMaxPath readOnlyPath;
+        ASSERT_TRUE(cpfio.ResolvePath(readOnlyPath, AZ::IO::PathView(AZStd::string(folder) + "/readonly.xml")));
+        ASSERT_TRUE(AZ::IO::SystemFile::SetWritable(readOnlyPath.c_str(), false));
+
+        // a pack bound to the same folder adds a packed file and a packed folder, and repeats a loose folder's name
+        {
+            AZStd::intrusive_ptr<INestedArchive> pack = archive->OpenArchive(packPath, {}, INestedArchive::FLAGS_CREATE_NEW);
+            ASSERT_NE(nullptr, pack);
+            EXPECT_EQ(0, pack->UpdateFile("packed.xml", dataString, aznumeric_cast<uint32_t>(dataLen), INestedArchive::METHOD_COMPRESS, INestedArchive::LEVEL_FASTEST));
+            EXPECT_EQ(0, pack->UpdateFile("packedfolder/inner.xml", dataString, aznumeric_cast<uint32_t>(dataLen), INestedArchive::METHOD_COMPRESS, INestedArchive::LEVEL_FASTEST));
+            EXPECT_EQ(0, pack->UpdateFile("subfolder/innerpacked.xml", dataString, aznumeric_cast<uint32_t>(dataLen), INestedArchive::METHOD_COMPRESS, INestedArchive::LEVEL_FASTEST));
+        }
+        ASSERT_TRUE(archive->OpenPack(folder, packPath));
+
+        auto collectNames = [archive](AZ::IO::ArchiveFileIterator handle)
+        {
+            AZStd::vector<AZStd::string> names;
+            for (; handle; handle = archive->FindNext(handle))
+            {
+                names.emplace_back(handle.m_filename.data(), handle.m_filename.size());
+            }
+            archive->FindClose(handle);
+            return names;
+        };
+
+        for (const char* pattern : { "@log@/unittestnamesonly/*", "@log@/unittestnamesonly/*.xml", "@log@/unittestnamesonly/subfolder/*" })
+        {
+            for (FileSearchLocation location : { FileSearchLocation::InPak, FileSearchLocation::Any, FileSearchLocation::OnDisk })
+            {
+                const AZStd::vector<AZStd::string> fullNames = collectNames(archive->FindFirst(pattern, location));
+                const AZStd::vector<AZStd::string> namesOnly = collectNames(archive->FindFirstNamesOnly(pattern, location));
+                EXPECT_EQ(fullNames, namesOnly) << pattern << " location " << static_cast<int>(location);
+            }
+        }
+
+        // known answers for the whole folder: loose files, the read-only file, the loose folder, the packed file and folder
+        AZStd::vector<AZStd::string> folderNames = collectNames(archive->FindFirstNamesOnly("@log@/unittestnamesonly/*", FileSearchLocation::Any));
+        AZStd::sort(folderNames.begin(), folderNames.end());
+        const AZStd::vector<AZStd::string> expectedFolderNames = { "loose.xml", "other.txt", "packed.xml", "packedfolder", "readonly.xml", "subfolder" };
+        EXPECT_EQ(expectedFolderNames, folderNames);
+
+        // ArchiveFileIO::FindFiles reports the same entries as FindFirst, in the same order
+        const AZStd::vector<AZStd::string> fullNames = collectNames(archive->FindFirst("@log@/unittestnamesonly/*"));
+        AZStd::vector<AZStd::string> fileIoNames;
+        cpfio.FindFiles(folder, "*", [&fileIoNames](const char* foundName)
+        {
+            fileIoNames.emplace_back(AZ::IO::PathView(foundName).Filename().Native());
+            return true;
+        });
+        EXPECT_EQ(fullNames, fileIoNames);
+
+        archive->ClosePack(packPath);
+        cpfio.Remove(packPath);
+        EXPECT_TRUE(AZ::IO::SystemFile::SetWritable(readOnlyPath.c_str(), true));
+        EXPECT_EQ(ResultCode::Success, cpfio.DestroyPath(folder));
     }
 
     TEST_F(ArchiveTestFixture, TestArchiveFolderAliases)

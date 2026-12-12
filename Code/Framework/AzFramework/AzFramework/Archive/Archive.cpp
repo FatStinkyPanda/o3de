@@ -1020,6 +1020,16 @@ namespace AZ::IO
     //////////////////////////////////////////////////////////////////////////
     AZ::IO::ArchiveFileIterator Archive::FindFirst(AZStd::string_view pDir, FileSearchLocation searchType)
     {
+        return FindFirstImpl(pDir, searchType, AZ::IO::FindData::FileDescs::Fill);
+    }
+
+    AZ::IO::ArchiveFileIterator Archive::FindFirstNamesOnly(AZStd::string_view pDir, FileSearchLocation searchType)
+    {
+        return FindFirstImpl(pDir, searchType, AZ::IO::FindData::FileDescs::LeaveUnsetOnDisk);
+    }
+
+    AZ::IO::ArchiveFileIterator Archive::FindFirstImpl(AZStd::string_view pDir, FileSearchLocation searchType, AZ::IO::FindData::FileDescs fileDescs)
+    {
         auto szFullPath = AZ::IO::FileIOBase::GetDirectInstance()->ResolvePath(pDir);
         if (!szFullPath)
         {
@@ -1048,7 +1058,7 @@ namespace AZ::IO
             break;
         }
 
-        AZStd::intrusive_ptr pFindData = aznew AZ::IO::FindData();
+        AZStd::intrusive_ptr pFindData = aznew AZ::IO::FindData(fileDescs);
         pFindData->Scan(this, szFullPath->Native(), bAllowUseFileSystem, bScanZips);
 
         return pFindData->Fetch();

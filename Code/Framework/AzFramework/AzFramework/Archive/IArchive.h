@@ -160,6 +160,13 @@ namespace AZ::IO
 
         // Arguments:
         virtual ArchiveFileIterator FindFirst(AZStd::string_view pDir, FileSearchLocation searchType = FileSearchLocation::InPak) = 0;
+        //! Finds the same entries, in the same order, as FindFirst, for a caller that reads only their m_filename: an
+        //! implementation may leave m_fileDesc unset, which saves querying the file system for each file found on disk.
+        //! The default implementation is FindFirst.
+        virtual ArchiveFileIterator FindFirstNamesOnly(AZStd::string_view pDir, FileSearchLocation searchType)
+        {
+            return FindFirst(pDir, searchType);
+        }
         virtual ArchiveFileIterator FindNext(AZ::IO::ArchiveFileIterator handle) = 0;
         virtual bool FindClose(AZ::IO::ArchiveFileIterator handle) = 0;
         //returns file modification time
