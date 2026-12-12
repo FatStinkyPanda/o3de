@@ -273,9 +273,9 @@ namespace AZ::RHI
     }
 
     const PipelineState* PipelineStateCache::FindPipelineState(
-        const PipelineStateSet& pipelineStateSet, const PipelineStateDescriptor& descriptor)
+        const PipelineStateSet& pipelineStateSet, const PipelineStateDescriptor& descriptor, PipelineStateHash pipelineStateHash)
     {
-        auto pipelineStateIt = pipelineStateSet.find(PipelineStateEntry(descriptor.GetHash(), nullptr, descriptor));
+        auto pipelineStateIt = pipelineStateSet.find(PipelineStateEntry(pipelineStateHash, nullptr, descriptor));
         if (pipelineStateIt != pipelineStateSet.end())
         {
             return pipelineStateIt->m_pipelineState.get();
@@ -303,7 +303,7 @@ namespace AZ::RHI
         PipelineStateHash pipelineStateHash = descriptor.GetHash();
 
         // Search the read-only cache first.
-        if (const PipelineState* pipelineState = FindPipelineState(globalLibraryEntry.m_readOnlyCache, descriptor))
+        if (const PipelineState* pipelineState = FindPipelineState(globalLibraryEntry.m_readOnlyCache, descriptor, pipelineStateHash))
         {
             return pipelineState;
         }
@@ -314,7 +314,7 @@ namespace AZ::RHI
             ThreadLibraryEntry& threadLibraryEntry = threadLibrarySet[handle.GetIndex()];
             PipelineStateSet& threadLocalCache = threadLibraryEntry.m_threadLocalCache;
 
-            if (const PipelineState* pipelineState = FindPipelineState(threadLocalCache, descriptor))
+            if (const PipelineState* pipelineState = FindPipelineState(threadLocalCache, descriptor, pipelineStateHash))
             {
                 return pipelineState;
             }
@@ -367,7 +367,7 @@ namespace AZ::RHI
             AZStd::lock_guard<AZStd::mutex> lock(globalLibraryEntry.m_pendingCacheMutex);
 
             // Another thread may have started compiling this pipeline state. Check the pending cache.
-            if (const PipelineState* pipeline = FindPipelineState(pendingCache, descriptor))
+            if (const PipelineState* pipeline = FindPipelineState(pendingCache, descriptor, pipelineStateHash))
             {
                 return pipeline;
             }
