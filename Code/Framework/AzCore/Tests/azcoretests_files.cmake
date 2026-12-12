@@ -75,6 +75,7 @@ set(FILES
     AssetSerializerTests.cpp
     BehaviorContext.cpp
     BehaviorContextFixture.h
+    BehaviorContextUtilitiesTests.cpp
     WaitForCompletion.h
     WaitForCompletionTests.cpp
     Components.cpp
