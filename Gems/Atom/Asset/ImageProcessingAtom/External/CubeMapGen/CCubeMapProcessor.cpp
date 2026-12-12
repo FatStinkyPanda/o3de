@@ -4,6 +4,7 @@
 // Modified from original
 
 #include "CCubeMapProcessor.h"
+#include <AzCore/std/containers/fixed_vector.h>
 
 #include <AzCore/Math/MathUtils.h>
 #include <AzCore/std/string/string.h>
@@ -1702,6 +1703,32 @@ namespace ImageProcessingAtom
     }
 
 
+    namespace
+    {
+        // Calls a_FilterFaces(firstFace, lastFace, threadIdx) for the six cube faces, split into contiguous face ranges over
+        // up to a_NumThreads threads (the first range on the calling thread), and returns when all ranges are done. Within a
+        // mip level every face reads only the source surfaces and writes only its own texels, with the same code and inputs
+        // whatever the split, so the output is the same for any number of threads.
+        template<class FilterFaces>
+        void FilterFacesOnThreads(int32 a_NumThreads, const FilterFaces& a_FilterFaces)
+        {
+            const int32 numThreads = AZ::GetClamp(a_NumThreads, 1, CP_MAX_FILTER_THREADS);
+            AZStd::fixed_vector<AZStd::thread, CP_MAX_FILTER_THREADS> workers;
+            for (int32 threadIdx = 1; threadIdx < numThreads; ++threadIdx)
+            {
+                workers.emplace_back([&a_FilterFaces, threadIdx, numThreads]()
+                {
+                    a_FilterFaces(threadIdx * 6 / numThreads, (threadIdx + 1) * 6 / numThreads - 1, threadIdx);
+                });
+            }
+            a_FilterFaces(0, 6 / numThreads - 1, 0);
+            for (AZStd::thread& worker : workers)
+            {
+                worker.join();
+            }
+        }
+    }
+
     void CCubeMapProcessor::FilterCubeMapMipChain(float a_BaseFilterAngle, float a_InitialMipAngle, float a_MipAnglePerLevelScale,
         int32 a_FilterType, int32 a_FixupType, int32 a_FixupWidth, bool a_bUseSolidAngle, float a_GlossScale, float a_GlossBias,
         int32 a_SampleCountGGX)
@@ -1724,10 +1751,11 @@ namespace ImageProcessingAtom
        m_ThreadProgress[0].m_CurrentFace = 0;
 
        //Filter the top mip level (initial filtering used for diffuse or blurred specular lighting )
-       FilterCubeSurfaces(m_InputSurface[0], m_OutputSurface[0], a_BaseFilterAngle, a_FilterType, a_bUseSolidAngle,
-            0,  //start at face 0
-            5,  //end at face 5
-            0); //thread 0 is processing
+       FilterFacesOnThreads(m_NumFilterThreads, [&](int32 firstFace, int32 lastFace, int32 threadIdx)
+       {
+           FilterCubeSurfaces(m_InputSurface[0], m_OutputSurface[0], a_BaseFilterAngle, a_FilterType, a_bUseSolidAngle,
+               firstFace, lastFace, threadIdx);
+       });
 
        m_ThreadProgress[0].m_CurrentMipLevel = 1;
        m_ThreadProgress[0].m_CurrentRow = 0;
@@ -1748,12 +1776,10 @@ namespace ImageProcessingAtom
 
           if (a_FilterType == CP_FILTER_TYPE_GGX)
           {
-            FilterCubeSurfacesGGX(i + 1,
-              a_SampleCountGGX,
-              0,  //start at face 0
-              5,  //end at face 5
-              0   //thread 0 is processing
-              );
+            FilterFacesOnThreads(m_NumFilterThreads, [&](int32 firstFace, int32 lastFace, int32 threadIdx)
+            {
+                FilterCubeSurfacesGGX(i + 1, a_SampleCountGGX, firstFace, lastFace, threadIdx);
+            });
           }
           else
           {
@@ -1779,11 +1805,11 @@ namespace ImageProcessingAtom
             PrecomputeFilterLookupTables(a_FilterType, srcCubeImage->m_Width, coneAngle);
 
             //filter cube surfaces
-            FilterCubeSurfaces(srcCubeImage, m_OutputSurface[i+1], coneAngle, a_FilterType, a_bUseSolidAngle,
-              0,  //start at face 0
-              5,  //end at face 5
-              0,  //thread 0 is processing
-              specPow);
+            FilterFacesOnThreads(m_NumFilterThreads, [&](int32 firstFace, int32 lastFace, int32 threadIdx)
+            {
+                FilterCubeSurfaces(srcCubeImage, m_OutputSurface[i+1], coneAngle, a_FilterType, a_bUseSolidAngle,
+                    firstFace, lastFace, threadIdx, specPow);
+            });
           }
 
           m_ThreadProgress[0].m_CurrentMipLevel = i+2;

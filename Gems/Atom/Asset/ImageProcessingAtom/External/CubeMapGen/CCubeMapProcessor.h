@@ -105,8 +105,8 @@
 // Max potential cubemap size is limited to 65k (2^16 texels) on a side
 #define CP_MAX_MIPLEVELS 16
 
-//maximum number of threads running for cubemap processor is 2
-#define CP_MAX_FILTER_THREADS 2
+//maximum number of threads filtering a cubemap: one per cube face
+#define CP_MAX_FILTER_THREADS 6
 
 //initial number of filtering threads for cubemap processor
 #define CP_INITIAL_NUM_FILTER_THREADS 1

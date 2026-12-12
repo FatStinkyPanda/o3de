@@ -8,5 +8,6 @@
 
 set(FILES
     Tests/ImageProcessing_Test.cpp
+    Tests/CubeMapProcessorThreadsTests.cpp
     Tests/SquishCcrRangeTests.cpp
 )

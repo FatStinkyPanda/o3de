@@ -608,8 +608,8 @@ namespace ImageProcessingAtom
         //ATI's cubemap generator to filter the image edges to avoid seam problem
         // https://gpuopen.com/archive/gamescgi/cubemapgen/
 
-        //the thread support was done with windows thread function so it's removed for multi-dev platform support
-        atiCubemanGen.m_NumFilterThreads = 0;
+        //filter the cube faces of each mip level on up to one thread per face; the result does not depend on the number of threads
+        atiCubemanGen.m_NumFilterThreads = static_cast<int32>(AZ::GetClamp(AZStd::thread::hardware_concurrency(), 1u, static_cast<unsigned int>(CP_MAX_FILTER_THREADS)));
 
         //input and output cubemap set to have save dimensions
         atiCubemanGen.Init(outFaceSize, outFaceSize, dstMipCount, 4);
