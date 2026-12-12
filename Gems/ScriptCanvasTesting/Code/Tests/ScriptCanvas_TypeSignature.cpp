@@ -15,6 +15,8 @@
 #include <ScriptCanvas/Utils/BehaviorContextUtils.h>
 #include <AzCore/RTTI/AttributeReader.h>
 #include <AzCore/Script/ScriptContextAttributes.h>
+#include <AzFramework/Asset/SimpleAsset.h>
+#include <ScriptCanvas/Core/Datum.h>
 
 using namespace ScriptCanvasTests;
 
@@ -112,12 +114,9 @@ TEST_F(ScriptCanvasTestFixture, TypeSignature_MatchesTheDatumTypesOfToSignature_
     bool sawStringParameter = false;
     for (const auto& [name, method] : behaviorContext->m_methods)
     {
-        if (method && ScriptCanvas::IsExposable(*method).IsSuccess() && !ReferenceCanBuildSignature(*behaviorContext, *method))
+        if (method && ScriptCanvas::IsExposable(*method).IsSuccess())
         {
-            ++referenceNotBuildable;
-        }
-        else if (method && ScriptCanvas::IsExposable(*method).IsSuccess())
-        {
+            referenceNotBuildable += ReferenceCanBuildSignature(*behaviorContext, *method) ? 0 : 1;
             ExpectSameTypes(*method, "global", comparedTypes);
             ++methods;
         }
@@ -143,11 +142,9 @@ TEST_F(ScriptCanvasTestFixture, TypeSignature_MatchesTheDatumTypesOfToSignature_
                 ++notExposable;
                 continue;
             }
-            if (!ReferenceCanBuildSignature(*behaviorContext, *method))
-            {
-                ++referenceNotBuildable;
-                continue;
-            }
+            // methods whose default datums have no value (classes without a usable constructor) are compared too: their
+            // datums are empty but typed
+            referenceNotBuildable += ReferenceCanBuildSignature(*behaviorContext, *method) ? 0 : 1;
             ExpectSameTypes(*method, className.c_str(), comparedTypes);
             ++methods;
             for (size_t i = 0; i < method->GetNumArguments(); ++i)
@@ -158,8 +155,27 @@ TEST_F(ScriptCanvasTestFixture, TypeSignature_MatchesTheDatumTypesOfToSignature_
         }
     }
     printf("TypeSignature: %zu exposable methods, %zu parameter and result types compared (%zu methods not exposable, %zu whose"
-        " reference datums cannot be built)\n", methods, comparedTypes, notExposable, referenceNotBuildable);
+        " datums have no default value, compared as well)\n", methods, comparedTypes, notExposable, referenceNotBuildable);
     // the comparison must have covered the reflected API, including the string-parameter rule
     EXPECT_GT(methods, 500u);
     EXPECT_TRUE(sawStringParameter);
 }
+
+TEST_F(ScriptCanvasTestFixture, DefaultDatumOfClassWithoutConstructor_IsEmptyAndKeepsItsType)
+{
+    // A behavior-context class with no constructor taking only the object and no default constructor has no default
+    // value: its default datum must be empty (as for a type without a behavior-context class), never built from an
+    // uninitialized buffer.
+    AZ::BehaviorContext* behaviorContext = nullptr;
+    AZ::ComponentApplicationBus::BroadcastResult(behaviorContext, &AZ::ComponentApplicationRequests::GetBehaviorContext);
+    ASSERT_NE(behaviorContext, nullptr);
+    const AZ::TypeId typeId = azrtti_typeid<AzFramework::SimpleAssetReferenceBase>();
+    ASSERT_NE(behaviorContext->m_typeToClassMap.find(typeId), behaviorContext->m_typeToClassMap.end());
+    ASSERT_FALSE(ReferenceCanBuildDefaultDatum(*behaviorContext, typeId)) << "precondition: the class has no usable constructor";
+
+    const ScriptCanvas::Data::Type type = ScriptCanvas::Data::FromAZType(typeId);
+    ScriptCanvas::Datum datum(type, ScriptCanvas::Datum::eOriginality::Original);
+    EXPECT_TRUE(datum.Empty());
+    EXPECT_TRUE(datum.GetType() == type);
+}
+

@@ -300,7 +300,7 @@ namespace ScriptCanvas
 
         bool FromBehaviorContextObject(const AZ::BehaviorClass* behaviorClass, const void* source);
 
-        const void* GetValueAddress() const;
+        SCRIPTCANVAS_API const void* GetValueAddress() const; // exported: the inline Empty() uses it
 
         SCRIPTCANVAS_API bool Initialize(const Data::Type& type, eOriginality originality, const void* source, const AZ::Uuid& sourceTypeID);
 

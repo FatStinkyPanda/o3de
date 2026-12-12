@@ -82,6 +82,16 @@ namespace ScriptCanvas
         template<typename... Args>
         static AZ::BehaviorObject InvokeConstructor(const AZ::BehaviorClass& behaviorClass, void* resultPtr, Args&&... args);
 
+        // The constructor InvokeConstructor calls for these argument types: the GenericConstructorOverride or the first
+        // constructor whose signature matches; nullptr if none matches (InvokeConstructor then uses the default
+        // constructor, if any).
+        template<AZStd::size_t Capacity>
+        static AZ::BehaviorMethod* FindConstructor(const AZ::BehaviorClass& behaviorClass, const AZStd::array<AZ::Uuid, Capacity>& typeIds);
+
+        // True if a default object of the class can be constructed (a constructor taking only the object, or a default
+        // constructor). Without one there is no default value to create.
+        AZ_INLINE static bool CanCreateDefault(const AZ::BehaviorClass& behaviorClass);
+
         AZ_INLINE static BehaviorContextObject* CreateCopy(const AZ::BehaviorClass& behaviorClass, const void* value);
 
         AZ_INLINE static BehaviorContextObject* CreateDefault(const AZ::BehaviorClass& behaviorClass);
@@ -180,6 +190,32 @@ namespace ScriptCanvas
         return signatureMatch;
     }
 
+    template<AZStd::size_t Capacity>
+    AZ::BehaviorMethod* BehaviorContextObject::FindConstructor(const AZ::BehaviorClass& behaviorClass, const AZStd::array<AZ::Uuid, Capacity>& typeIds)
+    {
+        AZ::Attribute* genericConstructorAttr = FindAttribute(AZ::Script::Attributes::GenericConstructorOverride, behaviorClass.m_attributes);
+        if (genericConstructorAttr)
+        {
+            if (auto genericConstructorMethod = reinterpret_cast<AZ::BehaviorMethod*>(genericConstructorAttr->GetContextData()))
+            {
+                if (CompareSignature(genericConstructorMethod, typeIds))
+                {
+                    return genericConstructorMethod;
+                }
+            }
+        }
+
+        // Check all constructors and see if they match all the parameters
+        for (AZ::BehaviorMethod* method : behaviorClass.m_constructors)
+        {
+            if (CompareSignature(method, typeIds))
+            {
+                return method;
+            }
+        }
+        return nullptr;
+    }
+
     template<size_t startIndex, typename ArrayType, typename... Args, size_t... Indices>
     void UnpackParameterAtIndex(ArrayType& outArray, AZStd::index_sequence<Indices...>, Args&&... args)
     {
@@ -193,33 +229,7 @@ namespace ScriptCanvas
         // The constructor result would be stored in the first argument
         AZStd::array<AZ::Uuid, 1 + sizeof...(Args)> typeIds{ {behaviorClass.m_typeId} };
         UnpackParameterAtIndex<1>(typeIds, AZStd::make_index_sequence<sizeof...(Args)>(), AZ::AzTypeInfo<Args>::Uuid()...);
-        AZ::BehaviorMethod* invokableMethod{};
-
-        AZ::Attribute* genericConstructorAttr = FindAttribute(AZ::Script::Attributes::GenericConstructorOverride, behaviorClass.m_attributes);
-        if (genericConstructorAttr)
-        {
-            if (auto genericConstructorMethod = reinterpret_cast<AZ::BehaviorMethod*>(genericConstructorAttr->GetContextData()))
-            {
-                if (CompareSignature(genericConstructorMethod, typeIds))
-                {
-                    invokableMethod = genericConstructorMethod;
-                }
-            }
-        }
-
-
-        // Check all constructors and see if they match all the parameters
-        if (!invokableMethod)
-        {
-            for (AZ::BehaviorMethod* method : behaviorClass.m_constructors)
-            {
-                if (CompareSignature(method, typeIds))
-                {
-                    invokableMethod = method;
-                    break;
-                }
-            }
-        }
+        AZ::BehaviorMethod* invokableMethod = FindConstructor(behaviorClass, typeIds);
 
         AZ::BehaviorObject resultObj{ resultPtr, behaviorClass.m_typeId };
         if (invokableMethod)
@@ -259,8 +269,21 @@ namespace ScriptCanvas
         return aznew BehaviorContextObject(value, GetAnyTypeInfoObject(behaviorClass), Owned);
     }
 
+    AZ_INLINE bool BehaviorContextObject::CanCreateDefault(const AZ::BehaviorClass& behaviorClass)
+    {
+        const AZStd::array<AZ::Uuid, 1> typeIds{ { behaviorClass.m_typeId } };
+        return FindConstructor(behaviorClass, typeIds) != nullptr || behaviorClass.m_defaultConstructor;
+    }
+
     AZ_INLINE BehaviorContextObject* BehaviorContextObject::CreateDefault(const AZ::BehaviorClass& behaviorClass)
     {
+        // Without a usable constructor InvokeConstructor would hand back the unconstructed storage (for the buffer, its
+        // uninitialized bytes, which were then copied and destroyed): there is no default object, so none is created.
+        if (!CanCreateDefault(behaviorClass))
+        {
+            return nullptr;
+        }
+
         const bool useHeap = AZStd::GetMax(behaviorClass.m_size, behaviorClass.m_alignment) > AZStd::Internal::ANY_SBO_BUF_SIZE;
         return useHeap ? CreateDefaultHeap(behaviorClass) : CreateDefaultBuffer(behaviorClass);
     }

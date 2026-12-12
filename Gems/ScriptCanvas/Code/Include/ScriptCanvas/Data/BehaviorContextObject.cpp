@@ -61,10 +61,9 @@ namespace ScriptCanvas
 
             AZ::IO::ByteContainerStream<AZStd::vector<char>> readStream(&buffer);
             BehaviorContextObject* newObject = CreateDefault(behaviorClass);
-            AZ::Utils::LoadObjectFromStreamInPlace(readStream, (*newObject));
-
             if (newObject != nullptr)
             {
+                AZ::Utils::LoadObjectFromStreamInPlace(readStream, (*newObject));
                 SystemRequestBus::Broadcast(&SystemRequests::AddOwnedObjectReference, newObject->Get(), newObject);
                 return BehaviorContextObjectPtr(newObject);
             }
@@ -78,6 +77,10 @@ namespace ScriptCanvas
         if (SystemRequestBus::HasHandlers())
         {
             BehaviorContextObject* ownedObject = value ? CreateCopy(behaviorClass, value) : CreateDefault(behaviorClass);
+            if (!ownedObject)
+            {
+                return nullptr; // no default object for a class without a usable constructor
+            }
             SystemRequestBus::Broadcast(&SystemRequests::AddOwnedObjectReference, ownedObject->Get(), ownedObject);
             return BehaviorContextObjectPtr(ownedObject);
         }

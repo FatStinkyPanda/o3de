@@ -1675,15 +1675,24 @@ namespace ScriptCanvas
         if (classIter != behaviorContext->m_typeToClassMap.end())
         {
             const AZ::BehaviorClass& behaviorClass = *classIter->second;
-            m_class = &behaviorClass;
-            m_originality = originality;
 
-            if (m_originality == eOriginality::Original)
+            if (originality == eOriginality::Original)
             {
-                m_storage.value = BehaviorContextObject::Create(behaviorClass, source);
+                BehaviorContextObjectPtr object = BehaviorContextObject::Create(behaviorClass, source);
+                if (!object)
+                {
+                    // no default object (the class has no usable constructor): the datum stays empty with its type, as
+                    // for a type without a behavior-context class
+                    return false;
+                }
+                m_class = &behaviorClass;
+                m_originality = originality;
+                m_storage.value = object;
             }
             else
             {
+                m_class = &behaviorClass;
+                m_originality = originality;
                 m_storage.value = BehaviorContextObject::CreateReference(behaviorClass.m_typeId, const_cast<void*>(source));
             }
 
