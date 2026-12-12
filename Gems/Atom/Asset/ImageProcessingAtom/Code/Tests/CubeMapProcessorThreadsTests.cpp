@@ -16,6 +16,10 @@
 #include <Processing/ImageToProcess.h>
 #include <Processing/ParallelChunks.h>
 #include <Compressors/CTSquisher.h>
+#include <Compressors/ASTCCompressor.h>
+#include <Processing/ImageFlags.h>
+#include <AzCore/Jobs/JobContext.h>
+#include <AzCore/Jobs/JobManager.h>
 #include <Compressors/CryTextureSquisher/CryTextureSquisher.h>
 #include <Atom/ImageProcessing/ImageObject.h>
 
@@ -534,6 +538,83 @@ namespace UnitTest
         IImageObjectPtr floats(IImageObject::CreateImage(32, 32, 1, ePixelFormat_R32G32B32A32F));
         FillRandom(floats, 0xBC6Full);
         EXPECT_NE(squisher.CompressImage(floats, ePixelFormat_BC6UH, nullptr), nullptr);
+    }
+
+    // ASTCCompressor runs its worker threads as jobs: a job manager and global job context as ImageProcessingTest sets them up
+    class AstcTest : public PixelLoopsTest
+    {
+    protected:
+        void SetUp() override
+        {
+            PixelLoopsTest::SetUp();
+            AZ::JobManagerDesc jobManagerDesc;
+            const uint32_t workerCount = jobManagerDesc.GetWorkerThreadCount(AZStd::thread::hardware_concurrency());
+            for (uint32_t i = 0; i < workerCount; ++i)
+            {
+                jobManagerDesc.m_workerThreads.push_back(AZ::JobManagerThreadDesc());
+            }
+            m_jobManager = AZStd::make_unique<AZ::JobManager>(jobManagerDesc);
+            m_jobContext = AZStd::make_unique<AZ::JobContext>(*m_jobManager);
+            AZ::JobContext::SetGlobalContext(m_jobContext.get());
+        }
+
+        void TearDown() override
+        {
+            AZ::JobContext::SetGlobalContext(nullptr);
+            m_jobContext.reset();
+            m_jobManager.reset();
+            PixelLoopsTest::TearDown();
+        }
+
+        AZStd::unique_ptr<AZ::JobManager> m_jobManager;
+        AZStd::unique_ptr<AZ::JobContext> m_jobContext;
+    };
+
+    TEST_F(AstcTest, RoundTrip_MatchesTheKnownAnswers)
+    {
+        using namespace ImageProcessingAtom;
+        // known answers recorded from single-threaded decompression: seeded random sources with 2 mips are compressed (fast
+        // quality) and decompressed; one digest over the compressed bytes and the decompressed pixels of every case
+        auto mipBytes = [](const IImageObjectPtr& image)
+        {
+            AZStd::vector<AZ::u8> bytes;
+            for (AZ::u32 mip = 0; mip < image->GetMipCount(); ++mip)
+            {
+                AZ::u8* data = nullptr;
+                AZ::u32 pitch = 0;
+                image->GetImagePointer(mip, data, pitch);
+                bytes.insert(bytes.end(), data, data + image->GetMipBufSize(mip));
+            }
+            return bytes;
+        };
+        struct Case { EPixelFormat source; AZ::u32 size; EPixelFormat astc; bool hdr; EPixelFormat decoded; AZ::u64 expected; const char* name; };
+        const Case cases[] = {
+            { ePixelFormat_R8G8B8A8, 128, ePixelFormat_ASTC_4x4, false, ePixelFormat_R8G8B8A8, 0xEC097D2BADF14CBDull, "RGBA8 128 4x4 -> RGBA8" },
+            { ePixelFormat_R8G8B8A8, 128, ePixelFormat_ASTC_8x8, false, ePixelFormat_R32G32B32A32F, 0x703ADF38EC70BEBCull, "RGBA8 128 8x8 -> RGBA32F" },
+            { ePixelFormat_R32G32B32A32F, 96, ePixelFormat_ASTC_6x6, true, ePixelFormat_R32G32B32A32F, 0xEB9196B7FC5F3810ull, "RGBA32F HDR 96 6x6 -> RGBA32F" },
+        };
+        ASTCCompressor astc;
+        ICompressor::CompressOption option;
+        option.compressQuality = ICompressor::eQuality_Fast;
+        for (const Case& c : cases)
+        {
+            IImageObjectPtr source(IImageObject::CreateImage(c.size, c.size, 2, c.source));
+            FillRandom(source, 0xA57Cull + c.size);
+            if (c.hdr)
+            {
+                source->AddImageFlags(EIF_HDR);
+            }
+            const IImageObjectPtr compressed = astc.CompressImage(source, c.astc, &option);
+            ASSERT_NE(compressed, nullptr) << c.name;
+            const IImageObjectPtr decoded = astc.DecompressImage(compressed, c.decoded);
+            ASSERT_NE(decoded, nullptr) << c.name;
+            AZStd::vector<AZ::u8> all = mipBytes(compressed);
+            const AZStd::vector<AZ::u8> pixels = ImageBytes(decoded);
+            all.insert(all.end(), pixels.begin(), pixels.end());
+            const AZ::u64 digest = DigestBytes(all);
+            EXPECT_EQ(digest, c.expected) << c.name << ": digest 0x" << AZStd::string::format("%016llX", digest).c_str()
+                << " (decoded alone 0x" << AZStd::string::format("%016llX", DigestBytes(pixels)).c_str() << ")";
+        }
     }
 
     TEST_F(CubeMapProcessorThreadsTest, CosineFilter_ThreadedOutputIsBitIdenticalToSingleThreaded)

@@ -183,6 +183,72 @@ namespace ImageProcessingAtom
         return AZ::DivideAndRoundUp(blockCount, blocksPerChunk);
     }
 
+    static AZ::u32 GetAstcDecompressChunkCount(const PixelFormatInfo& format, AZ::u32 width, AZ::u32 height)
+    {
+        // astcenc 5.7.1 assigns decompression work in groups of 128 blocks.
+        constexpr AZ::u32 blocksPerChunk = 128;
+        const AZ::u32 blockCount = AZ::DivideAndRoundUp(width, format.blockWidth)
+            * AZ::DivideAndRoundUp(height, format.blockHeight);
+        return AZ::DivideAndRoundUp(blockCount, blocksPerChunk);
+    }
+
+    // Calls run(threadIndex) for every thread index below threadCount at the same time - index 0 on the calling thread, the
+    // others as jobs - as astcenc's compress and decompress calls expect, and returns the first error, if any.
+    template<class Run>
+    static astcenc_error RunOnAstcThreads(AZ::u32 threadCount, const Run& run)
+    {
+        if (threadCount <= 1)
+        {
+            return run(0);
+        }
+
+        AZ::Job* currentJob = AZ::JobContext::GetGlobalContext()->GetJobManager().GetCurrentJob();
+        AZStd::optional<AZ::JobCompletion> completionJob;
+        if (!currentJob)
+        {
+            completionJob.emplace();
+        }
+
+        AZStd::vector<astcenc_error> workerStatus(threadCount, ASTCENC_SUCCESS);
+        for (AZ::u32 threadIdx = 1; threadIdx < threadCount; ++threadIdx)
+        {
+            const auto jobLambda = [&workerStatus, &run, threadIdx]()
+            {
+                workerStatus[threadIdx] = run(threadIdx);
+            };
+
+            AZ::Job* workerJob = AZ::CreateJobFunction(AZStd::move(jobLambda), true);
+            if (currentJob)
+            {
+                currentJob->StartAsChild(workerJob);
+            }
+            else
+            {
+                workerJob->SetDependent(&*completionJob);
+                workerJob->Start();
+            }
+        }
+
+        workerStatus[0] = run(0);
+        if (currentJob)
+        {
+            currentJob->WaitForChildren();
+        }
+        else
+        {
+            completionJob->StartAndWaitForCompletion();
+        }
+
+        for (astcenc_error workerError : workerStatus)
+        {
+            if (workerError != ASTCENC_SUCCESS)
+            {
+                return workerError;
+            }
+        }
+        return ASTCENC_SUCCESS;
+    }
+
     IImageObjectPtr ASTCCompressor::CompressImage(
         IImageObjectPtr srcImage, EPixelFormat fmtDst, const CompressOption* compressOption) const
     {
@@ -243,7 +309,6 @@ namespace ImageProcessingAtom
 
         const astcenc_type dataType = GetAstcDataType(fmtSrc);
         const AZ::u32 dstMips = dstImage->GetMipCount();
-        AZStd::vector<astcenc_error> workerStatus;
 
         for (AZ::u32 mip = 0; mip < dstMips; ++mip)
         {
@@ -261,61 +326,11 @@ namespace ImageProcessingAtom
             const AZ::u32 mipChunks = GetAstcWorkChunkCount(*dstFormatInfo, image.dim_x, image.dim_y);
             const AZ::u32 mipThreadCount = AZStd::max(1u, AZStd::min(threadCount, mipChunks));
 
-            astcenc_error status;
-            if (mipThreadCount == 1)
+            astcenc_context* const codecContext = context.get();
+            astcenc_error status = RunOnAstcThreads(mipThreadCount, [codecContext, &image, &swizzle, dstMem, dataSize](AZ::u32 threadIdx)
             {
-                status = astcenc_compress_image(context.get(), &image, &swizzle, dstMem, dataSize, 0);
-            }
-            else
-            {
-                AZ::Job* currentJob = AZ::JobContext::GetGlobalContext()->GetJobManager().GetCurrentJob();
-                AZStd::optional<AZ::JobCompletion> completionJob;
-                if (!currentJob)
-                {
-                    completionJob.emplace();
-                }
-
-                workerStatus.assign(mipThreadCount, ASTCENC_SUCCESS);
-                astcenc_context* const codecContext = context.get();
-                for (AZ::u32 threadIdx = 1; threadIdx < mipThreadCount; ++threadIdx)
-                {
-                    const auto jobLambda = [&workerStatus, codecContext, &image, &swizzle, dstMem, dataSize, threadIdx]()
-                    {
-                        workerStatus[threadIdx] = astcenc_compress_image(codecContext, &image, &swizzle, dstMem, dataSize, threadIdx);
-                    };
-
-                    AZ::Job* workerJob = AZ::CreateJobFunction(AZStd::move(jobLambda), true);
-                    if (currentJob)
-                    {
-                        currentJob->StartAsChild(workerJob);
-                    }
-                    else
-                    {
-                        workerJob->SetDependent(&*completionJob);
-                        workerJob->Start();
-                    }
-                }
-
-                workerStatus[0] = astcenc_compress_image(context.get(), &image, &swizzle, dstMem, dataSize, 0);
-                if (currentJob)
-                {
-                    currentJob->WaitForChildren();
-                }
-                else
-                {
-                    completionJob->StartAndWaitForCompletion();
-                }
-
-                status = ASTCENC_SUCCESS;
-                for (astcenc_error workerError : workerStatus)
-                {
-                    if (workerError != ASTCENC_SUCCESS)
-                    {
-                        status = workerError;
-                        break;
-                    }
-                }
-            }
+                return astcenc_compress_image(codecContext, &image, &swizzle, dstMem, dataSize, threadIdx);
+            });
 
             if (status != ASTCENC_SUCCESS)
             {
@@ -390,7 +405,10 @@ namespace ImageProcessingAtom
         const bool checkLegacyHdr = isSrgb && !hasHdrFlag && fmtDst != ePixelFormat_R8G8B8A8;
         // Linear HDR can decode linear LDR blocks. Reloaded sRGB assets can lack the HDR flag.
         const astcenc_profile profile = GetAstcProfile(isSrgb, !isSrgb || hasHdrFlag || checkLegacyHdr);
-        auto context = CreateAstcContext(profile, *srcFormatInfo, ASTCENC_PRE_MEDIUM, ASTCENC_FLG_DECOMPRESS_ONLY, 1);
+        // decompression runs on as many threads as compression (half the hardware's), no more than the top mip has work for
+        const AZ::u32 topMipChunks = GetAstcDecompressChunkCount(*srcFormatInfo, srcImage->GetWidth(0), srcImage->GetHeight(0));
+        const AZ::u32 threadCount = AZStd::max(1u, AZStd::min(AZStd::thread::hardware_concurrency() / 2, topMipChunks));
+        auto context = CreateAstcContext(profile, *srcFormatInfo, ASTCENC_PRE_MEDIUM, ASTCENC_FLG_DECOMPRESS_ONLY, threadCount);
         if (!context)
         {
             return nullptr;
@@ -399,7 +417,7 @@ namespace ImageProcessingAtom
         if (checkLegacyHdr && !HasHdrAstcBlocks(*srcImage, context.get()))
         {
             context.reset();
-            context = CreateAstcContext(ASTCENC_PRF_LDR_SRGB, *srcFormatInfo, ASTCENC_PRE_MEDIUM, ASTCENC_FLG_DECOMPRESS_ONLY, 1);
+            context = CreateAstcContext(ASTCENC_PRF_LDR_SRGB, *srcFormatInfo, ASTCENC_PRE_MEDIUM, ASTCENC_FLG_DECOMPRESS_ONLY, threadCount);
             if (!context)
             {
                 return nullptr;
@@ -427,10 +445,25 @@ namespace ImageProcessingAtom
             void* slice = dstMem;
             astcenc_image image{ srcImage->GetWidth(mip), srcImage->GetHeight(mip), 1, dataType, &slice };
 
-            const astcenc_error status = astcenc_decompress_image(context.get(), srcMem, srcDataSize, &image, &swizzle, 0);
+            // every block decodes on its own: the output is the same for any number of threads
+            const AZ::u32 mipThreadCount =
+                AZStd::max(1u, AZStd::min(threadCount, GetAstcDecompressChunkCount(*srcFormatInfo, image.dim_x, image.dim_y)));
+            astcenc_context* const codecContext = context.get();
+            astcenc_error status = RunOnAstcThreads(mipThreadCount, [codecContext, srcMem, srcDataSize, &image, &swizzle](AZ::u32 threadIdx)
+            {
+                return astcenc_decompress_image(codecContext, srcMem, srcDataSize, &image, &swizzle, threadIdx);
+            });
             if (status != ASTCENC_SUCCESS)
             {
                 AZ_Error("Image Processing", false, "ASTCCompressor::DecompressImage failed: %s\n", astcenc_get_error_string(status));
+                return nullptr;
+            }
+
+            // The codec tracks completed work until the context is reset.
+            status = astcenc_decompress_reset(codecContext);
+            if (status != ASTCENC_SUCCESS)
+            {
+                AZ_Error("Image Processing", false, "astcenc_decompress_reset failed: %s", astcenc_get_error_string(status));
                 return nullptr;
             }
         }
