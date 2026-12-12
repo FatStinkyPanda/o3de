@@ -10,6 +10,10 @@
 #include <AzCore/Serialization/ObjectStream.h>
 #include <AzCore/IO/SystemFile.h>
 #include <AzCore/IO/GenericStreams.h>
+#include <AzCore/Platform.h>
+#include <AzCore/std/parallel/atomic.h>
+#include <AzCore/std/parallel/thread.h>
+#include <AzCore/std/string/conversions.h>
 
 namespace AZ
 {
@@ -99,7 +103,16 @@ namespace AZ
     bool UserSettingsProvider::Save(const char* settingsPath, SerializeContext* sc)
     {
         bool settingsSaved = false;
+        // Each save writes its own temporary file and then renames it over the settings file. Several processes (two
+        // editors, or test processes running side by side) and several providers in one process can save the same
+        // settings file at the same time; with one shared temporary name they opened the same file and all but one
+        // failed to save. The process id and a per-process count make the name unique to this save.
+        static AZStd::atomic<AZ::u64> s_saveCount{ 0 };
         AZStd::string tmpFullPath(settingsPath);
+        tmpFullPath += '.';
+        tmpFullPath += AZStd::to_string(AZ::Platform::GetCurrentProcessId());
+        tmpFullPath += '.';
+        tmpFullPath += AZStd::to_string(s_saveCount.fetch_add(1));
         tmpFullPath += ".tmp";
         IO::SystemFile settingsFile;
         settingsFile.Open(tmpFullPath.c_str(), IO::SystemFile::SF_OPEN_WRITE_ONLY | IO::SystemFile::SF_OPEN_CREATE);
@@ -118,9 +131,26 @@ namespace AZ
 
             if (writtenOk && streamOk && bytesWritten == saveBuffer.size())
             {
-                settingsSaved = IO::SystemFile::Rename(tmpFullPath.c_str(), settingsPath, true);
+                // Another save of the same settings file (another process, or another provider here) can be replacing it
+                // at this moment, and Windows refuses a replace while another one is in flight. The saves are complete
+                // files, so the last one to land wins; wait for the other replace to finish, for up to about a second,
+                // before reporting the failure.
+                constexpr int RenameAttempts = 100;
+                for (int attempt = 0; attempt < RenameAttempts && !settingsSaved; ++attempt)
+                {
+                    if (attempt > 0)
+                    {
+                        AZStd::this_thread::sleep_for(AZStd::chrono::milliseconds(10));
+                    }
+                    settingsSaved = IO::SystemFile::Rename(tmpFullPath.c_str(), settingsPath, true);
+                }
 
                 AZ_Error("UserSettings", settingsSaved, "UserSettingsProvider cannot write to settings file %s. Settings were saved to temporary file %s.", settingsPath, tmpFullPath.c_str());
+            }
+            else
+            {
+                // the temporary file holds an incomplete write: remove it, as the temporary name is not reused
+                IO::SystemFile::Delete(tmpFullPath.c_str());
             }
         }
         return settingsSaved;
