@@ -519,6 +519,23 @@ namespace UnitTest
         }
     }
 
+    TEST_F(PixelLoopsTest, SquishCompression_RefusesASourceItCannotEncode)
+    {
+        using namespace ImageProcessingAtom;
+        // squish-ccr has no BC6 encoder for 8-bit data: CompressImage must refuse such a source (nullptr, which ConvertFormat
+        // reports as an error) instead of calling an encoder that was never set
+        CTSquisher squisher;
+        IImageObjectPtr bytes(IImageObject::CreateImage(32, 32, 1, ePixelFormat_R8G8B8A8));
+        FillRandom(bytes, 0xBC6ull);
+        EXPECT_EQ(squisher.CompressImage(bytes, ePixelFormat_BC6UH, nullptr), nullptr);
+
+        // the sources it can encode still compress: 8-bit to BC5 (squish has that encoder) and float to BC6
+        EXPECT_NE(squisher.CompressImage(bytes, ePixelFormat_BC5, nullptr), nullptr);
+        IImageObjectPtr floats(IImageObject::CreateImage(32, 32, 1, ePixelFormat_R32G32B32A32F));
+        FillRandom(floats, 0xBC6Full);
+        EXPECT_NE(squisher.CompressImage(floats, ePixelFormat_BC6UH, nullptr), nullptr);
+    }
+
     TEST_F(CubeMapProcessorThreadsTest, CosineFilter_ThreadedOutputIsBitIdenticalToSingleThreaded)
     {
         ExpectThreadedEqualsSingleThreaded(CP_FILTER_TYPE_COSINE, 0xD3B96400381C4F9Eull);

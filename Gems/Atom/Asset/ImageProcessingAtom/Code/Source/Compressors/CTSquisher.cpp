@@ -284,6 +284,12 @@ namespace ImageProcessingAtom
             return nullptr;
         }
 
+        // squish-ccr encodes BC6 only from floating point data (it sets no encoder for 8-bit data)
+        if (fmtDst == ePixelFormat_BC6UH && !CPixelFormats::GetInstance().IsFormatFloatingPoint(fmtSrc, true))
+        {
+            return nullptr;
+        }
+
         IImageObjectPtr dstImage(srcImage->AllocateImage(fmtDst));
 
         //passing compress option
