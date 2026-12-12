@@ -19,6 +19,9 @@
 #include <AzCore/Serialization/ObjectStream.h>
 
 #include <AzCore/UserSettings/UserSettingsComponent.h>
+#include <AzCore/UserSettings/UserSettingsProvider.h>
+#include <AzCore/std/parallel/atomic.h>
+#include <AzCore/std/parallel/thread.h>
 #include <AzCore/IO/SystemFile.h>
 
 #include <AzCore/Memory/AllocationRecords.h>
@@ -1176,6 +1179,62 @@ namespace UnitTest
 
         app.Destroy();
         //////////////////////////////////////////////////////////////////////////
+    }
+
+    // Several processes, and several providers in one process, can save the same settings file at the same time. Each
+    // save must succeed: with one shared temporary file name the concurrent saves failed to open it.
+    TEST_F(UserSettingsTestFixture, Save_ConcurrentSavesOfOneFile_AllSucceed)
+    {
+        UserSettingsTestApp app;
+        ComponentApplication::Descriptor appDesc;
+        AZ::ComponentApplication::StartupParameters startupParameters;
+        startupParameters.m_loadSettingsRegistry = false;
+        Entity* systemEntity = app.Create(appDesc, startupParameters);
+        app.UserSettingsFileLocatorBus::Handler::BusConnect();
+        MyUserSettings::Reflect(app.GetSerializeContext());
+        UserSettingsComponent* userSettingsComponent = systemEntity->CreateComponent<UserSettingsComponent>();
+        userSettingsComponent->SetProviderId(UserSettings::CT_GLOBAL);
+        systemEntity->Init();
+        systemEntity->Activate();
+
+        const AZStd::string settingsPath = app.ResolveFilePath(UserSettings::CT_GLOBAL);
+        constexpr int ThreadCount = 8;
+        constexpr int SavesPerThread = 25;
+        AZStd::atomic<int> failedSaves{ 0 };
+        AZStd::vector<AZStd::thread> threads;
+        for (int threadIndex = 0; threadIndex < ThreadCount; ++threadIndex)
+        {
+            threads.emplace_back([&]()
+            {
+                UserSettingsProvider provider;
+                for (int save = 0; save < SavesPerThread; ++save)
+                {
+                    if (!provider.Save(settingsPath.c_str(), app.GetSerializeContext()))
+                    {
+                        ++failedSaves;
+                    }
+                }
+            });
+        }
+        for (AZStd::thread& thread : threads)
+        {
+            thread.join();
+        }
+
+        EXPECT_EQ(failedSaves.load(), 0);
+        EXPECT_TRUE(AZ::IO::SystemFile::Exists(settingsPath.c_str()));
+        // every temporary file was renamed over the settings file: none is left beside it
+        int leftOverTemporaryFiles = 0;
+        // (a Windows wildcard "name.xml.*" also matches "name.xml" itself, so the names are checked for ".tmp")
+        AZ::IO::SystemFile::FindFiles((settingsPath + ".*").c_str(), [&leftOverTemporaryFiles](const char* fileName, bool)
+        {
+            leftOverTemporaryFiles += AZStd::string_view(fileName).ends_with(".tmp") ? 1 : 0;
+            return true;
+        });
+        EXPECT_EQ(leftOverTemporaryFiles, 0);
+
+        systemEntity->Deactivate();
+        app.Destroy();
     }
 
     class SimpleEntityRefTestComponent
