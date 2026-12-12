@@ -10,6 +10,7 @@
 #include <AzCore/IO/Path/Path.h>
 #include <AzCore/IO/SystemFile.h>
 #include <AzCore/std/string/string.h>
+#include <AzCore/std/sort.h>
 #include <AzCore/PlatformIncl.h>
 #include <AzCore/UnitTest/TestTypes.h>
 #include <AzCore/Utils/Utils.h>
@@ -650,6 +651,43 @@ namespace UnitTest
         TEST_F(FindFilesTest, Test)
         {
             run();
+        }
+
+        // FindFiles skips the "." and ".." entries and nothing else: names that only begin with dots are listed
+        TEST_F(FindFilesTest, FindFiles_NamesBeginningWithDots_AreListed_DotEntriesAreNot)
+        {
+            AZ::IO::LocalFileIO local;
+            CreateTestFiles();
+            for (const char* name : { ".hidden", "..x", ".a.b" })
+            {
+                SystemFile file;
+                ASSERT_TRUE(file.Open((m_fileRoot / name).c_str(), SystemFile::SF_OPEN_WRITE_ONLY | SystemFile::SF_OPEN_CREATE));
+                file.Close();
+            }
+            ASSERT_TRUE(local.CreatePath((m_fileRoot / ".folder").c_str()));
+
+            AZStd::vector<AZStd::string> names;
+            EXPECT_TRUE(local.FindFiles(m_fileRoot.c_str(), "*", [&names](const char* filePath)
+            {
+                names.emplace_back(AZ::IO::PathView(filePath).Filename().Native());
+                return true;
+            }));
+            AZStd::sort(names.begin(), names.end());
+            const AZStd::vector<AZStd::string> expected = { "..x", ".a.b", ".folder", ".hidden", "file01.txt", "file02.asdf", "test123.wha" };
+            EXPECT_EQ(expected, names);
+
+            // the filter still applies to names beginning with dots
+            names.clear();
+            EXPECT_TRUE(local.FindFiles(m_fileRoot.c_str(), ".*", [&names](const char* filePath)
+            {
+                names.emplace_back(AZ::IO::PathView(filePath).Filename().Native());
+                return true;
+            }));
+            AZStd::sort(names.begin(), names.end());
+            const AZStd::vector<AZStd::string> expectedDotted = { "..x", ".a.b", ".folder", ".hidden" };
+            EXPECT_EQ(expectedDotted, names);
+
+            EXPECT_TRUE(local.DestroyPath(m_folderName.c_str()));
         }
 
         using AliasTest = FolderFixture;
