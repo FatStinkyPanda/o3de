@@ -8,6 +8,7 @@
 
 #include <AzCore/Math/Crc.h>
 #include <AzCore/std/containers/array.h>
+#include <AzCore/std/containers/vector.h>
 #include <AzCore/UnitTest/TestTypes.h>
 
 
@@ -118,4 +119,58 @@ namespace UnitTest
         EXPECT_EQ(AZ::Crc32(0x4727dc92), constEvalIntValue);
     }
 
+    namespace Crc32RunTime
+    {
+        // Bit-by-bit CRC-32 (reflected polynomial 0xEDB88320), independent of AzCore's table: the reference the run-time
+        // AZ::Crc32 must match.
+        AZ::u32 ReferenceCrc32(const AZStd::vector<uint8_t>& bytes)
+        {
+            AZ::u32 crc = 0xFFFFFFFFu;
+            for (uint8_t byte : bytes)
+            {
+                crc ^= byte;
+                for (int bit = 0; bit < 8; ++bit)
+                {
+                    crc = (crc & 1u) ? (crc >> 1) ^ 0xEDB88320u : (crc >> 1);
+                }
+            }
+            return crc ^ 0xFFFFFFFFu;
+        }
+    }
+
+    TEST_F(Crc32Fixture, RunTimeCrc_MatchesStandardCheckValueAndBitwiseReference)
+    {
+        // The standard CRC-32 check value, computed at run time from a buffer filled at run time, and at compile time.
+        AZStd::vector<char> check{ '1', '2', '3', '4', '5', '6', '7', '8', '9' };
+        EXPECT_EQ(static_cast<AZ::u32>(AZ::Crc32(check.data(), check.size(), false)), 0xCBF43926u);
+        static_assert(AZ::Crc32("123456789", 9, false) == AZ::Crc32(0xCBF43926u));
+
+        AZ::u64 state = 0x0C2C32ull;
+        auto next = [&state]()
+        {
+            AZ::u64 z = (state += 0x9E3779B97F4A7C15ull);
+            z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;
+            z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;
+            return z ^ (z >> 31);
+        };
+        for (int sample = 0; sample < 2000; ++sample)
+        {
+            AZStd::vector<uint8_t> bytes(next() % 64);
+            for (uint8_t& b : bytes)
+            {
+                b = static_cast<uint8_t>(next() & 0xFF);
+            }
+            const char* data = reinterpret_cast<const char*>(bytes.data());
+            ASSERT_EQ(static_cast<AZ::u32>(AZ::Crc32(data, bytes.size(), false)), Crc32RunTime::ReferenceCrc32(bytes))
+                << "sample " << sample;
+            // forceLowerCase hashes 'A'-'Z' as 'a'-'z' and every other byte unchanged
+            AZStd::vector<uint8_t> lowered = bytes;
+            for (uint8_t& b : lowered)
+            {
+                b = (b >= 'A' && b <= 'Z') ? static_cast<uint8_t>(b + ('a' - 'A')) : b;
+            }
+            ASSERT_EQ(static_cast<AZ::u32>(AZ::Crc32(data, bytes.size(), true)), Crc32RunTime::ReferenceCrc32(lowered))
+                << "sample " << sample;
+        }
+    }
 }
