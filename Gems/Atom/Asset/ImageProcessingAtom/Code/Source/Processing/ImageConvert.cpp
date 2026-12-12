@@ -695,10 +695,6 @@ namespace ImageProcessingAtom
                 if (CPixelFormats::GetInstance().IsImageSizeValid(ePixelFormat_BC1, m_image->Get()->GetWidth(0),
                     m_image->Get()->GetHeight(0), false))
                 {
-                    //get image in RGB space
-                    ImageToProcess imageProcess(m_image->Get());
-                    imageProcess.LinearToGamma();
-
                     ICompressor::CompressOption option;
                     option.compressQuality = ICompressor::eQuality_Preview;
                     option.rgbWeight = m_input->m_presetSetting.GetColorWeight();
