@@ -1354,6 +1354,61 @@ namespace AZ::IO
             return Internal::ComparePathSegment(left.first, right.first, exactCaseCompare) == 0;
         };
 
+        // Fast path. When neither path has a "." or ".." element and no element other than the first can hold a root
+        // name, normalizing a path changes none of its elements: its normal parts are exactly the parts the parser
+        // yields. Then both paths can be walked side by side, stopping at the first element that differs, instead of
+        // building the normal parts of both whole paths first. Any other input takes the general comparison below.
+        auto IsPlainPath = [](AZStd::string_view path) -> bool
+        {
+            if (path.empty())
+            {
+                return false;
+            }
+            for (size_t index = 0; index < path.size(); ++index)
+            {
+                const char ch = path[index];
+                // ':' can begin a root name ("C:"); only the first element may hold one
+                if (ch == ':' && index != 1)
+                {
+                    return false;
+                }
+                // a '.' starting an element followed by nothing, a separator or another '.' may be "." or ".."
+                const bool startsElement = index == 0 || path[index - 1] == PosixPathSeparator || path[index - 1] == WindowsPathSeparator;
+                if (ch == '.' && startsElement)
+                {
+                    const char next = index + 1 < path.size() ? path[index + 1] : '\0';
+                    if (next == '\0' || next == '.' || next == PosixPathSeparator || next == WindowsPathSeparator)
+                    {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        };
+        if (IsPlainPath(m_path) && IsPlainPath(base.m_path))
+        {
+            auto thisParser = parser::PathParser::CreateBegin(m_path, m_preferred_separator);
+            auto baseParser = parser::PathParser::CreateBegin(base.m_path, base.m_preferred_separator);
+            // a first element that is a file name holding ':' could still begin with a root name: compare in general
+            auto IsPlainFirstPart = [](const parser::PathParser& firstParser) -> bool
+            {
+                return parser::ClassifyPathPart(firstParser) != parser::PathPartKind::PK_Filename ||
+                    (*firstParser).find(':') == AZStd::string_view::npos;
+            };
+            if (thisParser && baseParser && IsPlainFirstPart(thisParser) && IsPlainFirstPart(baseParser))
+            {
+                for (; thisParser && baseParser; ++thisParser, ++baseParser)
+                {
+                    if (Internal::ComparePathSegment(*thisParser, *baseParser, exactCaseCompare) != 0)
+                    {
+                        return false;
+                    }
+                }
+                // *this is relative to the non-empty base only if every element of the base was matched
+                return !baseParser;
+            }
+        }
+
         const PathIterable thisPathParts = GetNormalPathParts(*this);
         const PathIterable basePathParts = GetNormalPathParts(base);
         [[maybe_unused]] auto [thisPathIter, basePathIter] = AZStd::mismatch(thisPathParts.begin(), thisPathParts.end(),

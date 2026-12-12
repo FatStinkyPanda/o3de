@@ -1032,6 +1032,120 @@ AZ_POP_DISABLE_WARNING
             R"(C:/winpath/with/posix)", "separator", "separator", "" }
         )
     );
+
+    // IsRelativeTo compares paths without "." or ".." elements element by element and takes the general comparison of
+    // normalized parts for any other path. Appending "/." to a path does not change its normal parts but always sends
+    // it down the general comparison, so every answer of the element-by-element comparison is checked against it.
+    TEST(PathViewIsRelativeTo, ElementComparison_MatchesNormalizedComparison_OnGeneratedPaths)
+    {
+        const char* const prefixes[] = { "", "/", "\\", "C:", "c:", "C:/", "c:\\", "D:\\", "\\\\server\\", "//server/",
+            "\\\\?\\", "\\\\.\\", "\\??\\" };
+        const char* const plainElements[] = { "a", "A", "b", "B", "ab", "aB", "file.txt", ".hidden", "x..y", "Users", "users", "" };
+        const char* const specialElements[] = { ".", "..", "C:", "c:x", "..z" };
+        const char separators[] = { '/', '\\' };
+
+        AZ::u64 state = 0x9E3779B97F4A7C15ull;
+        auto next = [&state](AZ::u64 bound) -> AZ::u64
+        {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            return state % bound;
+        };
+        auto flipCase = [](AZStd::string text)
+        {
+            for (char& ch : text)
+            {
+                ch = (ch >= 'a' && ch <= 'z') ? static_cast<char>(ch - 'a' + 'A')
+                    : (ch >= 'A' && ch <= 'Z') ? static_cast<char>(ch - 'A' + 'a') : ch;
+            }
+            return text;
+        };
+        // a path can take "/." without changing its normal parts if it does not end in a separator or ':' and
+        // is not only a root name
+        auto canAppendDot = [](const AZStd::string& text, char preferredSeparator)
+        {
+            return !text.empty() && text.back() != '/' && text.back() != '\\' && text.back() != ':' &&
+                AZ::IO::PathView(text, preferredSeparator).RootName().Native().size() != text.size();
+        };
+
+        size_t checkedPairs = 0;
+        size_t relativePairs = 0;
+        for (size_t iteration = 0; iteration < 60000; ++iteration)
+        {
+            const char preferredSeparator = separators[next(2)];
+            AZStd::string path = prefixes[next(AZ_ARRAY_SIZE(prefixes))];
+            AZStd::vector<size_t> elementEnds;
+            const size_t elementCount = next(6);
+            for (size_t element = 0; element < elementCount; ++element)
+            {
+                if (element > 0)
+                {
+                    path += separators[next(2)];
+                }
+                path += next(8) == 0 ? specialElements[next(AZ_ARRAY_SIZE(specialElements))]
+                                     : plainElements[next(AZ_ARRAY_SIZE(plainElements))];
+                elementEnds.push_back(path.size());
+            }
+            if (next(6) == 0)
+            {
+                path += separators[next(2)];
+            }
+
+            // the base is most often a leading part of the path, so that many pairs are relative
+            AZStd::string base;
+            switch (next(4))
+            {
+            case 0:
+                base = prefixes[next(AZ_ARRAY_SIZE(prefixes))];
+                base += plainElements[next(AZ_ARRAY_SIZE(plainElements))];
+                break;
+            case 1:
+                base = flipCase(elementEnds.empty() ? path : path.substr(0, elementEnds[next(elementEnds.size())]));
+                break;
+            default:
+                base = elementEnds.empty() ? path : path.substr(0, elementEnds[next(elementEnds.size())]);
+                break;
+            }
+
+            const AZ::IO::PathView pathView(path, preferredSeparator);
+            const AZ::IO::PathView baseView(base, preferredSeparator);
+            const bool answer = pathView.IsRelativeTo(baseView);
+            if (canAppendDot(path, preferredSeparator))
+            {
+                const AZStd::string dottedPath = path + "/.";
+                EXPECT_EQ(answer, AZ::IO::PathView(dottedPath, preferredSeparator).IsRelativeTo(baseView))
+                    << "path \"" << path.c_str() << "\" base \"" << base.c_str() << "\" separator " << preferredSeparator;
+                ++checkedPairs;
+            }
+            if (canAppendDot(base, preferredSeparator))
+            {
+                const AZStd::string dottedBase = base + "/.";
+                EXPECT_EQ(answer, pathView.IsRelativeTo(AZ::IO::PathView(dottedBase, preferredSeparator)))
+                    << "path \"" << path.c_str() << "\" base \"" << base.c_str() << "\" separator " << preferredSeparator;
+                ++checkedPairs;
+            }
+            relativePairs += answer ? 1 : 0;
+        }
+        // the generated pairs must exercise both answers
+        EXPECT_GT(checkedPairs, 60000u);
+        EXPECT_GT(relativePairs, 12000u);
+        EXPECT_LT(relativePairs, 48000u);
+    }
+
+    TEST(PathViewIsRelativeTo, ElementComparison_KnownAnswers)
+    {
+        EXPECT_TRUE(AZ::IO::PathView("c:/o3de/Cache/pc/file.txt", '\\').IsRelativeTo(AZ::IO::PathView("C:\\O3DE\\cache", '\\')));
+        EXPECT_FALSE(AZ::IO::PathView("C:/Users/name/file.txt", '\\').IsRelativeTo(AZ::IO::PathView("C:\\o3de", '\\')));
+        EXPECT_FALSE(AZ::IO::PathView("/a/b", '/').IsRelativeTo(AZ::IO::PathView("/A", '/')));
+        EXPECT_TRUE(AZ::IO::PathView("/a/b", '/').IsRelativeTo(AZ::IO::PathView("/a", '/')));
+        EXPECT_FALSE(AZ::IO::PathView("C:a\\b", '\\').IsRelativeTo(AZ::IO::PathView("C:\\a", '\\')));
+        EXPECT_FALSE(AZ::IO::PathView("a", '/').IsRelativeTo(AZ::IO::PathView("a/b", '/')));
+        EXPECT_TRUE(AZ::IO::PathView("a/b", '/').IsRelativeTo(AZ::IO::PathView("a", '/')));
+        EXPECT_FALSE(AZ::IO::PathView("ab/c", '/').IsRelativeTo(AZ::IO::PathView("a", '/')));
+        EXPECT_FALSE(AZ::IO::PathView("D:/x", '\\').IsRelativeTo(AZ::IO::PathView("C:/x", '\\')));
+        EXPECT_TRUE(AZ::IO::PathView("D:/x/C:/y", '\\').IsRelativeTo(AZ::IO::PathView("C:/y", '\\')));
+    }
 #endif // AZ_UNIT_TEST_SKIP_PATH_TESTS
 }
 
