@@ -7,6 +7,9 @@
  */
 
 #include <AzCore/RTTI/BehaviorContextUtilities.h>
+#include <AzCore/Math/MathReflection.h>
+#include <AzCore/RTTI/BehaviorContext.h>
+#include <AzCore/Script/ScriptContext.h>
 #include <AzCore/StringFunc/StringFunc.h>
 #include <AzCore/UnitTest/TestTypes.h>
 #include <AzCore/std/containers/vector.h>
@@ -142,5 +145,122 @@ namespace UnitTest
             }
             ASSERT_EQ(AZ::ReplaceCppArtifacts(s), ReferenceReplaceCppArtifacts(s)) << "input: '" << s.c_str() << "'";
         }
+    }
+
+    namespace
+    {
+        // The description ScriptContext built inline for a method without a debug description before
+        // AZ::BuildScriptMethodDescription, kept verbatim as the reference.
+        AZStd::string ReferenceScriptMethodDescription(const AZ::BehaviorMethod& method)
+        {
+            AZStd::string functionName;
+            if (method.HasResult())
+            {
+                AZStd::string resultName = method.GetResult()->m_name;
+                AZ::StripQualifiers(resultName);
+
+                functionName += "[=";
+                functionName += AZ::ReplaceCppArtifacts(resultName);
+                functionName += "]";
+                if (method.GetNumArguments() > 0)
+                {
+                    functionName += " ";
+                }
+            }
+
+            for (size_t i = 0; i < method.GetNumArguments(); ++i)
+            {
+                AZStd::string paramName = method.GetArgument(i)->m_name;
+                AZ::StripQualifiers(paramName);
+
+                functionName += AZ::ReplaceCppArtifacts(paramName);
+                if (i != method.GetNumArguments() - 1)
+                {
+                    functionName += ", ";
+                }
+            }
+
+            if (AZ::StringFunc::Replace(functionName, "ScriptDataContext", "...", true))
+            {
+                functionName.insert(0, "[=...] ");
+            }
+            return functionName;
+        }
+
+        struct DescriptionTestClass
+        {
+            AZ_TYPE_INFO(DescriptionTestClass, "{3C0C7F1B-7B0E-4E5B-9A3D-0D9C5A6F2B11}");
+            AZ_CLASS_ALLOCATOR(DescriptionTestClass, AZ::SystemAllocator);
+            static void Generic(AZ::ScriptDataContext&) {}
+            static const AZStd::vector<AZStd::string>* Pointers(const AZStd::string&, int*, const AZStd::vector<float>&) { return nullptr; }
+            void NoArguments() {}
+            float Value() const { return 0.0f; }
+        };
+    }
+
+    using BuildScriptMethodDescriptionTests = LeakDetectionFixture;
+
+    TEST_F(BuildScriptMethodDescriptionTests, AppendCppArtifactsReplaced_AppendsWhatReplaceCppArtifactsReturns)
+    {
+        const char* names[] = { "", "float", "Vector3", "_under_score9", "AZStd::vector<float, AZStd::allocator>", "int*", "const char&",
+            "allocatorX", "a::b", "Map<int,AZStd::string>", "x y", "\xe9t\xe9" };
+        for (const char* name : names)
+        {
+            AZStd::string out = "prefix:";
+            AZ::AppendCppArtifactsReplaced(out, name);
+            EXPECT_EQ(out, AZStd::string("prefix:") + AZ::ReplaceCppArtifacts(name)) << name;
+        }
+    }
+
+    TEST_F(BuildScriptMethodDescriptionTests, MatchesTheReference_ForEveryMethodOfTheMathReflectionAndATestClass)
+    {
+        AZ::BehaviorContext behaviorContext;
+        AZ::MathReflect(&behaviorContext);
+        behaviorContext.Class<DescriptionTestClass>()
+            ->Method("Generic", &DescriptionTestClass::Generic)
+            ->Method("Pointers", &DescriptionTestClass::Pointers)
+            ->Method("NoArguments", &DescriptionTestClass::NoArguments)
+            ->Method("Value", &DescriptionTestClass::Value);
+
+        // one pair of strings for every method, as ScriptContext uses them
+        AZStd::string description;
+        AZStd::string scratch;
+        size_t compared = 0;
+        bool sawGeneric = false;
+        auto compare = [&](const AZ::BehaviorMethod* method, const AZStd::string& where)
+        {
+            if (!method)
+            {
+                return;
+            }
+            AZ::BuildScriptMethodDescription(*method, description, scratch);
+            const AZStd::string reference = ReferenceScriptMethodDescription(*method);
+            EXPECT_EQ(description, reference) << where.c_str();
+            sawGeneric = sawGeneric || reference.starts_with("[=...] ");
+            ++compared;
+        };
+        for (const auto& [name, method] : behaviorContext.m_methods)
+        {
+            compare(method, name);
+        }
+        for (const auto& [className, behaviorClass] : behaviorContext.m_classes)
+        {
+            for (const auto& [name, method] : behaviorClass->m_methods)
+            {
+                compare(method, className + "." + name);
+            }
+            for (const auto& [name, property] : behaviorClass->m_properties)
+            {
+                compare(property->m_getter, className + "." + name + " get");
+                compare(property->m_setter, className + "." + name + " set");
+            }
+            for (const AZ::BehaviorMethod* constructor : behaviorClass->m_constructors)
+            {
+                compare(constructor, className + " constructor");
+            }
+        }
+        EXPECT_GT(compared, 500u) << "too few methods compared to prove anything";
+        EXPECT_TRUE(sawGeneric) << "the ScriptDataContext case was not reached";
+        printf("BuildScriptMethodDescription: %zu methods compared\n", compared);
     }
 } // namespace UnitTest
