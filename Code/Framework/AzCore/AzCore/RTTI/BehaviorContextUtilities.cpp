@@ -14,6 +14,8 @@
 #include <AzCore/std/containers/vector.h>
 #include <AzCore/StringFunc/StringFunc.h>
 
+#include <locale>
+
 namespace BehaviorContextUtilitiesCPP
 {
     using namespace AZ;
@@ -288,6 +290,33 @@ namespace AZ
     {
         using namespace AZ::StringFunc;
 
+        // A Lua name character: alphanumeric in the global locale, or '_'. The locale and its ctype facet are taken once
+        // per call: AZStd::is_alnum(ch) constructs a std::locale for every character, and std::isalnum(ch, loc) is
+        // defined as use_facet<ctype<char>>(loc).is(ctype_base::alnum, ch), so the result is the same.
+        const std::locale locale;
+        const std::ctype<char>& ctype = std::use_facet<std::ctype<char>>(locale);
+        auto isLuaNameChar = [&ctype](char ch)
+        {
+            return ch == '_' || ctype.is(std::ctype_base::alnum, ch);
+        };
+
+        // Most names are already valid Lua names. Nothing below changes a name made only of Lua name characters that
+        // does not contain "allocator": every other pattern replaced contains a character outside that set, and the
+        // final filter keeps all of them.
+        bool onlyLuaNameChars = true;
+        for (char ch : sourceName)
+        {
+            if (!isLuaNameChar(ch))
+            {
+                onlyLuaNameChars = false;
+                break;
+            }
+        }
+        if (onlyLuaNameChars && sourceName.find("allocator") == AZStd::string_view::npos)
+        {
+            return AZStd::string(sourceName);
+        }
+
         AZStd::string newName = sourceName;
 
 
@@ -305,8 +334,8 @@ namespace AZ
         Replace(newName, "::", "_", true); // namespace
 
         // strip all other non alphanumeric or '_' characters
-        AZStd::erase_if(newName, [](AZStd::string::value_type ch) {
-            return !AZStd::is_alnum(ch) && ch != '_';  // allow alpha numeric and '_'
+        AZStd::erase_if(newName, [&isLuaNameChar](AZStd::string::value_type ch) {
+            return !isLuaNameChar(ch);  // allow alpha numeric and '_'
             });
 
         if (newName != sourceName)
