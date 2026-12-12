@@ -179,3 +179,101 @@ TEST_F(ScriptCanvasTestFixture, DefaultDatumOfClassWithoutConstructor_IsEmptyAnd
     EXPECT_TRUE(datum.GetType() == type);
 }
 
+namespace TypeSignatureTestTypes
+{
+    // A copyable class with no default constructor and no constructor reflected to the behavior context: a datum can hold
+    // a copy of a value of it, but no default object of it can be made.
+    struct CopyOnlyValue
+    {
+        AZ_TYPE_INFO(CopyOnlyValue, "{6E0B4B57-2F1D-4C47-9C61-0C8B7A3E5D21}");
+        AZ_CLASS_ALLOCATOR(CopyOnlyValue, AZ::SystemAllocator);
+
+        explicit CopyOnlyValue(int value)
+            : m_value(value)
+        {
+        }
+
+        int m_value;
+
+        static void Reflect(AZ::ReflectContext* context)
+        {
+            if (auto behaviorContext = azrtti_cast<AZ::BehaviorContext*>(context))
+            {
+                behaviorContext->Class<CopyOnlyValue>()->Property("value", BehaviorValueGetter(&CopyOnlyValue::m_value), nullptr);
+            }
+        }
+    };
+
+    struct ScopedReflection
+    {
+        explicit ScopedReflection(AZ::BehaviorContext& behaviorContext)
+            : m_behaviorContext(behaviorContext)
+        {
+            CopyOnlyValue::Reflect(&m_behaviorContext);
+        }
+
+        ~ScopedReflection()
+        {
+            m_behaviorContext.EnableRemoveReflection();
+            CopyOnlyValue::Reflect(&m_behaviorContext);
+            m_behaviorContext.DisableRemoveReflection();
+        }
+
+        AZ::BehaviorContext& m_behaviorContext;
+    };
+} // namespace TypeSignatureTestTypes
+
+TEST_F(ScriptCanvasTestFixture, EmptyClassDatum_ReadsAndCopiesAsEmpty)
+{
+    // An empty datum of a behavior-context class (no default value exists) is read and copied as empty and typed.
+    const ScriptCanvas::Data::Type type = ScriptCanvas::Data::FromAZType(azrtti_typeid<AzFramework::SimpleAssetReferenceBase>());
+    ScriptCanvas::Datum empty(type, ScriptCanvas::Datum::eOriginality::Original);
+    ASSERT_TRUE(empty.Empty());
+
+    EXPECT_TRUE(empty.ToAny().empty());
+    EXPECT_EQ(empty.GetAs<AzFramework::SimpleAssetReferenceBase>(), nullptr);
+
+    ScriptCanvas::Datum shallowCopy(empty);
+    EXPECT_TRUE(shallowCopy.Empty());
+    EXPECT_TRUE(shallowCopy.GetType() == type);
+
+    ScriptCanvas::Datum deepCopy;
+    deepCopy.DeepCopyDatum(empty);
+    EXPECT_TRUE(deepCopy.Empty());
+    EXPECT_TRUE(deepCopy.GetType() == type);
+    EXPECT_TRUE(deepCopy.ToAny().empty());
+}
+
+TEST_F(ScriptCanvasTestFixture, DeepCopyOfClassWithoutDefaultConstructor_CopiesTheValue)
+{
+    // A deep copy of a held value of a class with no default object is a new object equal to the source (made by the
+    // class's copy constructor, since there is no default object to load a serialized copy into).
+    using TypeSignatureTestTypes::CopyOnlyValue;
+    AZ::BehaviorContext* behaviorContext = nullptr;
+    AZ::ComponentApplicationBus::BroadcastResult(behaviorContext, &AZ::ComponentApplicationRequests::GetBehaviorContext);
+    ASSERT_NE(behaviorContext, nullptr);
+    TypeSignatureTestTypes::ScopedReflection reflection(*behaviorContext);
+    const AZ::TypeId typeId = azrtti_typeid<CopyOnlyValue>();
+    ASSERT_FALSE(ReferenceCanBuildDefaultDatum(*behaviorContext, typeId)) << "precondition: no default object can be made";
+
+    const ScriptCanvas::Data::Type type = ScriptCanvas::Data::FromAZType(typeId);
+    ASSERT_EQ(type.GetType(), ScriptCanvas::Data::eType::BehaviorContextObject);
+
+    ScriptCanvas::Datum noDefault(type, ScriptCanvas::Datum::eOriginality::Original);
+    EXPECT_TRUE(noDefault.Empty());
+
+    const CopyOnlyValue value(42);
+    ScriptCanvas::Datum source(type, ScriptCanvas::Datum::eOriginality::Original, &value, typeId);
+    ASSERT_FALSE(source.Empty());
+    ASSERT_NE(source.GetAs<CopyOnlyValue>(), nullptr);
+    EXPECT_NE(source.GetAs<CopyOnlyValue>(), &value);
+    EXPECT_EQ(source.GetAs<CopyOnlyValue>()->m_value, 42);
+
+    ScriptCanvas::Datum deepCopy;
+    deepCopy.DeepCopyDatum(source);
+    ASSERT_FALSE(deepCopy.Empty());
+    ASSERT_NE(deepCopy.GetAs<CopyOnlyValue>(), nullptr);
+    EXPECT_NE(deepCopy.GetAs<CopyOnlyValue>(), source.GetAs<CopyOnlyValue>());
+    EXPECT_EQ(deepCopy.GetAs<CopyOnlyValue>()->m_value, 42);
+}
+

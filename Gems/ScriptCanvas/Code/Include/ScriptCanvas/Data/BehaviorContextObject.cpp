@@ -45,6 +45,13 @@ namespace ScriptCanvas
     {
         if (SystemRequestBus::HasHandlers())
         {
+            if (!CanCreateDefault(behaviorClass))
+            {
+                // No default object exists to load a serialized copy into: copy with the class's copy constructor, the
+                // only exact copy available (none at all for a class that is not copy constructible).
+                return behaviorClass.m_cloner ? Create(behaviorClass, Get()) : nullptr;
+            }
+
             AZStd::vector<char> buffer;
             {
                 bool wasOwned = IsOwned();

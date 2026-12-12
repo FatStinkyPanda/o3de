@@ -1314,10 +1314,22 @@ namespace ScriptCanvas
 
                 if (classIter != behaviorContext->m_typeToClassMap.end())
                 {
-                    BehaviorContextObjectPtr sourceObjectPtr = (*AZStd::any_cast<BehaviorContextObjectPtr>(&source.m_storage.value));
-                    BehaviorContextObjectPtr newObjectPtr = sourceObjectPtr->CloneObject((*classIter->second));
-                    m_storage.value = AZStd::move(newObjectPtr);
-                    BehaviorContextObjectPtr newSourceObjectPtr = (*AZStd::any_cast<BehaviorContextObjectPtr>(&m_storage.value));
+                    // The storage of a class datum is empty (no value) or holds an object; it never holds a null object.
+                    const BehaviorContextObjectPtr* sourceObject = AZStd::any_cast<BehaviorContextObjectPtr>(&source.m_storage.value);
+                    BehaviorContextObjectPtr newObjectPtr =
+                        sourceObject && *sourceObject ? (*sourceObject)->CloneObject(*classIter->second) : nullptr;
+                    AZ_Error("ScriptCanvas", newObjectPtr || !sourceObject || !*sourceObject,
+                        "Datum of type %s could not be copied: the class has no usable constructor and no copy constructor",
+                        classIter->second->m_name.c_str());
+
+                    if (newObjectPtr)
+                    {
+                        m_storage.value = AZStd::move(newObjectPtr);
+                    }
+                    else
+                    {
+                        m_storage.value.clear();
+                    }
                 }
             }
             else
@@ -1864,9 +1876,11 @@ namespace ScriptCanvas
 
     void* Datum::ModResultAddress()
     {
-        return m_type.GetType() != Data::eType::BehaviorContextObject
+        return !m_storage.value.empty()
+            ? m_type.GetType() != Data::eType::BehaviorContextObject
             ? AZStd::any_cast<void>(&m_storage.value)
-            : (*AZStd::any_cast<BehaviorContextObjectPtr>(&m_storage.value))->Mod();
+            : (*AZStd::any_cast<BehaviorContextObjectPtr>(&m_storage.value))->Mod()
+            : nullptr;
     }
 
     void* Datum::ModValueAddress() const
@@ -2198,7 +2212,7 @@ namespace ScriptCanvas
 
     const AZStd::any& Datum::ToAny() const
     {
-        if (m_type.GetType() == Data::eType::BehaviorContextObject)
+        if (m_type.GetType() == Data::eType::BehaviorContextObject && !m_storage.value.empty())
         {
             BehaviorContextObjectPtr ptr = (*AZStd::any_cast<BehaviorContextObjectPtr>(&m_storage.value));
             return ptr->ToAny();
