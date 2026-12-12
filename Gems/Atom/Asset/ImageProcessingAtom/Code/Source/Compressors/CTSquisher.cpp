@@ -27,10 +27,9 @@ namespace ImageProcessingAtom
     {
         CrySquisherCallbackUserData* const pUserData = (CrySquisherCallbackUserData*)compress.userPtr;
 
+        // called from several threads at once for different blocks: writes only this block's bytes
         AZ::u32 stride = (compress.width + 3) >> 2;
-        AZ::u32 blocks = (compress.height + 3) >> 2;
         memcpy(pUserData->m_dstMem + size * (stride * oy + ox), data, size);
-        pUserData->m_dstOffset = size * (stride * blocks);
     }
 
     void CrySquisherInputCallback(const CryTextureSquisher::DecompressorParameters& decompress, void* data, AZ::u32 size, AZ::u32 oy, AZ::u32 ox)

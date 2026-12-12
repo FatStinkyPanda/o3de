@@ -98,7 +98,13 @@ namespace ImageProcessingAtom
             void* userPtr;
             int userInt;
 
+            // called for every block, from several threads at once for different blocks
             void(*userOutputFunction)(const CompressorParameters& compress, const void* compressedData, unsigned int compressedSize, unsigned int oy, unsigned int ox);
+
+            // the rows of blocks are compressed in chunks of at least blocksPerChunk blocks on up to threadCount threads (0: as
+            // many as the hardware has); every block's code depends only on its pixels, so the output is the same for any split
+            unsigned int threadCount = 0;
+            unsigned int blocksPerChunk = 1024;
         };
 
         struct DecompressorParameters

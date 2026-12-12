@@ -15,6 +15,8 @@
 #include <Processing/PixelFormatInfo.h>
 #include <Processing/ImageToProcess.h>
 #include <Processing/ParallelChunks.h>
+#include <Compressors/CTSquisher.h>
+#include <Compressors/CryTextureSquisher/CryTextureSquisher.h>
 #include <Atom/ImageProcessing/ImageObject.h>
 
 #include <cstring>
@@ -369,6 +371,152 @@ namespace UnitTest
         }
         EXPECT_EQ(HalfImageWithAlpha([](AZ::u32 i) { return i == PixelCount - 1 ? Half : One; })->GetAlphaContent(),
             EAlphaContent::eAlphaContent_Greyscale);
+    }
+
+    namespace
+    {
+        // Compresses seeded random 32x32 images with 2 mips (8-bit and float sources) to every BC format CTSquisher supports
+        // and returns, for the given colour weights, one digest over all the outputs (a format without output adds a marker)
+        // and each format's own digest for diagnosis.
+        AZ::u64 SquishDigest(const AZ::Vector3& weights, bool floatSource, AZStd::string& perFormat)
+        {
+            using namespace ImageProcessingAtom;
+            const EPixelFormat formats[] = { ePixelFormat_BC1, ePixelFormat_BC1a, ePixelFormat_BC3, ePixelFormat_BC3t, ePixelFormat_BC4,
+                ePixelFormat_BC4s, ePixelFormat_BC5, ePixelFormat_BC5s, ePixelFormat_BC6UH, ePixelFormat_BC7, ePixelFormat_BC7t };
+            CTSquisher squisher;
+            ICompressor::CompressOption option;
+            option.rgbWeight = weights;
+            AZStd::vector<AZ::u8> all;
+            const bool uniformWeights = weights.IsClose(AZ::Vector3(0.3333f, 0.3334f, 0.3333f), 0.0f);
+            for (EPixelFormat format : formats)
+            {
+                // BC5 holds two channels of a normal map, which have no colour weights: with non-uniform weights squish
+                // asserts on its range (squish-ccr alpha.cpp 'min5 >= min'; recorded in it. 661), so only uniform weights
+                if (!uniformWeights && (format == ePixelFormat_BC5 || format == ePixelFormat_BC5s))
+                {
+                    continue;
+                }
+
+                // a fresh source each time (CompressImage clamps float sources in place), in the format the compressor asks for
+                // (BC5 and BC6 need float sources)
+                const EPixelFormat sourceFormat =
+                    squisher.GetSuggestedUncompressedFormat(format, floatSource ? ePixelFormat_R32G32B32A32F : ePixelFormat_R8G8B8A8);
+                IImageObjectPtr source(IImageObject::CreateImage(32, 32, 2, sourceFormat));
+                FillRandom(source, 0x5C1DA7ull + static_cast<AZ::u64>(format));
+                const IImageObjectPtr compressed = squisher.CompressImage(source, format, &option);
+                if (!compressed)
+                {
+                    all.push_back(0xEE);
+                    perFormat += AZStd::string::format(" %d:none", static_cast<int>(format));
+                    continue;
+                }
+                AZStd::vector<AZ::u8> bytes;
+                for (AZ::u32 mip = 0; mip < compressed->GetMipCount(); ++mip)
+                {
+                    AZ::u8* data = nullptr;
+                    AZ::u32 pitch = 0;
+                    compressed->GetImagePointer(mip, data, pitch);
+                    bytes.insert(bytes.end(), data, data + compressed->GetMipBufSize(mip));
+                }
+                perFormat += AZStd::string::format(" %d:%016llX", static_cast<int>(format), DigestBytes(bytes));
+                all.insert(all.end(), bytes.begin(), bytes.end());
+            }
+            return DigestBytes(all);
+        }
+    }
+
+    TEST_F(PixelLoopsTest, SquishCompression_MatchesTheKnownAnswers)
+    {
+        // known answers recorded from the single-threaded block compression
+        const AZ::Vector3 uniform(0.3333f, 0.3334f, 0.3333f);
+        const AZ::Vector3 perceptual(0.2126f, 0.7152f, 0.0722f);
+        struct Case { AZ::Vector3 weights; bool floatSource; AZ::u64 expected; const char* name; };
+        const Case cases[] = {
+            { uniform, false, 0x2A59198740E1542Full, "8-bit, uniform" },
+            { perceptual, false, 0x490A5B88AB2FAC30ull, "8-bit, perceptual" },
+            { uniform, true, 0x88DF24EA16CE3472ull, "float, uniform" },
+            { perceptual, true, 0xC7E9996C98E01A4Dull, "float, perceptual" },
+        };
+        for (const Case& c : cases)
+        {
+            AZStd::string perFormat;
+            const AZ::u64 digest = SquishDigest(c.weights, c.floatSource, perFormat);
+            EXPECT_EQ(digest, c.expected) << c.name << ": digest 0x" << AZStd::string::format("%016llX", digest).c_str() << " formats" << perFormat.c_str();
+        }
+    }
+
+    // PixelLoopsTest: creating the images creates the pixel format table, which the fixture destroys after the case
+    TEST_F(PixelLoopsTest, SquishBlockRows_ThreadedOutputIsBitIdenticalToOneChunk)
+    {
+        using namespace ImageProcessingAtom;
+        // 64x48: 16 blocks per row, 12 block rows; one row per chunk on several threads against all rows in one chunk
+        constexpr unsigned int Width = 64, Height = 48;
+        struct Output
+        {
+            AZStd::vector<AZ::u8> bytes;
+        };
+        auto compress = [&](const void* pixels, unsigned int pitch, CryTextureSquisher::EBufferType type, CryTextureSquisher::ECodingPreset preset,
+                            bool perceptual, unsigned int threads, unsigned int blocksPerChunk)
+        {
+            Output output;
+            output.bytes.assign((Width / 4) * (Height / 4) * 16, 0xCD);
+            CryTextureSquisher::CompressorParameters parameters;
+            parameters.srcType = type;
+            parameters.srcBuffer = pixels;
+            parameters.width = Width;
+            parameters.height = Height;
+            parameters.pitch = pitch;
+            parameters.preset = preset;
+            parameters.quality = CryTextureSquisher::eQualityProfile_Medium;
+            parameters.perceptual = perceptual;
+            parameters.weights[0] = perceptual ? 0.2126f : 0.3333f;
+            parameters.weights[1] = perceptual ? 0.7152f : 0.3334f;
+            parameters.weights[2] = perceptual ? 0.0722f : 0.3333f;
+            parameters.weights[3] = 1.0f;
+            parameters.userPtr = &output;
+            parameters.userInt = 0;
+            parameters.userOutputFunction = [](const CryTextureSquisher::CompressorParameters& p, const void* data, unsigned int size, unsigned int oy, unsigned int ox)
+            {
+                Output* out = static_cast<Output*>(p.userPtr);
+                memcpy(out->bytes.data() + size * ((p.width / 4) * oy + ox), data, size);
+            };
+            parameters.threadCount = threads;
+            parameters.blocksPerChunk = blocksPerChunk;
+            CryTextureSquisher::Compress(parameters);
+            return output.bytes;
+        };
+
+        IImageObjectPtr bytes(IImageObject::CreateImage(Width, Height, 1, ePixelFormat_R8G8B8A8));
+        FillRandom(bytes, 0xB10C5ull);
+        IImageObjectPtr floats(IImageObject::CreateImage(Width, Height, 1, ePixelFormat_R32G32B32A32F));
+        FillRandom(floats, 0xB10C6ull);
+        struct Case { IImageObjectPtr image; CryTextureSquisher::EBufferType type; CryTextureSquisher::ECodingPreset preset; bool perceptual; };
+        const Case cases[] = {
+            { bytes, CryTextureSquisher::eBufferType_uint8, CryTextureSquisher::eCompressorPreset_BC1U, false },
+            { bytes, CryTextureSquisher::eBufferType_uint8, CryTextureSquisher::eCompressorPreset_BC1U, true },
+            { bytes, CryTextureSquisher::eBufferType_uint8, CryTextureSquisher::eCompressorPreset_BC3U, true },
+            { bytes, CryTextureSquisher::eBufferType_uint8, CryTextureSquisher::eCompressorPreset_BC4U, false },
+            { bytes, CryTextureSquisher::eBufferType_uint8, CryTextureSquisher::eCompressorPreset_BC7U, false },
+            { floats, CryTextureSquisher::eBufferType_ufloat, CryTextureSquisher::eCompressorPreset_BC6UH, false },
+        };
+        for (const Case& c : cases)
+        {
+            AZ::u8* pixels = nullptr;
+            AZ::u32 pitch = 0;
+            c.image->GetImagePointer(0, pixels, pitch);
+            const AZStd::vector<AZ::u8> oneChunk = compress(pixels, pitch, c.type, c.preset, c.perceptual, 1, 1u << 30);
+            bool written = false;
+            for (AZ::u8 byte : oneChunk)
+            {
+                written = written || byte != 0xCD;
+            }
+            EXPECT_TRUE(written) << "preset " << c.preset << ": nothing was written; the comparison would prove nothing";
+            for (unsigned int threads : { 1u, 2u, 7u, 20u })
+            {
+                const AZStd::vector<AZ::u8> rows = compress(pixels, pitch, c.type, c.preset, c.perceptual, threads, 1);
+                EXPECT_EQ(rows, oneChunk) << "preset " << c.preset << (c.perceptual ? " perceptual, " : " uniform, ") << threads << " threads";
+            }
+        }
     }
 
     TEST_F(CubeMapProcessorThreadsTest, CosineFilter_ThreadedOutputIsBitIdenticalToSingleThreaded)

@@ -14,6 +14,8 @@
 #include "CryTextureSquisher.h"
 
 #include <AzCore/std/parallel/mutex.h>
+#include <AzCore/std/parallel/thread.h>
+#include <Processing/ParallelChunks.h>
 
 #if defined(__clang__)
 #   pragma clang diagnostic push
@@ -377,114 +379,123 @@ namespace ImageProcessingAtom
 
         AZ_Assert(!(h & 3), "%s: Unexpected compress parameter of height", __FUNCTION__);
 
-        switch (compress.srcType)
+        const unsigned int blockRows = (h + 3U) / 4U;
+        const unsigned int blocksPerRow = AZ::GetMax((w + 3U) / 4U, 1U);
+        const unsigned int rowsPerChunk = AZ::GetMax(compress.blocksPerChunk / blocksPerRow, 1U);
+        const unsigned int threadCount = compress.threadCount ? compress.threadCount : AZStd::thread::hardware_concurrency();
+        ForEachChunkOnThreads(blockRows, rowsPerChunk, threadCount, [&](unsigned int firstBlockRow, unsigned int endBlockRow)
         {
-        // compress an unsigned 8bit texture --------------------------------------------------
-        // compress a signed 8bit texture -----------------------------------------------------
-        case eBufferType_uint8:
-        case eBufferType_sint8:
-        {
-            for (unsigned int y = 0U; y < h; y += 4U)
+            const unsigned int yBegin = firstBlockRow * 4U;
+            const unsigned int yEnd = AZ::GetMin(endBlockRow * 4U, (h + 3U) & ~3U);
+            switch (compress.srcType)
             {
-                ColorBlockRGBA4x4c srcBlock;
-                uint8 dstBlock[BLOCKSIZE_LIMIT];
-
-                uint8* const targetBlock = dstBlock;
-                const uint8* const sourceRgba = (const uint8*)srcBlock.colors() + offset;
-
-                for (unsigned int x = 0U; x < w; x += 4U)
+            // compress an unsigned 8bit texture --------------------------------------------------
+            // compress a signed 8bit texture -----------------------------------------------------
+            case eBufferType_uint8:
+            case eBufferType_sint8:
+            {
+                for (unsigned int y = yBegin; y < yEnd; y += 4U)
                 {
-                    if (!bAlphaOnly)
-                    {
-                        srcBlock.setRGBA8(compress.srcBuffer, w, h, compress.pitch, x, y);
-                    }
-                    else
-                    {
-                        srcBlock.setA8(compress.srcBuffer, w, h, compress.pitch, x, y);
-                    }
+                    ColorBlockRGBA4x4c srcBlock;
+                    uint8 dstBlock[BLOCKSIZE_LIMIT];
 
-                    sqio.encoder(sourceRgba, 0xFFFF, targetBlock, sqio.flags);
+                    uint8* const targetBlock = dstBlock;
+                    const uint8* const sourceRgba = (const uint8*)srcBlock.colors() + offset;
 
-                    if (compress.userOutputFunction)
+                    for (unsigned int x = 0U; x < w; x += 4U)
                     {
-                        compress.userOutputFunction(compress, targetBlock, sqio.blocksize, y >> 2, x >> 2);
+                        if (!bAlphaOnly)
+                        {
+                            srcBlock.setRGBA8(compress.srcBuffer, w, h, compress.pitch, x, y);
+                        }
+                        else
+                        {
+                            srcBlock.setA8(compress.srcBuffer, w, h, compress.pitch, x, y);
+                        }
+
+                        sqio.encoder(sourceRgba, 0xFFFF, targetBlock, sqio.flags);
+
+                        if (compress.userOutputFunction)
+                        {
+                            compress.userOutputFunction(compress, targetBlock, sqio.blocksize, y >> 2, x >> 2);
+                        }
                     }
                 }
             }
-        }
-        break;
-        // compress an unsigned 16bit texture -------------------------------------------------
-        // compress a signed 16bit texture ----------------------------------------------------
-        case eBufferType_uint16:
-        case eBufferType_sint16:
-        {
-            for (unsigned int y = 0U; y < h; y += 4U)
-            {
-                ColorBlockRGBA4x4s srcBlock;
-                uint8 dstBlock[BLOCKSIZE_LIMIT];
-
-                uint8* const targetBlock = dstBlock;
-                const float* const sourceRgba = (const float*)srcBlock.colors() + offset;
-
-                for (unsigned int x = 0U; x < w; x += 4U)
-                {
-                    if (!bAlphaOnly)
-                    {
-                        srcBlock.setRGBA16(compress.srcBuffer, w, h, compress.pitch, x, y);
-                    }
-                    else
-                    {
-                        srcBlock.setA16(compress.srcBuffer, w, h, compress.pitch, x, y);
-                    }
-
-                    sqio.encoder(sourceRgba, 0xFFFF, targetBlock, sqio.flags);
-
-                    if (compress.userOutputFunction)
-                    {
-                        compress.userOutputFunction(compress, targetBlock, sqio.blocksize, y >> 2, x >> 2);
-                    }
-                }
-            }
-        }
-        break;
-        // compress an unsigned floating point texture ----------------------------------------
-        // compress a signed floating point texture -------------------------------------------
-        case eBufferType_ufloat:
-        case eBufferType_sfloat:
-        {
-            for (unsigned int y = 0U; y < h; y += 4U)
-            {
-                ColorBlockRGBA4x4f srcBlock;
-                uint8 dstBlock[BLOCKSIZE_LIMIT];
-
-                uint8* const targetBlock = dstBlock;
-                const float* const sourceRgba = (const float*)srcBlock.colors() + offset;
-
-                for (unsigned int x = 0U; x < w; x += 4U)
-                {
-                    if (!bAlphaOnly)
-                    {
-                        srcBlock.setRGBAf(compress.srcBuffer, w, h, compress.pitch, x, y);
-                    }
-                    else
-                    {
-                        srcBlock.setAf(compress.srcBuffer, w, h, compress.pitch, x, y);
-                    }
-
-                    sqio.encoder(sourceRgba, 0xFFFF, targetBlock, sqio.flags);
-
-                    if (compress.userOutputFunction)
-                    {
-                        compress.userOutputFunction(compress, targetBlock, sqio.blocksize, y >> 2, x >> 2);
-                    }
-                }
-            }
-        }
-        break;
-        default:
-            AZ_Assert(false, "%s: Unexpected compress source type", __FUNCTION__);
             break;
-        }
+            // compress an unsigned 16bit texture -------------------------------------------------
+            // compress a signed 16bit texture ----------------------------------------------------
+            case eBufferType_uint16:
+            case eBufferType_sint16:
+            {
+                for (unsigned int y = yBegin; y < yEnd; y += 4U)
+                {
+                    ColorBlockRGBA4x4s srcBlock;
+                    uint8 dstBlock[BLOCKSIZE_LIMIT];
+
+                    uint8* const targetBlock = dstBlock;
+                    const float* const sourceRgba = (const float*)srcBlock.colors() + offset;
+
+                    for (unsigned int x = 0U; x < w; x += 4U)
+                    {
+                        if (!bAlphaOnly)
+                        {
+                            srcBlock.setRGBA16(compress.srcBuffer, w, h, compress.pitch, x, y);
+                        }
+                        else
+                        {
+                            srcBlock.setA16(compress.srcBuffer, w, h, compress.pitch, x, y);
+                        }
+
+                        sqio.encoder(sourceRgba, 0xFFFF, targetBlock, sqio.flags);
+
+                        if (compress.userOutputFunction)
+                        {
+                            compress.userOutputFunction(compress, targetBlock, sqio.blocksize, y >> 2, x >> 2);
+                        }
+                    }
+                }
+            }
+            break;
+            // compress an unsigned floating point texture ----------------------------------------
+            // compress a signed floating point texture -------------------------------------------
+            case eBufferType_ufloat:
+            case eBufferType_sfloat:
+            {
+                for (unsigned int y = yBegin; y < yEnd; y += 4U)
+                {
+                    ColorBlockRGBA4x4f srcBlock;
+                    uint8 dstBlock[BLOCKSIZE_LIMIT];
+
+                    uint8* const targetBlock = dstBlock;
+                    const float* const sourceRgba = (const float*)srcBlock.colors() + offset;
+
+                    for (unsigned int x = 0U; x < w; x += 4U)
+                    {
+                        if (!bAlphaOnly)
+                        {
+                            srcBlock.setRGBAf(compress.srcBuffer, w, h, compress.pitch, x, y);
+                        }
+                        else
+                        {
+                            srcBlock.setAf(compress.srcBuffer, w, h, compress.pitch, x, y);
+                        }
+
+                        sqio.encoder(sourceRgba, 0xFFFF, targetBlock, sqio.flags);
+
+                        if (compress.userOutputFunction)
+                        {
+                            compress.userOutputFunction(compress, targetBlock, sqio.blocksize, y >> 2, x >> 2);
+                        }
+                    }
+                }
+            }
+            break;
+            default:
+                AZ_Assert(false, "%s: Unexpected compress source type", __FUNCTION__);
+                break;
+            }
+        });
 
         if (compress.perceptual && (flags & squish::kColourMetricPerceptual))
         {
