@@ -38,10 +38,16 @@ namespace AZ
             {
                 do
                 {
+                    // Skip over the current directory and parent directory paths to prevent infinite recursion.
+                    // A listed name is one file name without separators, so it is compared as a string: comparing it as a
+                    // path parsed both names, twice, for every entry listed.
+                    if (wcscmp(findData.cFileName, L".") == 0 || wcscmp(findData.cFileName, L"..") == 0)
+                    {
+                        continue;
+                    }
                     AZ::IO::FixedMaxPath fileName;
                     AZStd::to_string(fileName.Native(), findData.cFileName);
-                    // Skip over the current directory and parent directory paths to prevent infinite recursion
-                    if (fileName == "." || fileName == ".." || !AZStd::wildcard_match(filter, fileName.Native()))
+                    if (!AZStd::wildcard_match(filter, fileName.Native()))
                     {
                         continue;
                     }
