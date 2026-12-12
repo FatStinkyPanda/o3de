@@ -1627,8 +1627,49 @@ namespace AZ::SettingsRegistryMergeUtils
         return visitor.Finalize();
     }
 
+    namespace PathRelationInternal
+    {
+        // A plain JSON pointer settings key: starts with '/', does not end with '/', no empty element ("//"), no "." or ".."
+        // element, and no '\\' or ':' (PathView treats '\\' as a separator even in POSIX mode; ':' could start a root name).
+        // For two such paths, element-wise comparison (PathView::IsRelativeTo) is a whole-element string prefix test.
+        static bool IsPlainKey(AZStd::string_view path)
+        {
+            if (path.size() < 2 || path.front() != '/' || path.back() == '/' || path.find_first_of("\\:") != AZStd::string_view::npos)
+            {
+                return false;
+            }
+            size_t elementStart = 1;
+            for (size_t i = 1; i <= path.size(); ++i)
+            {
+                if (i == path.size() || path[i] == '/')
+                {
+                    const AZStd::string_view element = path.substr(elementStart, i - elementStart);
+                    if (element.empty() || element == "." || element == "..")
+                    {
+                        return false;
+                    }
+                    elementStart = i + 1;
+                }
+            }
+            return true;
+        }
+
+        // For plain keys: true if @path is @base or lies below it.
+        static bool IsPlainKeyWithin(AZStd::string_view path, AZStd::string_view base)
+        {
+            return path.starts_with(base) && (path.size() == base.size() || path[base.size()] == '/');
+        }
+    }
+
     bool IsPathAncestorDescendantOrEqual(AZStd::string_view candidatePath, AZStd::string_view inputPath)
     {
+        // Settings registry notifiers call this for every changed key; plain keys take a string test with the same result
+        // as the element-wise comparison below, every other path takes that comparison.
+        if (PathRelationInternal::IsPlainKey(candidatePath) && PathRelationInternal::IsPlainKey(inputPath))
+        {
+            return PathRelationInternal::IsPlainKeyWithin(candidatePath, inputPath)
+                || PathRelationInternal::IsPlainKeyWithin(inputPath, candidatePath);
+        }
         const AZ::IO::PathView candidateView{ candidatePath, AZ::IO::PosixPathSeparator };
         const AZ::IO::PathView inputView{ inputPath, AZ::IO::PosixPathSeparator };
         return inputView.empty() || candidateView.IsRelativeTo(inputView) || inputView.IsRelativeTo(candidateView);
