@@ -13,6 +13,8 @@
 #include <AzCore/Math/Random.h>
 #include <AzCore/Math/Geometry3DUtils.h>
 #include <AzCore/UnitTest/TestTypes.h>
+#include <AzCore/std/parallel/atomic.h>
+#include <AzCore/std/parallel/thread.h>
 #include <AZTestShared/Math/MathTestHelpers.h>
 #include <random>
 #include <Tests/Math/IntersectionTestHelpers.h>
@@ -312,57 +314,87 @@ namespace UnitTest
 
         // We'll keep track of the specific segment/triangle information for any hit so that it's easier to add false negatives
         // and false positives to the regression unit test.
-        AZStd::vector<float> hitDistanceCCW;
-        AZStd::vector<float> hitDistance;
-        AZStd::vector<AZ::Vector3> hitNormalCCW;
-        AZStd::vector<AZ::Vector3> hitNormal;
-        AZStd::vector<AZ::Vector3> vertsForFalseResultCCW;
-        AZStd::vector<AZ::Vector3> vertsForFalseResult;
+        struct SegmentResult
+        {
+            AZ::Vector3 rayStart;
+            AZ::Vector3 rayEnd;
+            AZStd::vector<float> hitDistanceCCW;
+            AZStd::vector<float> hitDistance;
+            AZStd::vector<AZ::Vector3> hitNormalCCW;
+            AZStd::vector<AZ::Vector3> hitNormal;
+            AZStd::vector<AZ::Vector3> vertsForFalseResultCCW;
+            AZStd::vector<AZ::Vector3> vertsForFalseResult;
+        };
+        AZStd::vector<SegmentResult> results(NumTests);
 
+        // Generate every random ray segment first, in order, so that the segments are the same however the tests below are
+        // spread over threads. Each one crosses through the center of the sphere and out the other side.
         for (int test = 0; test < NumTests; test++)
         {
-            // Generate a random ray segment that crosses through the center of the sphere and out the other side.
             AZ::Vector3 rayStart(GetRandomPosition(), GetRandomPosition(), GetRandomPosition());
-            AZ::Vector3 rayEnd = -rayStart;
+            results[test].rayStart = rayStart;
+            results[test].rayEnd = -rayStart;
+        }
 
-            AZ::Intersect::SegmentTriangleHitTester hitTester(rayStart, rayEnd);
-
-            float outDistance = 0.0f;
-            AZ::Vector3 outNormal = AZ::Vector3::CreateZero();
-
-            hitDistanceCCW.clear();
-            hitDistance.clear();
-            hitNormalCCW.clear();
-            hitNormal.clear();
-            vertsForFalseResultCCW.clear();
-            vertsForFalseResult.clear();
-
-            // Run through all the triangles and look for hits. For each segment that we test, there should be exactly
-            // one hit for one-sided tests (sphere entry), and two hits for two-sided tests (sphere entry and exit).
-            for (int triangle = 0; triangle < sphereGeometry.size(); triangle += 3)
+        // Run through all the triangles for each segment and look for hits. The segments are independent, so they are tested on
+        // several threads; each writes only its own result.
+        AZStd::atomic<int> nextTest{ 0 };
+        auto testSegments = [&]()
+        {
+            for (int test = nextTest.fetch_add(1); test < NumTests; test = nextTest.fetch_add(1))
             {
-                // One-sided triangle hit test
-                if (hitTester.IntersectSegmentTriangleCCW(
-                        sphereGeometry[triangle], sphereGeometry[triangle + 1], sphereGeometry[triangle + 2], outNormal, outDistance))
-                {
-                    hitDistanceCCW.emplace_back(outDistance);
-                    hitNormalCCW.emplace_back(outNormal);
-                    vertsForFalseResultCCW.emplace_back(sphereGeometry[triangle]);
-                    vertsForFalseResultCCW.emplace_back(sphereGeometry[triangle + 1]);
-                    vertsForFalseResultCCW.emplace_back(sphereGeometry[triangle + 2]);
-                }
+                SegmentResult& result = results[test];
+                AZ::Intersect::SegmentTriangleHitTester hitTester(result.rayStart, result.rayEnd);
 
-                // Two-sided triangle hit test
-                if (hitTester.IntersectSegmentTriangle(
-                        sphereGeometry[triangle], sphereGeometry[triangle + 1], sphereGeometry[triangle + 2], outNormal, outDistance))
+                float outDistance = 0.0f;
+                AZ::Vector3 outNormal = AZ::Vector3::CreateZero();
+
+                // For each segment that we test, there should be exactly one hit for one-sided tests (sphere entry), and two
+                // hits for two-sided tests (sphere entry and exit).
+                for (int triangle = 0; triangle < sphereGeometry.size(); triangle += 3)
                 {
-                    hitDistance.emplace_back(outDistance);
-                    hitNormal.emplace_back(outNormal);
-                    vertsForFalseResult.emplace_back(sphereGeometry[triangle]);
-                    vertsForFalseResult.emplace_back(sphereGeometry[triangle + 1]);
-                    vertsForFalseResult.emplace_back(sphereGeometry[triangle + 2]);
+                    // One-sided triangle hit test
+                    if (hitTester.IntersectSegmentTriangleCCW(
+                            sphereGeometry[triangle], sphereGeometry[triangle + 1], sphereGeometry[triangle + 2], outNormal, outDistance))
+                    {
+                        result.hitDistanceCCW.emplace_back(outDistance);
+                        result.hitNormalCCW.emplace_back(outNormal);
+                        result.vertsForFalseResultCCW.emplace_back(sphereGeometry[triangle]);
+                        result.vertsForFalseResultCCW.emplace_back(sphereGeometry[triangle + 1]);
+                        result.vertsForFalseResultCCW.emplace_back(sphereGeometry[triangle + 2]);
+                    }
+
+                    // Two-sided triangle hit test
+                    if (hitTester.IntersectSegmentTriangle(
+                            sphereGeometry[triangle], sphereGeometry[triangle + 1], sphereGeometry[triangle + 2], outNormal, outDistance))
+                    {
+                        result.hitDistance.emplace_back(outDistance);
+                        result.hitNormal.emplace_back(outNormal);
+                        result.vertsForFalseResult.emplace_back(sphereGeometry[triangle]);
+                        result.vertsForFalseResult.emplace_back(sphereGeometry[triangle + 1]);
+                        result.vertsForFalseResult.emplace_back(sphereGeometry[triangle + 2]);
+                    }
                 }
             }
+        };
+        AZStd::vector<AZStd::thread> workers;
+        for (unsigned int worker = 1; worker < AZStd::max(1u, AZStd::thread::hardware_concurrency()); ++worker)
+        {
+            workers.emplace_back(testSegments);
+        }
+        testSegments();
+        for (AZStd::thread& worker : workers)
+        {
+            worker.join();
+        }
+
+        // Check the results in segment order.
+        for (const SegmentResult& result : results)
+        {
+            const AZ::Vector3& rayStart = result.rayStart;
+            const AZ::Vector3& rayEnd = result.rayEnd;
+            const AZStd::vector<float>& hitDistanceCCW = result.hitDistanceCCW;
+            const AZStd::vector<float>& hitDistance = result.hitDistance;
 
             // Check results of one-sided test
             if (hitDistanceCCW.size() < 1)
