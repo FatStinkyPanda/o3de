@@ -467,7 +467,8 @@ namespace AZ::IO
 
         total /= filter;
 
-        AZ::IO::ArchiveFileIterator fileIterator = m_archive->FindFirst(total.c_str());
+        // only the names of the entries are read below
+        AZ::IO::ArchiveFileIterator fileIterator = m_archive->FindFirstNamesOnly(total.c_str(), FileSearchLocation::InPak);
         if (!fileIterator)
         {
             return IO::ResultCode::Success; // its not an actual fatal error to not find anything.

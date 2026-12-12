@@ -207,6 +207,7 @@ namespace AZ::IO
         int FFlush(AZ::IO::HandleType handle) override;
         int FClose(AZ::IO::HandleType handle) override;
         AZ::IO::ArchiveFileIterator FindFirst(AZStd::string_view pDir, FileSearchLocation searchType = FileSearchLocation::InPak) override;
+        AZ::IO::ArchiveFileIterator FindFirstNamesOnly(AZStd::string_view pDir, FileSearchLocation searchType) override;
         AZ::IO::ArchiveFileIterator FindNext(AZ::IO::ArchiveFileIterator fileIterator) override;
         bool FindClose(AZ::IO::ArchiveFileIterator fileIterator) override;
         int FEof(AZ::IO::HandleType handle) override;
@@ -270,6 +271,7 @@ namespace AZ::IO
         ZipDir::FileEntry* FindPakFileEntry(AZStd::string_view szPath, uint32_t& nArchiveFlags,
             ZipDir::CachePtr* pZip = {}) const;
     private:
+        AZ::IO::ArchiveFileIterator FindFirstImpl(AZStd::string_view pDir, FileSearchLocation searchType, AZ::IO::FindData::FileDescs fileDescs);
 
         // Archives can't be fully mounted until the system entity has been activated,
         // because mounting them requires the BundlingSystemComponent and the serialization system

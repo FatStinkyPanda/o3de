@@ -112,7 +112,12 @@ namespace AZ::IO
         {
             ArchiveFile archiveFile{ AZ::IO::PathView(filePath).Filename().Native(), {} };
 
-            if (AZ::IO::FileIOBase::GetDirectInstance()->IsDirectory(filePath))
+            if (m_fileDescs == FileDescs::LeaveUnsetOnDisk)
+            {
+                // the set is keyed by the name only, so the same entries are kept as when the FileDesc is filled in
+                m_fileSet.emplace(AZStd::move(archiveFile));
+            }
+            else if (AZ::IO::FileIOBase::GetDirectInstance()->IsDirectory(filePath))
             {
                 archiveFile.m_fileDesc.nAttrib = archiveFile.m_fileDesc.nAttrib | AZ::IO::FileDesc::Attribute::Subdirectory;
                 m_fileSet.emplace(AZStd::move(archiveFile));
