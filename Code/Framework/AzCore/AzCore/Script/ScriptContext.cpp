@@ -3458,6 +3458,8 @@ LUA_API const Node* lua_getDummyNode()
                 (void)context;
                 m_method = method;
 
+                // one allocation for all arguments (every bound method has a caller, and each allocation is recorded in debug)
+                m_fromLua.reserve(m_method->GetNumArguments());
                 for (int iArg = 0; iArg < static_cast<int>(m_method->GetNumArguments()); ++iArg)
                 {
                     const BehaviorParameter* arg = method->GetArgument(iArg);
