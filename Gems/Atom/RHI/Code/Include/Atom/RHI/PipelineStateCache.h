@@ -225,8 +225,9 @@ namespace AZ::RHI
         using ThreadLibrarySet = AZStd::array<ThreadLibraryEntry, LibraryCountMax>;
 
         //! Helper function which binary searches a pipeline state set looking for an entry which matches the requested descriptor.
+        //! pipelineStateHash is descriptor.GetHash(), computed once by the caller (hashing a descriptor is not cheap).
         static const PipelineState* FindPipelineState(
-            const PipelineStateSet& pipelineStateSet, const PipelineStateDescriptor& descriptor);
+            const PipelineStateSet& pipelineStateSet, const PipelineStateDescriptor& descriptor, PipelineStateHash pipelineStateHash);
 
         //! Helper function which inserts an entry into the set. Returns true if the entry was inserted, or false is a duplicate entry existed.
         static bool InsertPipelineState(PipelineStateSet& pipelineStateSet, PipelineStateEntry pipelineStateEntry);
