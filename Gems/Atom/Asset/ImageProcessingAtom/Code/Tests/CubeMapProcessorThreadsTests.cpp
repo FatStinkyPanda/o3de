@@ -8,6 +8,7 @@
 
 #include <AzCore/UnitTest/TestTypes.h>
 #include <AzCore/std/containers/vector.h>
+#include <AzCore/std/string/string.h>
 
 #include <CCubeMapProcessor.h>
 
@@ -77,7 +78,21 @@ namespace UnitTest
             return output;
         }
 
-        void ExpectThreadedEqualsSingleThreaded(int32 filterType)
+        // FNV-1a over the bytes of the output: a known answer for the single-threaded output, recorded from the face-split
+        // filter before rows were scheduled across threads, so that a scheduling defect common to every thread count is
+        // caught too.
+        AZ::u64 Digest(const AZStd::vector<float>& values)
+        {
+            AZ::u64 hash = 0xCBF29CE484222325ull;
+            const unsigned char* bytes = reinterpret_cast<const unsigned char*>(values.data());
+            for (size_t i = 0; i < values.size() * sizeof(float); ++i)
+            {
+                hash = (hash ^ bytes[i]) * 0x100000001B3ull;
+            }
+            return hash;
+        }
+
+        void ExpectThreadedEqualsSingleThreaded(int32 filterType, AZ::u64 expectedDigest)
         {
             constexpr int32 FaceSize = 32;
             constexpr int32 MipCount = 5;
@@ -89,7 +104,9 @@ namespace UnitTest
                 anyNonZero = anyNonZero || value != 0.0f;
             }
             EXPECT_TRUE(anyNonZero) << "the filter produced an empty cubemap; the comparison would prove nothing";
-            for (int32 threads : { 2, 3, 6 })
+            EXPECT_EQ(Digest(single), expectedDigest) << "filter type " << filterType << ": digest 0x" << AZStd::string::format("%016llX", Digest(single)).c_str();
+            // 7, 20 and 32 threads: more threads than faces; at the 2x2 mip (12 rows) more threads than rows
+            for (int32 threads : { 2, 3, 6, 7, 20, 32 })
             {
                 const AZStd::vector<float> threaded = FilterRandomCubemap(threads, filterType, FaceSize, MipCount);
                 ASSERT_EQ(threaded.size(), single.size());
@@ -104,16 +121,16 @@ namespace UnitTest
 
     TEST_F(CubeMapProcessorThreadsTest, CosineFilter_ThreadedOutputIsBitIdenticalToSingleThreaded)
     {
-        ExpectThreadedEqualsSingleThreaded(CP_FILTER_TYPE_COSINE);
+        ExpectThreadedEqualsSingleThreaded(CP_FILTER_TYPE_COSINE, 0xD3B96400381C4F9Eull);
     }
 
     TEST_F(CubeMapProcessorThreadsTest, CosinePowerFilter_ThreadedOutputIsBitIdenticalToSingleThreaded)
     {
-        ExpectThreadedEqualsSingleThreaded(CP_FILTER_TYPE_COSINE_POWER);
+        ExpectThreadedEqualsSingleThreaded(CP_FILTER_TYPE_COSINE_POWER, 0x4AA0BC9598A3C0B2ull);
     }
 
     TEST_F(CubeMapProcessorThreadsTest, GgxFilter_ThreadedOutputIsBitIdenticalToSingleThreaded)
     {
-        ExpectThreadedEqualsSingleThreaded(CP_FILTER_TYPE_GGX);
+        ExpectThreadedEqualsSingleThreaded(CP_FILTER_TYPE_GGX, 0x95BB7D38E84387BDull);
     }
 } // namespace UnitTest

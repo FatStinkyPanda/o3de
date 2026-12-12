@@ -105,8 +105,8 @@
 // Max potential cubemap size is limited to 65k (2^16 texels) on a side
 #define CP_MAX_MIPLEVELS 16
 
-//maximum number of threads filtering a cubemap: one per cube face
-#define CP_MAX_FILTER_THREADS 6
+//maximum number of threads filtering a cubemap (the work is split into rows of cube faces)
+#define CP_MAX_FILTER_THREADS 32
 
 //initial number of filtering threads for cubemap processor
 #define CP_INITIAL_NUM_FILTER_THREADS 1
@@ -359,8 +359,10 @@ namespace ImageProcessingAtom
             int32 a_SampleCountGGX);
         void FilterCubeSurfaces(CImageSurface *a_SrcCubeMap, CImageSurface *a_DstCubeMap, float a_FilterConeAngle,
             int32 a_FilterType, bool a_bUseSolidAngle, int32 a_FaceIdxStart, int32 a_FaceIdxEnd, int32 aThreadIdx,
-            float a_SpecularPower = 1.0f);
-        void FilterCubeSurfacesGGX(int32 a_MipIdx, int32 a_SampleCount, int32 a_FaceIdxStart, int32 a_FaceIdxEnd, int32 aThreadIdx);
+            float a_SpecularPower = 1.0f, int32 a_RowStart = 0, int32 a_RowEnd = -1);
+        // a_RowStart..a_RowEnd: the rows of each face to filter (a_RowEnd -1: to the last row)
+        void FilterCubeSurfacesGGX(int32 a_MipIdx, int32 a_SampleCount, int32 a_FaceIdxStart, int32 a_FaceIdxEnd, int32 aThreadIdx,
+            int32 a_RowStart = 0, int32 a_RowEnd = -1);
 
     public:
         CCubeMapProcessor(void);

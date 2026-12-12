@@ -5,6 +5,7 @@
 
 #include "CCubeMapProcessor.h"
 #include <AzCore/std/containers/fixed_vector.h>
+#include <AzCore/std/parallel/atomic.h>
 
 #include <AzCore/Math/MathUtils.h>
 #include <AzCore/std/string/string.h>
@@ -1589,7 +1590,8 @@ namespace ImageProcessingAtom
     }
 
 
-    void CCubeMapProcessor::FilterCubeSurfacesGGX(int32 a_MipIdx, int32 a_SampleCount, int32 a_FaceIdxStart, int32 a_FaceIdxEnd, int32 a_ThreadIdx)
+    void CCubeMapProcessor::FilterCubeSurfacesGGX(int32 a_MipIdx, int32 a_SampleCount, int32 a_FaceIdxStart, int32 a_FaceIdxEnd, int32 a_ThreadIdx,
+        int32 a_RowStart, int32 a_RowEnd)
     {
         // we don't want to convolve mip0 as it's theoretically a perfect mirror with zero roughness
         AZ_Assert(a_MipIdx > 0, "FilterCubeSurfacesGGX called for mip 0");
@@ -1620,7 +1622,8 @@ namespace ImageProcessingAtom
         for(int32 iCubeFace = a_FaceIdxStart; iCubeFace <= a_FaceIdxEnd && !m_shutdownWorkerThreadSignal; iCubeFace++)
         {
             //iterate over dst cube map face texel
-            for(int32 v = 0; v < dstSize && !m_shutdownWorkerThreadSignal; v++)
+            const int32 rowEnd = a_RowEnd < 0 ? dstSize - 1 : AZ::GetMin(a_RowEnd, dstSize - 1);
+            for(int32 v = a_RowStart; v <= rowEnd && !m_shutdownWorkerThreadSignal; v++)
             {
                 CP_ITYPE *texelPtr = dstCubeMap[iCubeFace].m_ImgData + v * dstCubeMap[iCubeFace].m_NumChannels * dstSize;
 
@@ -1705,23 +1708,33 @@ namespace ImageProcessingAtom
 
     namespace
     {
-        // Calls a_FilterFaces(firstFace, lastFace, threadIdx) for the six cube faces, split into contiguous face ranges over
-        // up to a_NumThreads threads (the first range on the calling thread), and returns when all ranges are done. Within a
-        // mip level every face reads only the source surfaces and writes only its own texels, with the same code and inputs
-        // whatever the split, so the output is the same for any number of threads.
-        template<class FilterFaces>
-        void FilterFacesOnThreads(int32 a_NumThreads, const FilterFaces& a_FilterFaces)
+        // Calls a_FilterRow(face, row, threadIdx) once for every row of the six cube faces of a mip level whose faces are
+        // a_FaceSize texels wide. The rows are handed out one at a time to up to a_NumThreads threads (one of them the calling
+        // thread), and the call returns when all rows are done. Every output texel is computed from its face, row and
+        // column, the source surfaces and the lookup tables only, and is written only by the call for its row, so the output
+        // is the same for any number of threads and any order of rows.
+        template<class FilterRow>
+        void FilterRowsOnThreads(int32 a_NumThreads, int32 a_FaceSize, const FilterRow& a_FilterRow)
         {
-            const int32 numThreads = AZ::GetClamp(a_NumThreads, 1, CP_MAX_FILTER_THREADS);
+            const int32 numRows = 6 * a_FaceSize;
+            const int32 numThreads = AZ::GetClamp(AZ::GetMin(a_NumThreads, numRows), 1, CP_MAX_FILTER_THREADS);
+            AZStd::atomic<int32> nextRow{ 0 };
+            auto filterRows = [&a_FilterRow, &nextRow, numRows, a_FaceSize](int32 threadIdx)
+            {
+                for (int32 row = nextRow.fetch_add(1); row < numRows; row = nextRow.fetch_add(1))
+                {
+                    a_FilterRow(row / a_FaceSize, row % a_FaceSize, threadIdx);
+                }
+            };
             AZStd::fixed_vector<AZStd::thread, CP_MAX_FILTER_THREADS> workers;
             for (int32 threadIdx = 1; threadIdx < numThreads; ++threadIdx)
             {
-                workers.emplace_back([&a_FilterFaces, threadIdx, numThreads]()
+                workers.emplace_back([&filterRows, threadIdx]()
                 {
-                    a_FilterFaces(threadIdx * 6 / numThreads, (threadIdx + 1) * 6 / numThreads - 1, threadIdx);
+                    filterRows(threadIdx);
                 });
             }
-            a_FilterFaces(0, 6 / numThreads - 1, 0);
+            filterRows(0);
             for (AZStd::thread& worker : workers)
             {
                 worker.join();
@@ -1751,10 +1764,10 @@ namespace ImageProcessingAtom
        m_ThreadProgress[0].m_CurrentFace = 0;
 
        //Filter the top mip level (initial filtering used for diffuse or blurred specular lighting )
-       FilterFacesOnThreads(m_NumFilterThreads, [&](int32 firstFace, int32 lastFace, int32 threadIdx)
+       FilterRowsOnThreads(m_NumFilterThreads, m_OutputSurface[0][0].m_Width, [&](int32 face, int32 row, int32 threadIdx)
        {
            FilterCubeSurfaces(m_InputSurface[0], m_OutputSurface[0], a_BaseFilterAngle, a_FilterType, a_bUseSolidAngle,
-               firstFace, lastFace, threadIdx);
+               face, face, threadIdx, 1.0f, row, row);
        });
 
        m_ThreadProgress[0].m_CurrentMipLevel = 1;
@@ -1776,9 +1789,9 @@ namespace ImageProcessingAtom
 
           if (a_FilterType == CP_FILTER_TYPE_GGX)
           {
-            FilterFacesOnThreads(m_NumFilterThreads, [&](int32 firstFace, int32 lastFace, int32 threadIdx)
+            FilterRowsOnThreads(m_NumFilterThreads, m_OutputSurface[i + 1][0].m_Width, [&](int32 face, int32 row, int32 threadIdx)
             {
-                FilterCubeSurfacesGGX(i + 1, a_SampleCountGGX, firstFace, lastFace, threadIdx);
+                FilterCubeSurfacesGGX(i + 1, a_SampleCountGGX, face, face, threadIdx, row, row);
             });
           }
           else
@@ -1805,10 +1818,10 @@ namespace ImageProcessingAtom
             PrecomputeFilterLookupTables(a_FilterType, srcCubeImage->m_Width, coneAngle);
 
             //filter cube surfaces
-            FilterFacesOnThreads(m_NumFilterThreads, [&](int32 firstFace, int32 lastFace, int32 threadIdx)
+            FilterRowsOnThreads(m_NumFilterThreads, m_OutputSurface[i + 1][0].m_Width, [&](int32 face, int32 row, int32 threadIdx)
             {
                 FilterCubeSurfaces(srcCubeImage, m_OutputSurface[i+1], coneAngle, a_FilterType, a_bUseSolidAngle,
-                    firstFace, lastFace, threadIdx, specPow);
+                    face, face, threadIdx, specPow, row, row);
             });
           }
 
@@ -1885,7 +1898,7 @@ namespace ImageProcessingAtom
     //--------------------------------------------------------------------------------------
     void CCubeMapProcessor::FilterCubeSurfaces(CImageSurface *a_SrcCubeMap, CImageSurface *a_DstCubeMap,
         float a_FilterConeAngle, int32 a_FilterType, bool a_bUseSolidAngle, int32 a_FaceIdxStart,
-        int32 a_FaceIdxEnd, int32 a_ThreadIdx, float a_SpecularPower)
+        int32 a_FaceIdxEnd, int32 a_ThreadIdx, float a_SpecularPower, int32 a_RowStart, int32 a_RowEnd)
     {
         const int32 srcSize = a_SrcCubeMap[0].m_Width;
         const int32 dstSize = a_DstCubeMap[0].m_Width;
@@ -1928,7 +1941,8 @@ namespace ImageProcessingAtom
         for(int32 iCubeFace = a_FaceIdxStart; iCubeFace <= a_FaceIdxEnd && !m_shutdownWorkerThreadSignal; iCubeFace++)
         {
             //iterate over dst cube map face texel
-            for(int32 v = 0; v < dstSize && !m_shutdownWorkerThreadSignal; v++)
+            const int32 rowEnd = a_RowEnd < 0 ? dstSize - 1 : AZ::GetMin(a_RowEnd, dstSize - 1);
+            for(int32 v = a_RowStart; v <= rowEnd && !m_shutdownWorkerThreadSignal; v++)
             {
                CP_ITYPE *texelPtr = a_DstCubeMap[iCubeFace].m_ImgData + v * a_DstCubeMap[iCubeFace].m_NumChannels * dstSize;
 
@@ -2265,7 +2279,7 @@ namespace ImageProcessingAtom
     //--------------------------------------------------------------------------------------
     WCHAR *CCubeMapProcessor::GetFilterProgressString(void)
     {
-       WCHAR threadProgressString[CP_MAX_FILTER_THREADS][CP_MAX_PROGRESS_STRING];
+       WCHAR threadProgressString[2][CP_MAX_PROGRESS_STRING]; // only threads 0 and 1 are shown
        int32 i;
 
        for(i=0; i<m_NumFilterThreads; i++)
@@ -2275,16 +2289,19 @@ namespace ImageProcessingAtom
 
              EstimateFilterThreadProgress(&(m_ThreadProgress[i]) );
 
-             azsnwprintf(threadProgressString[i],
-                CP_MAX_PROGRESS_STRING,
-                L"%5.2f%% Complete (Level %3d, Face %3d, Row %3d)",
-                100.0f * m_ThreadProgress[i].m_FractionCompleted,
-                m_ThreadProgress[i].m_CurrentMipLevel,
-                m_ThreadProgress[i].m_CurrentFace,
-                m_ThreadProgress[i].m_CurrentRow
-                );
+             if (i < 2)
+             {
+                azsnwprintf(threadProgressString[i],
+                   CP_MAX_PROGRESS_STRING,
+                   L"%5.2f%% Complete (Level %3d, Face %3d, Row %3d)",
+                   100.0f * m_ThreadProgress[i].m_FractionCompleted,
+                   m_ThreadProgress[i].m_CurrentMipLevel,
+                   m_ThreadProgress[i].m_CurrentFace,
+                   m_ThreadProgress[i].m_CurrentRow
+                   );
+             }
           }
-          else
+          else if (i < 2)
           {
               azsnwprintf(threadProgressString[i],
                 CP_MAX_PROGRESS_STRING,
