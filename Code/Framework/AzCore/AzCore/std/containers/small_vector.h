@@ -200,7 +200,7 @@ namespace AZStd
         const T& operator[](size_t pos) const
         {
             return AZStd::visit(
-                [&](auto& vector) -> T&
+                [&](const auto& vector) -> const T&
                 {
                     return vector[pos];
                 },

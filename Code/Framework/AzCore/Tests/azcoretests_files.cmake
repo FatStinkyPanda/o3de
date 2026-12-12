@@ -60,6 +60,7 @@ set(FILES
     AZStd/SetsIntrusive.cpp
     AZStd/SmartPtr.cpp
     AZStd/SpanTests.cpp
+    AZStd/SmallVectorTests.cpp
     AZStd/String.cpp
     AZStd/TypeTraits.cpp
     AZStd/Tuple.cpp
