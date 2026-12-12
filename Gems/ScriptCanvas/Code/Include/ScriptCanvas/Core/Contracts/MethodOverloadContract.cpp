@@ -130,7 +130,7 @@ namespace ScriptCanvas
 
         for (auto& overload : m_overloads)
         {
-            m_prototypes.push_back(ToSignature(*overload.first));
+            m_prototypes.push_back(ToTypeSignature(*overload.first));
         }
 
         DetermineInputOutputTypes();        
@@ -199,9 +199,7 @@ namespace ScriptCanvas
                         break;
                     }
 
-                    const auto& variableData = methodSignature.m_outputs[returnIndex];
-
-                    ScriptCanvas::Data::Type dataType = variableData->m_datum.GetType();
+                    const ScriptCanvas::Data::Type& dataType = methodSignature.m_outputs[returnIndex];
 
                     if (ScriptCanvas::Data::IsValueType(dataType))
                     {
@@ -265,9 +263,9 @@ namespace ScriptCanvas
                 continue;
             }
 
-            const Grammar::FunctionPrototype& prototype = m_prototypes[activeIndex];
+            const TypeSignature& prototype = m_prototypes[activeIndex];
 
-            const AZStd::vector<Grammar::VariableConstPtr>* dataSets = &prototype.m_inputs;
+            const AZStd::vector<Data::Type>* dataSets = &prototype.m_inputs;
 
             if (connectionType == ConnectionType::Output)
             {
@@ -276,7 +274,7 @@ namespace ScriptCanvas
 
             for (size_t slotIndex = 0; slotIndex < dataSets->size(); ++slotIndex)
             {
-                const Data::Type inputType = (*dataSets)[slotIndex]->m_datum.GetType();
+                const Data::Type& inputType = (*dataSets)[slotIndex];
                 dataIndexMapping[slotIndex].insert(inputType);
             }
         }
@@ -288,7 +286,7 @@ namespace ScriptCanvas
 
         for (AZ::u32 methodIndex = 0; methodIndex < aznumeric_cast<AZ::u32>(m_prototypes.size()); ++methodIndex)
         {
-            const Grammar::FunctionPrototype& prototype = m_prototypes[methodIndex];
+            const TypeSignature& prototype = m_prototypes[methodIndex];
             bool acceptPrototype = true;
 
             for (size_t inputIndex = 0; inputIndex < prototype.m_inputs.size(); ++inputIndex)
@@ -300,7 +298,7 @@ namespace ScriptCanvas
                     continue;
                 }
 
-                if (!concreteInputTypeIter->second.IS_EXACTLY_A(prototype.m_inputs[inputIndex]->m_datum.GetType()))
+                if (!concreteInputTypeIter->second.IS_EXACTLY_A(prototype.m_inputs[inputIndex]))
                 {
                     acceptPrototype = false;
                     break;
@@ -318,7 +316,7 @@ namespace ScriptCanvas
                         continue;
                     }
 
-                    if (!concreteOutputTypeIter->second.IS_EXACTLY_A(prototype.m_outputs[outputIndex]->m_datum.GetType()))
+                    if (!concreteOutputTypeIter->second.IS_EXACTLY_A(prototype.m_outputs[outputIndex]))
                     {
                         acceptPrototype = false;
                         break;

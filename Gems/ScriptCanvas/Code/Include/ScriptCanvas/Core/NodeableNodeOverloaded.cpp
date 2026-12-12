@@ -169,7 +169,7 @@ namespace ScriptCanvas
                     OverloadConfiguration overloadConfiguration;
 
                     overloadConfiguration.m_overloads.push_back(AZStd::make_pair(nameMethodPair.second, referenceClass));
-                    overloadConfiguration.m_prototypes.push_back(ToSignature(*nameMethodPair.second));
+                    overloadConfiguration.m_prototypes.push_back(ToTypeSignature(*nameMethodPair.second));
 
                     for (size_t index(1); index < behaviorClasses.size(); ++index)
                     {
@@ -177,7 +177,7 @@ namespace ScriptCanvas
                         if (auto method = overloadClass->FindMethodByReflectedName(nameMethodPair.first))
                         {
                             overloadConfiguration.m_overloads.push_back(AZStd::make_pair(method, overloadClass));
-                            overloadConfiguration.m_prototypes.push_back(ToSignature((*method)));
+                            overloadConfiguration.m_prototypes.push_back(ToTypeSignature(*method));
                         }
                         else
                         {

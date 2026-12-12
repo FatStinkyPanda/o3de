@@ -13,6 +13,7 @@
 #include <Core/SlotConfigurationDefaults.h>
 #include <Core/SlotExecutionMap.h>
 #include <ScriptCanvas/Utils/BehaviorContextUtils.h>
+#include <ScriptCanvas/Core/Contracts/MethodOverloadContract.h>
 #include <AzCore/StringFunc/StringFunc.h>
 
 namespace MethodCPP
@@ -79,6 +80,37 @@ namespace ScriptCanvas
                 for (auto& type : unpackedTypes)
                 {
                     signature.m_outputs.push_back(AZStd::make_shared<Grammar::Variable>(Datum(Data::FromAZType(type), Datum::eOriginality::Original)));
+                }
+            }
+        }
+
+        return signature;
+    }
+
+    TypeSignature ToTypeSignature(const AZ::BehaviorMethod& method)
+    {
+        // The same decisions as ToSignature's datums: an argument datum gets Data::Type::String() for a string parameter
+        // (Datum::InitializeBehaviorContextParameter; the conversion of a null source always succeeds) and otherwise
+        // Data::FromAZType of its type id, a missing argument adds nothing; a result adds Data::FromAZType of each unpacked
+        // type (Datum(const Data::Type&, ...) keeps the type it is given).
+        TypeSignature signature;
+
+        for (size_t argIndex(0), sentinel(method.GetNumArguments()); argIndex != sentinel; ++argIndex)
+        {
+            if (const AZ::BehaviorParameter* argument = method.GetArgument(argIndex))
+            {
+                signature.m_inputs.push_back(AZ::BehaviorContextHelper::IsStringParameter(*argument)
+                    ? Data::Type::String() : Data::FromAZType(argument->m_typeId));
+            }
+        }
+
+        if (method.HasResult())
+        {
+            if (const AZ::BehaviorParameter* result = method.GetResult())
+            {
+                for (const AZ::TypeId& type : BehaviorContextUtils::GetUnpackedTypes(result->m_typeId))
+                {
+                    signature.m_outputs.push_back(Data::FromAZType(type));
                 }
             }
         }

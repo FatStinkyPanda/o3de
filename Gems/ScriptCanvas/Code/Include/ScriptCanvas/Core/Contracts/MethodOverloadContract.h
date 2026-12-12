@@ -43,6 +43,16 @@ namespace ScriptCanvas
         AZStd::unordered_set<AZ::u32> m_availableIndexes;
     };
 
+    // The data types of a method's arguments and results: the types the datums of ToSignature(method) are given, without
+    // constructing those datums (overload resolution reads only these types).
+    struct TypeSignature
+    {
+        AZStd::vector<Data::Type> m_inputs;
+        AZStd::vector<Data::Type> m_outputs;
+    };
+
+    SCRIPTCANVAS_API TypeSignature ToTypeSignature(const AZ::BehaviorMethod& method);
+
     // Stores the overall configuration for an overload for a method.
     struct OverloadConfiguration
     {
@@ -65,7 +75,7 @@ namespace ScriptCanvas
         // Helper function for populating a DataSetIndexMapping for either Input or Output.
         void PopulateDataIndexMapping(const AZStd::unordered_set<AZ::u32>& availableIndexes, ConnectionType connectionType, DataSetIndexMapping& dataIndexMapping) const;
 
-        AZStd::vector<Grammar::FunctionPrototype> m_prototypes;
+        AZStd::vector<TypeSignature> m_prototypes;
         AZStd::vector<AZStd::pair<const AZ::BehaviorMethod*, const AZ::BehaviorClass*>> m_overloads;
 
         AZStd::unordered_map<size_t, DynamicDataType> m_inputDataTypes;

@@ -25,6 +25,7 @@ set(FILES
     Tests/ScriptCanvas_RuntimeInterpreted.cpp
     Tests/ScriptCanvas_Slots.cpp
     Tests/ScriptCanvas_StringNodes.cpp
+    Tests/ScriptCanvas_TypeSignature.cpp
     Tests/ScriptCanvas_UnitTesting.cpp
     Tests/ScriptCanvas_Variables.cpp
     Tests/ScriptCanvas_VM.cpp

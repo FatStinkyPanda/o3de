@@ -26,7 +26,7 @@ namespace ScriptCanvas
 {
     SCRIPTCANVAS_API AZ::Outcome<void, AZStd::string> IsExposable(const AZ::BehaviorMethod& method);
 
-    Grammar::FunctionPrototype ToSignature(const AZ::BehaviorMethod& method);
+    SCRIPTCANVAS_API Grammar::FunctionPrototype ToSignature(const AZ::BehaviorMethod& method);
 
     namespace Nodes
     {

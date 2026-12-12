@@ -39,7 +39,7 @@ namespace ScriptCanvas
 
         static void* ConstructTuple(const AZ::TypeId& typeID);
         static AZStd::pair<void*, AZ::BehaviorContext*> ConstructTupleGetContext(const AZ::TypeId& typeID);
-        static AZStd::vector<AZ::TypeId> GetUnpackedTypes(const AZ::TypeId& typeID);
+        SCRIPTCANVAS_API static AZStd::vector<AZ::TypeId> GetUnpackedTypes(const AZ::TypeId& typeID);
 
         static void HashCombineClasses(size_t& outHash, const AZStd::unordered_map<AZStd::string, AZ::BehaviorClass*>* const unsortedClasses);
         static void HashCombineEBuses(size_t& outHash, const AZStd::unordered_map<AZStd::string, AZ::BehaviorEBus*>* const unsortedEBuses);
