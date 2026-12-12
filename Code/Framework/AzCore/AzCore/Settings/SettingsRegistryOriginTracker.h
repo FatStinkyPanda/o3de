@@ -102,6 +102,8 @@ namespace AZ
         //! If after this opration the Origin Stack is empty, then prefix tree entry is removed
         //! @param recurseChildren, If true children entries from the key in the Prefix Tree will also be visited.
         void RemoveOrigin(AZStd::string_view key, AZ::IO::PathView originPath, bool recurseChildren = false);
+        //! As above, for a key already parsed into a DOM path (AddOrigin parses the key once for both)
+        void RemoveOrigin(const AZ::Dom::Path& jsonPath, AZ::IO::PathView originPath, bool recurseChildren);
 
 
     private: // member variables
