@@ -18,12 +18,12 @@ namespace AZ
     //=========================================================================
     namespace Internal
     {
-        constexpr AZStd::array<unsigned int, 256> GetCrcTable()
-        {
-            /* ========================================================================
-             * Table of CRC-32's of all single-byte values (made by make_crc_table)
-             */
-            return {
+        /* ========================================================================
+         * Table of CRC-32's of all single-byte values (made by make_crc_table)
+         * A constexpr variable rather than a function returning the array by value: at run time in unoptimized builds
+         * the function copied all 256 entries for every byte hashed.
+         */
+        inline constexpr AZStd::array<unsigned int, 256> CrcTable = {
                 0x00000000u, 0x77073096u, 0xee0e612cu, 0x990951bau, 0x076dc419u, 0x706af48fu, 0xe963a535u, 0x9e6495a3u,
                 0x0edb8832u, 0x79dcb8a4u, 0xe0d5e91eu, 0x97d2d988u, 0x09b64c2bu, 0x7eb17cbdu, 0xe7b82d07u, 0x90bf1d91u,
                 0x1db71064u, 0x6ab020f2u, 0xf3b97148u, 0x84be41deu, 0x1adad47du, 0x6ddde4ebu, 0xf4d4b551u, 0x83d385c7u,
@@ -57,10 +57,15 @@ namespace AZ
                 0xbdbdf21cu, 0xcabac28au, 0x53b39330u, 0x24b4a3a6u, 0xbad03605u, 0xcdd70693u, 0x54de5729u, 0x23d967bfu,
                 0xb3667a2eu, 0xc4614ab8u, 0x5d681b02u, 0x2a6f2b94u, 0xb40bbe37u, 0xc30c8ea1u, 0x5a05df1bu, 0x2d02ef8du
             };
+
+        constexpr const AZStd::array<unsigned int, 256>& GetCrcTable()
+        {
+            return CrcTable;
         }
+
         constexpr unsigned int ComputeCrc32Octet(unsigned int currentCrc, uint8_t dataOctet)
         {
-            return GetCrcTable()[(static_cast<int>(currentCrc) ^ dataOctet) & 0xff] ^ (currentCrc >> 8);
+            return CrcTable[(static_cast<int>(currentCrc) ^ dataOctet) & 0xff] ^ (currentCrc >> 8);
         }
 
         template<typename CharType>
