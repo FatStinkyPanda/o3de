@@ -10,10 +10,71 @@
 #include <AzCore/Settings/SettingsRegistryOriginTracker.h>
 #include <AzCore/Settings/SettingsRegistryMergeUtils.h>
 #include <AzCore/std/ranges/filter_view.h>
+#include <AzCore/Casting/numeric_cast.h>
 #include <AzCore/IO/ByteContainerStream.h>
+#include <AzCore/JSON/stringbuffer.h>
+#include <AzCore/JSON/writer.h>
 
 namespace AZ
 {
+    namespace SettingsRegistryOriginTrackerInternal
+    {
+        // Writes the JSON text of a null, boolean, integer or string setting into @settingsValue and returns true; returns
+        // false for any other type (the caller then dumps the setting). The text is what DumpSettingsRegistryToStream gives
+        // for these types: it writes the value with a rapidjson Writer, parses that text back and writes the parsed value
+        // with a Writer again; for null, booleans, integers and strings that round trip reproduces the first text, so one
+        // Writer call gives the same bytes. Floating point values are not written here, because a parse without full
+        // precision need not return the same double.
+        static bool WriteScalarSettingAsJson(AZStd::string& settingsValue, const AZ::SettingsRegistryInterface& registry,
+            AZStd::string_view key, AZ::SettingsRegistryInterface::SettingsType type)
+        {
+            rapidjson::StringBuffer buffer;
+            rapidjson::Writer<rapidjson::StringBuffer> writer(buffer);
+            bool written = false;
+            switch (type.m_type)
+            {
+            case AZ::SettingsRegistryInterface::Type::Null:
+                written = writer.Null();
+                break;
+            case AZ::SettingsRegistryInterface::Type::Boolean:
+                if (bool value{}; registry.Get(value, key))
+                {
+                    written = writer.Bool(value);
+                }
+                break;
+            case AZ::SettingsRegistryInterface::Type::Integer:
+                if (type.m_signedness == AZ::SettingsRegistryInterface::Signedness::Signed)
+                {
+                    if (AZ::s64 value{}; registry.Get(value, key))
+                    {
+                        written = writer.Int64(value);
+                    }
+                }
+                else if (type.m_signedness == AZ::SettingsRegistryInterface::Signedness::Unsigned)
+                {
+                    if (AZ::u64 value{}; registry.Get(value, key))
+                    {
+                        written = writer.Uint64(value);
+                    }
+                }
+                break;
+            case AZ::SettingsRegistryInterface::Type::String:
+                if (AZStd::string value; registry.Get(value, key))
+                {
+                    written = writer.String(value.data(), aznumeric_caster(value.size()));
+                }
+                break;
+            default:
+                break;
+            }
+            if (written)
+            {
+                settingsValue.assign(buffer.GetString(), buffer.GetSize());
+            }
+            return written;
+        }
+    }
+
     SettingsRegistryOriginTracker::SettingsRegistryOriginTracker(AZ::SettingsRegistryInterface& registry)
         : m_settingsRegistry(registry)
     {
@@ -134,7 +195,7 @@ namespace AZ
                     constexpr AZStd::string_view ArrayMarkerValue = "<array>";
                     settingsValue = ArrayMarkerValue;
                 }
-                else
+                else if (!SettingsRegistryOriginTrackerInternal::WriteScalarSettingAsJson(settingsValue, m_settingsRegistry, key, type))
                 {
                     // Retrieve the JSON value as a string using the SettingsRegistryMergeUtils::DumpSettingsRegistryToStream function
                     AZ::IO::ByteContainerStream stringWriter(&settingsValue);
