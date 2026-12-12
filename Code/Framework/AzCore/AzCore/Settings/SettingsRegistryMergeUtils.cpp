@@ -7,6 +7,7 @@
  */
 
 #include <AzCore/IO/FileIO.h>
+#include <AzCore/IO/FileReader.h>
 #include <AzCore/IO/GenericStreams.h>
 #include <AzCore/IO/Path/Path.h>
 #include <AzCore/IO/TextStreamWriters.h>
@@ -1659,7 +1660,9 @@ namespace AZ::SettingsRegistryMergeUtils
     }
 
 
-    bool VisitManifestJson(const ManifestCallback& gemManifestCallback, AZStd::string_view manifestPath,
+    // Reads a manifest through a local settings registry. This handles every manifest, including ones that fail to
+    // load or use "$import" directives; VisitManifestJson uses it whenever its direct read below does not apply.
+    static bool VisitManifestJsonThroughRegistry(const ManifestCallback& gemManifestCallback, AZStd::string_view manifestPath,
         AZStd::string_view manifestObjectKey)
     {
         // Make a local settings registry to load the manifest json data
@@ -1703,6 +1706,146 @@ namespace AZ::SettingsRegistryMergeUtils
         };
 
         AZ::SettingsRegistryVisitorUtils::VisitArray(manifestJsonRegistry, VisitExternalSubdirectories, ExternalSubdirectoriesKey);
+
+        return true;
+    }
+
+    namespace ManifestJsonInternal
+    {
+        // A JSON pointer made of one reference token without escape sequences, such as "/gem_name".
+        static bool IsSingleTokenPointer(AZStd::string_view key)
+        {
+            return key.size() > 1 && key.front() == '/' && key.find_first_of("/~", 1) == AZStd::string_view::npos;
+        }
+
+        // True if any object member name within @value is empty or starts with '$'. JsonImportResolver treats a member
+        // whose name is a prefix of "$import" as an import directive; every such name is empty or starts with '$'.
+        static bool HasImportLikeMemberName(const rapidjson::Value& value)
+        {
+            if (value.IsObject())
+            {
+                for (const auto& member : value.GetObject())
+                {
+                    if (member.name.GetStringLength() == 0 || member.name.GetString()[0] == '$'
+                        || HasImportLikeMemberName(member.value))
+                    {
+                        return true;
+                    }
+                }
+            }
+            else if (value.IsArray())
+            {
+                for (const auto& element : value.GetArray())
+                {
+                    if (HasImportLikeMemberName(element))
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        // The member @name that a JSON Merge Patch of @object into an empty object leaves: the last member with that name
+        // decides, and a null removes it. The returned value has the merged value's type; for a string or an array (the
+        // only types read here) it is the merged value itself, as Merge Patch copies them whole.
+        static const rapidjson::Value* MergePatchedMember(const rapidjson::Value& object, AZStd::string_view name)
+        {
+            const rapidjson::Value* result = nullptr;
+            for (const auto& member : object.GetObject())
+            {
+                if (AZStd::string_view(member.name.GetString(), member.name.GetStringLength()) == name)
+                {
+                    result = member.value.IsNull() ? nullptr : &member.value;
+                }
+            }
+            return result;
+        }
+    }
+
+    bool VisitManifestJson(const ManifestCallback& gemManifestCallback, AZStd::string_view manifestPath,
+        AZStd::string_view manifestObjectKey)
+    {
+        // Reads the two fields needed from one parse of the file, without building a settings registry. The result is the
+        // one VisitManifestJsonThroughRegistry gives: the file is read and parsed as SettingsRegistryImpl::MergeSettingsFile
+        // reads it (same file reader, same rapidjson parse flags), and the fields are taken as a JSON Merge Patch into an
+        // empty registry leaves them. Every case outside that (a file that cannot be read or parsed, a root that is not an
+        // object, a possible "$import" directive, a key that is not a single-token pointer, a name that is not a string)
+        // is handed to VisitManifestJsonThroughRegistry, which then produces the same messages and result as before.
+        using ManifestJsonInternal::IsSingleTokenPointer;
+        auto FullVisit = [&]()
+        {
+            return VisitManifestJsonThroughRegistry(gemManifestCallback, manifestPath, manifestObjectKey);
+        };
+
+        if (!IsSingleTokenPointer(manifestObjectKey) || !IsSingleTokenPointer(ExternalSubdirectoriesKey)
+            || manifestPath.empty() || manifestPath.size() > AZ::IO::MaxPathLength || manifestPath == "-")
+        {
+            return FullVisit();
+        }
+
+        const AZ::IO::FixedMaxPathString terminatedPath(manifestPath);
+        AZ::IO::FileReader fileReader(nullptr, terminatedPath.c_str());
+        if (!fileReader.IsOpen())
+        {
+            return FullVisit();
+        }
+        const AZ::u64 fileSize = fileReader.Length();
+        if (fileSize == 0)
+        {
+            return FullVisit();
+        }
+        AZStd::string jsonData;
+        jsonData.resize_and_overwrite(fileSize, [&fileReader](char* buffer, size_t size)
+        {
+            return fileReader.Read(size, buffer) == size ? size : 0;
+        });
+        if (jsonData.empty())
+        {
+            return FullVisit();
+        }
+
+        rapidjson::Document manifest;
+        constexpr int flags = rapidjson::kParseStopWhenDoneFlag | rapidjson::kParseCommentsFlag | rapidjson::kParseTrailingCommasFlag;
+        manifest.ParseInsitu<flags>(jsonData.data());
+        if (manifest.HasParseError() || !manifest.IsObject() || ManifestJsonInternal::HasImportLikeMemberName(manifest))
+        {
+            return FullVisit();
+        }
+
+        const rapidjson::Value* nameValue = ManifestJsonInternal::MergePatchedMember(manifest, manifestObjectKey.substr(1));
+        if (nameValue == nullptr || !nameValue->IsString())
+        {
+            return FullVisit();
+        }
+
+        using FixedValueString = AZ::SettingsRegistryInterface::FixedValueString;
+        FixedValueString manifestObjectName;
+        manifestObjectName.append(nameValue->GetString(), nameValue->GetStringLength());
+
+        // Invoke the visitor callback with the tuple of gem name, gem path
+        auto manifestRootDirView = AZ::IO::PathView(manifestPath).ParentPath();
+        gemManifestCallback(manifestObjectKey, manifestObjectName, manifestRootDirView.Native());
+
+        // Visit children external subdirectories
+        if (const rapidjson::Value* subdirectories = ManifestJsonInternal::MergePatchedMember(manifest, ExternalSubdirectoriesKey.substr(1));
+            subdirectories != nullptr && subdirectories->IsArray())
+        {
+            for (const rapidjson::Value& subdirectory : subdirectories->GetArray())
+            {
+                if (subdirectory.IsString())
+                {
+                    FixedValueString externalSubdirectoryPath;
+                    externalSubdirectoryPath.append(subdirectory.GetString(), subdirectory.GetStringLength());
+                    auto gemManifestPath = (AZ::IO::FixedMaxPath(manifestRootDirView)
+                        / externalSubdirectoryPath / Internal::GemJsonFilename).LexicallyNormal();
+                    if (AZ::IO::SystemFile::Exists(gemManifestPath.c_str()))
+                    {
+                        VisitManifestJson(gemManifestCallback, gemManifestPath.Native(), GemNameKey);
+                    }
+                }
+            }
+        }
 
         return true;
     }
