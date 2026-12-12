@@ -251,6 +251,7 @@ set(FILES
     Settings/VisitManifestJsonTests.cpp
     Settings/SettingsRegistryOriginTrackerTests.cpp
     Settings/SettingsRegistryOriginValueTests.cpp
+    Settings/SettingsPathRelationTests.cpp
     Settings/SettingsRegistryScriptUtilsTests.cpp
     Settings/SettingsRegistryVisitorUtilsTests.cpp
     Settings/TextParserTests.cpp
