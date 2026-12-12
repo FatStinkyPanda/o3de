@@ -8,6 +8,7 @@
 
 
 #include <Processing/ImageObjectImpl.h>
+#include <Processing/ParallelChunks.h>
 #include <Processing/PixelFormatInfo.h>
 #include <Processing/ImageFlags.h>
 #include <Processing/ImageConvert.h>
@@ -217,32 +218,48 @@ namespace ImageProcessingAtom
         //get count of bytes per pixel for images
         AZ::u32 pixelBytes = CPixelFormats::GetInstance().GetPixelFormatInfo(m_pixelFormat)->bitsPerBlock / 8;
 
-        // counts of blacks and white
-        uint32_t nBlacks = 0;
-        uint32_t nWhites = 0;
-
-        float r, g, b, a;
         AZ::u8* pixelBuf;
         AZ::u32 pitch;
         GetImagePointer(0, pixelBuf, pitch);
 
         const AZ::u32 pixelCount = GetPixelCount(0);
 
-        for (AZ::u32 i = 0; i < pixelCount; ++i, pixelBuf += pixelBytes)
+        // Any alpha other than 0 and 1 makes the image greyscale; otherwise the counts of 0 (black) and 1 (white) decide. The
+        // pixels are scanned in chunks on several threads (small images on the calling thread): the counts are sums over the
+        // chunks, and a chunk that finds a grey alpha tells the others to stop, so the answer is the same for any split.
+        constexpr AZ::u32 PixelsPerChunk = 16384;
+        AZStd::atomic<AZ::u32> nBlacks{ 0 };
+        AZStd::atomic<AZ::u32> nWhites{ 0 };
+        AZStd::atomic<bool> foundGrey{ false };
+        ForEachChunkOnThreads(pixelCount, PixelsPerChunk, AZStd::thread::hardware_concurrency(), [&](AZ::u32 begin, AZ::u32 end)
         {
-            pixelOp->GetRGBA(pixelBuf, r, g, b, a);
-            if (a == 0.0f)
+            AZ::u32 chunkBlacks = 0;
+            AZ::u32 chunkWhites = 0;
+            const AZ::u8* pixel = pixelBuf + static_cast<size_t>(begin) * pixelBytes;
+            for (AZ::u32 i = begin; i < end && !foundGrey.load(AZStd::memory_order_relaxed); ++i, pixel += pixelBytes)
             {
-                ++nBlacks;
+                float r, g, b, a;
+                pixelOp->GetRGBA(pixel, r, g, b, a);
+                if (a == 0.0f)
+                {
+                    ++chunkBlacks;
+                }
+                else if (a == 1.0f)
+                {
+                    ++chunkWhites;
+                }
+                else
+                {
+                    foundGrey = true;
+                }
             }
-            else if (a == 1.0f)
-            {
-                ++nWhites;
-            }
-            else
-            {
-                return EAlphaContent::eAlphaContent_Greyscale;
-            }
+            nBlacks += chunkBlacks;
+            nWhites += chunkWhites;
+        });
+
+        if (foundGrey)
+        {
+            return EAlphaContent::eAlphaContent_Greyscale;
         }
 
         if (nBlacks == 0)

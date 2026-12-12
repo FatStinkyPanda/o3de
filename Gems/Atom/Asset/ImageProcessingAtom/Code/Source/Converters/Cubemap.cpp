@@ -18,9 +18,7 @@
 
 #include <Converters/Cubemap.h>
 #include <CCubeMapProcessor.h>
-
-#include <AzCore/std/parallel/atomic.h>
-#include <AzCore/std/parallel/thread.h>
+#include <Processing/ParallelChunks.h>
 
 namespace ImageProcessingAtom
 {
@@ -791,11 +789,9 @@ namespace ImageProcessingAtom
         // Every destination pixel is computed from its face and position and the source map only, and is written only by the
         // call for its row, so the rows of all faces are handed out one at a time to the threads and the output is the same
         // for any number of threads. The pixel operations hold no state.
-        const AZ::u32 rowCount = FaceCount * faceSize;
-        AZStd::atomic<AZ::u32> nextRow{ 0 };
-        auto convertRows = [&]()
+        ForEachChunkOnThreads(FaceCount * faceSize, 1, numThreads, [&](AZ::u32 firstRow, AZ::u32 endRow)
         {
-            for (AZ::u32 row = nextRow.fetch_add(1); row < rowCount; row = nextRow.fetch_add(1))
+            for (AZ::u32 row = firstRow; row < endRow; ++row)
             {
                 const AZ::u32 faceIdx = row / faceSize;
                 CubemapFace face = (CubemapFace)faceIdx;
@@ -836,20 +832,7 @@ namespace ImageProcessingAtom
                     pixelOp->SetRGBA(&buf[pixelIdx * sizePerPixel], dstP[0], dstP[1], dstP[2], dstP[3]);
                 }
             }
-        };
-
-        const AZ::u32 threadCount = AZ::GetClamp(numThreads, 1u, rowCount);
-        AZStd::vector<AZStd::thread> workers;
-        workers.reserve(threadCount - 1);
-        for (AZ::u32 threadIdx = 1; threadIdx < threadCount; ++threadIdx)
-        {
-            workers.emplace_back(convertRows);
-        }
-        convertRows();
-        for (AZStd::thread& worker : workers)
-        {
-            worker.join();
-        }
+        });
 
         delete dstCubemap;
 

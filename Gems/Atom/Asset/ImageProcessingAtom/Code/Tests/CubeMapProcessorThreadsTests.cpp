@@ -13,6 +13,8 @@
 #include <CCubeMapProcessor.h>
 #include <Converters/Cubemap.h>
 #include <Processing/PixelFormatInfo.h>
+#include <Processing/ImageToProcess.h>
+#include <Processing/ParallelChunks.h>
 #include <Atom/ImageProcessing/ImageObject.h>
 
 #include <cstring>
@@ -196,6 +198,177 @@ namespace UnitTest
             ASSERT_EQ(threadedTexels.size(), texels.size());
             EXPECT_EQ(memcmp(threadedTexels.data(), texels.data(), texels.size() * sizeof(float)), 0) << threads << " threads";
         }
+    }
+
+    namespace
+    {
+        AZ::u64 NextRandom(AZ::u64& state)
+        {
+            AZ::u64 z = (state += 0x9E3779B97F4A7C15ull);
+            z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;
+            z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;
+            return z ^ (z >> 31);
+        }
+
+        // Every byte of every mip of the image (rows only, without pitch padding).
+        AZStd::vector<AZ::u8> ImageBytes(const ImageProcessingAtom::IImageObjectPtr& image)
+        {
+            const AZ::u32 pixelBytes =
+                ImageProcessingAtom::CPixelFormats::GetInstance().GetPixelFormatInfo(image->GetPixelFormat())->bitsPerBlock / 8;
+            AZStd::vector<AZ::u8> bytes;
+            for (AZ::u32 mip = 0; mip < image->GetMipCount(); ++mip)
+            {
+                AZ::u8* pixels = nullptr;
+                AZ::u32 pitch = 0;
+                image->GetImagePointer(mip, pixels, pitch);
+                const AZ::u32 rowBytes = image->GetWidth(mip) * pixelBytes;
+                for (AZ::u32 row = 0; row < image->GetHeight(mip); ++row)
+                {
+                    bytes.insert(bytes.end(), pixels + row * pitch, pixels + row * pitch + rowBytes);
+                }
+            }
+            return bytes;
+        }
+
+        AZ::u64 DigestBytes(const AZStd::vector<AZ::u8>& bytes)
+        {
+            AZ::u64 hash = 0xCBF29CE484222325ull;
+            for (AZ::u8 byte : bytes)
+            {
+                hash = (hash ^ byte) * 0x100000001B3ull;
+            }
+            return hash;
+        }
+
+        // Fills every mip of an image with seeded random bytes; for float formats, random values 0 to 1.25 (exact in float).
+        void FillRandom(const ImageProcessingAtom::IImageObjectPtr& image, AZ::u64 seed)
+        {
+            const bool isFloat = image->GetPixelFormat() == ImageProcessingAtom::ePixelFormat_R32G32B32A32F;
+            for (AZ::u32 mip = 0; mip < image->GetMipCount(); ++mip)
+            {
+                AZ::u8* pixels = nullptr;
+                AZ::u32 pitch = 0;
+                image->GetImagePointer(mip, pixels, pitch);
+                for (AZ::u32 row = 0; row < image->GetHeight(mip); ++row)
+                {
+                    if (isFloat)
+                    {
+                        float* values = reinterpret_cast<float*>(pixels + row * pitch);
+                        for (AZ::u32 i = 0; i < image->GetWidth(mip) * 4; ++i)
+                        {
+                            values[i] = static_cast<float>(NextRandom(seed) % 5121) / 4096.0f;
+                        }
+                    }
+                    else
+                    {
+                        for (AZ::u32 i = 0; i < pitch; ++i)
+                        {
+                            pixels[row * pitch + i] = static_cast<AZ::u8>(NextRandom(seed));
+                        }
+                    }
+                }
+            }
+        }
+
+        // A 512x256 RGBA16F image with random colors whose alpha is alphaOf(pixelIndex) (half-float bits).
+        template<class AlphaOf>
+        ImageProcessingAtom::IImageObjectPtr HalfImageWithAlpha(const AlphaOf& alphaOf)
+        {
+            using namespace ImageProcessingAtom;
+            IImageObjectPtr image(IImageObject::CreateImage(512, 256, 1, ePixelFormat_R16G16B16A16F));
+            AZ::u8* pixels = nullptr;
+            AZ::u32 pitch = 0;
+            image->GetImagePointer(0, pixels, pitch);
+            AZ::u64 state = 0xA1FAull;
+            for (AZ::u32 row = 0; row < 256; ++row)
+            {
+                AZ::u16* halves = reinterpret_cast<AZ::u16*>(pixels + row * pitch);
+                for (AZ::u32 x = 0; x < 512; ++x)
+                {
+                    halves[x * 4 + 0] = static_cast<AZ::u16>(NextRandom(state) % 0x3C00);
+                    halves[x * 4 + 1] = static_cast<AZ::u16>(NextRandom(state) % 0x3C00);
+                    halves[x * 4 + 2] = static_cast<AZ::u16>(NextRandom(state) % 0x3C00);
+                    halves[x * 4 + 3] = alphaOf(row * 512 + x);
+                }
+            }
+            return image;
+        }
+    }
+
+    // The pixel format table is created on first use; it is destroyed after each case, as ImageProcessingTest does.
+    using PixelLoopsTest = LatLongToCubemapTest;
+
+    TEST_F(CubeMapProcessorThreadsTest, ForEachChunkOnThreads_VisitsEveryIndexOnceInChunkSizedRanges)
+    {
+        for (AZ::u32 count : { 0u, 1u, 5u, 16u, 17u, 1000u, 40961u })
+        {
+            for (AZ::u32 chunkSize : { 1u, 3u, 16u, 4096u })
+            {
+                for (AZ::u32 threads : { 0u, 1u, 2u, 7u, 20u, 64u })
+                {
+                    AZStd::vector<AZStd::atomic<AZ::u32>> visits(count);
+                    AZStd::atomic<AZ::u32> badRanges{ 0 };
+                    ImageProcessingAtom::ForEachChunkOnThreads(count, chunkSize, threads, [&](AZ::u32 begin, AZ::u32 end)
+                    {
+                        // a range starts on a chunk boundary and is a whole chunk, or the rest of [0, count)
+                        if (begin % chunkSize != 0 || end <= begin || end - begin != AZ::GetMin(chunkSize, count - begin))
+                        {
+                            ++badRanges;
+                        }
+                        for (AZ::u32 i = begin; i < end && i < count; ++i)
+                        {
+                            ++visits[i];
+                        }
+                    });
+                    EXPECT_EQ(badRanges.load(), 0u) << count << " " << chunkSize << " " << threads;
+                    AZ::u32 notOnce = 0;
+                    for (const AZStd::atomic<AZ::u32>& visit : visits)
+                    {
+                        notOnce += visit.load() != 1 ? 1 : 0;
+                    }
+                    EXPECT_EQ(notOnce, 0u) << count << " " << chunkSize << " " << threads;
+                }
+            }
+        }
+    }
+
+    TEST_F(PixelLoopsTest, GammaToLinear_MatchesTheKnownAnswer)
+    {
+        using namespace ImageProcessingAtom;
+        // known answers recorded from the single-threaded conversion: float input with 3 mips, and 8-bit input
+        IImageObjectPtr floatImage(IImageObject::CreateImage(256, 128, 3, ePixelFormat_R32G32B32A32F));
+        FillRandom(floatImage, 0x6A33A1ull);
+        ImageToProcess floatProcess(floatImage);
+        ASSERT_TRUE(floatProcess.GammaToLinearRGBA32F(true));
+        const AZ::u64 floatDigest = DigestBytes(ImageBytes(floatProcess.Get()));
+        EXPECT_EQ(floatDigest, 0xAF38BAE40A315B02ull) << "float digest 0x" << AZStd::string::format("%016llX", floatDigest).c_str();
+
+        IImageObjectPtr byteImage(IImageObject::CreateImage(256, 128, 1, ePixelFormat_R8G8B8A8));
+        FillRandom(byteImage, 0x6A33A2ull);
+        ImageToProcess byteProcess(byteImage);
+        ASSERT_TRUE(byteProcess.GammaToLinearRGBA32F(true));
+        const AZ::u64 byteDigest = DigestBytes(ImageBytes(byteProcess.Get()));
+        EXPECT_EQ(byteDigest, 0x02399FF998D3A50Cull) << "byte digest 0x" << AZStd::string::format("%016llX", byteDigest).c_str();
+    }
+
+    TEST_F(PixelLoopsTest, AlphaContent_KnownAnswers)
+    {
+        using ImageProcessingAtom::EAlphaContent;
+        constexpr AZ::u16 Zero = 0x0000, One = 0x3C00, Half = 0x3800;
+        constexpr AZ::u32 PixelCount = 512 * 256;
+        EXPECT_EQ(HalfImageWithAlpha([](AZ::u32) { return Zero; })->GetAlphaContent(), EAlphaContent::eAlphaContent_OnlyBlack);
+        EXPECT_EQ(HalfImageWithAlpha([](AZ::u32) { return One; })->GetAlphaContent(), EAlphaContent::eAlphaContent_OnlyWhite);
+        EXPECT_EQ(HalfImageWithAlpha([](AZ::u32 i) { return i % 7 == 3 ? Zero : One; })->GetAlphaContent(),
+            EAlphaContent::eAlphaContent_OnlyBlackAndWhite);
+        EXPECT_EQ(HalfImageWithAlpha([](AZ::u32 i) { return i == PixelCount - 1 ? Zero : One; })->GetAlphaContent(),
+            EAlphaContent::eAlphaContent_OnlyBlackAndWhite);
+        for (AZ::u32 grey : { 0u, PixelCount / 2 + 1, PixelCount - 1 })
+        {
+            EXPECT_EQ(HalfImageWithAlpha([grey](AZ::u32 i) { return i == grey ? Half : (i % 2 ? Zero : One); })->GetAlphaContent(),
+                EAlphaContent::eAlphaContent_Greyscale) << "grey pixel " << grey;
+        }
+        EXPECT_EQ(HalfImageWithAlpha([](AZ::u32 i) { return i == PixelCount - 1 ? Half : One; })->GetAlphaContent(),
+            EAlphaContent::eAlphaContent_Greyscale);
     }
 
     TEST_F(CubeMapProcessorThreadsTest, CosineFilter_ThreadedOutputIsBitIdenticalToSingleThreaded)

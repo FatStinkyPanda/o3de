@@ -100,6 +100,7 @@ set(FILES
     Source/Converters/Normalize.cpp
     Source/Converters/ConvertPixelFormat.cpp
     Source/Converters/Cubemap.h
+    Source/Processing/ParallelChunks.h
     Source/Converters/Cubemap.cpp
     Source/Converters/Histogram.cpp
     Source/Converters/Histogram.h

@@ -15,6 +15,7 @@
 
 #include <Converters/FIR-Weights.h>
 #include <Converters/PixelOperation.h>
+#include <Processing/ParallelChunks.h>
 
 namespace ImageProcessingAtom
 {
@@ -35,6 +36,8 @@ namespace ImageProcessingAtom
             , m_xMin(xMin)
             , m_fMaxDiff(maxAllowedDifference)
         {
+            // built here rather than on first use, so that several threads can use the table at once
+            Initialize();
         }
 
         void Initialize() const
@@ -154,7 +157,7 @@ namespace ImageProcessingAtom
         uint32 dstPixelBytes = CPixelFormats::GetInstance().GetPixelFormatInfo(dstFmt)->bitsPerBlock / 8;
 
         const uint32 dwMips = dstImage->GetMipCount();
-        float r, g, b, a;
+        constexpr uint32 PixelsPerChunk = 16384;
         for (uint32 dwMip = 0; dwMip < dwMips; ++dwMip)
         {
             uint8* srcPixelBuf;
@@ -166,18 +169,26 @@ namespace ImageProcessingAtom
 
             const uint32 pixelCount = srcImage->GetPixelCount(dwMip);
 
-            for (uint32 i = 0; i < pixelCount; ++i, srcPixelBuf += srcPixelBytes, dstPixelBuf += dstPixelBytes)
+            // each pixel is converted on its own (the pixel operations and the lookup table hold no changing state), so the
+            // pixels are converted in chunks on several threads; small images stay on the calling thread
+            ForEachChunkOnThreads(pixelCount, PixelsPerChunk, AZStd::thread::hardware_concurrency(), [&](uint32 begin, uint32 end)
             {
-                srcOp->GetRGBA(srcPixelBuf, r, g, b, a);
-                if (bDeGamma)
+                const uint8* srcPixel = srcPixelBuf + static_cast<size_t>(begin) * srcPixelBytes;
+                uint8* dstPixel = dstPixelBuf + static_cast<size_t>(begin) * dstPixelBytes;
+                for (uint32 i = begin; i < end; ++i, srcPixel += srcPixelBytes, dstPixel += dstPixelBytes)
                 {
-                    r = s_lutGammaToLinear.compute(r);
-                    g = s_lutGammaToLinear.compute(g);
-                    b = s_lutGammaToLinear.compute(b);
-                }
+                    float r, g, b, a;
+                    srcOp->GetRGBA(srcPixel, r, g, b, a);
+                    if (bDeGamma)
+                    {
+                        r = s_lutGammaToLinear.compute(r);
+                        g = s_lutGammaToLinear.compute(g);
+                        b = s_lutGammaToLinear.compute(b);
+                    }
 
-                dstOp->SetRGBA(dstPixelBuf, r, g, b, a);
-            }
+                    dstOp->SetRGBA(dstPixel, r, g, b, a);
+                }
+            });
         }
 
         m_img = dstImage;
