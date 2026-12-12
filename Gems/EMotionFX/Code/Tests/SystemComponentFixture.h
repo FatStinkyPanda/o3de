@@ -65,8 +65,10 @@ namespace EMotionFX
             {
                 AZ::IO::FixedMaxPath enginePath;
                 settingsRegistry->Get(enginePath.Native(), AZ::SettingsRegistryMergeUtils::FilePathKey_EngineRootFolder);
+                // Setting the project path is enough: the ProjectPathChangedEventHandler that the ComponentApplication
+                // constructor registers runs MergeSettingsToRegistry_AddRuntimeFilePaths when the project path changes. A
+                // second, explicit merge here left the registry and every settings origin unchanged and only repeated the work.
                 settingsRegistry->Set(projectPathKey, (enginePath / "AutomatedTesting").Native());
-                AZ::SettingsRegistryMergeUtils::MergeSettingsToRegistry_AddRuntimeFilePaths(*settingsRegistry);
             }
         }
 
