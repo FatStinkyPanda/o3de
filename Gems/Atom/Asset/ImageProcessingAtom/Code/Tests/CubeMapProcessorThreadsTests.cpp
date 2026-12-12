@@ -11,6 +11,9 @@
 #include <AzCore/std/string/string.h>
 
 #include <CCubeMapProcessor.h>
+#include <Converters/Cubemap.h>
+#include <Processing/PixelFormatInfo.h>
+#include <Atom/ImageProcessing/ImageObject.h>
 
 #include <cstring>
 
@@ -117,7 +120,83 @@ namespace UnitTest
         }
     }
 
+    namespace
+    {
+        // A seeded random 256x128 RGBA32F latitude-longitude map (values 0 to 4, exact in float).
+        ImageProcessingAtom::IImageObjectPtr RandomLatLongMap()
+        {
+            using namespace ImageProcessingAtom;
+            IImageObjectPtr image(IImageObject::CreateImage(256, 128, 1, ePixelFormat_R32G32B32A32F));
+            AZ::u8* pixels = nullptr;
+            AZ::u32 pitch = 0;
+            image->GetImagePointer(0, pixels, pitch);
+            AZ::u64 state = 0x1A7105EEDull;
+            for (AZ::u32 row = 0; row < 128; ++row)
+            {
+                float* values = reinterpret_cast<float*>(pixels + row * pitch);
+                for (AZ::u32 i = 0; i < 256 * 4; ++i)
+                {
+                    AZ::u64 z = (state += 0x9E3779B97F4A7C15ull);
+                    z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;
+                    z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;
+                    values[i] = static_cast<float>((z ^ (z >> 31)) % 4096) / 1024.0f;
+                }
+            }
+            return image;
+        }
+
+        AZStd::vector<float> CubemapTexels(const ImageProcessingAtom::IImageObjectPtr& cubemap)
+        {
+            AZ::u8* pixels = nullptr;
+            AZ::u32 pitch = 0;
+            cubemap->GetImagePointer(0, pixels, pitch);
+            const AZ::u32 width = cubemap->GetWidth(0);
+            const AZ::u32 height = cubemap->GetHeight(0);
+            AZStd::vector<float> texels(width * height * 4);
+            for (AZ::u32 row = 0; row < height; ++row)
+            {
+                memcpy(texels.data() + row * width * 4, pixels + row * pitch, width * 4 * sizeof(float));
+            }
+            return texels;
+        }
+    }
+
     using CubeMapProcessorThreadsTest = LeakDetectionFixture;
+
+    // The conversion creates the pixel format table on first use; it is destroyed after each case, as ImageProcessingTest does.
+    class LatLongToCubemapTest : public LeakDetectionFixture
+    {
+    protected:
+        void TearDown() override
+        {
+            ImageProcessingAtom::CPixelFormats::DestroyInstance();
+            LeakDetectionFixture::TearDown();
+        }
+    };
+
+    TEST_F(LatLongToCubemapTest, OutputMatchesTheKnownAnswerForAnyNumberOfThreads)
+    {
+        using ImageProcessingAtom::ConvertLatLongMapToCubemap;
+        const ImageProcessingAtom::IImageObjectPtr latLongMap = RandomLatLongMap();
+
+        // known answer recorded from the conversion before it ran on several threads
+        const ImageProcessingAtom::IImageObjectPtr cubemap = ConvertLatLongMapToCubemap(latLongMap);
+        ASSERT_NE(cubemap, nullptr);
+        EXPECT_EQ(cubemap->GetWidth(0), 64u);
+        EXPECT_EQ(cubemap->GetHeight(0), 64u * 6);
+        const AZStd::vector<float> texels = CubemapTexels(cubemap);
+        EXPECT_EQ(Digest(texels), 0x37F4D24F39B05D79ull) << "digest 0x" << AZStd::string::format("%016llX", Digest(texels)).c_str();
+
+        // 0 is taken as 1 thread; 64 threads: more than the hardware has here
+        for (AZ::u32 threads : { 0u, 1u, 2u, 3u, 7u, 20u, 64u })
+        {
+            const ImageProcessingAtom::IImageObjectPtr threaded = ConvertLatLongMapToCubemap(latLongMap, threads);
+            ASSERT_NE(threaded, nullptr);
+            const AZStd::vector<float> threadedTexels = CubemapTexels(threaded);
+            ASSERT_EQ(threadedTexels.size(), texels.size());
+            EXPECT_EQ(memcmp(threadedTexels.data(), texels.data(), texels.size() * sizeof(float)), 0) << threads << " threads";
+        }
+    }
 
     TEST_F(CubeMapProcessorThreadsTest, CosineFilter_ThreadedOutputIsBitIdenticalToSingleThreaded)
     {

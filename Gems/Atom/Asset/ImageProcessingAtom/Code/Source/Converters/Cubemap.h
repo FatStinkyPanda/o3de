@@ -113,5 +113,8 @@ namespace ImageProcessingAtom
 
     // Helper function to convert Latitude-longitude map to cubemap
     bool IsValidLatLongMap(IImageObjectPtr latitudeMap);
+    // Converts on as many threads as the hardware has.
     IImageObjectPtr ConvertLatLongMapToCubemap(IImageObjectPtr latitudeMap);
+    // Converts on up to numThreads threads (at least one); the output is the same for any number of threads.
+    IImageObjectPtr ConvertLatLongMapToCubemap(IImageObjectPtr latitudeMap, AZ::u32 numThreads);
 }//end namspace ImageProcessing

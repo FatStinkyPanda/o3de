@@ -19,6 +19,9 @@
 #include <Converters/Cubemap.h>
 #include <CCubeMapProcessor.h>
 
+#include <AzCore/std/parallel/atomic.h>
+#include <AzCore/std/parallel/thread.h>
+
 namespace ImageProcessingAtom
 {
     CubemapLayoutInfo CubemapLayout::s_layoutList[CubemapLayoutTypeCount];
@@ -726,6 +729,11 @@ namespace ImageProcessingAtom
 
     IImageObjectPtr ConvertLatLongMapToCubemap(IImageObjectPtr latitudeMap)
     {
+        return ConvertLatLongMapToCubemap(latitudeMap, AZStd::thread::hardware_concurrency());
+    }
+
+    IImageObjectPtr ConvertLatLongMapToCubemap(IImageObjectPtr latitudeMap, AZ::u32 numThreads)
+    {
         const EPixelFormat srcPixelFormat = latitudeMap->GetPixelFormat();
 
         // The map need to be uncompressed format
@@ -773,46 +781,74 @@ namespace ImageProcessingAtom
         IPixelOperationPtr pixelOp = CreatePixelOperation(srcPixelFormat);
 
         AZ::u32 sizePerPixel = CPixelFormats::GetInstance().GetPixelFormatInfo(srcPixelFormat)->bitsPerBlock / 8; //only valid for uncompressed
-        AZ::u32 facePixelCount = faceSize * faceSize;
         float radius = faceSize / 2.0f;
+        AZ::u8* faceBuffers[FaceCount];
         for (AZ::u32 faceIdx = 0; faceIdx < FaceCount; faceIdx++)
         {
-            CubemapFace face = (CubemapFace)faceIdx;
-            AZ::u8* buf = (AZ::u8*)dstCubemap->GetFaceMemBuffer(0, face, outPitch);
+            faceBuffers[faceIdx] = (AZ::u8*)dstCubemap->GetFaceMemBuffer(0, (CubemapFace)faceIdx, outPitch);
+        }
 
-            // Get value from the original map and assign it to each pixel on this face
-            for (AZ::u32 pixelIdx = 0; pixelIdx < facePixelCount; pixelIdx++)
+        // Every destination pixel is computed from its face and position and the source map only, and is written only by the
+        // call for its row, so the rows of all faces are handed out one at a time to the threads and the output is the same
+        // for any number of threads. The pixel operations hold no state.
+        const AZ::u32 rowCount = FaceCount * faceSize;
+        AZStd::atomic<AZ::u32> nextRow{ 0 };
+        auto convertRows = [&]()
+        {
+            for (AZ::u32 row = nextRow.fetch_add(1); row < rowCount; row = nextRow.fetch_add(1))
             {
-                float x =  ((pixelIdx % faceSize) - radius) / radius;
-                float y = -((pixelIdx / faceSize) - radius) / radius;
-                AZ::Vector3 normal = GetNormalForVerticalLayout(face, x, y);
-                float srcU, srcV;
-                NormalToLatLongUV(normal, srcU, srcV);
+                const AZ::u32 faceIdx = row / faceSize;
+                CubemapFace face = (CubemapFace)faceIdx;
+                AZ::u8* buf = faceBuffers[faceIdx];
 
-                // Get 4 corner pixels' color and use them to interpolate the final color of destination pixel
-                float px = srcU * (float)(srcWidth - 1);
-                float py = srcV * (float)(srcHeight - 1);
-                AZ::u32 px1 = (AZ::u32) px;
-                AZ::u32 px2 = ((AZ::u32) px + 1) % srcWidth;
-                AZ::u32 py1 = (AZ::u32) py;
-                AZ::u32 py2 = ((AZ::u32) py + 1) % srcHeight;
-                float t1 = px - px1;
-                float t2 = py - py1;
+                // Get value from the original map and assign it to each pixel on this row of the face
+                const AZ::u32 rowEndPixelIdx = (row % faceSize + 1) * faceSize;
+                for (AZ::u32 pixelIdx = (row % faceSize) * faceSize; pixelIdx < rowEndPixelIdx; pixelIdx++)
+                {
+                    float x =  ((pixelIdx % faceSize) - radius) / radius;
+                    float y = -((pixelIdx / faceSize) - radius) / radius;
+                    AZ::Vector3 normal = GetNormalForVerticalLayout(face, x, y);
+                    float srcU, srcV;
+                    NormalToLatLongUV(normal, srcU, srcV);
 
-                float p1[4], p2[4], p3[4], p4[4];
-                pixelOp->GetRGBA(&srcBuf[(px1 + py1 * srcWidth) * sizePerPixel], p1[0], p1[1], p1[2], p1[3]);
-                pixelOp->GetRGBA(&srcBuf[(px1 + py2 * srcWidth) * sizePerPixel], p2[0], p2[1], p2[2], p2[3]);
-                pixelOp->GetRGBA(&srcBuf[(px2 + py1 * srcWidth) * sizePerPixel], p3[0], p3[1], p3[2], p3[3]);
-                pixelOp->GetRGBA(&srcBuf[(px2 + py2 * srcWidth) * sizePerPixel], p4[0], p4[1], p4[2], p4[3]);
+                    // Get 4 corner pixels' color and use them to interpolate the final color of destination pixel
+                    float px = srcU * (float)(srcWidth - 1);
+                    float py = srcV * (float)(srcHeight - 1);
+                    AZ::u32 px1 = (AZ::u32) px;
+                    AZ::u32 px2 = ((AZ::u32) px + 1) % srcWidth;
+                    AZ::u32 py1 = (AZ::u32) py;
+                    AZ::u32 py2 = ((AZ::u32) py + 1) % srcHeight;
+                    float t1 = px - px1;
+                    float t2 = py - py1;
 
-                float dstP[4];
-                dstP[0] = (1 - t2) * ((1 - t1) * p1[0] + t1 * p3[0]) + t2 * ((1 - t1) * p2[0] + t1 * p4[0]);
-                dstP[1] = (1 - t2) * ((1 - t1) * p1[1] + t1 * p3[1]) + t2 * ((1 - t1) * p2[1] + t1 * p4[1]);
-                dstP[2] = (1 - t2) * ((1 - t1) * p1[2] + t1 * p3[2]) + t2 * ((1 - t1) * p2[2] + t1 * p4[2]);
-                dstP[3] = (1 - t2) * ((1 - t1) * p1[3] + t1 * p3[3]) + t2 * ((1 - t1) * p2[3] + t1 * p4[3]);
+                    float p1[4], p2[4], p3[4], p4[4];
+                    pixelOp->GetRGBA(&srcBuf[(px1 + py1 * srcWidth) * sizePerPixel], p1[0], p1[1], p1[2], p1[3]);
+                    pixelOp->GetRGBA(&srcBuf[(px1 + py2 * srcWidth) * sizePerPixel], p2[0], p2[1], p2[2], p2[3]);
+                    pixelOp->GetRGBA(&srcBuf[(px2 + py1 * srcWidth) * sizePerPixel], p3[0], p3[1], p3[2], p3[3]);
+                    pixelOp->GetRGBA(&srcBuf[(px2 + py2 * srcWidth) * sizePerPixel], p4[0], p4[1], p4[2], p4[3]);
 
-                pixelOp->SetRGBA(&buf[pixelIdx * sizePerPixel], dstP[0], dstP[1], dstP[2], dstP[3]);
+                    float dstP[4];
+                    dstP[0] = (1 - t2) * ((1 - t1) * p1[0] + t1 * p3[0]) + t2 * ((1 - t1) * p2[0] + t1 * p4[0]);
+                    dstP[1] = (1 - t2) * ((1 - t1) * p1[1] + t1 * p3[1]) + t2 * ((1 - t1) * p2[1] + t1 * p4[1]);
+                    dstP[2] = (1 - t2) * ((1 - t1) * p1[2] + t1 * p3[2]) + t2 * ((1 - t1) * p2[2] + t1 * p4[2]);
+                    dstP[3] = (1 - t2) * ((1 - t1) * p1[3] + t1 * p3[3]) + t2 * ((1 - t1) * p2[3] + t1 * p4[3]);
+
+                    pixelOp->SetRGBA(&buf[pixelIdx * sizePerPixel], dstP[0], dstP[1], dstP[2], dstP[3]);
+                }
             }
+        };
+
+        const AZ::u32 threadCount = AZ::GetClamp(numThreads, 1u, rowCount);
+        AZStd::vector<AZStd::thread> workers;
+        workers.reserve(threadCount - 1);
+        for (AZ::u32 threadIdx = 1; threadIdx < threadCount; ++threadIdx)
+        {
+            workers.emplace_back(convertRows);
+        }
+        convertRows();
+        for (AZStd::thread& worker : workers)
+        {
+            worker.join();
         }
 
         delete dstCubemap;
