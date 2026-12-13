@@ -9,6 +9,7 @@
 #include <AzCore/PlatformDef.h>
 
 #include <AzCore/JSON/pointer.h>
+#include <AzCore/Serialization/Json/StackedString.h>
 #include <AzCore/std/smart_ptr/make_shared.h>
 #include <AzCore/std/smart_ptr/shared_ptr.h>
 
@@ -564,5 +565,132 @@ namespace JsonSerializationTests
             nullptr, nullptr, azrtti_typeid<int>(), *m_serializationSettings);
 
         EXPECT_EQ(Outcomes::Catastrophic, result.GetOutcome());
+    }
+
+    // StackedString: the path text the JSON serializers report and use for JSON pointers.
+    class StackedStringTests : public UnitTest::LeakDetectionFixture
+    {
+    protected:
+        // The JSON pointer text of one reference token, written independently of StackedString (RFC 6901, section 3).
+        static AZStd::string EncodeReferenceToken(AZStd::string_view token)
+        {
+            AZStd::string encoded;
+            for (char c : token)
+            {
+                if (c == '~')
+                {
+                    encoded += "~0";
+                }
+                else if (c == '/')
+                {
+                    encoded += "~1";
+                }
+                else
+                {
+                    encoded += c;
+                }
+            }
+            return encoded;
+        }
+    };
+
+    TEST_F(StackedStringTests, JsonPointer_TokensWithEscapeCharacters_KnownAnswers)
+    {
+        AZ::StackedString path(AZ::StackedString::Format::JsonPointer);
+        EXPECT_EQ(AZStd::string_view(""), path.Get());
+        path.Push("O3DE");
+        EXPECT_EQ(AZStd::string_view("/O3DE"), path.Get());
+        path.Push("TokenWith/ForwardSlash");
+        EXPECT_EQ(AZStd::string_view("/O3DE/TokenWith~1ForwardSlash"), path.Get());
+        path.Push("~a/b~");
+        EXPECT_EQ(AZStd::string_view("/O3DE/TokenWith~1ForwardSlash/~0a~1b~0"), path.Get());
+        path.Pop();
+        path.Push("//~~");
+        EXPECT_EQ(AZStd::string_view("/O3DE/TokenWith~1ForwardSlash/~1~1~0~0"), path.Get());
+        path.Pop();
+        path.Push(size_t{ 42 });
+        EXPECT_EQ(AZStd::string_view("/O3DE/TokenWith~1ForwardSlash/42"), path.Get());
+        path.Pop();
+        path.Push("");
+        EXPECT_EQ(AZStd::string_view("/O3DE/TokenWith~1ForwardSlash"), path.Get());
+        path.Pop();
+        path.Pop();
+        path.Pop();
+        EXPECT_EQ(AZStd::string_view(""), path.Get());
+    }
+
+    TEST_F(StackedStringTests, ContextPath_Tokens_KnownAnswers)
+    {
+        AZ::StackedString path(AZ::StackedString::Format::ContextPath);
+        EXPECT_EQ(AZStd::string_view("<root>"), path.Get());
+        path.Push("class");
+        path.Push("a/b~c");
+        path.Push(size_t{ 0 });
+        EXPECT_EQ(AZStd::string_view("class.a/b~c.0"), path.Get());
+        path.Pop();
+        path.Pop();
+        EXPECT_EQ(AZStd::string_view("class"), path.Get());
+    }
+
+    // Random push and pop sequences over tokens made of escape characters, separators and ordinary characters: the
+    // JSON pointer text must equal the independently encoded tokens, and rapidjson's own JSON pointer parser must read
+    // the original tokens back from it.
+    TEST_F(StackedStringTests, JsonPointer_GeneratedPushPopSequences_MatchIndependentEncodingAndParseBack)
+    {
+        constexpr char alphabet[] = { 'a', 'Z', '0', '1', '~', '/', '.', ' ' };
+        AZ::u64 state = 0x9E3779B97F4A7C15ull;
+        auto next = [&state](AZ::u64 bound)
+        {
+            state = state * 6364136223846793005ull + 1442695040888963407ull;
+            return static_cast<size_t>((state >> 33) % bound);
+        };
+
+        for (int sequence = 0; sequence < 200; ++sequence)
+        {
+            AZ::StackedString path(AZ::StackedString::Format::JsonPointer);
+            AZStd::vector<AZStd::string> tokens;
+            for (int step = 0; step < 40; ++step)
+            {
+                if (!tokens.empty() && next(3) == 0)
+                {
+                    path.Pop();
+                    tokens.pop_back();
+                }
+                else
+                {
+                    AZStd::string token;
+                    const size_t length = next(7);
+                    for (size_t i = 0; i < length; ++i)
+                    {
+                        token += alphabet[next(AZ_ARRAY_SIZE(alphabet))];
+                    }
+                    path.Push(token);
+                    tokens.push_back(token);
+                }
+
+                AZStd::string expected;
+                AZStd::vector<AZStd::string> nonEmptyTokens;
+                for (const AZStd::string& token : tokens)
+                {
+                    if (!token.empty())
+                    {
+                        expected += '/';
+                        expected += EncodeReferenceToken(token);
+                        nonEmptyTokens.push_back(token);
+                    }
+                }
+                ASSERT_EQ(AZStd::string_view(expected), path.Get()) << "sequence " << sequence << " step " << step;
+
+                const AZStd::string text(path.Get());
+                rapidjson::Pointer pointer(text.c_str(), text.size());
+                ASSERT_TRUE(pointer.IsValid()) << text.c_str();
+                ASSERT_EQ(nonEmptyTokens.size(), pointer.GetTokenCount()) << text.c_str();
+                for (size_t i = 0; i < nonEmptyTokens.size(); ++i)
+                {
+                    const rapidjson::Pointer::Token& parsed = pointer.GetTokens()[i];
+                    EXPECT_EQ(AZStd::string_view(nonEmptyTokens[i]), AZStd::string_view(parsed.name, parsed.length)) << text.c_str();
+                }
+            }
+        }
     }
 } // namespace JsonSerializationTests

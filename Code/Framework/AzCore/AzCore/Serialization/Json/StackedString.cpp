@@ -7,9 +7,6 @@
  */
 
 #include <AzCore/Serialization/Json/StackedString.h>
-#include <AzCore/std/string/fixed_string.h>
-#include <AzCore/std/ranges/join_view.h>
-#include <AzCore/std/ranges/transform_view.h>
 
 namespace AZ
 {
@@ -18,19 +15,6 @@ namespace AZ
     //! They escape to '~' -> "~0' and `/` = "~1"
     //! @return a fixed_string with max size for two characters
     //! to accomodate the escape tokens
-    [[nodiscard]] static AZStd::fixed_string<2> EncodeJsonPointerCharacter(char elem)
-    {
-        switch (elem)
-        {
-        case JsonPointerEscape:
-            return AZStd::fixed_string<2>(JsonPointerEncodedEscape);
-        case JsonPointerReferenceTokenPrefix:
-            return AZStd::fixed_string<2>(JsonPointerEncodedReferenceTokenPrefix);
-        default:
-            return AZStd::fixed_string<2>{ elem };
-        }
-    }
-
     StackedString::StackedString(Format format)
         : m_format(format)
     {
@@ -53,11 +37,21 @@ namespace AZ
                 return;
             case Format::JsonPointer:
                 m_string += '/';
-                // encode the escape characters in the reference token and flatten the view of fixed_strings
-                // to allow iteration over each chacter
-                for (char elem : value | AZStd::views::transform(&EncodeJsonPointerCharacter) | AZStd::views::join)
                 {
-                    m_string += elem;
+                    // encode the escape characters in the reference token: the characters between them are appended
+                    // as one run, each escape character as its two-character encoding
+                    size_t runStart = 0;
+                    for (size_t index = 0; index < value.size(); ++index)
+                    {
+                        const char elem = value[index];
+                        if (elem == JsonPointerEscape || elem == JsonPointerReferenceTokenPrefix)
+                        {
+                            m_string.append(value.data() + runStart, index - runStart);
+                            m_string += (elem == JsonPointerEscape) ? JsonPointerEncodedEscape : JsonPointerEncodedReferenceTokenPrefix;
+                            runStart = index + 1;
+                        }
+                    }
+                    m_string.append(value.data() + runStart, value.size() - runStart);
                 }
                 return;
             default:
