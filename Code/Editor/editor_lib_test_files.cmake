@@ -10,6 +10,7 @@ set(FILES
     Lib/Tests/IEditorMock.h
     Lib/Tests/test_CryEditPythonBindings.cpp
     Lib/Tests/test_CryEditDocPythonBindings.cpp
+    Lib/Tests/test_ConsoleSCB.cpp
     Lib/Tests/test_EditorPythonBindings.cpp
     Lib/Tests/test_EditorUtils.cpp
     Lib/Tests/test_Main.cpp

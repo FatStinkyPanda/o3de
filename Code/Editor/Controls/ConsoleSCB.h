@@ -135,7 +135,7 @@ private:
     static AZ::ConsoleCommandInvokedEvent::Handler m_commandInvokedHandler;
 };
 
-class CConsoleSCB
+class SANDBOX_API CConsoleSCB
     : public QWidget
     , private AzToolsFramework::EditorPreferencesNotificationBus::Handler
     , public IEditorNotifyListener
@@ -147,6 +147,7 @@ public:
 
     static void RegisterViewClass();
     void SetInputFocus();
+    //! Adds a line; it is drawn on the next turn of the event loop, or by an earlier FlushText.
     void AddToConsole(const QString& text, bool bNewLine);
     void FlushText();
     QSize sizeHint() const override;
@@ -175,6 +176,7 @@ private:
     QScopedPointer<Ui::Console> ui;
 
     Lines m_lines;
+    bool m_flushQueued = false; // a FlushText is waiting for the event loop
     static Lines s_pendingLines;
 
     QList<QColor> m_colorTable;

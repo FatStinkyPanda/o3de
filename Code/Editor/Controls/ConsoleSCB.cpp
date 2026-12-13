@@ -16,6 +16,7 @@
 #include <QSortFilterProxyModel>
 #include <QMenu>
 #include <QScrollBar>
+#include <QTimer>
 #include <QTableView>
 #include <QSyntaxHighlighter>
 
@@ -473,6 +474,13 @@ void CConsoleSCB::RefreshStyle()
     // Clear out the console text when we change our background color since
     // some of the previous text colors may not be appropriate for the
     // new background color
+    if (m_flushQueued)
+    {
+        // Lines queued by AddToConsole were written before this change, so they become part of the text that is
+        // put back below. (The lines the constructor takes from s_pendingLines are not queued: they are drawn,
+        // with their colors, by the FlushText below.)
+        FlushText();
+    }
     QString text = ui->textEdit->toPlainText();
     ui->textEdit->clear();
     m_lines.push_back({ text, false });
@@ -488,11 +496,19 @@ void CConsoleSCB::SetInputFocus()
 void CConsoleSCB::AddToConsole(const QString& text, bool bNewLine)
 {
     m_lines.push_back({ text, bNewLine });
-    FlushText();
+
+    // Lines are drawn together on the next turn of the event loop: the text edit cannot be painted before then,
+    // and drawing every line on its own repeats the cursor and scroll-bar work for each one.
+    if (!m_flushQueued)
+    {
+        m_flushQueued = true;
+        QTimer::singleShot(0, this, &CConsoleSCB::FlushText);
+    }
 }
 
 void CConsoleSCB::FlushText()
 {
+    m_flushQueued = false;
     if (m_lines.empty())
     {
         return;
@@ -507,6 +523,31 @@ void CConsoleSCB::FlushText()
 
     ui->textEdit->moveCursor(QTextCursor::End);
     QTextCursor textCursor = ui->textEdit->textCursor();
+
+    // Consecutive lines with the same color code have the same format, so they are inserted together: the document
+    // gets the same characters with the same formats, and the text edit lays out one insertion instead of one per line.
+    QString run;
+    int runColor = -1;
+    const auto insertRun = [this, &textCursor, &run, &runColor]()
+    {
+        if (runColor < 0)
+        {
+            return;
+        }
+
+        QTextCharFormat format;
+        const QColor color(m_colorTable[runColor]);
+        format.setForeground(color);
+
+        if (runColor != 0)
+        {
+            format.setFontWeight(QFont::Bold);
+        }
+
+        textCursor.setCharFormat(format);
+        textCursor.insertText(run);
+        run.clear();
+    };
 
     while (!m_lines.empty())
     {
@@ -526,18 +567,14 @@ void CConsoleSCB::FlushText()
             text = "\n" + text;
         }
 
-        QTextCharFormat format;
-        const QColor color(m_colorTable[iColor]);
-        format.setForeground(color);
-
-        if (iColor != 0)
+        if (iColor != runColor)
         {
-            format.setFontWeight(QFont::Bold);
+            insertRun();
+            runColor = iColor;
         }
-
-        textCursor.setCharFormat(format);
-        textCursor.insertText(text);
+        run += text;
     }
+    insertRun();
 
     // If the user has selected some text in the text edit area or has scrolled
     // away from the bottom, then restore the previous cursor and keep the scroll
@@ -1359,6 +1396,7 @@ void CConsoleSCB::toggleConsoleSearch()
 
 void CConsoleSCB::findPrevious()
 {
+    FlushText(); // search every line written so far
     const auto text = ui->lineEditFind->text();
     auto found = ui->textEdit->find(text, QTextDocument::FindBackward);
 
@@ -1377,6 +1415,7 @@ void CConsoleSCB::findPrevious()
 
 void CConsoleSCB::findNext()
 {
+    FlushText(); // search every line written so far
     const auto text = ui->lineEditFind->text();
     auto found = ui->textEdit->find(text);
 
@@ -1405,6 +1444,7 @@ void CConsoleSCB::OnEditorNotifyEvent(EEditorNotifyEvent event)
     case eNotify_OnBeginGameMode:
         if (gSettings.clearConsoleOnGameModeStart)
         {
+            FlushText(); // the queued lines were written before game mode started, so they are cleared too
             ui->textEdit->clear();
         }
         break;
