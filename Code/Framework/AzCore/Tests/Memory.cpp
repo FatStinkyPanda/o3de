@@ -18,6 +18,8 @@
 #include <AzCore/std/parallel/containers/lock_free_intrusive_stamped_stack.h>
 #include <AzCore/std/parallel/mutex.h>
 #include <AzCore/std/parallel/lock.h>
+#include <AzCore/std/parallel/atomic.h>
+#include <AzCore/std/containers/vector.h>
 
 #include <AzCore/std/containers/intrusive_slist.h>
 #include <AzCore/std/containers/intrusive_list.h>
@@ -2062,3 +2064,144 @@ namespace UnitTest
 }
 
 // GlobalNewDeleteTest-End
+
+
+namespace UnitTest
+{
+    // The allocator of the allocation records' own memory. Its free lists are process-wide, so the reuse tests use size
+    // classes the records themselves do not use (their nodes and stack-frame blocks are smaller than 300 bytes).
+    class AllocationRecordsAllocatorTests : public LeakDetectionFixture
+    {
+    };
+
+    TEST_F(AllocationRecordsAllocatorTests, FreedBlock_IsReusedOnlyForTheSameSizeClass)
+    {
+        AZ::Debug::AllocationRecordsAllocator allocator;
+        void* a = allocator.allocate(500, 8); // size class 497..512
+        ASSERT_NE(nullptr, a);
+        memset(a, 0xA5, 500);
+        allocator.deallocate(a, 500, 8);
+
+        void* b = allocator.allocate(496, 8); // size class 481..496
+        EXPECT_NE(a, b);
+        void* c = allocator.allocate(512, 8); // same size class as a
+        EXPECT_EQ(a, c);
+        memset(c, 0x5A, 512); // the whole size class belongs to the block
+
+        allocator.deallocate(c, 512, 8);
+        allocator.deallocate(b, 496, 8);
+    }
+
+    TEST_F(AllocationRecordsAllocatorTests, Alignment_UpToSixteenPooled_LargerHonouredAndNotPooled)
+    {
+        AZ::Debug::AllocationRecordsAllocator allocator;
+        for (size_t alignment : { size_t{ 1 }, size_t{ 8 }, size_t{ 16 } })
+        {
+            void* p = allocator.allocate(400, alignment);
+            ASSERT_NE(nullptr, p);
+            EXPECT_EQ(0u, reinterpret_cast<uintptr_t>(p) % 16);
+            allocator.deallocate(p, 400, alignment);
+        }
+        void* q = allocator.allocate(400, 64);
+        ASSERT_NE(nullptr, q);
+        EXPECT_EQ(0u, reinterpret_cast<uintptr_t>(q) % 64);
+        allocator.deallocate(q, 400, 64);
+        void* r = allocator.allocate(400, 64); // a 64-aligned block is never taken from the 16-aligned size class
+        EXPECT_EQ(0u, reinterpret_cast<uintptr_t>(r) % 64);
+        allocator.deallocate(r, 400, 64);
+    }
+
+    TEST_F(AllocationRecordsAllocatorTests, Reallocate_KeepsTheContents_AndTheBlockCanBePooledAfterwards)
+    {
+        AZ::Debug::AllocationRecordsAllocator allocator;
+        auto* p = static_cast<unsigned char*>(allocator.allocate(300, 8));
+        for (int i = 0; i < 300; ++i)
+        {
+            p[i] = static_cast<unsigned char>(i * 7);
+        }
+        auto* q = static_cast<unsigned char*>(allocator.reallocate(p, 450, 8)); // size class 449..464
+        ASSERT_NE(nullptr, q);
+        for (int i = 0; i < 300; ++i)
+        {
+            ASSERT_EQ(static_cast<unsigned char>(i * 7), q[i]) << i;
+        }
+        memset(q, 0x11, 464);
+        allocator.deallocate(q, 450, 8);
+        void* r = allocator.allocate(464, 8);
+        EXPECT_EQ(static_cast<void*>(q), r);
+        memset(r, 0x22, 464);
+        allocator.deallocate(r, 464, 8);
+    }
+
+    TEST_F(AllocationRecordsAllocatorTests, FreeOfUnknownSizeOrAlignment_GoesToTheOs)
+    {
+        AZ::Debug::AllocationRecordsAllocator allocator;
+        void* p = allocator.allocate(420, 8);
+        allocator.deallocate(p, 0, 0);
+        void* q = allocator.allocate(420, 8);
+        allocator.deallocate(q, 420, 0);
+        allocator.deallocate(nullptr, 420, 8);
+    }
+
+    // Threads allocate and free blocks of every pooled size class and write their own pattern over each block they hold;
+    // a block handed to two holders at once would show another thread's bytes.
+    TEST_F(AllocationRecordsAllocatorTests, ConcurrentAllocateAndFree_EachBlockHasOneHolder)
+    {
+        constexpr int threadCount = 8;
+        constexpr int iterations = 20000;
+        AZStd::atomic_int failures{ 0 };
+        auto worker = [&failures](int threadIndex)
+        {
+            AZ::Debug::AllocationRecordsAllocator allocator;
+            struct Held
+            {
+                unsigned char* m_block;
+                size_t m_size;
+            };
+            Held held[16] = {};
+            AZ::u64 state = 0x9E3779B97F4A7C15ull * (threadIndex + 1);
+            const auto pattern = static_cast<unsigned char>(0x40 + threadIndex);
+            for (int i = 0; i < iterations; ++i)
+            {
+                state = state * 6364136223846793005ull + 1442695040888963407ull;
+                Held& slot = held[(state >> 33) % 16];
+                if (slot.m_block)
+                {
+                    for (size_t b = 0; b < slot.m_size; ++b)
+                    {
+                        if (slot.m_block[b] != pattern)
+                        {
+                            ++failures;
+                            break;
+                        }
+                    }
+                    allocator.deallocate(slot.m_block, slot.m_size, 8);
+                    slot.m_block = nullptr;
+                }
+                else
+                {
+                    slot.m_size = 1 + (state >> 40) % AZ::Debug::AllocationRecordsAllocator::s_maxPooledSize;
+                    slot.m_block = static_cast<unsigned char*>(allocator.allocate(slot.m_size, 8));
+                    memset(slot.m_block, pattern, slot.m_size);
+                }
+            }
+            for (Held& slot : held)
+            {
+                if (slot.m_block)
+                {
+                    allocator.deallocate(slot.m_block, slot.m_size, 8);
+                }
+            }
+        };
+        AZStd::vector<AZStd::thread> threads;
+        for (int t = 0; t < threadCount; ++t)
+        {
+            threads.emplace_back([&worker, t]() { worker(t); });
+        }
+        for (AZStd::thread& thread : threads)
+        {
+            thread.join();
+        }
+        EXPECT_EQ(0, failures.load());
+    }
+} // namespace UnitTest

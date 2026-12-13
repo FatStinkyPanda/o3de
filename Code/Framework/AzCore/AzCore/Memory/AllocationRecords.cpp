@@ -15,9 +15,115 @@
 #include <AzCore/std/parallel/scoped_lock.h>
 
 #include <AzCore/Debug/StackTracer.h>
+#include <AzCore/Memory/OSAllocator_Platform.h>
+
+#include <new>
 
 namespace AZ::Debug
 {
+    namespace AllocationRecordsAllocatorInternal
+    {
+        constexpr size_t SizeClassBytes = 16;
+        constexpr size_t SizeClassCount = AllocationRecordsAllocator::s_maxPooledSize / SizeClassBytes;
+        static_assert(AllocationRecordsAllocator::s_maxPooledSize % SizeClassBytes == 0);
+        static_assert(AllocationRecordsAllocator::s_pooledAlignment >= alignof(void*));
+
+        struct FreeBlock
+        {
+            FreeBlock* m_next;
+        };
+        static_assert(sizeof(FreeBlock) <= SizeClassBytes);
+
+        struct SizeClassFreeList
+        {
+            AZStd::mutex m_mutex;
+            FreeBlock* m_head = nullptr;
+        };
+
+        struct FreeLists
+        {
+            SizeClassFreeList m_sizeClasses[SizeClassCount];
+        };
+
+        // Made in static storage on first use and never destroyed: allocation records can free their memory until the
+        // very end of the process, also after static destructors have run.
+        FreeLists& GetFreeLists()
+        {
+            alignas(FreeLists) static unsigned char storage[sizeof(FreeLists)];
+            static FreeLists* freeLists = new (storage) FreeLists();
+            return *freeLists;
+        }
+
+        bool IsPooled(size_t byteSize, size_t alignment)
+        {
+            return byteSize > 0 && byteSize <= AllocationRecordsAllocator::s_maxPooledSize &&
+                alignment <= AllocationRecordsAllocator::s_pooledAlignment;
+        }
+
+        size_t SizeClassIndex(size_t byteSize)
+        {
+            return (byteSize - 1) / SizeClassBytes;
+        }
+
+        size_t SizeClassSize(size_t byteSize)
+        {
+            return (SizeClassIndex(byteSize) + 1) * SizeClassBytes;
+        }
+
+        // Every OS block for an alignment of up to s_pooledAlignment is made with s_pooledAlignment, so that a reallocation
+        // passes the alignment the block was made with whatever its size was.
+        size_t OsAlignment(size_t alignment)
+        {
+            return alignment <= AllocationRecordsAllocator::s_pooledAlignment ? AllocationRecordsAllocator::s_pooledAlignment : alignment;
+        }
+    } // namespace AllocationRecordsAllocatorInternal
+
+    AllocationRecordsAllocator::pointer AllocationRecordsAllocator::allocate(size_type byteSize, align_type alignment)
+    {
+        using namespace AllocationRecordsAllocatorInternal;
+        if (IsPooled(byteSize, alignment))
+        {
+            SizeClassFreeList& freeList = GetFreeLists().m_sizeClasses[SizeClassIndex(byteSize)];
+            {
+                AZStd::scoped_lock lock(freeList.m_mutex);
+                if (FreeBlock* block = freeList.m_head; block != nullptr)
+                {
+                    freeList.m_head = block->m_next;
+                    return block;
+                }
+            }
+            return AZ_OS_MALLOC(SizeClassSize(byteSize), s_pooledAlignment);
+        }
+        return AZ_OS_MALLOC(byteSize, OsAlignment(alignment));
+    }
+
+    void AllocationRecordsAllocator::deallocate(pointer ptr, size_type byteSize, align_type alignment)
+    {
+        using namespace AllocationRecordsAllocatorInternal;
+        if (ptr == nullptr)
+        {
+            return;
+        }
+        // A free that does not say the alignment the block was allocated with cannot be known to be a pooled block
+        if (alignment != 0 && IsPooled(byteSize, alignment))
+        {
+            SizeClassFreeList& freeList = GetFreeLists().m_sizeClasses[SizeClassIndex(byteSize)];
+            FreeBlock* block = new (ptr) FreeBlock;
+            AZStd::scoped_lock lock(freeList.m_mutex);
+            block->m_next = freeList.m_head;
+            freeList.m_head = block;
+            return;
+        }
+        AZ_OS_FREE(ptr);
+    }
+
+    AllocationRecordsAllocator::pointer AllocationRecordsAllocator::reallocate(pointer ptr, size_type newSize, align_type alignment)
+    {
+        using namespace AllocationRecordsAllocatorInternal;
+        // a block that may later be freed into a size class must hold the whole size class
+        return AZ_OS_REALLOC(ptr, IsPooled(newSize, alignment) ? SizeClassSize(newSize) : newSize, OsAlignment(alignment));
+    }
+
     // Many PC tools break with alloc/free size mismatches when the memory guard is enabled.  Disable for now
     //#define ENABLE_MEMORY_GUARD
 
