@@ -2429,6 +2429,113 @@ namespace UnitTest
         EXPECT_FALSE(AZStd::wildcard_match(xmlFilter, "Xtest.xml"));
     }
 
+    // wildcard_match compared with an independent matcher (dynamic programming over filter and name prefixes) on 15,000 generated
+    // filters and names, case-insensitive and case-sensitive; the generated filters are often '*' followed by plain text,
+    // the shape that takes wildcard_match's suffix comparison.
+    TEST_F(String, WildcardMatch_MatchesIndependentMatcher_OnGeneratedInputs)
+    {
+        auto referenceMatch = [](AZStd::string_view filter, AZStd::string_view name, bool ignoreCase)
+        {
+            auto same = [ignoreCase](char left, char right)
+            {
+                return ignoreCase ? tolower(left) == tolower(right) : left == right;
+            };
+            // matches[f][n]: filter[0, f) matches name[0, n)
+            AZStd::vector<AZStd::vector<bool>> matches(filter.size() + 1, AZStd::vector<bool>(name.size() + 1, false));
+            matches[0][0] = true;
+            for (size_t f = 1; f <= filter.size(); ++f)
+            {
+                matches[f][0] = matches[f - 1][0] && filter[f - 1] == '*';
+                for (size_t n = 1; n <= name.size(); ++n)
+                {
+                    if (filter[f - 1] == '*')
+                    {
+                        matches[f][n] = matches[f - 1][n] || matches[f][n - 1];
+                    }
+                    else
+                    {
+                        matches[f][n] = matches[f - 1][n - 1] && (filter[f - 1] == '?' || same(filter[f - 1], name[n - 1]));
+                    }
+                }
+            }
+            return static_cast<bool>(matches[filter.size()][name.size()]);
+        };
+
+        const char alphabet[] = { 'a', 'A', 'b', 'B', '.', '/', 'p', 'N', 'g' };
+        AZ::u64 state = 0xC0FFEE1234567ull;
+        auto next = [&state](AZ::u64 bound) -> AZ::u64
+        {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            return state % bound;
+        };
+        size_t matched = 0;
+        size_t checked = 0;
+        for (int iteration = 0; iteration < 15000; ++iteration)
+        {
+            AZStd::string name;
+            const size_t nameLength = next(9);
+            for (size_t i = 0; i < nameLength; ++i)
+            {
+                name += alphabet[next(AZ_ARRAY_SIZE(alphabet))];
+            }
+            AZStd::string filter;
+            const size_t shape = next(4);
+            if (shape == 0)
+            {
+                // '*' + a tail of the name (often a match), with its letters' case flipped sometimes
+                filter = "*";
+                const size_t tailLength = name.empty() ? 0 : next(name.size() + 1);
+                AZStd::string tail = name.substr(name.size() - tailLength);
+                for (char& ch : tail)
+                {
+                    if (next(3) == 0)
+                    {
+                        ch = static_cast<char>(isupper(ch) ? tolower(ch) : toupper(ch));
+                    }
+                }
+                filter += tail;
+            }
+            else
+            {
+                const size_t filterLength = next(7);
+                for (size_t i = 0; i < filterLength; ++i)
+                {
+                    const size_t pick = next(AZ_ARRAY_SIZE(alphabet) + 3);
+                    filter += pick < AZ_ARRAY_SIZE(alphabet) ? alphabet[pick] : (pick == AZ_ARRAY_SIZE(alphabet) ? '?' : '*');
+                }
+                if (shape == 1)
+                {
+                    filter.insert(filter.begin(), '*');
+                }
+            }
+            const bool expectedInsensitive = referenceMatch(filter, name, true);
+            const bool expectedSensitive = referenceMatch(filter, name, false);
+            EXPECT_EQ(expectedInsensitive, AZStd::wildcard_match(filter, name)) << "filter '" << filter.c_str() << "' name '" << name.c_str() << "'";
+            EXPECT_EQ(expectedSensitive, AZStd::wildcard_match_case(filter, name)) << "filter '" << filter.c_str() << "' name '" << name.c_str() << "'";
+            matched += expectedInsensitive ? 1 : 0;
+            ++checked;
+        }
+        // the generated pairs exercise both answers
+        EXPECT_GT(matched, checked / 10);
+        EXPECT_LT(matched, checked * 9 / 10);
+    }
+
+    TEST_F(String, WildcardMatch_SuffixFilters_KnownAnswers)
+    {
+        EXPECT_TRUE(AZStd::wildcard_match("*.png", "textures/stone.PNG"));
+        EXPECT_FALSE(AZStd::wildcard_match_case("*.png", "textures/stone.PNG"));
+        EXPECT_TRUE(AZStd::wildcard_match("*.png", ".png"));
+        EXPECT_FALSE(AZStd::wildcard_match("*.png", "png"));
+        EXPECT_FALSE(AZStd::wildcard_match("*.png", "stone.png.bak"));
+        EXPECT_TRUE(AZStd::wildcard_match("**.png", "a.png"));
+        EXPECT_TRUE(AZStd::wildcard_match("*_ddna.tif", "brick_DDNA.tif"));
+        EXPECT_FALSE(AZStd::wildcard_match("*_ddna.tif", "brick_ddn.tif"));
+        static_assert(AZStd::wildcard_match_case("*.png", "a/b.png"));
+        static_assert(!AZStd::wildcard_match_case("*.png", "a/b.pngx"));
+    }
+
     TEST_F(String, WildcardMatchCase_CanBeCompileTimeEvaluated_Succeeds)
     {
         constexpr AZStd::string_view filter1{ "bl?h.*" };
