@@ -8,6 +8,7 @@
 
 
 #include "Movie.h"
+#include <Maestro/MaestroGlobalEnvironment.h>
 
 #include "AnimPostFXNode.h"
 #include "AnimScreenFaderNode.h"
@@ -203,6 +204,14 @@ namespace Internal
         return deltaTime;
     }
 } // namespace Internal
+
+namespace Maestro
+{
+    void SetStaticLibraryGlobalEnvironment(SSystemGlobalEnvironment* environment)
+    {
+        gEnv = environment;
+    }
+} // namespace Maestro
 
 CMovieSystem::CMovieSystem(ISystem* pSystem)
 {

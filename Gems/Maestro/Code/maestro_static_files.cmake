@@ -17,6 +17,7 @@ set(FILES
     Source/Cinematics/AnimSequence.cpp
     Source/Cinematics/CharacterTrackAnimator.cpp
     Source/Cinematics/Movie.cpp
+    Include/Maestro/MaestroGlobalEnvironment.h
     Source/Cinematics/2DSpline.h
     Source/Cinematics/AnimSerializer.h
     Source/Cinematics/AnimSequence.h

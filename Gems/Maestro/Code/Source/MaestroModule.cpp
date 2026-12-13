@@ -15,6 +15,8 @@
 #include "MaestroSystemComponent.h"
 
 #include <IGem.h>
+#include <ISystem.h>
+#include <Maestro/MaestroGlobalEnvironment.h>
 
 namespace Maestro
 {
@@ -49,6 +51,25 @@ namespace Maestro
                 azrtti_typeid<MaestroAllocatorComponent>(),
                 azrtti_typeid<MaestroSystemComponent>()
             };
+        }
+
+    protected:
+        // CryHooksModule sets this module's gEnv; Maestro.Static, a shared library of its own in non-monolithic builds,
+        // needs its copy set too: the movie system it holds is created when CrySystem has initialized.
+        void OnCrySystemPreInitialize(ISystem& system, const SSystemInitParams& systemInitParams) override
+        {
+            CryHooksModule::OnCrySystemPreInitialize(system, systemInitParams);
+#if !defined(AZ_MONOLITHIC_BUILD)
+            SetStaticLibraryGlobalEnvironment(system.GetGlobalEnvironment());
+#endif
+        }
+
+        void OnCrySystemPostShutdown() override
+        {
+            CryHooksModule::OnCrySystemPostShutdown();
+#if !defined(AZ_MONOLITHIC_BUILD)
+            SetStaticLibraryGlobalEnvironment(nullptr);
+#endif
         }
     };
 }
