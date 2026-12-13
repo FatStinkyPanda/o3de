@@ -86,6 +86,41 @@ namespace AZ::MeshBuilder
             {}
         };
 
+        //! The vertices made from one original vertex, in the order they were added. Most original vertices have
+        //! exactly one, so the first is kept inline and only further ones are stored in an allocated vector.
+        class Duplicates
+        {
+        public:
+            size_t size() const
+            {
+                return m_count;
+            }
+
+            const Vertex& operator[](size_t duplicate) const
+            {
+                AZ_Assert(duplicate < m_count, "Duplicate %zu out of range, there are %zu.", duplicate, m_count);
+                return duplicate == 0 ? m_first : m_more[duplicate - 1];
+            }
+
+            void emplace_back(const AttribType& value, size_t orgVertex)
+            {
+                if (m_count == 0)
+                {
+                    m_first = Vertex(value, orgVertex);
+                }
+                else
+                {
+                    m_more.emplace_back(value, orgVertex);
+                }
+                ++m_count;
+            }
+
+        private:
+            Vertex m_first;
+            AZStd::vector<Vertex> m_more;
+            size_t m_count = 0;
+        };
+
         MeshBuilderVertexAttributeLayerT(size_t numOrgVerts, bool isScale = false, bool isDeformable = false)
             : MeshBuilderVertexAttributeLayer(isScale, isDeformable)
             , mVertices(numOrgVerts)
@@ -133,7 +168,7 @@ namespace AZ::MeshBuilder
         }
 
     private:
-        AZStd::vector<AZStd::vector<Vertex>> mVertices;
+        AZStd::vector<Duplicates> mVertices;
         AttribType mVertexValue;
     };
 
