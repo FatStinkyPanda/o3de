@@ -52,6 +52,30 @@ namespace AZStd
             {
                 return true;
             }
+            // Fast path: when the rest of the filter holds no wildcard ("*.png"), the search below can only succeed where
+            // exactly that many characters of the name are left, so it reduces to comparing the name's tail with it.
+            // The comparisons are made with the same arguments in the same order as the search below makes them for
+            // that position: the first one (filter, name), the following ones (name, filter).
+            if (findFilterPos.find_first_of("*?") == AZStd::string_view::npos)
+            {
+                if (findCharPos.size() < findFilterPos.size())
+                {
+                    return false;
+                }
+                const AZStd::string_view tail = findCharPos.substr(findCharPos.size() - findFilterPos.size());
+                if (!binaryOp(findFilterPos.front(), tail.front()))
+                {
+                    return false;
+                }
+                for (size_t index = 1; index < tail.size(); ++index)
+                {
+                    if (!binaryOp(tail[index], findFilterPos[index]))
+                    {
+                        return false;
+                    }
+                }
+                return true;
+            }
 
             // Our strategy is that we will start from the end and continue backtracking until either we find a match or we reach to the beginning of the name,
             // for eg if the name is                  "123.systemfile.pak.3" and the filter is  "*.pak.*" , the intial positions at which the pointers point to are as below
