@@ -8350,3 +8350,70 @@ namespace UnitTest
         EXPECT_EQ(AssociativeType::UnorderedMap, unorderedMapAssociativeContainer->GetAssociativeType());
     }
 }
+
+namespace UnitTest
+{
+    class FindGenericClassInfoTests : public LeakDetectionFixture
+    {
+    };
+
+    // FindGenericClassInfo answers a type id with a GenericClassInfo registered under that specialized type id when there
+    // is one, otherwise with one whose legacy specialized type id it is, and with nullptr for type ids of no generic type.
+    // The answers for every probed id are also printed, so that two builds can be compared answer by answer.
+    TEST_F(FindGenericClassInfoTests, FindGenericClassInfo_SpecializedLegacyAndUnknownIds_KnownAnswers)
+    {
+        AZ::SerializeContext serializeContext;
+        AZ::GenericClassInfo* infos[] = {
+            AZ::SerializeGenericTypeInfo<AZStd::vector<int>>::GetGenericInfo(),
+            AZ::SerializeGenericTypeInfo<AZStd::vector<float>>::GetGenericInfo(),
+            AZ::SerializeGenericTypeInfo<AZStd::unordered_map<int, float>>::GetGenericInfo(),
+            AZ::SerializeGenericTypeInfo<AZStd::string>::GetGenericInfo(),
+        };
+        for (AZ::GenericClassInfo* info : infos)
+        {
+            ASSERT_NE(nullptr, info);
+            info->Reflect(&serializeContext);
+        }
+
+        AZStd::vector<AZ::TypeId> probes;
+        for (AZ::GenericClassInfo* info : infos)
+        {
+            probes.push_back(info->GetSpecializedTypeId());
+            probes.push_back(info->GetLegacySpecializedTypeId());
+        }
+        size_t legacyOnlyProbes = 0;
+        for (const AZ::TypeId& probe : probes)
+        {
+            const bool isSpecialized = AZStd::any_of(AZStd::begin(infos), AZStd::end(infos),
+                [&probe](AZ::GenericClassInfo* info) { return info->GetSpecializedTypeId() == probe; });
+            const bool isLegacy = AZStd::any_of(AZStd::begin(infos), AZStd::end(infos),
+                [&probe](AZ::GenericClassInfo* info) { return info->GetLegacySpecializedTypeId() == probe; });
+            AZ::GenericClassInfo* found = serializeContext.FindGenericClassInfo(probe);
+            ASSERT_NE(nullptr, found) << probe.ToString<AZStd::string>().c_str();
+            if (isSpecialized)
+            {
+                EXPECT_EQ(probe, found->GetSpecializedTypeId()) << probe.ToString<AZStd::string>().c_str();
+            }
+            else
+            {
+                ASSERT_TRUE(isLegacy);
+                EXPECT_EQ(probe, found->GetLegacySpecializedTypeId()) << probe.ToString<AZStd::string>().c_str();
+                ++legacyOnlyProbes;
+            }
+            printf("FindGenericClassInfo %s -> %s\n", probe.ToString<AZStd::string>().c_str(),
+                found->GetSpecializedTypeId().ToString<AZStd::string>().c_str());
+        }
+        EXPECT_GT(legacyOnlyProbes, 0u); // the legacy lookup path is exercised
+
+        EXPECT_EQ(nullptr, serializeContext.FindGenericClassInfo(azrtti_typeid<int>()));
+        EXPECT_EQ(nullptr, serializeContext.FindGenericClassInfo(AZ::Uuid::CreateString("{6C1F2E7A-0D7B-4C63-9B4E-3E0B2C5D8A11}")));
+        EXPECT_EQ(nullptr, serializeContext.FindGenericClassInfo(AZ::Uuid::CreateNull()));
+
+        serializeContext.EnableRemoveReflection();
+        for (AZ::GenericClassInfo* info : infos)
+        {
+            info->Reflect(&serializeContext);
+        }
+        serializeContext.DisableRemoveReflection();
+    }
+}

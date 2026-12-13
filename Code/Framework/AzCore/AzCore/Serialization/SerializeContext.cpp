@@ -714,21 +714,19 @@ namespace AZ
     //=========================================================================
     GenericClassInfo* SerializeContext::FindGenericClassInfo(const Uuid& classId) const
     {
-        Uuid resolvedUuid = classId;
-        // If the classId is not in the registered typeid to GenericClassInfo Map attempt to look it up in the legacy specialization
-        // typeid map
-        if (m_uuidGenericMap.count(resolvedUuid) == 0)
-        {
-            auto foundIt = m_legacySpecializeTypeIdToTypeIdMap.find(classId);
-            if (foundIt != m_legacySpecializeTypeIdToTypeIdMap.end())
-            {
-                resolvedUuid = foundIt->second;
-            }
-        }
-        auto genericClassIt = m_uuidGenericMap.find(resolvedUuid);
-        if (genericClassIt != m_uuidGenericMap.end())
+        if (auto genericClassIt = m_uuidGenericMap.find(classId); genericClassIt != m_uuidGenericMap.end())
         {
             return genericClassIt->second;
+        }
+
+        // If the classId is not in the registered typeid to GenericClassInfo Map attempt to look it up in the legacy specialization
+        // typeid map
+        if (auto foundIt = m_legacySpecializeTypeIdToTypeIdMap.find(classId); foundIt != m_legacySpecializeTypeIdToTypeIdMap.end())
+        {
+            if (auto genericClassIt = m_uuidGenericMap.find(foundIt->second); genericClassIt != m_uuidGenericMap.end())
+            {
+                return genericClassIt->second;
+            }
         }
 
         return nullptr;
