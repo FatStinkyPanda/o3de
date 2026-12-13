@@ -340,6 +340,96 @@ namespace UnitTest
         static_assert(hashStringUuid.GetHash() == expectedHashValue);
     }
 
+    // The run-time comparisons against a byte-by-byte reference (unsigned bytes, first byte most significant): pairs that
+    // differ in exactly one byte at every position, with values on both sides of 0x7F/0x80 and 0x00/0xFF, random pairs,
+    // equal pairs, and UUIDs that are null but for one byte.
+    TEST_F(UuidTests, Comparisons_GeneratedPairs_MatchByteReference)
+    {
+        auto referenceCompare = [](const AZ::Uuid& a, const AZ::Uuid& b)
+        {
+            for (size_t i = 0; i < 16; ++i)
+            {
+                const unsigned int x = static_cast<unsigned int>(*(a.begin() + i));
+                const unsigned int y = static_cast<unsigned int>(*(b.begin() + i));
+                if (x != y)
+                {
+                    return x < y ? -1 : 1;
+                }
+            }
+            return 0;
+        };
+        auto check = [&referenceCompare](const AZ::Uuid& a, const AZ::Uuid& b)
+        {
+            const int expected = referenceCompare(a, b);
+            EXPECT_EQ(expected == 0, a == b);
+            EXPECT_EQ(expected != 0, a != b);
+            EXPECT_EQ(expected < 0, a < b);
+            EXPECT_EQ(expected > 0, a > b);
+            EXPECT_EQ(expected <= 0, a <= b);
+            EXPECT_EQ(expected >= 0, a >= b);
+        };
+        auto fromBytes = [](const AZ::u8 (&bytes)[16])
+        {
+            AZ::Uuid uuid;
+            for (size_t i = 0; i < 16; ++i)
+            {
+                *(uuid.begin() + i) = AZStd::byte(bytes[i]);
+            }
+            return uuid;
+        };
+
+        const AZ::u8 values[] = { 0x00, 0x01, 0x7F, 0x80, 0xFE, 0xFF };
+        AZ::u64 state = 0x6A09E667F3BCC908ull;
+        auto nextByte = [&state]()
+        {
+            state = state * 6364136223846793005ull + 1442695040888963407ull;
+            return static_cast<AZ::u8>(state >> 56);
+        };
+
+        for (int round = 0; round < 50; ++round)
+        {
+            AZ::u8 base[16];
+            for (AZ::u8& byte : base)
+            {
+                byte = nextByte();
+            }
+            for (size_t position = 0; position < 16; ++position)
+            {
+                for (AZ::u8 x : values)
+                {
+                    for (AZ::u8 y : values)
+                    {
+                        AZ::u8 left[16], right[16];
+                        memcpy(left, base, 16);
+                        memcpy(right, base, 16);
+                        left[position] = x;
+                        right[position] = y;
+                        check(fromBytes(left), fromBytes(right));
+                    }
+                }
+            }
+            AZ::u8 other[16];
+            for (AZ::u8& byte : other)
+            {
+                byte = nextByte();
+            }
+            check(fromBytes(base), fromBytes(other));
+            check(fromBytes(base), fromBytes(base));
+        }
+
+        EXPECT_TRUE(AZ::Uuid().IsNull());
+        EXPECT_TRUE(AZ::Uuid::CreateNull().IsNull());
+        for (size_t position = 0; position < 16; ++position)
+        {
+            for (AZ::u8 value : values)
+            {
+                AZ::u8 bytes[16] = {};
+                bytes[position] = value;
+                EXPECT_EQ(value == 0, fromBytes(bytes).IsNull()) << position << " " << static_cast<int>(value);
+            }
+        }
+    }
+
     namespace UuidTestInternal
     {
         template<auto TypeId>
