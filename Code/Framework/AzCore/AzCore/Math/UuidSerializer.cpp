@@ -17,6 +17,54 @@ namespace AZ
 {
     AZ_CLASS_ALLOCATOR_IMPL(JsonUuidSerializer, SystemAllocator);
 
+    namespace UuidSerializerInternal
+    {
+        bool IsHexDigit(char c)
+        {
+            return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F');
+        }
+
+        //! Finds the first "{", 8 hex digits, "-" or nothing, 4 hex digits, "-" or nothing, 4 hex digits, "-" or nothing,
+        //! 4 hex digits, "-" or nothing, 12 hex digits and "}" in [begin, end), hex digits in either case: the leftmost
+        //! match of the regular expression \{[a-f0-9]{8}-?[a-f0-9]{4}-?[a-f0-9]{4}-?[a-f0-9]{4}-?[a-f0-9]{12}\} (case
+        //! insensitive). As a dash is not a hex digit, a match from a given "{" is unique, so trying every "{" from the left
+        //! finds what the regular expression search finds. Returns the "{" of the match and its length, or nullptr.
+        const char* FindUuid(const char* begin, const char* end, size_t& length)
+        {
+            constexpr size_t groupLengths[] = { 8, 4, 4, 4, 12 };
+            for (const char* start = begin; start != end; ++start)
+            {
+                if (*start != '{')
+                {
+                    continue;
+                }
+                const char* position = start + 1;
+                bool matched = true;
+                for (size_t group = 0; matched && group < AZ_ARRAY_SIZE(groupLengths); ++group)
+                {
+                    if (group > 0 && position != end && *position == '-')
+                    {
+                        ++position;
+                    }
+                    for (size_t digit = 0; digit < groupLengths[group]; ++digit, ++position)
+                    {
+                        if (position == end || !IsHexDigit(*position))
+                        {
+                            matched = false;
+                            break;
+                        }
+                    }
+                }
+                if (matched && position != end && *position == '}')
+                {
+                    length = static_cast<size_t>(position + 1 - start);
+                    return start;
+                }
+            }
+            return nullptr;
+        }
+    } // namespace UuidSerializerInternal
+
     JsonUuidSerializer::MessageResult::MessageResult(AZStd::string_view message, JsonSerializationResult::ResultCode result)
         : m_message(message)
         , m_result(result)
@@ -27,8 +75,6 @@ namespace AZ
         : m_zeroUuidString(AZ::Uuid::CreateNull().ToString<AZStd::string>())
         , m_zeroUuidStringNoDashes(AZ::Uuid::CreateNull().ToString<AZStd::string>(true, false))
     {
-        m_uuidFormat = AZStd::regex(R"(\{[a-f0-9]{8}-?[a-f0-9]{4}-?[a-f0-9]{4}-?[a-f0-9]{4}-?[a-f0-9]{12}\})",
-            AZStd::regex_constants::icase | AZStd::regex_constants::optimize);
     }
 
     auto JsonUuidSerializer::GetOperationsFlags() const -> OperationFlags
@@ -80,12 +126,11 @@ namespace AZ
 
         case rapidjson::kStringType:
         {
-            AZStd::smatch uuidMatch;
-            if (AZStd::regex_search(inputValue.GetString(), inputValue.GetString() + inputValue.GetStringLength(), uuidMatch, m_uuidFormat))
+            size_t stringLength = 0;
+            if (const char* uuidStart = UuidSerializerInternal::FindUuid(
+                    inputValue.GetString(), inputValue.GetString() + inputValue.GetStringLength(), stringLength))
             {
-                AZ_Assert(uuidMatch.size() > 0, "Regex found uuid pattern, but zero matches were returned.");
-                size_t stringLength = uuidMatch.suffix().first - uuidMatch[0].first;
-                AZ::Uuid temp = Uuid::CreateString(uuidMatch[0].first, stringLength);
+                AZ::Uuid temp = Uuid::CreateString(uuidStart, stringLength);
                 if (temp.IsNull())
                 {
                     return MessageResult("Failed to create uuid from string.",
