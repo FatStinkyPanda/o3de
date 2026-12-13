@@ -109,25 +109,31 @@ namespace ScriptCanvasEditor
         return spec;
     }
 
+    AZ_INLINE LoadTestGraphResult MakeTestGraph(const SourceHandle& source)
+    {
+        auto testableSource = SourceHandle::FromRelativePath(source, AZ::Uuid::CreateRandom(), source.RelativePath().c_str());
+
+        AZ::Outcome<AZ::Data::Asset<ScriptCanvas::RuntimeAsset>, AZStd::string> assetOutcome(AZ::Failure(AZStd::string("asset create failed")));
+        ScriptCanvasEditor::EditorAssetConversionBus::BroadcastResult(assetOutcome
+            , &ScriptCanvasEditor::EditorAssetConversionBusTraits::CreateRuntimeAsset, testableSource);
+
+        if (assetOutcome.IsSuccess())
+        {
+            LoadTestGraphResult loadTestGraphResult;
+            loadTestGraphResult.m_editorAsset = AZStd::move(testableSource);
+            loadTestGraphResult.m_runtimeAsset = assetOutcome.GetValue();
+            loadTestGraphResult.m_entity = AZStd::make_unique<AZ::Entity>("Loaded Graph");
+            return loadTestGraphResult;
+        }
+
+        return {};
+    }
+
     AZ_INLINE LoadTestGraphResult LoadTestGraph(AZStd::string_view graphPath)
     {
         if (auto fileLoadResult = LoadFromFile(graphPath))
         {
-            auto& source = fileLoadResult.m_handle;
-            auto testableSource = SourceHandle::FromRelativePath(source, AZ::Uuid::CreateRandom(), source.RelativePath().c_str());
-
-            AZ::Outcome<AZ::Data::Asset<ScriptCanvas::RuntimeAsset>, AZStd::string> assetOutcome(AZ::Failure(AZStd::string("asset create failed")));
-            ScriptCanvasEditor::EditorAssetConversionBus::BroadcastResult(assetOutcome
-                , &ScriptCanvasEditor::EditorAssetConversionBusTraits::CreateRuntimeAsset, testableSource);
-
-            if (assetOutcome.IsSuccess())
-            {
-                LoadTestGraphResult loadTestGraphResult;
-                loadTestGraphResult.m_editorAsset = AZStd::move(testableSource);
-                loadTestGraphResult.m_runtimeAsset = assetOutcome.GetValue();
-                loadTestGraphResult.m_entity = AZStd::make_unique<AZ::Entity>("Loaded Graph");
-                return loadTestGraphResult;
-            }
+            return MakeTestGraph(fileLoadResult.m_handle);
         }
 
         return {};
@@ -137,6 +143,13 @@ namespace ScriptCanvasEditor
     {
         AZ_Assert(!reporters.empty(), "there must be at least one report");
 
+        // The graph file is read and deserialized once for all the reports; each report still gets its own test graph
+        // (a new source handle with its own asset id, runtime asset and entity), as RunGraphImplementation(spec, reporter)
+        // makes for one report. Running a report does not change the loaded graph.
+        TraceSuppressionBus::Broadcast(&TraceSuppressionRequests::SuppressPrintf, true);
+        auto fileLoadResult = LoadFromFile(runGraphSpec.graphPath);
+        TraceSuppressionBus::Broadcast(&TraceSuppressionRequests::SuppressPrintf, false);
+
         for (auto& reporter : reporters)
         {
             if (runGraphSpec.runSpec.expectRuntimeFailure)
@@ -145,7 +158,11 @@ namespace ScriptCanvasEditor
             }
 
             reporter.SetExecutionMode(runGraphSpec.runSpec.execution);
-            RunGraphImplementation(runGraphSpec, reporter);
+
+            TraceSuppressionBus::Broadcast(&TraceSuppressionRequests::SuppressPrintf, true);
+            LoadTestGraphResult loadResult = fileLoadResult ? MakeTestGraph(fileLoadResult.m_handle) : LoadTestGraphResult{};
+            TraceSuppressionBus::Broadcast(&TraceSuppressionRequests::SuppressPrintf, false);
+            RunGraphImplementation(runGraphSpec, loadResult, reporter);
         }
     }
 
