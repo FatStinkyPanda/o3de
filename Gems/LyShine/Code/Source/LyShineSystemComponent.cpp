@@ -12,6 +12,7 @@
 #include <AzCore/RTTI/BehaviorContext.h>
 #include "LyShineFeatureProcessor.h"
 #include "LyShineSystemComponent.h"
+#include <LyShine/LyShineGlobalEnvironment.h>
 #include "UiSerialize.h"
 
 #include "UiCanvasFileObject.h"
@@ -390,6 +391,8 @@ namespace LyShine
         // When module is linked dynamically, we must set our gEnv pointer.
         // When module is linked statically, we'll share the application's gEnv pointer.
         gEnv = system.GetGlobalEnvironment();
+        // LyShine.Static, which holds CLyShine and the UI components, is a shared module of its own: set its copy too.
+        LyShine::SetStaticLibraryGlobalEnvironment(system.GetGlobalEnvironment());
 #endif
         m_lyShine = AZStd::make_unique<CLyShine>();
         AZ::Interface<ILyShine>::Register(m_lyShine.get());

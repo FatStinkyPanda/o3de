@@ -6,6 +6,7 @@
  *
  */
 #include "LyShine.h"
+#include <LyShine/LyShineGlobalEnvironment.h>
 
 #include "UiCanvasComponent.h"
 #include "UiCanvasManager.h"
@@ -123,6 +124,14 @@ AllocateConstIntCVar(CLyShine, CV_ui_DisplayElemBoundsCanvasIndex);
 #if defined(LYSHINE_INTERNAL_UNIT_TEST)
 AllocateConstIntCVar(CLyShine, CV_ui_RunUnitTestsOnStartup);
 #endif
+
+namespace LyShine
+{
+    void SetStaticLibraryGlobalEnvironment(SSystemGlobalEnvironment* environment)
+    {
+        gEnv = environment;
+    }
+} // namespace LyShine
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 CLyShine::CLyShine()
