@@ -42,7 +42,50 @@ namespace AZ
         };
 
         // We use OSAllocator which uses system calls to allocate memory, they are not recorded or tracked!
-        using AllocationRecordsType = AZStd::unordered_map<void*, AllocationInfo, AZStd::hash<void*>, AZStd::equal_to<void*>, AZStd::stateless_allocator>;
+        /**
+         * The allocator of the allocation records' own memory: the records map's nodes and buckets, and each record's
+         * stack frames and names. Like AZStd::stateless_allocator it takes its memory from the OS allocator, but blocks of up
+         * to s_maxPooledSize bytes with an alignment of up to s_pooledAlignment are kept in a process-wide free list per
+         * 16-byte size class when freed, and handed out again for the same size class: recording allocates and frees one
+         * node and one stack-frame block per tracked allocation. Every pooled block is an OS allocation of its whole size
+         * class, so it can always be freed or reallocated by the OS (a free of unknown size or alignment goes to the OS).
+         * Freed pooled blocks are kept until the process ends.
+         */
+        struct AllocationRecordsAllocator
+        {
+            AZ_TYPE_INFO(AllocationRecordsAllocator, "{4232E2A6-1996-4367-9405-22549BC6FA71}");
+            AZ_ALLOCATOR_DEFAULT_TRAITS
+
+            static constexpr size_type s_maxPooledSize = 512;
+            static constexpr align_type s_pooledAlignment = 16;
+
+            [[nodiscard]] AZCORE_API pointer allocate(size_type byteSize, align_type alignment = 1);
+            AZCORE_API void deallocate(pointer ptr, size_type byteSize = 0, align_type alignment = 0);
+            [[nodiscard]] AZCORE_API pointer reallocate(pointer ptr, size_type newSize, align_type alignment = 1);
+            constexpr size_type resize([[maybe_unused]] pointer ptr, [[maybe_unused]] size_type newSize) const
+            {
+                return 0;
+            }
+            constexpr size_type max_size() const
+            {
+                return AZ_TRAIT_OS_MEMORY_MAX_ALLOCATOR_SIZE;
+            }
+            constexpr bool is_lock_free() const
+            {
+                return false;
+            }
+            constexpr bool is_stale_read_allowed() const
+            {
+                return false;
+            }
+            constexpr bool is_delayed_recycling() const
+            {
+                return false;
+            }
+            friend bool operator==(const AllocationRecordsAllocator&, const AllocationRecordsAllocator&) = default;
+        };
+
+        using AllocationRecordsType = AZStd::unordered_map<void*, AllocationInfo, AZStd::hash<void*>, AZStd::equal_to<void*>, AllocationRecordsAllocator>;
 
         /**
          * Records enumeration callback
