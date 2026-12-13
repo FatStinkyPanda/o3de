@@ -101,8 +101,15 @@ namespace AZ
         //! Note that this does not apply to containers where elements have a fixed location such as smart pointers or AZStd::tuple.
         bool ShouldClearContainers() const;
 
+        //! Metadata that lasts for one load through JsonSerialization::Load, where serializers can keep what they looked up
+        //! during that load (for instance the catalog's information about an asset). Null when the context was not made by
+        //! JsonSerialization::Load, as a context kept by its maker can serve several loads.
+        JsonSerializationMetadata* GetLoadMetadata();
+        void SetLoadMetadata(JsonSerializationMetadata* loadMetadata);
+
     private:
         bool m_clearContainers = false;
+        JsonSerializationMetadata* m_loadMetadata = nullptr;
     };
 
     class AZCORE_API JsonSerializerContext final

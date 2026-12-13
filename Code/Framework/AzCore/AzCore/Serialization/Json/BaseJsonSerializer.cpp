@@ -129,6 +129,16 @@ namespace AZ
     {
     }
 
+    JsonSerializationMetadata* JsonDeserializerContext::GetLoadMetadata()
+    {
+        return m_loadMetadata;
+    }
+
+    void JsonDeserializerContext::SetLoadMetadata(JsonSerializationMetadata* loadMetadata)
+    {
+        m_loadMetadata = loadMetadata;
+    }
+
     bool JsonDeserializerContext::ShouldClearContainers() const
     {
         return m_clearContainers;
