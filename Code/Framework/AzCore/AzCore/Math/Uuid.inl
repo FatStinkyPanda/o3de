@@ -11,6 +11,8 @@
 #include <AzCore/std/containers/array.h>
 #include <AzCore/std/limits.h>
 
+#include <string.h>
+
 namespace AZ::UuidInternal
 {
     constexpr AZStd::byte InvalidValue = AZStd::byte(255);
@@ -351,17 +353,27 @@ namespace AZ
         return CreateData(AZStd::span(data, dataSize));
     }
 
+    // The comparisons below compare the 16 bytes with memcmp when not constant evaluated: AZStd::byte compares as
+    // unsigned char, as memcmp does, so equality and the lexicographical order are the same.
     constexpr bool Uuid::IsNull() const
     {
         constexpr AZStd::byte zeroBytes[16]{};
-        return AZStd::equal(AZStd::begin(m_data), AZStd::end(m_data),
-            AZStd::begin(zeroBytes), AZStd::end(zeroBytes));
+        if (az_builtin_is_constant_evaluated())
+        {
+            return AZStd::equal(AZStd::begin(m_data), AZStd::end(m_data),
+                AZStd::begin(zeroBytes), AZStd::end(zeroBytes));
+        }
+        return memcmp(m_data, zeroBytes, sizeof(m_data)) == 0;
     }
 
     constexpr bool Uuid::operator==(const Uuid& rhs) const
     {
-        return AZStd::equal(AZStd::begin(m_data), AZStd::end(m_data),
-            AZStd::begin(rhs.m_data), AZStd::end(rhs.m_data));
+        if (az_builtin_is_constant_evaluated())
+        {
+            return AZStd::equal(AZStd::begin(m_data), AZStd::end(m_data),
+                AZStd::begin(rhs.m_data), AZStd::end(rhs.m_data));
+        }
+        return memcmp(m_data, rhs.m_data, sizeof(m_data)) == 0;
     }
     constexpr bool Uuid::operator!=(const Uuid& rhs) const
     {
@@ -370,8 +382,12 @@ namespace AZ
 
     constexpr bool Uuid::operator<(const Uuid& rhs) const
     {
-        return AZStd::lexicographical_compare(AZStd::begin(m_data), AZStd::end(m_data),
-            AZStd::begin(rhs.m_data), AZStd::end(rhs.m_data));
+        if (az_builtin_is_constant_evaluated())
+        {
+            return AZStd::lexicographical_compare(AZStd::begin(m_data), AZStd::end(m_data),
+                AZStd::begin(rhs.m_data), AZStd::end(rhs.m_data));
+        }
+        return memcmp(m_data, rhs.m_data, sizeof(m_data)) < 0;
     }
     constexpr bool Uuid::operator>(const Uuid& rhs) const
     {
