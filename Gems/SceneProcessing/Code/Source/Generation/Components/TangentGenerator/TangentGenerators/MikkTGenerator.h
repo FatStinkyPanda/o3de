@@ -10,6 +10,8 @@
 
 #include <SceneAPI/SceneCore/DataTypes/GraphData/IMeshVertexBitangentData.h>
 #include <SceneAPI/SceneCore/Containers/Scene.h>
+#include <AzCore/Math/Vector3.h>
+#include <AzCore/std/containers/vector.h>
 
 namespace AZ::SceneAPI::DataTypes { class IMeshData; }
 namespace AZ::SceneAPI::DataTypes { class IMeshVertexUVData; }
@@ -24,6 +26,10 @@ namespace AZ::TangentGeneration::Mesh::MikkT
         const AZ::SceneAPI::DataTypes::IMeshVertexUVData* m_uvData;
         AZ::SceneAPI::DataTypes::IMeshVertexTangentData* m_tangentData;
         AZ::SceneAPI::DataTypes::IMeshVertexBitangentData* m_bitangentData;
+        //! The vertex index of every face corner (face * 3 + corner), read once from m_meshData.
+        AZStd::vector<AZ::u32> m_cornerVertexIndices;
+        //! Every vertex normal of m_meshData, normalized with GetNormalizedSafe once, as MikkT reads each one many times.
+        AZStd::vector<AZ::Vector3> m_normalizedNormals;
     };
 
     bool GenerateTangents(const AZ::SceneAPI::DataTypes::IMeshData* meshData,

@@ -17,4 +17,5 @@ set(FILES
     Tests/SceneBuilder/SceneBuilderTests.cpp
     Tests/SceneBuilder/SceneBuilderConfigTests.cpp
     Tests/SceneProcessingConfigEditorTest.cpp
+    Tests/TangentGenerator/MikkTGeneratorTests.cpp
 )
