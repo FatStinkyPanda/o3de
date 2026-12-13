@@ -42,7 +42,7 @@ namespace AZ::TangentGeneration::Mesh::MikkT
     void GetPosition(const SMikkTSpaceContext* context, float posOut[], const int face, const int vert)
     {
         MikktCustomData* customData = static_cast<MikktCustomData*>(context->m_pUserData);
-        const AZ::u32 vertexIndex = customData->m_meshData->GetVertexIndex(face, vert);
+        const AZ::u32 vertexIndex = customData->m_cornerVertexIndices[face * 3 + vert];
         const AZ::Vector3& pos = customData->m_meshData->GetPosition(vertexIndex);
         posOut[0] = pos.GetX();
         posOut[1] = pos.GetY();
@@ -52,8 +52,8 @@ namespace AZ::TangentGeneration::Mesh::MikkT
     void GetNormal(const SMikkTSpaceContext* context, float normOut[], const int face, const int vert)
     {
         MikktCustomData* customData = static_cast<MikktCustomData*>(context->m_pUserData);
-        const AZ::u32 vertexIndex = customData->m_meshData->GetVertexIndex(face, vert);
-        const AZ::Vector3 normal = customData->m_meshData->GetNormal(vertexIndex).GetNormalizedSafe();
+        const AZ::u32 vertexIndex = customData->m_cornerVertexIndices[face * 3 + vert];
+        const AZ::Vector3& normal = customData->m_normalizedNormals[vertexIndex];
         normOut[0] = normal.GetX();
         normOut[1] = normal.GetY();
         normOut[2] = normal.GetZ();
@@ -62,7 +62,7 @@ namespace AZ::TangentGeneration::Mesh::MikkT
     void GetTexCoord(const SMikkTSpaceContext* context, float texOut[], const int face, const int vert)
     {
         MikktCustomData* customData = static_cast<MikktCustomData*>(context->m_pUserData);
-        const AZ::u32 vertexIndex = customData->m_meshData->GetVertexIndex(face, vert);
+        const AZ::u32 vertexIndex = customData->m_cornerVertexIndices[face * 3 + vert];
         const AZ::Vector2& uv = customData->m_uvData->GetUV(vertexIndex);
         texOut[0] = uv.GetX();
         texOut[1] = uv.GetY();
@@ -76,7 +76,7 @@ namespace AZ::TangentGeneration::Mesh::MikkT
     void SetTSpaceBasic(const SMikkTSpaceContext* context, const float tangent[], const float signValue, const int face, const int vert)
     {
         MikktCustomData* customData = static_cast<MikktCustomData*>(context->m_pUserData);
-        const AZ::u32 vertexIndex = customData->m_meshData->GetVertexIndex(face, vert);
+        const AZ::u32 vertexIndex = customData->m_cornerVertexIndices[face * 3 + vert];
         AZ::Vector3 tangentVec3(tangent[0], tangent[1], tangent[2]);
         tangentVec3.NormalizeSafe();
         AZ::Vector3 normal = customData->m_meshData->GetNormal(vertexIndex);
@@ -97,7 +97,7 @@ namespace AZ::TangentGeneration::Mesh::MikkT
     void SetTSpace(const SMikkTSpaceContext* context, const float tangent[], const float bitangent[], const float magS, const float magT, const tbool isOrientationPreserving, const int face, const int vert)
     {
         MikktCustomData* customData = static_cast<MikktCustomData*>(context->m_pUserData);
-        const AZ::u32 vertexIndex = customData->m_meshData->GetVertexIndex(face, vert);
+        const AZ::u32 vertexIndex = customData->m_cornerVertexIndices[face * 3 + vert];
         const float flipSign = isOrientationPreserving ? 1.0f : -1.0f;
         const AZ::Vector4 tangentVec(tangent[0]*magS, tangent[1]*magS, tangent[2]*magS, flipSign);
         const AZ::Vector3 bitangentVec(bitangent[0]*magT, bitangent[1]*magT, bitangent[2]*magT);
@@ -141,6 +141,25 @@ namespace AZ::TangentGeneration::Mesh::MikkT
         customData.m_uvData         = uvData;
         customData.m_tangentData    = outTangentData;
         customData.m_bitangentData  = outBitangentData;
+
+        // MikkT asks for the same corners and normals many times: read each corner's vertex index and normalize each
+        // vertex normal once.
+        const unsigned int faceCount = meshData->GetFaceCount();
+        customData.m_cornerVertexIndices.resize(static_cast<size_t>(faceCount) * 3);
+        for (unsigned int face = 0; face < faceCount; ++face)
+        {
+            for (int corner = 0; corner < 3; ++corner)
+            {
+                customData.m_cornerVertexIndices[static_cast<size_t>(face) * 3 + corner] =
+                    meshData->GetVertexIndex(static_cast<int>(face), corner);
+            }
+        }
+        const unsigned int vertexCount = meshData->GetVertexCount();
+        customData.m_normalizedNormals.reserve(vertexCount);
+        for (unsigned int vertex = 0; vertex < vertexCount; ++vertex)
+        {
+            customData.m_normalizedNormals.push_back(meshData->GetNormal(vertex).GetNormalizedSafe());
+        }
 
         // Generate the tangents.
         SMikkTSpaceContext mikkContext;
