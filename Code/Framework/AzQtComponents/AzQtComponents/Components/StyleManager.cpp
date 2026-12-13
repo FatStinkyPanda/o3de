@@ -123,7 +123,11 @@ namespace AzQtComponents
 
     void StyleManager::repolishStyleSheet(QWidget* widget)
     {
-        StyleManager::styleSheetStyle(widget)->polish(widget);
+        // styleSheetStyle warns and returns null when there is no StyleManager (e.g. a widget made in a unit test)
+        if (QStyle* style = StyleManager::styleSheetStyle(widget))
+        {
+            style->polish(widget);
+        }
     }
 
     bool StyleManager::setObjectProperty(QWidget* widget, const char* propertyName, const QVariant& value)
