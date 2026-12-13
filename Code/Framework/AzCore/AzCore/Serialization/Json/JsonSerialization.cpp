@@ -248,7 +248,9 @@ namespace AZ
         if (result.GetOutcome() == Outcomes::Success)
         {
             StackedString path(StackedString::Format::JsonPointer);
+            JsonSerializationMetadata loadMetadata; // lives for this load only
             JsonDeserializerContext context(settings);
+            context.SetLoadMetadata(&loadMetadata);
             result = JsonDeserializer::Load(object, objectType, root, false, JsonDeserializer::UseTypeDeserializer::Yes, context);
         }
         return result;

@@ -14,6 +14,45 @@
 
 namespace AZ::Data
 {
+    namespace AssetJsonSerializerInternal
+    {
+        //! The catalog's answers for the asset ids met during one load (JsonDeserializerContext::GetLoadMetadata).
+        struct AssetInfoLookups
+        {
+            AZ_TYPE_INFO(AssetInfoLookups, "{BC6168F8-A78A-4812-B1E9-ABD95B97F04F}");
+            AZStd::unordered_map<AssetId, AssetInfo> m_assetInfos;
+        };
+
+        //! The catalog's information about an asset. Within one load each asset id is asked once: a load that refers to an
+        //! asset many times gets one answer for it (without this, a catalog that changes during the load could give some of
+        //! its references the old answer and others the new one).
+        AssetInfo GetAssetInfo(const AssetId& id, JsonDeserializerContext& context)
+        {
+            JsonSerializationMetadata* loadMetadata = context.GetLoadMetadata();
+            AssetInfoLookups* lookups = nullptr;
+            if (loadMetadata)
+            {
+                lookups = loadMetadata->Find<AssetInfoLookups>();
+                if (!lookups)
+                {
+                    loadMetadata->Create<AssetInfoLookups>();
+                    lookups = loadMetadata->Find<AssetInfoLookups>();
+                }
+                if (auto found = lookups->m_assetInfos.find(id); found != lookups->m_assetInfos.end())
+                {
+                    return found->second;
+                }
+            }
+            AssetInfo assetInfo;
+            AssetCatalogRequestBus::BroadcastResult(assetInfo, &AssetCatalogRequestBus::Events::GetAssetInfoById, id);
+            if (lookups)
+            {
+                lookups->m_assetInfos.emplace(id, assetInfo);
+            }
+            return assetInfo;
+        }
+    } // namespace AssetJsonSerializerInternal
+
     AZ_CLASS_ALLOCATOR_IMPL(AssetJsonSerializer, SystemAllocator);
 
     JsonSerializationResult::Result AssetJsonSerializer::Load(void* outputValue, const Uuid& /*outputValueTypeId*/,
@@ -134,8 +173,7 @@ namespace AZ::Data
             if (result.GetProcessing() == JSR::Processing::Completed)
             {
                 const auto currentLoadBehavior = instance->GetAutoLoadBehavior();
-                AZ::Data::AssetInfo foundAssetInfo;
-                AssetCatalogRequestBus::BroadcastResult(foundAssetInfo, &AssetCatalogRequestBus::Events::GetAssetInfoById, id);
+                const AZ::Data::AssetInfo foundAssetInfo = AssetJsonSerializerInternal::GetAssetInfo(id, context);
 
                 if (foundAssetInfo.m_assetId.IsValid())
                 {

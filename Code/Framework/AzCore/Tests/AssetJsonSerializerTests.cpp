@@ -263,4 +263,171 @@ namespace JsonSerializationTests
 
     using AssetConformityTestTypes = ::testing::Types<AssetSerializerTestDescription>;
     IF_JSON_CONFORMITY_ENABLED(INSTANTIATE_TYPED_TEST_SUITE_P(Asset, JsonSerializerConformityTests, AssetConformityTestTypes));
+    // The catalog's answer for an asset id is asked once per load through JsonSerialization::Load.
+    class AssetInfoLookupTests
+        : public BaseJsonSerializerFixture
+        , public AZ::Data::AssetCatalogRequestBus::Handler
+    {
+    public:
+        void SetUp() override
+        {
+            BaseJsonSerializerFixture::SetUp();
+            AZ::JobManagerDesc jobDesc;
+            AZ::JobManagerThreadDesc threadDesc;
+            jobDesc.m_workerThreads.push_back(threadDesc);
+            m_jobManager = aznew AZ::JobManager(jobDesc);
+            m_jobContext = aznew AZ::JobContext(*m_jobManager);
+            AZ::JobContext::SetGlobalContext(m_jobContext);
+            AZ::Data::AssetManager::Descriptor descriptor;
+            AZ::Data::AssetManager::Create(descriptor);
+            AZ::Data::AssetId::Reflect(m_serializeContext.get());
+            m_serializeContext->RegisterGenericType<AZ::Data::Asset<TestAssetData>>();
+            m_serializeContext->RegisterGenericType<AZStd::vector<AZ::Data::Asset<TestAssetData>>>();
+            m_jsonRegistrationContext->Serializer<AZ::Data::AssetJsonSerializer>()->HandlesType<AZ::Data::Asset>();
+            AZ::Data::AssetCatalogRequestBus::Handler::BusConnect();
+        }
+
+        void TearDown() override
+        {
+            AZ::Data::AssetCatalogRequestBus::Handler::BusDisconnect();
+            m_jsonRegistrationContext->EnableRemoveReflection();
+            m_jsonRegistrationContext->Serializer<AZ::Data::AssetJsonSerializer>()->HandlesType<AZ::Data::Asset>();
+            m_jsonRegistrationContext->DisableRemoveReflection();
+            m_serializeContext->EnableRemoveReflection();
+            AZ::Data::AssetId::Reflect(m_serializeContext.get());
+            m_serializeContext->DisableRemoveReflection();
+            m_catalog.clear();
+            m_lookups.clear();
+            AZ::Data::AssetManager::Destroy();
+            AZ::JobContext::SetGlobalContext(nullptr);
+            delete m_jobContext;
+            delete m_jobManager;
+            BaseJsonSerializerFixture::TearDown();
+        }
+
+        AZ::Data::AssetInfo GetAssetInfoById(const AZ::Data::AssetId& id) override
+        {
+            ++m_lookups[id];
+            auto found = m_catalog.find(id);
+            return found != m_catalog.end() ? found->second : AZ::Data::AssetInfo{};
+        }
+
+        void AddToCatalog(const AZ::Data::AssetId& id, const AZ::TypeId& type)
+        {
+            AZ::Data::AssetInfo info;
+            info.m_assetId = id;
+            info.m_assetType = type;
+            m_catalog[id] = info;
+        }
+
+        size_t TotalLookups() const
+        {
+            size_t total = 0;
+            for (const auto& entry : m_lookups)
+            {
+                total += entry.second;
+            }
+            return total;
+        }
+
+        static AZStd::string AssetJson(const AZ::Data::AssetId& id)
+        {
+            return AZStd::string::format(R"({ "assetId": { "guid": "%s", "subId": %u } })",
+                id.m_guid.ToString<AZStd::string>().c_str(), id.m_subId);
+        }
+
+        AZ::JsonDeserializerSettings Settings()
+        {
+            AZ::JsonDeserializerSettings settings;
+            settings.m_registrationContext = m_jsonRegistrationContext.get();
+            settings.m_serializeContext = m_serializeContext.get();
+            return settings;
+        }
+
+        AZStd::unordered_map<AZ::Data::AssetId, AZ::Data::AssetInfo> m_catalog;
+        AZStd::unordered_map<AZ::Data::AssetId, size_t> m_lookups;
+        AZ::JobManager* m_jobManager{ nullptr };
+        AZ::JobContext* m_jobContext{ nullptr };
+    };
+
+    TEST_F(AssetInfoLookupTests, Load_RepeatedAssetIds_CatalogAskedOncePerIdPerLoad_AndAnswersUsed)
+    {
+        const AZ::Uuid guidA = AZ::Uuid::CreateString("{6A3B1A6E-3C1F-4B0E-9E2D-0A1B2C3D4E01}");
+        const AZ::Uuid guidB = AZ::Uuid::CreateString("{6A3B1A6E-3C1F-4B0E-9E2D-0A1B2C3D4E02}");
+        const AZ::Data::AssetId a1(guidA, 1);
+        const AZ::Data::AssetId a2(guidA, 2);
+        const AZ::Data::AssetId b(guidB, 0);
+        const AZ::Data::AssetId unknown(guidB, 7);
+        const AZ::TypeId typeA1 = AZ::Uuid::CreateString("{11111111-0000-0000-0000-000000000001}");
+        const AZ::TypeId typeA2 = AZ::Uuid::CreateString("{11111111-0000-0000-0000-000000000002}");
+        const AZ::TypeId typeB = AZ::Uuid::CreateString("{11111111-0000-0000-0000-000000000003}");
+        AddToCatalog(a1, typeA1);
+        AddToCatalog(a2, typeA2);
+        AddToCatalog(b, typeB);
+
+        const AZ::Data::AssetId order[] = { a1, a2, a1, b, a1, unknown, a2, b, a1, b, a2, unknown };
+        AZStd::string json = "[";
+        for (size_t i = 0; i < AZ_ARRAY_SIZE(order); ++i)
+        {
+            json += (i ? ", " : "") + AssetJson(order[i]);
+        }
+        json += "]";
+        rapidjson::Document jsonDom;
+        jsonDom.Parse(json.c_str());
+        ASSERT_FALSE(jsonDom.HasParseError());
+
+        auto expectLoaded = [&](const AZStd::vector<AZ::Data::Asset<TestAssetData>>& assets, const AZ::TypeId& expectedTypeA1)
+        {
+            ASSERT_EQ(AZ_ARRAY_SIZE(order), assets.size());
+            for (size_t i = 0; i < assets.size(); ++i)
+            {
+                EXPECT_EQ(order[i], assets[i].GetId()) << i;
+                const AZ::TypeId expectedType = order[i] == a1 ? expectedTypeA1
+                    : order[i] == a2 ? typeA2
+                    : order[i] == b ? typeB
+                    : azrtti_typeid<TestAssetData>(); // not in the catalog: the loaded id with the instance's own type
+                EXPECT_EQ(expectedType, assets[i].GetType()) << i;
+            }
+        };
+
+        // one load: each distinct id is asked once
+        AZStd::vector<AZ::Data::Asset<TestAssetData>> first;
+        AZ::JsonDeserializerSettings settings = Settings();
+        auto result = AZ::JsonSerialization::Load(first, jsonDom, settings);
+        EXPECT_NE(AZ::JsonSerializationResult::Processing::Halted, result.GetProcessing());
+        expectLoaded(first, typeA1);
+        EXPECT_EQ(4u, TotalLookups());
+        for (const AZ::Data::AssetId& id : { a1, a2, b, unknown })
+        {
+            EXPECT_EQ(1u, m_lookups[id]);
+        }
+
+        // the next load asks again, and sees a catalog that changed in between
+        const AZ::TypeId changedTypeA1 = AZ::Uuid::CreateString("{11111111-0000-0000-0000-000000000004}");
+        AddToCatalog(a1, changedTypeA1);
+        AZStd::vector<AZ::Data::Asset<TestAssetData>> second;
+        AZ::JsonDeserializerSettings settings2 = Settings();
+        AZ::JsonSerialization::Load(second, jsonDom, settings2);
+        expectLoaded(second, changedTypeA1);
+        EXPECT_EQ(8u, TotalLookups());
+    }
+
+    // A context that its maker keeps (it can serve several loads) has no per-load metadata: every reference asks the catalog.
+    TEST_F(AssetInfoLookupTests, LoadThroughAKeptContext_AsksTheCatalogForEveryReference)
+    {
+        const AZ::Data::AssetId a1(AZ::Uuid::CreateString("{6A3B1A6E-3C1F-4B0E-9E2D-0A1B2C3D4E01}"), 1);
+        AddToCatalog(a1, AZ::Uuid::CreateString("{11111111-0000-0000-0000-000000000001}"));
+        ASSERT_EQ(nullptr, m_jsonDeserializationContext->GetLoadMetadata());
+
+        rapidjson::Document jsonDom;
+        jsonDom.Parse(AssetJson(a1).c_str());
+        AZ::Data::AssetJsonSerializer serializer;
+        for (int i = 0; i < 3; ++i)
+        {
+            AZ::Data::Asset<TestAssetData> instance;
+            serializer.Load(&instance, azrtti_typeid<AZ::Data::Asset<TestAssetData>>(), jsonDom, *m_jsonDeserializationContext);
+            EXPECT_EQ(a1, instance.GetId());
+        }
+        EXPECT_EQ(3u, m_lookups[a1]);
+    }
 } // namespace JsonSerializationTests
