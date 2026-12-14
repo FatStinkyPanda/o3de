@@ -14,6 +14,8 @@
 #include <Atom/RHI/RHISystemInterface.h>
 #include <Atom/RHI.Reflect/ShaderStageFunction.h>
 
+#include <AzCore/std/algorithm.h>
+
 namespace AZ
 {
     namespace RPI
@@ -95,7 +97,15 @@ namespace AZ
                 descriptor.m_specializationData.clear();
                 ShaderOptionGroup options = specialization;
                 options.SetUnspecifiedToDefaultValues();
-                for (auto& option : options.GetShaderOptionLayout()->GetShaderOptions())
+                const auto& shaderOptions = options.GetShaderOptionLayout()->GetShaderOptions();
+                // one allocation for all the constants, instead of growing (and moving the names) one constant at a time
+                descriptor.m_specializationData.reserve(AZStd::count_if(
+                    shaderOptions.begin(), shaderOptions.end(),
+                    [](const auto& option)
+                    {
+                        return option.GetSpecializationId() >= 0;
+                    }));
+                for (auto& option : shaderOptions)
                 {
                     if (option.GetSpecializationId() >= 0)
                     {
