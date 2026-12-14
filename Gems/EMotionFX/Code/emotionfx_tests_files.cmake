@@ -86,10 +86,12 @@ set(FILES
     Tests/KeyTrackLinearTests.cpp
     Tests/LeaderFollowerVersionTests.cpp
     Tests/MCore/Array2DTests.cpp
+    Tests/MCore/DualQuaternionTests.cpp
     Tests/MCoreSystemFixture.h
     Tests/MCoreSystemFixture.cpp
     Tests/MorphTargetRuntimeTests.cpp
     Tests/MorphSkinAttachmentTests.cpp
+    Tests/MotionDataTests.cpp
     Tests/MotionEventCommandTests.cpp
     Tests/MotionEventTrackTests.cpp
     Tests/MotionExtractionTests.cpp

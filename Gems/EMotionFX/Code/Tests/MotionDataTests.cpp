@@ -12,23 +12,8 @@
 
 namespace EMotionFX
 {
-    class MotionDataTests
-        : public SystemComponentFixture
-        , public UnitTest::TraceBusRedirector
-    {
-    public:
-        void SetUp()
-        {
-            UnitTest::TraceBusRedirector::BusConnect();
-            SystemComponentFixture::SetUp();
-        }
-
-        void TearDown()
-        {
-            SystemComponentFixture::TearDown();
-            UnitTest::TraceBusRedirector::BusDisconnect();
-        }
-    };
+    // Errors and asserts are handled by the test environment's trace hook (EMotionFX.Tests installs DEFAULT_UNIT_TEST_ENV).
+    using MotionDataTests = SystemComponentFixture;
 
     TEST_F(MotionDataTests, CalculateSampleInformation)
     {

@@ -168,7 +168,7 @@ namespace MCore
          * Convert this dual quaternion into a 4x4 matrix.
          * @result A matrix, representing the same transformation as this dual quaternion.
          */
-        AZ::Transform ToTransform() const;
+        MCORE_API AZ::Transform ToTransform() const;
 
         /**
          * Transform a 3D point with this dual quaternion.
@@ -224,7 +224,7 @@ namespace MCore
          * @result A dual quaternion representing the same rotation and translation.
          * @note If your input quaternion is not normalized, then the dual quaternion will also not be normalized.
          */
-        static DualQuaternion ConvertFromRotationTranslation(const AZ::Quaternion& rotation, const AZ::Vector3& translation);
+        MCORE_API static DualQuaternion ConvertFromRotationTranslation(const AZ::Quaternion& rotation, const AZ::Vector3& translation);
 
         // operators
         MCORE_INLINE const DualQuaternion&  operator=(const AZ::Transform& transform)           { FromTransform(transform); return *this; }

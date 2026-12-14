@@ -257,10 +257,10 @@ namespace EMotionFX
         const MotionLinkData* FindMotionLinkData(const Actor* actor) const;
         size_t GetNumMotionLinkCacheEntries() const { return m_motionLinkCache.GetNumEntries(); }
 
-        static void CalculateSampleInformation(float duration, float& inOutSampleRate, size_t& numSamples, float& sampleSpacing);
-        static size_t CalculateNumRequiredSamples(float duration, float sampleSpacing);
-        static void CalculateInterpolationIndicesNonUniform(const AZStd::vector<float>& timeValues, float sampleTime, size_t& indexA, size_t& indexB, float& t);
-        static void CalculateInterpolationIndicesUniform(float sampleTime, float sampleSpacing, float duration, size_t numSamples, size_t& indexA, size_t& indexB, float& t);
+        EMFX_API static void CalculateSampleInformation(float duration, float& inOutSampleRate, size_t& numSamples, float& sampleSpacing);
+        EMFX_API static size_t CalculateNumRequiredSamples(float duration, float sampleSpacing);
+        EMFX_API static void CalculateInterpolationIndicesNonUniform(const AZStd::vector<float>& timeValues, float sampleTime, size_t& indexA, size_t& indexB, float& t);
+        EMFX_API static void CalculateInterpolationIndicesUniform(float sampleTime, float sampleSpacing, float duration, size_t numSamples, size_t& indexA, size_t& indexB, float& t);
 
         void BasicRetarget(const ActorInstance* actorInstance, const MotionLinkData* motionLinkData, size_t jointIndex, Transform& inOutTransform) const;
 
