@@ -170,8 +170,8 @@ namespace EMotionFX
 
         bool SampleJointPosition(float sampleTime, AZ::u32 jointNameId, AZ::Vector3& resultValue) const;
         bool SampleJointRotation(float sampleTime, AZ::u32 jointNameId, AZ::Quaternion& resultValue) const;
-        bool SampleMorph(float sampleTime, AZ::u32 id, float& resultValue) const;
-        bool SampleFloat(float sampleTime, AZ::u32 id, float& resultValue) const;
+        EMFX_API bool SampleMorph(float sampleTime, AZ::u32 id, float& resultValue) const;
+        EMFX_API bool SampleFloat(float sampleTime, AZ::u32 id, float& resultValue) const;
 
         virtual void ClearAllJointTransformSamples() = 0;
         virtual void ClearAllMorphSamples() = 0;
@@ -191,19 +191,19 @@ namespace EMotionFX
         virtual bool VerifyIntegrity() const { return true; }
 
         void Resize(size_t numJoints, size_t numMorphs, size_t numFloats);
-        void Clear();
+        EMFX_API void Clear();
         EMFX_API size_t AddJoint(const AZStd::string& name, const Transform& poseTransform, const Transform& bindPoseTransform);
         EMFX_API size_t AddMorph(const AZStd::string& name, float poseValue);
-        size_t AddFloat(const AZStd::string& name, float poseValue);
+        EMFX_API size_t AddFloat(const AZStd::string& name, float poseValue);
 
-        void RemoveJoint(size_t jointDataIndex);
-        void RemoveMorph(size_t morphDataIndex);
-        void RemoveFloat(size_t floatDataIndex);
+        EMFX_API void RemoveJoint(size_t jointDataIndex);
+        EMFX_API void RemoveMorph(size_t morphDataIndex);
+        EMFX_API void RemoveFloat(size_t floatDataIndex);
 
         EMFX_API void Scale(float scaleFactor);
 
-        float GetDuration() const;
-        float GetSampleRate() const;
+        EMFX_API float GetDuration() const;
+        EMFX_API float GetSampleRate() const;
 
         EMFX_API void SetDuration(float duration);
         EMFX_API virtual void SetSampleRate(float sampleRate);
@@ -214,34 +214,34 @@ namespace EMotionFX
 
         EMFX_API size_t GetNumJoints() const;
         EMFX_API size_t GetNumMorphs() const;
-        size_t GetNumFloats() const;
+        EMFX_API size_t GetNumFloats() const;
 
-        const AZStd::string& GetJointName(size_t jointDataIndex) const;
-        const AZStd::string& GetMorphName(size_t morphDataIndex) const;
-        const AZStd::string& GetFloatName(size_t floatDataIndex) const;
+        EMFX_API const AZStd::string& GetJointName(size_t jointDataIndex) const;
+        EMFX_API const AZStd::string& GetMorphName(size_t morphDataIndex) const;
+        EMFX_API const AZStd::string& GetFloatName(size_t floatDataIndex) const;
 
         AZ::Vector3 GetJointStaticPosition(size_t jointDataIndex) const;
         AZ::Quaternion GetJointStaticRotation(size_t jointDataIndex) const;
-        Transform GetJointStaticTransform(size_t jointDataIndex) const;
+        EMFX_API Transform GetJointStaticTransform(size_t jointDataIndex) const;
 
         AZ::Vector3 GetJointBindPosePosition(size_t jointDataIndex) const;
         AZ::Quaternion GetJointBindPoseRotation(size_t jointDataIndex) const;
-        Transform GetJointBindPoseTransform(size_t jointDataIndex) const;
+        EMFX_API Transform GetJointBindPoseTransform(size_t jointDataIndex) const;
 
-        float GetMorphStaticValue(size_t morphDataIndex) const;
-        float GetFloatStaticValue(size_t floatDataIndex) const;
+        EMFX_API float GetMorphStaticValue(size_t morphDataIndex) const;
+        EMFX_API float GetFloatStaticValue(size_t floatDataIndex) const;
 
         AZ::u32 GetJointNameId(size_t jointDataIndex) const;
-        AZ::u32 GetMorphNameId(size_t morphDataIndex) const;
-        AZ::u32 GetFloatNameId(size_t floatDataIndex) const;
+        EMFX_API AZ::u32 GetMorphNameId(size_t morphDataIndex) const;
+        EMFX_API AZ::u32 GetFloatNameId(size_t floatDataIndex) const;
 
         EMFX_API AZ::Outcome<size_t> FindJointIndexByName(const AZStd::string& name) const;
-        AZ::Outcome<size_t> FindMorphIndexByName(const AZStd::string& name) const;
-        AZ::Outcome<size_t> FindFloatIndexByName(const AZStd::string& name) const;
+        EMFX_API AZ::Outcome<size_t> FindMorphIndexByName(const AZStd::string& name) const;
+        EMFX_API AZ::Outcome<size_t> FindFloatIndexByName(const AZStd::string& name) const;
 
-        void SetJointName(size_t jointDataIndex, const AZStd::string& name);
-        void SetMorphName(size_t morphDataIndex, const AZStd::string& name);
-        void SetFloatName(size_t floatDataIndex, const AZStd::string& name);
+        EMFX_API void SetJointName(size_t jointDataIndex, const AZStd::string& name);
+        EMFX_API void SetMorphName(size_t morphDataIndex, const AZStd::string& name);
+        EMFX_API void SetFloatName(size_t floatDataIndex, const AZStd::string& name);
         void SetJointNameId(size_t jointDataIndex, AZ::u32 id);
         void SetMorphNameId(size_t morphDataIndex, AZ::u32 id);
         void SetFloatNameId(size_t floatDataIndex, AZ::u32 id);
@@ -251,10 +251,10 @@ namespace EMotionFX
         void SetJointBindPoseTransform(size_t jointDataIndex, const Transform& transform);
         EMFX_API void SetJointBindPosePosition(size_t jointDataIndex, const AZ::Vector3& position);
         EMFX_API void SetJointBindPoseRotation(size_t jointDataIndex, const AZ::Quaternion& rotation);
-        void SetMorphStaticValue(size_t morphDataIndex, float poseValue);
-        void SetFloatStaticValue(size_t floatDataIndex, float poseValue);
+        EMFX_API void SetMorphStaticValue(size_t morphDataIndex, float poseValue);
+        EMFX_API void SetFloatStaticValue(size_t floatDataIndex, float poseValue);
 
-        const MotionLinkData* FindMotionLinkData(const Actor* actor) const;
+        EMFX_API const MotionLinkData* FindMotionLinkData(const Actor* actor) const;
         size_t GetNumMotionLinkCacheEntries() const { return m_motionLinkCache.GetNumEntries(); }
 
         EMFX_API static void CalculateSampleInformation(float duration, float& inOutSampleRate, size_t& numSamples, float& sampleSpacing);

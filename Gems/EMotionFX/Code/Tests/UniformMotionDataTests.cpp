@@ -24,29 +24,14 @@
 
 namespace EMotionFX
 {
-    class UniformMotionDataTests
-        : public ActorFixture
-        , public UnitTest::TraceBusRedirector
-    {
-    public:
-        void SetUp()
-        {
-            UnitTest::TraceBusRedirector::BusConnect();
-            ActorFixture::SetUp();
-        }
-
-        void TearDown()
-        {
-            ActorFixture::TearDown();
-            UnitTest::TraceBusRedirector::BusDisconnect();
-        }
-    };
+    // The module's test environment fails a test on an unexpected error and counts expected ones.
+    using UniformMotionDataTests = ActorFixture;
 
     TEST_F(UniformMotionDataTests, ZeroInit)
     {
         UniformMotionData motionData;
         UniformMotionData::InitSettings settings;
-        settings.m_sampleSpacing = 1.0f / 30.0f;
+        settings.m_sampleRate = 30.0f;
         settings.m_numSamples = 0;
         settings.m_numJoints = 0;
         settings.m_numMorphs = 0;
@@ -54,7 +39,7 @@ namespace EMotionFX
         motionData.Init(settings);
         EXPECT_FLOAT_EQ(motionData.GetDuration(), 0.0f);
         EXPECT_FLOAT_EQ(motionData.GetSampleSpacing(), 1.0f / 30.0f);
-        EXPECT_FLOAT_EQ(motionData.CalculateSampleRate(), 30.0f);
+        EXPECT_FLOAT_EQ(motionData.GetSampleRate(), 30.0f);
         EXPECT_EQ(motionData.GetNumSamples(), 0);
     }
 
@@ -62,7 +47,7 @@ namespace EMotionFX
     {
         UniformMotionData motionData;
         UniformMotionData::InitSettings settings;
-        settings.m_sampleSpacing = 1.0f / 30.0f;
+        settings.m_sampleRate = 30.0f;
         settings.m_numSamples = 301;
         settings.m_numJoints = 3;
         settings.m_numMorphs = 4;
@@ -70,7 +55,7 @@ namespace EMotionFX
         motionData.Init(settings);
         EXPECT_FLOAT_EQ(motionData.GetDuration(), 10.0f);
         EXPECT_FLOAT_EQ(motionData.GetSampleSpacing(), 1.0f / 30.0f);
-        EXPECT_FLOAT_EQ(motionData.CalculateSampleRate(), 30.0f);
+        EXPECT_FLOAT_EQ(motionData.GetSampleRate(), 30.0f);
         EXPECT_EQ(motionData.GetNumSamples(), 301);
         EXPECT_EQ(motionData.GetNumJoints(), 3);
         EXPECT_EQ(motionData.GetNumMorphs(), 4);
@@ -81,7 +66,7 @@ namespace EMotionFX
     {
         UniformMotionData motionData;
         UniformMotionData::InitSettings settings;
-        settings.m_sampleSpacing = 1.0f / 30.0f;
+        settings.m_sampleRate = 30.0f;
         settings.m_numSamples = 31;
         settings.m_numJoints = 3;
         settings.m_numMorphs = 4;
@@ -106,60 +91,61 @@ namespace EMotionFX
     {
         UniformMotionData motionData;
         UniformMotionData::InitSettings settings;
-        settings.m_sampleSpacing = 1.0f / 30.0f;
+        settings.m_sampleRate = 30.0f;
         settings.m_numSamples = 31;
         motionData.Init(settings);
-        EXPECT_FLOAT_EQ(motionData.CalculateSampleRate(), 30.0f);
+        EXPECT_FLOAT_EQ(motionData.GetSampleRate(), 30.0f);
         EXPECT_FLOAT_EQ(motionData.GetDuration(), 1.0f);
 
-        settings.m_sampleSpacing = 1.0f / 60.0f;
+        settings.m_sampleRate = 60.0f;
         settings.m_numSamples = 121;
         motionData.Init(settings);
-        EXPECT_FLOAT_EQ(motionData.CalculateSampleRate(), 60.0f);
+        EXPECT_FLOAT_EQ(motionData.GetSampleRate(), 60.0f);
         EXPECT_FLOAT_EQ(motionData.GetDuration(), 2.0f);
 
-        settings.m_sampleSpacing = 1.0f / 30.0f;
+        settings.m_sampleRate = 30.0f;
         settings.m_numSamples = 0;
         motionData.Init(settings);
-        EXPECT_FLOAT_EQ(motionData.CalculateSampleRate(), 30.0f);
+        EXPECT_FLOAT_EQ(motionData.GetSampleRate(), 30.0f);
         EXPECT_FLOAT_EQ(motionData.GetDuration(), 0.0f);
 
-/*
-        settings.m_sampleSpacing = 0.0f;
+        // A sample rate that is not positive is reported twice (Init's error and SetSampleRate's assert), and gives no
+        // sample spacing and no duration.
+        settings.m_sampleRate = 0.0f;
         settings.m_numSamples = 31;
         AZ_TEST_START_TRACE_SUPPRESSION;
         motionData.Init(settings);
-        AZ_TEST_STOP_TRACE_SUPPRESSION(1);
-        EXPECT_FLOAT_EQ(motionData.CalculateSampleRate(), 0.0f);
+        AZ_TEST_STOP_TRACE_SUPPRESSION(2);
+        EXPECT_FLOAT_EQ(motionData.GetSampleRate(), 0.0f);
+        EXPECT_FLOAT_EQ(motionData.GetSampleSpacing(), 0.0f);
         EXPECT_FLOAT_EQ(motionData.GetDuration(), 0.0f);
 
-        settings.m_sampleSpacing = -1.0f;
+        settings.m_sampleRate = -1.0f;
         settings.m_numSamples = 31;
         AZ_TEST_START_TRACE_SUPPRESSION;
         motionData.Init(settings);
-        AZ_TEST_STOP_TRACE_SUPPRESSION(1);
-        EXPECT_FLOAT_EQ(motionData.CalculateSampleRate(), 0.0f);
+        AZ_TEST_STOP_TRACE_SUPPRESSION(2);
+        EXPECT_FLOAT_EQ(motionData.GetSampleSpacing(), 0.0f);
         EXPECT_FLOAT_EQ(motionData.GetDuration(), 0.0f);
-*/
     }
 
     TEST_F(UniformMotionDataTests, FindMotionLinkData)
     {
         UniformMotionData motionData;
         UniformMotionData::InitSettings settings;
-        settings.m_sampleSpacing = 1.0f / 10.0f;
+        settings.m_sampleRate = 10.0f;
         settings.m_numSamples = 11;
         motionData.Init(settings);
         EXPECT_FLOAT_EQ(motionData.GetDuration(), 1.0f);
         EXPECT_FLOAT_EQ(motionData.GetSampleSpacing(), 1.0f / 10.0f);
-        EXPECT_FLOAT_EQ(motionData.CalculateSampleRate(), 10.0f);
+        EXPECT_FLOAT_EQ(motionData.GetSampleRate(), 10.0f);
         EXPECT_EQ(motionData.GetNumSamples(), 11);
         EXPECT_EQ(motionData.GetNumMotionLinkCacheEntries(), 0);
 
-        AZStd::unique_ptr<Actor> clonedActor(m_actor->Clone());
-        const MotionLinkData* linkDataA = motionData.FindMotionLinkData(m_actor.get());
+        AZStd::unique_ptr<Actor> clonedActor(GetActor()->Clone());
+        const MotionLinkData* linkDataA = motionData.FindMotionLinkData(GetActor());
         EXPECT_EQ(motionData.GetNumMotionLinkCacheEntries(), 1);
-        const MotionLinkData* linkDataB = motionData.FindMotionLinkData(m_actor.get());
+        const MotionLinkData* linkDataB = motionData.FindMotionLinkData(GetActor());
         EXPECT_EQ(motionData.GetNumMotionLinkCacheEntries(), 1);
         const MotionLinkData* linkDataC = motionData.FindMotionLinkData(const_cast<Actor*>(clonedActor.get()));
         EXPECT_EQ(motionData.GetNumMotionLinkCacheEntries(), 2);
@@ -182,7 +168,7 @@ namespace EMotionFX
     {
         UniformMotionData motionData;
         UniformMotionData::InitSettings settings;
-        settings.m_sampleSpacing = 1.0f / 30.0f;
+        settings.m_sampleRate = 30.0f;
         settings.m_numSamples = 300;
         settings.m_numJoints = 4;
         settings.m_numMorphs = 4;
@@ -267,7 +253,7 @@ namespace EMotionFX
     {
         UniformMotionData motionData;
         UniformMotionData::InitSettings settings;
-        settings.m_sampleSpacing = 1.0f / 30.0f;
+        settings.m_sampleRate = 30.0f;
         settings.m_numSamples = 301;
         settings.m_numJoints = 3;
         settings.m_numMorphs = 3;
@@ -275,7 +261,7 @@ namespace EMotionFX
         motionData.Init(settings);
         EXPECT_FLOAT_EQ(motionData.GetDuration(), 10.0f);
         EXPECT_FLOAT_EQ(motionData.GetSampleSpacing(), 1.0f / 30.0f);
-        EXPECT_FLOAT_EQ(motionData.CalculateSampleRate(), 30.0f);
+        EXPECT_FLOAT_EQ(motionData.GetSampleRate(), 30.0f);
         EXPECT_EQ(motionData.GetNumSamples(), 301);
         EXPECT_EQ(motionData.GetNumJoints(), 3);
         EXPECT_EQ(motionData.GetNumMorphs(), 3);
@@ -293,10 +279,11 @@ namespace EMotionFX
         for (size_t i = 0; i < 3; ++i)
         {
             const float iFloat = static_cast<float>(i);
-            motionData.SetMorphPoseValue(i, iFloat);
-            motionData.SetFloatPoseValue(i, iFloat);
-            EXPECT_FLOAT_EQ(motionData.GetMorphPoseValue(i), iFloat);
-            EXPECT_FLOAT_EQ(motionData.GetFloatPoseValue(i), iFloat);
+            // Floats get other static values than morphs, so a sampler that reads the wrong set is caught.
+            motionData.SetMorphStaticValue(i, iFloat);
+            motionData.SetFloatStaticValue(i, iFloat + 100.0f);
+            EXPECT_FLOAT_EQ(motionData.GetMorphStaticValue(i), iFloat);
+            EXPECT_FLOAT_EQ(motionData.GetFloatStaticValue(i), iFloat + 100.0f);
         }
 
         motionData.AllocateMorphSamples(0);
@@ -341,10 +328,8 @@ namespace EMotionFX
 
             for (const ValuePair& valuePair : values)
             {
-                MotionData::SampleSettings sampleSettings;
-                sampleSettings.m_sampleTime = valuePair.first;
-                sampleSettings.m_actorInstance = m_actorInstance;
-                const bool success = motionData.SampleMorph(sampleSettings, id, result);
+                // By name id: MotionData's lookup, hidden in UniformMotionData by its own SampleMorph overload.
+                const bool success = static_cast<const MotionData&>(motionData).SampleMorph(valuePair.first, id, result);
                 EXPECT_TRUE(success);
                 EXPECT_FLOAT_EQ(result, valuePair.second);
             }
@@ -373,26 +358,22 @@ namespace EMotionFX
 
             for (const ValuePair& valuePair : values)
             {
-                MotionData::SampleSettings sampleSettings;
-                sampleSettings.m_sampleTime = valuePair.first;
-                sampleSettings.m_actorInstance = m_actorInstance;
-                const bool success = motionData.SampleFloat(sampleSettings, id, result);
+                // By name id: MotionData's lookup, hidden in UniformMotionData by its own SampleFloat overload.
+                const bool success = static_cast<const MotionData&>(motionData).SampleFloat(valuePair.first, id, result);
                 EXPECT_TRUE(success);
                 EXPECT_FLOAT_EQ(result, valuePair.second);
             }
         }
 
-        // Test sampling morphs and floats without any animation data.
-        MotionData::SampleSettings sampleSettings;
-        sampleSettings.m_actorInstance = m_actorInstance;
-        sampleSettings.m_sampleTime = motionData.GetDuration() / 2.0f;
-        float sampleResult = motionData.SampleFloat(sampleSettings, 1);
+        // Test sampling morphs and floats without any animation data: each gives its own static value.
+        const float sampleTime = motionData.GetDuration() / 2.0f;
+        float sampleResult = motionData.SampleFloat(sampleTime, 1);
+        EXPECT_FLOAT_EQ(sampleResult, 101.0f);
+        sampleResult = motionData.SampleFloat(sampleTime, 2);
+        EXPECT_FLOAT_EQ(sampleResult, 102.0f);
+        sampleResult = motionData.SampleMorph(sampleTime, 1);
         EXPECT_FLOAT_EQ(sampleResult, 1.0f);
-        sampleResult = motionData.SampleFloat(sampleSettings, 2);
-        EXPECT_FLOAT_EQ(sampleResult, 2.0f);
-        sampleResult = motionData.SampleMorph(sampleSettings, 1);
-        EXPECT_FLOAT_EQ(sampleResult, 1.0f);
-        sampleResult = motionData.SampleMorph(sampleSettings, 2);
+        sampleResult = motionData.SampleMorph(sampleTime, 2);
         EXPECT_FLOAT_EQ(sampleResult, 2.0f);
 
         // Test adding a joint.
@@ -406,10 +387,10 @@ namespace EMotionFX
         EXPECT_FALSE(motionData.IsJointAnimated(3));
         EXPECT_STREQ(motionData.GetJointName(3).c_str(), "Joint4");
 
-        EXPECT_THAT(motionData.GetJointPoseTransform(3).m_position, IsClose(poseTransform.m_position));
-        EXPECT_THAT(motionData.GetJointPoseTransform(3).m_rotation, IsClose(poseTransform.m_rotation));
+        EXPECT_THAT(motionData.GetJointStaticTransform(3).m_position, IsClose(poseTransform.m_position));
+        EXPECT_THAT(motionData.GetJointStaticTransform(3).m_rotation, IsClose(poseTransform.m_rotation));
 #ifndef EMFX_SCALE_DISABLED
-        EXPECT_THAT(motionData.GetJointPoseTransform(3).m_scale, IsClose(poseTransform.m_scale));
+        EXPECT_THAT(motionData.GetJointStaticTransform(3).m_scale, IsClose(poseTransform.m_scale));
 #endif
         EXPECT_THAT(motionData.GetJointBindPoseTransform(3).m_position, IsClose(bindTransform.m_position));
         EXPECT_THAT(motionData.GetJointBindPoseTransform(3).m_rotation, IsClose(bindTransform.m_rotation));
@@ -422,14 +403,14 @@ namespace EMotionFX
         EXPECT_EQ(morphIndex, 3);
         EXPECT_FALSE(motionData.IsMorphAnimated(3));
         EXPECT_STREQ(motionData.GetMorphName(3).c_str(), "Morph4");
-        EXPECT_FLOAT_EQ(motionData.GetMorphPoseValue(3), 1.0f);
+        EXPECT_FLOAT_EQ(motionData.GetMorphStaticValue(3), 1.0f);
 
         // Test adding a float.
         const size_t floatIndex = motionData.AddFloat("Float4", 1.0f);
         EXPECT_EQ(floatIndex, 3);
         EXPECT_FALSE(motionData.IsFloatAnimated(3));
         EXPECT_STREQ(motionData.GetFloatName(3).c_str(), "Float4");
-        EXPECT_FLOAT_EQ(motionData.GetFloatPoseValue(3), 1.0f);
+        EXPECT_FLOAT_EQ(motionData.GetFloatStaticValue(3), 1.0f);
 
         // Construct some transform tracks.
         EXPECT_FALSE(motionData.IsJointAnimated(0));
@@ -473,7 +454,7 @@ namespace EMotionFX
         }
 
         // Rename our sub motion data to match our actor.
-        const Skeleton* skeleton = m_actor->GetSkeleton();
+        const Skeleton* skeleton = GetActor()->GetSkeleton();
         for (size_t i = 0; i < 3; ++i)
         {
             motionData.SetJointName(i, skeleton->GetNode(static_cast<AZ::u32>(i))->GetNameString());
@@ -545,7 +526,7 @@ namespace EMotionFX
 
         for (const TransformPair& expectation : values)
         {
-            MotionData::SampleSettings sampleSettings;
+            MotionDataSampleSettings sampleSettings;
             sampleSettings.m_actorInstance = m_actorInstance;
             sampleSettings.m_sampleTime = expectation.first;
             const Transform sampledResult = motionData.SampleJointTransform(sampleSettings, 0);
@@ -571,7 +552,7 @@ namespace EMotionFX
             Pose pose;
             pose.LinkToActorInstance(m_actorInstance);
 
-            MotionData::SampleSettings sampleSettings;
+            MotionDataSampleSettings sampleSettings;
             sampleSettings.m_actorInstance = m_actorInstance;
             sampleSettings.m_sampleTime = expectation.first;
             motionData.SamplePose(sampleSettings, &pose);

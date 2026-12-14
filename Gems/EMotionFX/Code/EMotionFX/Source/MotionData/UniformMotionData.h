@@ -63,10 +63,10 @@ namespace EMotionFX
 
         // Initialize, allocate and clear.
         EMFX_API void Init(const InitSettings& settings);
-        void AllocateJointPositionSamples(size_t jointDataIndex);
-        void AllocateJointRotationSamples(size_t jointDataIndex);
-        void AllocateMorphSamples(size_t morphDataIndex);
-        void AllocateFloatSamples(size_t floatDataIndex);
+        EMFX_API void AllocateJointPositionSamples(size_t jointDataIndex);
+        EMFX_API void AllocateJointRotationSamples(size_t jointDataIndex);
+        EMFX_API void AllocateMorphSamples(size_t morphDataIndex);
+        EMFX_API void AllocateFloatSamples(size_t floatDataIndex);
 
         EMFX_API void ClearAllJointTransformSamples() override;
         EMFX_API void ClearAllMorphSamples() override;
@@ -78,10 +78,10 @@ namespace EMotionFX
         EMFX_API void ClearFloatSamples(size_t floatDataIndex) override;
 
         // Get data.
-        Vector3Key GetJointPositionSample(size_t jointDataIndex, size_t sampleIndex) const;
-        QuaternionKey GetJointRotationSample(size_t jointDataIndex, size_t sampleIndex) const;
-        FloatKey GetMorphSample(size_t morphDataIndex, size_t sampleIndex) const;
-        FloatKey GetFloatSample(size_t floatDataIndex, size_t sampleIndex) const;
+        EMFX_API Vector3Key GetJointPositionSample(size_t jointDataIndex, size_t sampleIndex) const;
+        EMFX_API QuaternionKey GetJointRotationSample(size_t jointDataIndex, size_t sampleIndex) const;
+        EMFX_API FloatKey GetMorphSample(size_t morphDataIndex, size_t sampleIndex) const;
+        EMFX_API FloatKey GetFloatSample(size_t floatDataIndex, size_t sampleIndex) const;
 
         EMFX_API bool IsJointPositionAnimated(size_t jointDataIndex) const override;
         EMFX_API bool IsJointRotationAnimated(size_t jointDataIndex) const override;
@@ -89,25 +89,25 @@ namespace EMotionFX
         EMFX_API bool IsMorphAnimated(size_t morphDataIndex) const override;
         EMFX_API bool IsFloatAnimated(size_t floatDataIndex) const override;
 
-        void SetJointPositionSample(size_t jointDataIndex, size_t sampleIndex, const AZ::Vector3& position);
-        void SetJointRotationSample(size_t jointDataIndex, size_t sampleIndex, const AZ::Quaternion& rotation);
-        void SetMorphSample(size_t morphDataIndex, size_t sampleIndex, float value);
-        void SetFloatSample(size_t floatDataIndex, size_t sampleIndex, float value);
+        EMFX_API void SetJointPositionSample(size_t jointDataIndex, size_t sampleIndex, const AZ::Vector3& position);
+        EMFX_API void SetJointRotationSample(size_t jointDataIndex, size_t sampleIndex, const AZ::Quaternion& rotation);
+        EMFX_API void SetMorphSample(size_t morphDataIndex, size_t sampleIndex, float value);
+        EMFX_API void SetFloatSample(size_t floatDataIndex, size_t sampleIndex, float value);
         void SetJointPositionSamples(size_t jointDataIndex, const AZStd::vector<AZ::Vector3>& positions);
         void SetJointRotationSamples(size_t jointDataIndex, const AZStd::vector<AZ::Quaternion>& rotations);
 
 #ifndef EMFX_SCALE_DISABLED
-        void AllocateJointScaleSamples(size_t jointDataIndex);
+        EMFX_API void AllocateJointScaleSamples(size_t jointDataIndex);
         EMFX_API void ClearJointScaleSamples(size_t jointDataIndex) override;
-        Vector3Key GetJointScaleSample(size_t jointDataIndex, size_t sampleIndex) const;
+        EMFX_API Vector3Key GetJointScaleSample(size_t jointDataIndex, size_t sampleIndex) const;
         EMFX_API bool IsJointScaleAnimated(size_t jointDataIndex) const override;
-        void SetJointScaleSample(size_t jointDataIndex, size_t sampleIndex, const AZ::Vector3& scale);
+        EMFX_API void SetJointScaleSample(size_t jointDataIndex, size_t sampleIndex, const AZ::Vector3& scale);
         void SetJointScaleSamples(size_t jointDataIndex, const AZStd::vector<AZ::Vector3>& scales);
         EMFX_API AZ::Vector3 SampleJointScale(float sampleTime, size_t jointDataIndex) const override;
 #endif
 
-        size_t GetNumSamples() const;
-        float GetSampleSpacing() const;
+        EMFX_API size_t GetNumSamples() const;
+        EMFX_API float GetSampleSpacing() const;
         EMFX_API void SetSampleRate(float sampleRate) override;
         EMFX_API void UpdateDuration() override;
 

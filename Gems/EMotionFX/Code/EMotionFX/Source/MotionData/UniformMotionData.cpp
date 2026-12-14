@@ -326,7 +326,7 @@ namespace EMotionFX
 
         // Interpolate and store the result.
         const AZStd::vector<float>& values = m_floatData[floatDataIndex].m_values;
-        return (!values.empty()) ? AZ::Lerp(values[indexA], values[indexB], t) : m_staticMorphData[floatDataIndex].m_staticValue;
+        return (!values.empty()) ? AZ::Lerp(values[indexA], values[indexB], t) : m_staticFloatData[floatDataIndex].m_staticValue;
     }
 
     void UniformMotionData::Init(const InitSettings& settings)
