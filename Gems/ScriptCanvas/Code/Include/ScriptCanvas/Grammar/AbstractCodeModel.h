@@ -58,7 +58,7 @@ namespace ScriptCanvas
         public:
             static bool RequiresCreationFunction(Data::eType type);
 
-            static AbstractCodeModelConstPtr Parse(const Source& source, bool terminateOnError = false, bool terminateOnInternalError = false);
+            SCRIPTCANVAS_API static AbstractCodeModelConstPtr Parse(const Source& source, bool terminateOnError = false, bool terminateOnInternalError = false);
 
             AbstractCodeModel() = delete;
 
@@ -83,7 +83,7 @@ namespace ScriptCanvas
 
             const AZStd::pair<Grammar::VariableConstPtr, AZStd::string>* FindStaticVariable(VariableConstPtr) const;
 
-            AZStd::vector<ExecutionTreeConstPtr> GetAllExecutionRoots() const;
+            SCRIPTCANVAS_API AZStd::vector<ExecutionTreeConstPtr> GetAllExecutionRoots() const;
 
             const size_t* GetDebugInfoInIndex(ExecutionTreeConstPtr execution) const;
 

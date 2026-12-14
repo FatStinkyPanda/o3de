@@ -170,7 +170,7 @@ namespace ScriptCanvas
         SCRIPTCANVAS_API bool ToString(Data::StringType& result) const;
 
         SCRIPTCANVAS_API void SetLabel(AZStd::string_view name);
-        AZStd::string GetLabel() const;
+        SCRIPTCANVAS_API AZStd::string GetLabel() const;
 
         void SetVisibility(AZ::Crc32 visibility);
         AZ::Crc32 GetVisibility() const;

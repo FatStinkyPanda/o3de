@@ -134,9 +134,9 @@ namespace ScriptCanvas
 
             size_t FindChildIndex(ExecutionTreeConstPtr execution) const;
 
-            const ExecutionChild& GetChild(size_t index) const;
+            SCRIPTCANVAS_API const ExecutionChild& GetChild(size_t index) const;
 
-            size_t GetChildrenCount() const;
+            SCRIPTCANVAS_API size_t GetChildrenCount() const;
 
             const ConversionByIndex& GetConversions() const;
 
@@ -176,9 +176,9 @@ namespace ScriptCanvas
 
             const AZStd::vector<AZStd::pair<const Slot*, PropertyExtractionConstPtr>>& GetPropertyExtractionSources() const;
 
-            AZStd::pair<const Slot*, ReturnValueConstPtr> GetReturnValue(size_t index) const;
+            SCRIPTCANVAS_API AZStd::pair<const Slot*, ReturnValueConstPtr> GetReturnValue(size_t index) const;
 
-            size_t GetReturnValueCount() const;
+            SCRIPTCANVAS_API size_t GetReturnValueCount() const;
 
             ScopeConstPtr GetScope() const;
 

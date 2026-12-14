@@ -298,7 +298,7 @@ namespace ScriptCanvas
             AZ_TYPE_INFO(Source, "{116D1E9E-11F5-4610-95AD-42BF2C32E530}");
             AZ_CLASS_ALLOCATOR(Source, AZ::SystemAllocator);
 
-            static AZ::Outcome<Source, AZStd::string> Construct(const Request& reqeust);
+            SCRIPTCANVAS_API static AZ::Outcome<Source, AZStd::string> Construct(const Request& reqeust);
 
             static const VariableData k_emptyVardata;
 
