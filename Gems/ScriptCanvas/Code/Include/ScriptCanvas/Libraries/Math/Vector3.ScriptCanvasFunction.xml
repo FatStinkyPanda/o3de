@@ -10,7 +10,7 @@
         </Function>
         
         <Function Name="BuildTangentBasis">
-            <Parameter Name="Normal"/>
+            <Parameter Name="Normal" DefaultValue="Data::Vector3Type(0.f, 0.f, 1.f)"/>
         </Function>
         
         <Function Name="Clamp">

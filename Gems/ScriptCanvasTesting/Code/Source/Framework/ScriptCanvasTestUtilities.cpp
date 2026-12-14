@@ -233,6 +233,21 @@ namespace ScriptCanvasTests
         ScriptCanvasTests::RunUnitTestGraph(graphPath, ScriptCanvasEditor::RunSpec());
     }
 
+    void RunUnitTestGraphWithoutTraceSuppression(AZStd::string_view graphPath, ScriptCanvas::ExecutionMode execution)
+    {
+        const AZStd::string filePath = AZStd::string::format("%s/%s.%s", ScriptCanvasTestUtilitiesCPP::k_unitTestDirPathRelative, graphPath.data(), ScriptCanvasTestUtilitiesCPP::k_defaultExtension);
+        ScriptCanvasEditor::RunGraphSpec runGraphSpec; // its paths are views
+        runGraphSpec.graphPath = filePath;
+        runGraphSpec.dirPath = ScriptCanvasTestUtilitiesCPP::k_unitTestDirPathRelative;
+        runGraphSpec.runSpec.execution = execution;
+        const ScriptCanvasEditor::Reporters reporters = ScriptCanvasEditor::RunGraph(runGraphSpec);
+        ASSERT_FALSE(reporters.empty());
+        for (const auto& reporter : reporters)
+        {
+            ScriptCanvasTests::VerifyReporter(reporter);
+        }
+    }
+
     void RunUnitTestGraph(AZStd::string_view graphPath, ScriptCanvas::ExecutionMode execution)
     {
         ScriptCanvasEditor::RunSpec spec;

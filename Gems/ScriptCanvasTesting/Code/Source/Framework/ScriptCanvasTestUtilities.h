@@ -71,6 +71,9 @@ namespace ScriptCanvasTests
 
     void RunUnitTestGraph(AZStd::string_view graphPath, ScriptCanvas::ExecutionMode execution);
 
+    //! Runs a unit test graph in every configuration with no trace suppression: any error or assert fails the test.
+    void RunUnitTestGraphWithoutTraceSuppression(AZStd::string_view graphPath, ScriptCanvas::ExecutionMode execution);
+
     void RunUnitTestGraph(AZStd::string_view graphPath, ScriptCanvas::ExecutionMode execution, const ScriptCanvasEditor::DurationSpec& duration);
 
     void RunUnitTestGraph(AZStd::string_view graphPath, ScriptCanvas::ExecutionMode execution, AZStd::string_view dependentScriptEvent);

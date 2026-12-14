@@ -235,6 +235,12 @@ TEST_F(ScriptCanvasTestFixture, InterpretedMathRunAllPlaneNodes)
     RunUnitTestGraph("LY_SC_UnitTest_RunAllPlaneNodes");
 }
 
+// Every plane node runs on valid input (a normalized normal): no math assert.
+TEST_F(ScriptCanvasTestFixture, InterpretedMathRunAllPlaneNodes_NoErrorOrAssert)
+{
+    RunUnitTestGraphWithoutTraceSuppression("LY_SC_UnitTest_RunAllPlaneNodes", ExecutionMode::Interpreted);
+}
+
 TEST_F(ScriptCanvasTestFixture, InterpretedMathRunAllQuaternionNodes)
 {
     RunUnitTestGraph("LY_SC_UnitTest_RunAllQuaternionNodes");
@@ -263,6 +269,12 @@ TEST_F(ScriptCanvasTestFixture, InterpretedMathRunAllVector2Nodes)
 TEST_F(ScriptCanvasTestFixture, InterpretedMathRunAllVector3Nodes)
 {
     RunUnitTestGraph("LY_SC_UnitTest_RunAllVector3Nodes");
+}
+
+// Every Vector3 node runs on valid input (BuildTangentBasis gets a normalized normal): no math assert.
+TEST_F(ScriptCanvasTestFixture, InterpretedMathRunAllVector3Nodes_NoErrorOrAssert)
+{
+    RunUnitTestGraphWithoutTraceSuppression("LY_SC_UnitTest_RunAllVector3Nodes", ExecutionMode::Interpreted);
 }
 
 TEST_F(ScriptCanvasTestFixture, InterpretedMathRunAllVector4Nodes)

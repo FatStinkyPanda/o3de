@@ -13,17 +13,17 @@
         <Function Name="FromCoefficients">
             <Parameter Name="A"/>
             <Parameter Name="B"/>
-            <Parameter Name="C"/>
+            <Parameter Name="C" DefaultValue="1.0"/>
             <Parameter Name="D"/>
         </Function>
         
         <Function Name="FromNormalAndDistance">
-            <Parameter Name="Normal"/>
+            <Parameter Name="Normal" DefaultValue="Data::Vector3Type(0.f, 0.f, 1.f)"/>
             <Parameter Name="Distance"/>
         </Function>
         
         <Function Name="FromNormalAndPoint">
-            <Parameter Name="Normal"/>
+            <Parameter Name="Normal" DefaultValue="Data::Vector3Type(0.f, 0.f, 1.f)"/>
             <Parameter Name="Point"/>
         </Function>
         
