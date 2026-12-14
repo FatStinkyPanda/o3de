@@ -33,8 +33,19 @@ namespace GraphCanvas
 
         m_database.clear();
 
-        AZStd::function<void()> reloadFn = []()
+        // Restore is called for every translation asset that is added, changed or removed (a few thousand when the Asset
+        // Processor processes them), and each reload enumerates the whole catalog and reloads every translation asset. A reload
+        // that is queued and has not started yet will see every change made before it runs, so a second one is not queued.
+        if (m_reloadQueued->exchange(true))
         {
+            return;
+        }
+
+        AZStd::function<void()> reloadFn = [reloadQueued = m_reloadQueued]()
+        {
+            // cleared before the catalog is read, so a Restore from now on queues a new reload
+            reloadQueued->store(false);
+
             // Collects all script assets for reloading
             AZ::Data::AssetCatalogRequests::AssetEnumerationCB collectAssetsCb = [](const AZ::Data::AssetId, const AZ::Data::AssetInfo& info)
             {

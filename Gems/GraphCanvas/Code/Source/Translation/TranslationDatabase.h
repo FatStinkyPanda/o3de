@@ -15,6 +15,8 @@
 #include <AzCore/Asset/AssetManagerBus.h>
 #include <AzFramework/Asset/GenericAssetHandler.h>
 #include <AzFramework/Asset/AssetCatalogBus.h>
+#include <AzCore/std/parallel/atomic.h>
+#include <AzCore/std/smart_ptr/make_shared.h>
 
 #include <AzCore/JSON/stringbuffer.h>
 #include <AzCore/JSON/prettywriter.h>
@@ -39,7 +41,7 @@ namespace GraphCanvas
 
         GRAPHCANVASWIDGETS_API void Init();
 
-        void Restore() override;
+        GRAPHCANVASWIDGETS_API void Restore() override;
 
         void DumpDatabase(const AZStd::string& filename) override;
 
@@ -58,5 +60,9 @@ namespace GraphCanvas
         AZStd::unordered_map<AZStd::string, AZStd::string> m_database;
 
         AZStd::recursive_mutex m_mutex;
+
+        // True while a reload queued by Restore has not started yet. Shared with the queued function, which may run after
+        // this database is gone.
+        AZStd::shared_ptr<AZStd::atomic_bool> m_reloadQueued = AZStd::make_shared<AZStd::atomic_bool>(false);
     };
 }

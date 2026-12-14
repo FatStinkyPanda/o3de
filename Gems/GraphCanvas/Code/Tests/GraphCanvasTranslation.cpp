@@ -13,6 +13,9 @@
 #include <AzTest/AzTest.h>
 
 #include <Translation/TranslationBus.h>
+#include <Translation/TranslationDatabase.h>
+#include <AzCore/Asset/AssetManagerBus.h>
+#include <AzCore/Component/TickBus.h>
 
 class GraphCanvasTranslationTests : public ::testing::Test
 {
@@ -74,4 +77,53 @@ TEST_F(GraphCanvasTranslationTests, TranslationKey)
 
     // Compare Key to const char*
     EXPECT_EQ(key3, "NEW");
+}
+
+namespace
+{
+    // Counts the catalog enumerations that the translation database's reloads make.
+    class EnumerationCounter : public AZ::Data::AssetCatalogRequestBus::Handler
+    {
+    public:
+        EnumerationCounter() { BusConnect(); }
+        ~EnumerationCounter() override { BusDisconnect(); }
+
+        void EnumerateAssets(
+            AZ::Data::AssetCatalogRequests::BeginAssetEnumerationCB,
+            AZ::Data::AssetCatalogRequests::AssetEnumerationCB,
+            AZ::Data::AssetCatalogRequests::EndAssetEnumerationCB) override
+        {
+            ++m_enumerations;
+        }
+
+        int m_enumerations = 0;
+    };
+}
+
+// Restore runs for every translation asset that is added, changed or removed; the reloads it queues before the next tick
+// are one reload, and a Restore after that reload has started queues another.
+TEST_F(GraphCanvasTranslationTests, Restore_SeveralBeforeTheQueuedReloadRuns_OneCatalogEnumeration)
+{
+    EnumerationCounter counter;
+    GraphCanvas::TranslationDatabase database;
+
+    for (int i = 0; i < 5; ++i)
+    {
+        database.Restore();
+    }
+    AZ::TickBus::ExecuteQueuedEvents();
+    EXPECT_EQ(1, counter.m_enumerations);
+
+    database.Restore();
+    database.Restore();
+    AZ::TickBus::ExecuteQueuedEvents();
+    EXPECT_EQ(2, counter.m_enumerations);
+
+    // a reload queued by a database that is gone still runs safely
+    {
+        GraphCanvas::TranslationDatabase shortLived;
+        shortLived.Restore();
+    }
+    AZ::TickBus::ExecuteQueuedEvents();
+    EXPECT_EQ(3, counter.m_enumerations);
 }
