@@ -56,6 +56,10 @@ namespace ScriptCanvas
 
         static bool IsValidDatum(const Datum* datum);
 
+        //! True for the behavior context class of an AZ::Event<...>. An event is not data: a datum of an event type holds no
+        //! default object (only the type), and an event input is saved without a value.
+        SCRIPTCANVAS_API static bool IsAzEventClass(const AZ::BehaviorClass& behaviorClass);
+
         static void Reflect(AZ::ReflectContext* reflectContext);
 
         SCRIPTCANVAS_API Datum();

@@ -21,9 +21,7 @@ namespace DatumSerializerCpp
         AZ::ComponentApplicationBus::BroadcastResult(behaviorContext, &AZ::ComponentApplicationRequests::GetBehaviorContext);
         AZ_Assert(behaviorContext, "Can't serialize data properly without checking the type, for which we need behavior context!");
         auto bcClassIter = behaviorContext->m_typeToClassMap.find(inputType);
-        return bcClassIter != behaviorContext->m_typeToClassMap.end()
-            && bcClassIter->second->m_azRtti
-            && bcClassIter->second->m_azRtti->GetGenericTypeId() == azrtti_typeid<AZ::Event>();
+        return bcClassIter != behaviorContext->m_typeToClassMap.end() && Datum::IsAzEventClass(*bcClassIter->second);
     }
 }
 

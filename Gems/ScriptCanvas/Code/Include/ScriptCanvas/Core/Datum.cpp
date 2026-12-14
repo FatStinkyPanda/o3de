@@ -10,6 +10,7 @@
 #include "Datum.h"
 
 #include <AzCore/RTTI/AttributeReader.h>
+#include <AzCore/EBus/Event.h>
 #include <AzCore/RTTI/BehaviorContext.h>
 #include <AzCore/RTTI/RTTI.h>
 #include <AzCore/RTTI/TypeInfo.h>
@@ -1674,6 +1675,11 @@ namespace ScriptCanvas
         return true;
     }
 
+    bool Datum::IsAzEventClass(const AZ::BehaviorClass& behaviorClass)
+    {
+        return behaviorClass.m_azRtti && behaviorClass.m_azRtti->GetGenericTypeId() == azrtti_typeid<AZ::Event>();
+    }
+
     bool Datum::InitializeBehaviorContextObject(eOriginality originality, const void* source)
     {
         static_assert(sizeof(BehaviorContextObjectPtr) <= AZStd::Internal::ANY_SBO_BUF_SIZE, "BehaviorContextObjectPtr doesn't fit in generic Datum storage");
@@ -1690,6 +1696,12 @@ namespace ScriptCanvas
 
             if (originality == eOriginality::Original)
             {
+                if (!source && IsAzEventClass(behaviorClass))
+                {
+                    // an event is not data: no default object, the datum keeps only its type (as it is saved)
+                    return false;
+                }
+
                 BehaviorContextObjectPtr object = BehaviorContextObject::Create(behaviorClass, source);
                 if (!object)
                 {

@@ -12,6 +12,7 @@
 #include <ScriptCanvas/Components/EditorGraph.h>
 #include <ScriptCanvas/Core/GraphSerialization.h>
 #include <AzTest/Utils.h>
+#include <AzCore/EBus/Event.h>
 #include <AzCore/Utils/Utils.h>
 #include <ScriptCanvas/Debugger/StatusBus.h>
 #include <ScriptCanvas/Debugger/ValidationEvents/ParsingValidation/ParsingValidationIds.h>
@@ -129,6 +130,30 @@ namespace ScriptCanvasTests
         AZ_TEST_START_TRACE_SUPPRESSION;
         EXPECT_EQ(0, CountNodeOutOfDate(graphPath));
         AZ_TEST_STOP_TRACE_SUPPRESSION(0);
+    }
+
+    // An AZ::Event is not data: an event input is saved without a value (DatumSerializer) and its datum holds no object,
+    // only the event's type.
+    TEST_F(ScriptCanvasTestFixture, Datum_OfAzEventType_HoldsNoObject)
+    {
+        const ScriptCanvas::Data::Type eventType = ScriptCanvas::Data::FromAZType(azrtti_typeid<AZ::Event<int, bool, AZStd::string>>());
+        ASSERT_EQ(ScriptCanvas::Data::eType::BehaviorContextObject, eventType.GetType());
+
+        const ScriptCanvas::Datum datum(eventType, ScriptCanvas::Datum::eOriginality::Original);
+        EXPECT_EQ(eventType, datum.GetType());
+        EXPECT_EQ(nullptr, datum.GetAsDanger());
+    }
+
+    // Making a graph's entity ids unique walks every object of the graph with the serialize context; a graph with event
+    // inputs loads and is remapped without an error.
+    TEST_F(ScriptCanvasTestFixture, LoadFromFile_GraphWithAzEventInputs_MakeEntityIdsUnique_LoadsWithoutErrors)
+    {
+        AZ::IO::FixedMaxPath filePath = ScriptCanvasTests::GetUnitTestDirPathRelative();
+        filePath /= "LY_SC_UnitTest_EventHandling.scriptcanvas";
+        auto result = ScriptCanvasEditor::LoadFromFile(filePath.c_str(), ScriptCanvas::MakeInternalGraphEntitiesUnique::Yes);
+        ASSERT_TRUE(result.m_isSuccess);
+        // the ids were remapped: more than the fixed entries (invalid id, graph owner, unique id)
+        EXPECT_GT(result.m_deserializeResult.m_originalIdsToNewIds.size(), 3);
     }
 
 } // namespace UnitTest
