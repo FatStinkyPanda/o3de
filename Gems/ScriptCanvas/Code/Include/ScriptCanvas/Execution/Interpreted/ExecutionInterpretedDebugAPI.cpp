@@ -12,6 +12,7 @@
 #include <AzCore/Script/ScriptContext.h>
 #include <AzCore/Script/ScriptSystemBus.h>
 #include <AzCore/Script/lua/lua.h>
+#include <AzCore/EBus/Results.h>
 #include <ScriptCanvas/Core/ExecutionNotificationsBus.h>
 #include <ScriptCanvas/Grammar/DebugMap.h>
 #include <ScriptCanvas/Execution/ExecutionState.h>
@@ -62,10 +63,11 @@ namespace ScriptCanvas
             AZ_Assert(executionState, "Error in compiled lua file, 1st argument to DebugIsTraced is not an ExecutionStateInterpreted");
             if (executionState)
             {
-                bool isObserved{};
+                // observed if any handler observes it (a plain result would keep only the last handler's answer)
+                AZ::EBusLogicalResult<bool, AZStd::logical_or<bool>> isObserved(false);
                 const auto info = GraphInfo(executionState);
                 ExecutionNotificationsBus::BroadcastResult(isObserved, &ExecutionNotifications::IsGraphObserved, info.m_runtimeEntity, info.m_graphIdentifier);
-                lua_pushboolean(lua, isObserved);
+                lua_pushboolean(lua, isObserved.value);
             }
             else
             {
@@ -187,11 +189,19 @@ namespace ScriptCanvas
             const auto executionState = ExecutionStateRead(lua, 1);
             AZ_Assert(executionState, "Error in compiled lua file, 1st argument to DebugSignalReturn is not an ExecutionStateInterpreted");
             const size_t debugExecutionIndex = AZ::ScriptValue<size_t>::StackRead(lua, 2);
-            const Grammar::DebugExecution* debugReturn = executionState->GetDebugSymbolReturn(debugExecutionIndex);
-            auto returnSignal = ReturnSignal(GraphInfo(executionState));
-            returnSignal.m_endpoint = debugReturn->m_namedEndpoint;
-            ExecutionInterpretedDebugAPIcpp::PopulateSignalData(lua, 3, returnSignal, debugReturn->m_data);
-            ExecutionNotificationsBus::Broadcast(&ExecutionNotifications::GraphSignaledReturn, returnSignal);
+
+            if (const Grammar::DebugExecution* debugReturn = executionState->GetDebugSymbolReturn(debugExecutionIndex))
+            {
+                auto returnSignal = ReturnSignal(GraphInfo(executionState));
+                returnSignal.m_endpoint = debugReturn->m_namedEndpoint;
+                ExecutionInterpretedDebugAPIcpp::PopulateSignalData(lua, 3, returnSignal, debugReturn->m_data);
+                ExecutionNotificationsBus::Broadcast(&ExecutionNotifications::GraphSignaledReturn, returnSignal);
+            }
+            else
+            {
+                AZ_Warning("ScriptCanvas", false, "Missing debug information in DebugSignalReturn");
+            }
+
             return 0;
         }
 
@@ -200,16 +210,22 @@ namespace ScriptCanvas
             const auto executionState = ExecutionStateRead(lua, 1);
             AZ_Assert(executionState, "Error in compiled lua file, 1st argument to DebugSignalReturnSubgraph is not an ExecutionStateInterpreted");
             AZ_Assert(lua_isstring(lua, 2), "Error in compiled Lua file, 2nd argument to DebugSignalReturnSubgraph is not a string.");
-            // Todo subgraph id will be needed in the signal data when handling this event
-            // const char* assetIdString = lua_tostring(lua, 2);
-            // AZ::Data::AssetId subgraphId = AZ::Data::AssetId::CreateString(assetIdString);
+            const char* assetIdString = lua_tostring(lua, 2);
+            const AZ::Data::AssetId subgraphId = AZ::Data::AssetId::CreateString(assetIdString);
             const size_t debugExecutionIndex = AZ::ScriptValue<size_t>::StackRead(lua, 3);
 
-            const Grammar::DebugExecution* debugReturn = executionState->GetDebugSymbolReturn(debugExecutionIndex);
-            auto returnSignal = ReturnSignal(GraphInfo(executionState));
-            returnSignal.m_endpoint = debugReturn->m_namedEndpoint;
-            ExecutionInterpretedDebugAPIcpp::PopulateSignalData(lua, 4, returnSignal, debugReturn->m_data);
-            ExecutionNotificationsBus::Broadcast(&ExecutionNotifications::GraphSignaledReturn, returnSignal);
+            // the index is the subgraph's: its symbol is in the subgraph's debug map, not in the calling graph's
+            if (const Grammar::DebugExecution* debugReturn = executionState->GetDebugSymbolReturn(debugExecutionIndex, subgraphId))
+            {
+                auto returnSignal = ReturnSignal(GraphInfo(executionState));
+                returnSignal.m_endpoint = debugReturn->m_namedEndpoint;
+                ExecutionInterpretedDebugAPIcpp::PopulateSignalData(lua, 4, returnSignal, debugReturn->m_data);
+                ExecutionNotificationsBus::Broadcast(&ExecutionNotifications::GraphSignaledReturn, returnSignal);
+            }
+            else
+            {
+                AZ_Warning("ScriptCanvas", false, "Missing debug information in DebugSignalReturnSubgraph");
+            }
 
             return 0;
         }

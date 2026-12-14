@@ -31,3 +31,31 @@ TEST_F(ScriptCanvasTestFixture, VectorContainerVector3)
 {
     RunUnitTestGraph("LY_SC_UnitTest_VectorContainerVector3", ExecutionMode::Interpreted);
 }
+
+// The debugger reads each traced input and output back from the Lua stack. Container values are behavior context objects:
+// each one it records carries the container's type and its text ("(address) value").
+TEST_F(ScriptCanvasTestFixture, VectorContainerVector3_TracedRun_DebuggerRecordsObjectValues)
+{
+    SignalDataRecorder recorder;
+    RunUnitTestGraph("LY_SC_UnitTest_VectorContainerVector3", ExecutionMode::Interpreted);
+
+    size_t objects = 0, values = 0, empty = 0;
+    for (const DatumValue& value : recorder.m_values)
+    {
+        if (!value.m_behaviorContextObjectType.IsNull())
+        {
+            ++objects;
+            EXPECT_EQ(Data::eType::String, value.m_datum.GetType().GetType());
+        }
+        else if (value.m_datum.GetType().IsValid())
+        {
+            ++values;
+        }
+        else
+        {
+            ++empty;
+        }
+    }
+    printf("recorded %zu: objects %zu, values %zu, empty %zu\n", recorder.m_values.size(), objects, values, empty);
+    EXPECT_GT(objects, 0);
+}

@@ -13,12 +13,48 @@
 #include <Editor/Framework/ScriptCanvasTraceUtilities.h>
 #include <Framework/ScriptCanvasTestNodes.h>
 
+#include <ScriptCanvas/Core/ExecutionNotificationsBus.h>
 #include <ScriptCanvas/Core/Nodeable.h>
 #include <AzFramework/Entity/SliceEntityOwnershipServiceBus.h>
 #include "AzFramework/Slice/SliceInstantiationTicket.h"
 
 namespace ScriptCanvasTests
 {
+
+    // Records the data the interpreted debugger sends with each node and return signal of a traced run, while it exists.
+    // It observes every graph (the debugger traces a graph when any handler observes it).
+    class SignalDataRecorder : public ScriptCanvas::ExecutionNotificationsBus::Handler
+    {
+    public:
+        SignalDataRecorder() { ScriptCanvas::ExecutionNotificationsBus::Handler::BusConnect(); }
+        ~SignalDataRecorder() override { ScriptCanvas::ExecutionNotificationsBus::Handler::BusDisconnect(); }
+
+        AZStd::vector<ScriptCanvas::DatumValue> m_values;
+        size_t m_inputs = 0;
+        size_t m_outputs = 0;
+        size_t m_returns = 0;
+
+    private:
+        void Record(const ScriptCanvas::SlotDataMap& data)
+        {
+            for (const auto& [slot, value] : data)
+            {
+                m_values.push_back(value);
+            }
+        }
+
+        void AnnotateNode(const ScriptCanvas::AnnotateNodeSignal&) override {}
+        void GraphActivated(const ScriptCanvas::GraphActivation&) override {}
+        void GraphDeactivated(const ScriptCanvas::GraphDeactivation&) override {}
+        void RuntimeError(const ScriptCanvas::ExecutionState&, const AZStd::string_view&) override {}
+        bool IsGraphObserved(const AZ::EntityId&, const ScriptCanvas::GraphIdentifier&) override { return true; }
+        bool IsVariableObserved(const ScriptCanvas::VariableId&) override { return false; }
+        void NodeSignaledOutput(const ScriptCanvas::OutputSignal& signal) override { ++m_outputs; Record(signal.m_data); }
+        void NodeSignaledInput(const ScriptCanvas::InputSignal& signal) override { ++m_inputs; Record(signal.m_data); }
+        void GraphSignaledReturn(const ScriptCanvas::ReturnSignal& signal) override { ++m_returns; Record(signal.m_data); }
+        void NodeStateUpdated(const ScriptCanvas::NodeStateChange&) override {}
+        void VariableChanged(const ScriptCanvas::VariableChange&) override {}
+    };
     extern const char* k_tempCoreAssetDir;
     extern const char* k_tempCoreAssetName;
     extern const char* k_tempCoreAssetPath;

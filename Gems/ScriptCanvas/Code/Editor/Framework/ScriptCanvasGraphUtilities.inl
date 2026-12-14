@@ -212,7 +212,6 @@ namespace ScriptCanvasEditor
             reporter.MarkGraphLoaded();
 
             RuntimeData runtimeDataBuffer;
-            AZStd::vector<RuntimeData> dependencyDataBuffer;
             AZStd::vector<LoadedInterpretedDependency> dependencies;
 
             if (runGraphSpec.runSpec.execution == ExecutionMode::Interpreted)
@@ -257,7 +256,6 @@ namespace ScriptCanvasEditor
                             {
                                 AZ::InMemoryScriptModules inMemoryModules;
                                 inMemoryModules.reserve(dependencies.size());
-                                dependencyDataBuffer.resize(dependencies.size());
 
                                 for (auto& dependency : dependencies)
                                 {
@@ -280,7 +278,9 @@ namespace ScriptCanvasEditor
 
                                 runtimeDataOverrides.m_dependencies.push_back(dependencyRuntimeDataOverrides);
 
-                                RuntimeData& dependencyData = dependencyDataBuffer[index];
+                                // the dependency's runtime asset holds its data, as a built asset does (the overrides and the debugger
+                                // find it there)
+                                RuntimeData& dependencyData = dependencyRuntimeDataOverrides.m_runtimeAsset.Get()->m_runtimeData;
                                 dependencyData.m_input = depencyAssetResult.m_runtimeInputs;
                                 dependencyData.m_debugMap = depencyAssetResult.m_debugMap;
                                 dependencyData.m_script = depencyAssetResult.m_scriptAsset;

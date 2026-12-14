@@ -84,6 +84,9 @@ namespace ScriptCanvas
 
         const RuntimeData& GetRuntimeData() const;
 
+        //! The runtime data of the graph or required subgraph with this source asset id (debug symbols of subgraph signals).
+        const RuntimeData* FindSubgraphRuntimeDataForDebug(const AZ::Data::AssetId& id) const;
+
         const ExecutionUserData& GetUserData() const;
 
         virtual void Initialize() = 0;

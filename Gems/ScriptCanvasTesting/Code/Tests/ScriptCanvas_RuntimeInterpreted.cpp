@@ -159,6 +159,17 @@ TEST_F(ScriptCanvasTestFixture, FunctionLocalStaticsUnique)
     RunUnitTestGraph("LY_SC_UnitTest_FunctionLocalStaticsUnique");
 }
 
+// A traced run of a graph that calls a function graph: the debugger finds the function's return symbols in the function's own
+// debug map and signals its returns.
+TEST_F(ScriptCanvasTestFixture, FunctionLocalStaticsUnique_TracedRun_DebuggerSignalsFunctionReturns)
+{
+    SignalDataRecorder recorder;
+    RunUnitTestGraph("LY_SC_UnitTest_FunctionLocalStaticsUnique");
+    printf("signals: in %zu, out %zu, return %zu\n", recorder.m_inputs, recorder.m_outputs, recorder.m_returns);
+    EXPECT_GT(recorder.m_inputs, 0);
+    EXPECT_GT(recorder.m_returns, 0);
+}
+
 TEST_F(ScriptCanvasTestFixture, FunctionContainerInputTest)
 {
     RunUnitTestGraph("LY_SC_UnitTest_FunctionContainerInputTest");

@@ -16,12 +16,49 @@ namespace ExecutionStateCpp
 {
     using namespace ScriptCanvas;
 
-    AZ::Data::Asset<RuntimeAsset> GetSubgraphAssetForDebug(const AZ::Data::AssetId& id)
+    // The runtime data of the subgraph a translated script names by its source asset id, for its debug symbols: the graph's
+    // own (a pure library names itself), one of the dependencies the graph runs with, or one of its required runtime assets,
+    // loaded with it (a function can call functions).
+    const RuntimeData* FindRuntimeDataForDebug(const RuntimeDataOverrides& overrides, const AZ::Data::AssetId& id)
     {
-        // #functions2 this may have to be made recursive
-        auto asset = AZ::Data::AssetManager::Instance().GetAsset<SubgraphInterfaceAsset>(id, AZ::Data::AssetLoadBehavior::PreLoad);
-        asset.BlockUntilLoadComplete();
-        return asset;
+        for (const RuntimeDataOverrides& dependency : overrides.m_dependencies)
+        {
+            if (const RuntimeAsset* asset = dependency.m_runtimeAsset.Get())
+            {
+                if (dependency.m_runtimeAsset.GetId().m_guid == id.m_guid)
+                {
+                    return &asset->m_runtimeData;
+                }
+            }
+
+            if (const RuntimeData* found = FindRuntimeDataForDebug(dependency, id))
+            {
+                return found;
+            }
+        }
+
+        return nullptr;
+    }
+
+    const RuntimeData* FindRuntimeDataForDebug(const RuntimeData& runtimeData, const AZ::Data::AssetId& id)
+    {
+        for (const auto& requiredAsset : runtimeData.m_requiredAssets)
+        {
+            if (const RuntimeAsset* asset = requiredAsset.Get())
+            {
+                if (requiredAsset.GetId().m_guid == id.m_guid)
+                {
+                    return &asset->m_runtimeData;
+                }
+
+                if (const RuntimeData* found = FindRuntimeDataForDebug(asset->m_runtimeData, id))
+                {
+                    return found;
+                }
+            }
+        }
+
+        return nullptr;
     }
 }
 
@@ -51,11 +88,26 @@ namespace ScriptCanvas
             : nullptr;
     }
 
+    const RuntimeData* ExecutionState::FindSubgraphRuntimeDataForDebug(const AZ::Data::AssetId& id) const
+    {
+        if (GetAssetId().m_guid == id.m_guid)
+        {
+            return &m_runtimeData;
+        }
+
+        if (const RuntimeData* found = ExecutionStateCpp::FindRuntimeDataForDebug(m_overrides, id))
+        {
+            return found;
+        }
+
+        return ExecutionStateCpp::FindRuntimeDataForDebug(m_runtimeData, id);
+    }
+
     const Grammar::DebugExecution* ExecutionState::GetDebugSymbolIn(size_t index, const AZ::Data::AssetId& id) const
     {
-        auto asset = ExecutionStateCpp::GetSubgraphAssetForDebug(id);
-        return asset && asset.Get() && index < asset.Get()->m_runtimeData.m_debugMap.m_ins.size()
-            ? &(asset.Get()->m_runtimeData.m_debugMap.m_ins[index])
+        const RuntimeData* runtimeData = FindSubgraphRuntimeDataForDebug(id);
+        return runtimeData && index < runtimeData->m_debugMap.m_ins.size()
+            ? &(runtimeData->m_debugMap.m_ins[index])
             : nullptr;
     }
 
@@ -68,9 +120,9 @@ namespace ScriptCanvas
 
     const Grammar::DebugExecution* ExecutionState::GetDebugSymbolOut(size_t index, const AZ::Data::AssetId& id) const
     {
-        auto asset = ExecutionStateCpp::GetSubgraphAssetForDebug(id);
-        return asset && asset.Get() && index < asset.Get()->m_runtimeData.m_debugMap.m_outs.size()
-            ? &(asset.Get()->m_runtimeData.m_debugMap.m_outs[index])
+        const RuntimeData* runtimeData = FindSubgraphRuntimeDataForDebug(id);
+        return runtimeData && index < runtimeData->m_debugMap.m_outs.size()
+            ? &(runtimeData->m_debugMap.m_outs[index])
             : nullptr;
     }
 
@@ -83,9 +135,9 @@ namespace ScriptCanvas
 
     const Grammar::DebugExecution* ExecutionState::GetDebugSymbolReturn(size_t index, const AZ::Data::AssetId& id) const
     {
-        auto asset = ExecutionStateCpp::GetSubgraphAssetForDebug(id);
-        return asset && asset.Get() && index < asset.Get()->m_runtimeData.m_debugMap.m_returns.size()
-            ? &(asset.Get()->m_runtimeData.m_debugMap.m_returns[index])
+        const RuntimeData* runtimeData = FindSubgraphRuntimeDataForDebug(id);
+        return runtimeData && index < runtimeData->m_debugMap.m_returns.size()
+            ? &(runtimeData->m_debugMap.m_returns[index])
             : nullptr;
     }
 
@@ -98,9 +150,9 @@ namespace ScriptCanvas
 
     const Grammar::DebugDataSource* ExecutionState::GetDebugSymbolVariableChange(size_t index, const AZ::Data::AssetId& id) const
     {
-        auto asset = ExecutionStateCpp::GetSubgraphAssetForDebug(id);
-        return asset && asset.Get() && index < asset.Get()->m_runtimeData.m_debugMap.m_variables.size()
-            ? &(asset.Get()->m_runtimeData.m_debugMap.m_variables[index])
+        const RuntimeData* runtimeData = FindSubgraphRuntimeDataForDebug(id);
+        return runtimeData && index < runtimeData->m_debugMap.m_variables.size()
+            ? &(runtimeData->m_debugMap.m_variables[index])
             : nullptr;
     }
 
