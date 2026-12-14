@@ -8,7 +8,7 @@
 
 
 #include <Tests/Framework/ScriptCanvasUnitTestFixture.h>
-#include <Tests/Mocks/RuntimeRequestsMock.h>
+#include <Tests/Mocks/GraphRequestsMock.h>
 #include <ScriptCanvas/Core/Node.h>
 #include <ScriptCanvas/Core/SlotNames.h>
 #include <ScriptCanvas/Grammar/AbstractCodeModel.h>
@@ -25,18 +25,18 @@ namespace ScriptCanvasUnitTest
         class TestMethod : public Nodes::Core::Method
         {
         public:
-            void SetupMocks(RuntimeRequestsMock* runtimeRequestsMock)
+            void SetupMocks(GraphRequestsMock* graphRequestsMock)
             {
-                SetRuntimeBus(runtimeRequestsMock);
+                SetRuntimeBus(graphRequestsMock);
             }
         };
 
         class TestNode : public Node
         {
         public:
-            void SetupMocks(RuntimeRequestsMock* runtimeRequestsMock)
+            void SetupMocks(GraphRequestsMock* graphRequestsMock)
             {
-                SetRuntimeBus(runtimeRequestsMock);
+                SetRuntimeBus(graphRequestsMock);
             }
         };
 
@@ -51,21 +51,21 @@ namespace ScriptCanvasUnitTest
             AbstractCodeModelUnitTestStructures::TestNode* node,
             AbstractCodeModelUnitTestStructures::TestMethod* method,
             AZStd::unordered_multimap<Endpoint, Endpoint>* graphEndpointMap,
-            RuntimeRequestsMock* runtimeRequestsMock)
+            GraphRequestsMock* graphRequestsMock)
         {
             using ::testing::_;
             using ::testing::Return;
 
             // Node -> Method -> Empty
-            node->SetupMocks(runtimeRequestsMock);
+            node->SetupMocks(graphRequestsMock);
             node->AddSlot(ExecutionSlotConfiguration("ToMethod", ConnectionType::Output));
             executionTreePtr->SetId({ node, node->GetSlotByName("ToMethod") });
             executionTreePtr->MarkInputOutputPreprocessed();
 
-            method->SetupMocks(runtimeRequestsMock);
+            method->SetupMocks(graphRequestsMock);
             method->AddSlot(ExecutionSlotConfiguration("ToNothing", ConnectionType::Output));
-            EXPECT_CALL(*runtimeRequestsMock, FindNode(_)).Times(1).WillOnce(Return(method));
-            EXPECT_CALL(*runtimeRequestsMock, GetConnectedEndpointIterators(_))
+            EXPECT_CALL(*graphRequestsMock, FindNode(_)).Times(1).WillOnce(Return(method));
+            EXPECT_CALL(*graphRequestsMock, GetConnectedEndpointIterators(_))
                 .Times(2)
                 .WillOnce(Return(graphEndpointMap->equal_range(Endpoint())))
                 .WillOnce(Return(AZStd::pair< EndpointMapConstIterator, EndpointMapConstIterator >(graphEndpointMap->end(), graphEndpointMap->end())));
@@ -76,7 +76,7 @@ namespace ScriptCanvasUnitTest
         : public ScriptCanvasUnitTestFixture
     {
     protected:
-        RuntimeRequestsMock* m_runtimeRequestsMock;
+        GraphRequestsMock* m_graphRequestsMock;
         AbstractCodeModelUnitTestStructures::TestAbstractCodeModel* m_testAbstractCodeModel;
 
         void SetUp() override
@@ -84,13 +84,13 @@ namespace ScriptCanvasUnitTest
             ScriptCanvasUnitTestFixture::SetUp();
 
             m_testAbstractCodeModel = new AbstractCodeModelUnitTestStructures::TestAbstractCodeModel();
-            m_runtimeRequestsMock = new RuntimeRequestsMock();
+            m_graphRequestsMock = new GraphRequestsMock();
         };
 
         void TearDown() override
         {
             delete m_testAbstractCodeModel;
-            delete m_runtimeRequestsMock;
+            delete m_graphRequestsMock;
 
             ScriptCanvasUnitTestFixture::TearDown();
         };
@@ -124,7 +124,7 @@ namespace ScriptCanvasUnitTest
         AbstractCodeModelUnitTestStructures::TestNode testNode;
         AbstractCodeModelUnitTestStructures::TestMethod testMethod;
         AZStd::unordered_multimap<Endpoint, Endpoint> testGraphEndpointMap({ {Endpoint(), Endpoint()} });
-        AbstractCodeModelUnitTestStructures::PrepareNodeAndOutOfDateMethod(testNodeExecutionTreePtr, &testNode, &testMethod, &testGraphEndpointMap, m_runtimeRequestsMock);
+        AbstractCodeModelUnitTestStructures::PrepareNodeAndOutOfDateMethod(testNodeExecutionTreePtr, &testNode, &testMethod, &testGraphEndpointMap, m_graphRequestsMock);
 
         m_testAbstractCodeModel->ParseExecutionFunction(testNodeExecutionTreePtr, Slot(ExecutionSlotConfiguration("ToTestNode", ConnectionType::Output)));
         EXPECT_FALSE(m_testAbstractCodeModel->IsErrorFree());
@@ -137,7 +137,7 @@ namespace ScriptCanvasUnitTest
     {
         AZStd::string expectedSlotName = "TestSlot";
         AbstractCodeModelUnitTestStructures::TestNode testNode;
-        testNode.SetupMocks(m_runtimeRequestsMock);
+        testNode.SetupMocks(m_graphRequestsMock);
         testNode.AddSlot(DataSlotConfiguration(Data::Type::Boolean(), expectedSlotName, ConnectionType::Output));
         Grammar::ExecutionTreePtr testExecutionTreePtr = AZStd::make_shared<Grammar::ExecutionTree>();
         testExecutionTreePtr->SetId({ &testNode, nullptr });
@@ -152,7 +152,7 @@ namespace ScriptCanvasUnitTest
     {
         AZStd::string expectedSlotName = "TestSlot";
         AbstractCodeModelUnitTestStructures::TestNode testNode;
-        testNode.SetupMocks(m_runtimeRequestsMock);
+        testNode.SetupMocks(m_graphRequestsMock);
         testNode.AddSlot(DataSlotConfiguration(Data::Type::Boolean(), expectedSlotName, ConnectionType::Input));
         Grammar::ExecutionTreePtr testExecutionTreePtr = AZStd::make_shared<Grammar::ExecutionTree>();
         testExecutionTreePtr->SetId({ &testNode, nullptr });

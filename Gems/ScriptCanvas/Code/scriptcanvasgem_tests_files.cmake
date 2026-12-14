@@ -32,4 +32,6 @@ set(FILES
     Tests/ScriptCanvasUnitTest_BehaviorContextUtils.cpp
     Tests/ScriptCanvasUnitTest_EventHandlerTranslationUtility.cpp
     Tests/ScriptCanvasUnitTest_Method.cpp
+    Tests/ScriptCanvasUnitTest_Node.cpp
+    Tests/Mocks/GraphRequestsMock.h
 )

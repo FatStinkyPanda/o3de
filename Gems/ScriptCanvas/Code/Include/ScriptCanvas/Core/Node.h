@@ -1022,7 +1022,7 @@ protected:
         void ModConnectedNodes(const Slot& slot, AZStd::vector<AZStd::pair<Node*, const SlotId>>&) const;
         bool HasConnectedNodes(const Slot& slot) const;
 
-        void SetOwningScriptCanvasId(ScriptCanvasId scriptCanvasId);
+        SCRIPTCANVAS_API void SetOwningScriptCanvasId(ScriptCanvasId scriptCanvasId);
         void SetGraphEntityId(AZ::EntityId graphEntityId);
 
         bool SlotExists(AZStd::string_view name, const SlotDescriptor& slotDescriptor) const;

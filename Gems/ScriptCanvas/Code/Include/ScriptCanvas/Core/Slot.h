@@ -68,7 +68,7 @@ namespace ScriptCanvas
 
         Slot(const SlotConfiguration& slotConfiguration);
 
-        ~Slot();
+        SCRIPTCANVAS_API ~Slot();
 
         Slot& operator=(const Slot& slot);
 
@@ -234,7 +234,7 @@ namespace ScriptCanvas
     protected:
 
         // VariableNotificationBus...
-        void OnVariableRenamed(AZStd::string_view /*newVariableName*/) override;
+        SCRIPTCANVAS_API void OnVariableRenamed(AZStd::string_view /*newVariableName*/) override;
         ///
 
         void DisconnectVariableNotificationBus();
