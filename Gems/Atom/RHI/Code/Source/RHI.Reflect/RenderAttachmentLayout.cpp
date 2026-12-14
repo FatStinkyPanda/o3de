@@ -8,6 +8,7 @@
 #include <Atom/RHI.Reflect/RenderAttachmentLayout.h>
 #include <AzCore/Serialization/SerializeContext.h>
 #include <AzCore/Utils/TypeHash.h>
+#include <AzCore/std/algorithm.h>
 
 namespace AZ::RHI
 {
@@ -123,7 +124,20 @@ namespace AZ::RHI
 
     HashValue64 RenderAttachmentLayout::GetHash() const
     {
-        return TypeHash64(*this);
+        // The used formats and subpasses only, each used subpass whole: IsEqual compares nothing after them, and hashing the
+        // whole layout (all Limits::Pipeline::SubpassCountMax subpasses, kilobytes) for every pipeline state that is acquired
+        // was most of the cost of hashing a draw pipeline state descriptor.
+        AZ_Assert(
+            m_attachmentCount <= m_attachmentFormats.size() && m_subpassCount <= m_subpassLayouts.size(),
+            "RenderAttachmentLayout has more attachments or subpasses than its arrays hold");
+        const size_t attachmentCount = AZStd::min<size_t>(m_attachmentCount, m_attachmentFormats.size());
+        const size_t subpassCount = AZStd::min<size_t>(m_subpassCount, m_subpassLayouts.size());
+        HashValue64 hash = TypeHash64(m_attachmentCount);
+        hash = TypeHash64(reinterpret_cast<const uint8_t*>(m_attachmentFormats.data()), sizeof(Format) * attachmentCount, hash);
+        hash = TypeHash64(m_subpassCount, hash);
+        hash = TypeHash64(
+            reinterpret_cast<const uint8_t*>(m_subpassLayouts.data()), sizeof(SubpassRenderAttachmentLayout) * subpassCount, hash);
+        return hash;
     }
 
     bool RenderAttachmentLayout::operator==(const RenderAttachmentLayout& other) const

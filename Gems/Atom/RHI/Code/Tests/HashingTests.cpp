@@ -318,6 +318,53 @@ namespace UnitTest
         });
     }
 
+    // The layout hash covers the counts, the used formats and each used subpass, which IsEqual compares; entries after the
+    // counts are not part of the layout.
+    TEST_F(HashingTests, RenderAttachmentLayout_EntriesAfterTheCounts_DoNotChangeTheHash)
+    {
+        RHI::RenderAttachmentLayout layout;
+        InitRenderAttachmentLayout(layout);
+        layout.m_attachmentCount = 4;
+
+        RHI::RenderAttachmentLayout other = layout;
+        other.m_attachmentFormats[4] = RHI::Format::R8G8B8A8_UNORM;
+        other.m_attachmentFormats[RHI::Limits::Pipeline::RenderAttachmentCountMax - 1] = RHI::Format::D32_FLOAT;
+        other.m_subpassLayouts[2].m_rendertargetCount = 3;
+        other.m_subpassLayouts[RHI::Limits::Pipeline::SubpassCountMax - 1].m_subpassInputCount = 1;
+
+        EXPECT_TRUE(layout == other);
+        EXPECT_EQ(layout.GetHash(), other.GetHash());
+    }
+
+    TEST_F(HashingTests, RenderAttachmentLayout_AnyUsedPartChanged_ChangesTheHash)
+    {
+        RHI::RenderAttachmentLayout base;
+        InitRenderAttachmentLayout(base);
+        base.m_attachmentCount = 4;
+        const HashValue64 baseHash = base.GetHash();
+
+        const AZStd::vector<AZStd::function<void(RHI::RenderAttachmentLayout&)>> changes = {
+            [](RHI::RenderAttachmentLayout& layout) { layout.m_attachmentCount = 3; },
+            [](RHI::RenderAttachmentLayout& layout) { layout.m_attachmentFormats[0] = RHI::Format::R8G8B8A8_UNORM; },
+            [](RHI::RenderAttachmentLayout& layout) { layout.m_attachmentFormats[3] = RHI::Format::R8G8B8A8_UNORM; },
+            [](RHI::RenderAttachmentLayout& layout) { layout.m_subpassCount = 1; },
+            [](RHI::RenderAttachmentLayout& layout) { layout.m_subpassLayouts[0].m_rendertargetCount = 1; },
+            [](RHI::RenderAttachmentLayout& layout) { layout.m_subpassLayouts[0].m_rendertargetDescriptors[1].m_attachmentIndex = 3; },
+            [](RHI::RenderAttachmentLayout& layout) { layout.m_subpassLayouts[0].m_rendertargetDescriptors[1].m_resolveAttachmentIndex = 2; },
+            [](RHI::RenderAttachmentLayout& layout)
+            { layout.m_subpassLayouts[0].m_depthStencilDescriptor.m_loadStoreAction.m_loadAction = RHI::AttachmentLoadAction::Clear; },
+            [](RHI::RenderAttachmentLayout& layout) { layout.m_subpassLayouts[1].m_rendertargetDescriptors[0].m_attachmentIndex = 2; },
+            [](RHI::RenderAttachmentLayout& layout) { layout.m_subpassLayouts[1].m_subpassInputDescriptors[0].m_attachmentIndex = 2; },
+            [](RHI::RenderAttachmentLayout& layout) { layout.m_subpassLayouts[1].m_subpassInputCount = 1; },
+        };
+        for (size_t i = 0; i < changes.size(); ++i)
+        {
+            RHI::RenderAttachmentLayout changed = base;
+            changes[i](changed);
+            EXPECT_NE(baseHash, changed.GetHash()) << "change " << i;
+        }
+    }
+
     TEST_F(HashingTests, RenderAttachmentConfigurationTest)
     {
         TestHash<RHI::RenderAttachmentConfiguration>([this](RHI::RenderAttachmentConfiguration& configuration)
