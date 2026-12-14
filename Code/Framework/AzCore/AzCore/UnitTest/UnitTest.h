@@ -134,6 +134,16 @@ namespace UnitTest
     class TraceBusRedirector
         : public AZ::Debug::TraceMessageBus::Handler
     {
+    public:
+        ~TraceBusRedirector() override
+        {
+            // The trace bus is multi-threaded and has virtual functions, so a handler must disconnect before the base handler
+            // is destroyed. The TraceBusHook environment disconnects in its teardown, but a death test's child process ends
+            // without that teardown and destroys the hook while it is still connected.
+            BusDisconnect();
+        }
+
+    private:
         bool OnPreAssert(const char* file, int line, const char* /* func */, const char* message) override
         {
             if (UnitTest::TestRunner::Instance().m_isAssertTest)
