@@ -132,7 +132,7 @@ namespace ScriptCanvas
                 PropertyStatus GetPropertyStatus() const;
 
             protected:
-                void ConfigureMethod(const AZ::BehaviorMethod& method, const AZ::BehaviorClass* bcClass);
+                SCRIPTCANVAS_API void ConfigureMethod(const AZ::BehaviorMethod& method, const AZ::BehaviorClass* bcClass);
 
                 const Slot* GetIfBranchSlot(bool branch) const;
 

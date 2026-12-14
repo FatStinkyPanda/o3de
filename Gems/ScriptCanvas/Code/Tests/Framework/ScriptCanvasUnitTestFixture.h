@@ -6,6 +6,8 @@
  *
  */
 #pragma once
+#include <AzCore/Component/ComponentApplicationBus.h>
+#include <AzCore/RTTI/BehaviorContext.h>
 #include <AzCore/UnitTest/TestTypes.h>
 #include <AzTest/AzTest.h>
 
@@ -14,6 +16,51 @@ namespace ScriptCanvasUnitTest
     class ScriptCanvasUnitTestFixture
         : public UnitTest::LeakDetectionFixture
     {
+    };
+
+    //! Answers ComponentApplicationBus requests with the given behavior context, for code under test that looks it up there.
+    class BehaviorContextApplicationHandler
+        : public AZ::ComponentApplicationBus::Handler
+    {
+    public:
+        AZ::BehaviorContext* m_behaviorContext = nullptr;
+
+        // ComponentApplicationBus
+        AZ::ComponentApplication* GetApplication() override { return nullptr; }
+        void RegisterComponentDescriptor(const AZ::ComponentDescriptor*) override {}
+        void UnregisterComponentDescriptor(const AZ::ComponentDescriptor*) override {}
+        void RegisterEntityAddedEventHandler(AZ::EntityAddedEvent::Handler&) override {}
+        void RegisterEntityRemovedEventHandler(AZ::EntityRemovedEvent::Handler&) override {}
+        void RegisterEntityActivatedEventHandler(AZ::EntityActivatedEvent::Handler&) override {}
+        void RegisterEntityDeactivatedEventHandler(AZ::EntityDeactivatedEvent::Handler&) override {}
+        void SignalEntityActivated(AZ::Entity*) override {}
+        void SignalEntityDeactivated(AZ::Entity*) override {}
+        bool AddEntity(AZ::Entity*) override { return true; }
+        bool RemoveEntity(AZ::Entity*) override { return true; }
+        bool DeleteEntity(const AZ::EntityId&) override { return true; }
+        AZ::Entity* FindEntity(const AZ::EntityId&) override { return nullptr; }
+        AZ::SerializeContext* GetSerializeContext() override { return nullptr; }
+        AZ::BehaviorContext* GetBehaviorContext() override { return m_behaviorContext; }
+        AZ::JsonRegistrationContext* GetJsonRegistrationContext() override { return nullptr; }
+        const char* GetEngineRoot() const override { return nullptr; }
+        const char* GetExecutableFolder() const override { return nullptr; }
+        void QueryApplicationType(AZ::ApplicationTypeQuery& /*appType*/) const override {}
+        void EnumerateEntities(const EntityCallback& /*callback*/) override {}
+
+        void Init(AZ::BehaviorContext* behaviorContext)
+        {
+            m_behaviorContext = behaviorContext;
+        }
+
+        void Activate()
+        {
+            AZ::ComponentApplicationBus::Handler::BusConnect();
+        }
+
+        void Deactivate()
+        {
+            AZ::ComponentApplicationBus::Handler::BusDisconnect();
+        }
     };
 
     #if AZ_TRAIT_USE_PLATFORM_SIMD_NEON

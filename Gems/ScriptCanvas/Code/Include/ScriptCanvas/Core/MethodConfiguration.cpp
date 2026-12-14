@@ -69,15 +69,12 @@ namespace ScriptCanvas
         void AddDataOutputSlot(const MethodOutputConfig& outputConfig)
         {
             const AZ::BehaviorMethod& method = outputConfig.config.m_method;
-            const AZ::BehaviorParameter* result = method.GetResult();
-            AZStd::vector<AZ::TypeId> unpackedTypes = BehaviorContextUtils::GetUnpackedTypes(result->m_typeId);
-            size_t resultNum = unpackedTypes.size();
+            const AZStd::vector<Data::Type> outputTypes = ToOutputSlotDataTypes(method);
+            size_t resultNum = outputTypes.size();
 
             for (size_t resultIndex = 0; resultIndex < resultNum; ++resultIndex)
             {
-                const Data::Type outputType = (resultNum == 1 && AZ::BehaviorContextHelper::IsStringParameter(*result))
-                    ? Data::Type::String()
-                    : Data::FromAZType(unpackedTypes[resultIndex]);
+                const Data::Type outputType = outputTypes[resultIndex];
 
                 AZStd::string resultSlotName(Data::GetName(outputType));
                 if (resultNum != 1)
@@ -236,17 +233,45 @@ namespace ScriptCanvas
             slotConfiguration.m_isVisible = AZStd::find(hiddenIndices.begin(), hiddenIndices.end(), argumentIndex) == hiddenIndices.end();
 
             // Create a slot with a default value
+            const Data::Type scType = ToInputSlotDataType(argument);
             if (argument.m_typeId == azrtti_typeid<AZ::EntityId>())
             {
-                slotConfiguration.ConfigureDatum(Datum(Data::Type::EntityID(), Datum::eOriginality::Copy, &ScriptCanvas::GraphOwnerId, AZ::Uuid::CreateNull()));
+                slotConfiguration.ConfigureDatum(Datum(scType, Datum::eOriginality::Copy, &ScriptCanvas::GraphOwnerId, AZ::Uuid::CreateNull()));
             }
             else
             {
-                Data::Type scType = !AZ::BehaviorContextHelper::IsStringParameter((argument)) ? Data::FromAZType(argument.m_typeId) : Data::Type::String();
                 slotConfiguration.ConfigureDatum(Datum(scType, Datum::eOriginality::Copy, nullptr, AZ::Uuid::CreateNull()));
             }
 
             return slotConfiguration;
+        }
+
+        Data::Type ToInputSlotDataType(const AZ::BehaviorParameter& argument)
+        {
+            if (argument.m_typeId == azrtti_typeid<AZ::EntityId>())
+            {
+                return Data::Type::EntityID();
+            }
+
+            return AZ::BehaviorContextHelper::IsStringParameter(argument) ? Data::Type::String() : Data::FromAZType(argument.m_typeId);
+        }
+
+        AZStd::vector<Data::Type> ToOutputSlotDataTypes(const AZ::BehaviorMethod& method)
+        {
+            AZStd::vector<Data::Type> outputTypes;
+            const AZ::BehaviorParameter* result = method.HasResult() ? method.GetResult() : nullptr;
+            if (result)
+            {
+                const AZStd::vector<AZ::TypeId> unpackedTypes = BehaviorContextUtils::GetUnpackedTypes(result->m_typeId);
+                for (const AZ::TypeId& unpackedType : unpackedTypes)
+                {
+                    outputTypes.push_back(
+                        (unpackedTypes.size() == 1 && AZ::BehaviorContextHelper::IsStringParameter(*result))
+                            ? Data::Type::String()
+                            : Data::FromAZType(unpackedType));
+                }
+            }
+            return outputTypes;
         }
 
     }

@@ -31,4 +31,5 @@ set(FILES
     Tests/ScriptCanvasTest.cpp
     Tests/ScriptCanvasUnitTest_BehaviorContextUtils.cpp
     Tests/ScriptCanvasUnitTest_EventHandlerTranslationUtility.cpp
+    Tests/ScriptCanvasUnitTest_Method.cpp
 )

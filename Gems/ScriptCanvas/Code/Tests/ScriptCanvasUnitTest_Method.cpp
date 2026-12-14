@@ -8,6 +8,7 @@
 
 #include <Tests/Framework/ScriptCanvasUnitTestFixture.h>
 #include <Tests/Mocks/BehaviorMethodMock.h>
+#include <ScriptCanvas/Execution/ExecutionState.h>
 
 #include <ScriptCanvas/Core/SlotConfigurations.h>
 
@@ -23,7 +24,7 @@ namespace ScriptCanvasUnitTest
         public:
             void PopulateTestMethodNode(const AZ::BehaviorMethod& method)
             {
-                ConfigureMethod(method);
+                ConfigureMethod(method, nullptr); // a free method: no behavior class
             }
 
             template<typename T>
@@ -32,7 +33,7 @@ namespace ScriptCanvasUnitTest
                 for (size_t i = 0; i < numSlots; i++)
                 {
                     DataSlotConfiguration dataSlotConfiguration;
-                    dataSlotConfiguration.m_name = "TestSlot" + i;
+                    dataSlotConfiguration.m_name = AZStd::string::format("TestSlot%zu", i);
                     dataSlotConfiguration.SetConnectionType(connectionType);
                     dataSlotConfiguration.SetDefaultValue<T>(dataValue);
                     AddSlot(dataSlotConfiguration);
@@ -46,7 +47,9 @@ namespace ScriptCanvasUnitTest
     {
     protected:
         MethodUnitTestStructures::TestMethod* m_testMethod;
-        BehaviorMethodMock* m_behaviorMethodMock;
+        ::testing::NiceMock<BehaviorMethodMock>* m_behaviorMethodMock;
+        AZ::BehaviorContext* m_behaviorContext;
+        BehaviorContextApplicationHandler m_applicationHandler;
         AZ::BehaviorParameter* m_behaviorParameter;
 
         void SetUp() override
@@ -56,7 +59,10 @@ namespace ScriptCanvasUnitTest
             ScriptCanvasUnitTestFixture::SetUp();
 
             m_testMethod = new MethodUnitTestStructures::TestMethod();
-            m_behaviorMethodMock = new BehaviorMethodMock();
+            m_behaviorContext = aznew AZ::BehaviorContext();
+            m_applicationHandler.Init(m_behaviorContext);
+            m_applicationHandler.Activate();
+            m_behaviorMethodMock = new ::testing::NiceMock<BehaviorMethodMock>();
             ON_CALL(*m_behaviorMethodMock, HasResult()).WillByDefault(Return(false));
             m_behaviorParameter = new AZ::BehaviorParameter();
         };
@@ -66,6 +72,8 @@ namespace ScriptCanvasUnitTest
             delete m_testMethod;
             delete m_behaviorMethodMock;
             delete m_behaviorParameter;
+            m_applicationHandler.Deactivate();
+            delete m_behaviorContext;
 
             ScriptCanvasUnitTestFixture::TearDown();
         };
@@ -73,7 +81,7 @@ namespace ScriptCanvasUnitTest
 
     TEST_F(ScriptCanvasMethodUnitTestFixture, IsOutOfDate_NoMethodFoundInContext_ReturnTrue)
     {
-        bool actualResult = m_testMethod->IsOutOfDate();
+        bool actualResult = m_testMethod->IsOutOfDate(VersionData{});
         EXPECT_TRUE(actualResult);
     }
 
@@ -83,9 +91,9 @@ namespace ScriptCanvasUnitTest
 
         m_testMethod->PopulateTestMethodNode(*m_behaviorMethodMock);
 
-        EXPECT_CALL(*m_behaviorMethodMock, HasResult()).Times(1).WillOnce(Return(false));
-        EXPECT_CALL(*m_behaviorMethodMock, GetNumArguments()).Times(1).WillOnce(Return(0));
-        bool actualResult = m_testMethod->IsOutOfDate();
+        ON_CALL(*m_behaviorMethodMock, HasResult()).WillByDefault(Return(false));
+        ON_CALL(*m_behaviorMethodMock, GetNumArguments()).WillByDefault(Return(0));
+        bool actualResult = m_testMethod->IsOutOfDate(VersionData{});
         EXPECT_FALSE(actualResult);
     }
 
@@ -95,9 +103,11 @@ namespace ScriptCanvasUnitTest
 
         m_testMethod->PopulateTestMethodNode(*m_behaviorMethodMock);
 
-        EXPECT_CALL(*m_behaviorMethodMock, HasResult()).Times(1).WillOnce(Return(true));
-        EXPECT_CALL(*m_behaviorMethodMock, GetNumArguments()).Times(1).WillOnce(Return(0));
-        bool actualResult = m_testMethod->IsOutOfDate();
+        ON_CALL(*m_behaviorMethodMock, HasResult()).WillByDefault(Return(true));
+        ON_CALL(*m_behaviorMethodMock, GetNumArguments()).WillByDefault(Return(0));
+        m_behaviorParameter->m_typeId = azrtti_typeid<bool>();
+        ON_CALL(*m_behaviorMethodMock, GetResult()).WillByDefault(Return(m_behaviorParameter));
+        bool actualResult = m_testMethod->IsOutOfDate(VersionData{});
         EXPECT_TRUE(actualResult);
     }
 
@@ -108,9 +118,9 @@ namespace ScriptCanvasUnitTest
         m_testMethod->PopulateTestMethodNode(*m_behaviorMethodMock);
         m_testMethod->PopulateTestMethodSlot<int>(0, ConnectionType::Output, 1);
 
-        EXPECT_CALL(*m_behaviorMethodMock, HasResult()).Times(1).WillOnce(Return(false));
-        EXPECT_CALL(*m_behaviorMethodMock, GetNumArguments()).Times(1).WillOnce(Return(0));
-        bool actualResult = m_testMethod->IsOutOfDate();
+        ON_CALL(*m_behaviorMethodMock, HasResult()).WillByDefault(Return(false));
+        ON_CALL(*m_behaviorMethodMock, GetNumArguments()).WillByDefault(Return(0));
+        bool actualResult = m_testMethod->IsOutOfDate(VersionData{});
         EXPECT_TRUE(actualResult);
     }
 
@@ -121,11 +131,11 @@ namespace ScriptCanvasUnitTest
         m_testMethod->PopulateTestMethodNode(*m_behaviorMethodMock);
         m_testMethod->PopulateTestMethodSlot<bool>(true, ConnectionType::Output, 1);
 
-        EXPECT_CALL(*m_behaviorMethodMock, HasResult()).Times(1).WillOnce(Return(true));
-        EXPECT_CALL(*m_behaviorMethodMock, GetNumArguments()).Times(1).WillOnce(Return(0));
+        ON_CALL(*m_behaviorMethodMock, HasResult()).WillByDefault(Return(true));
+        ON_CALL(*m_behaviorMethodMock, GetNumArguments()).WillByDefault(Return(0));
         m_behaviorParameter->m_typeId = azrtti_typeid<bool>();
-        EXPECT_CALL(*m_behaviorMethodMock, GetResult()).Times(1).WillOnce(Return(m_behaviorParameter));
-        bool actualResult = m_testMethod->IsOutOfDate();
+        ON_CALL(*m_behaviorMethodMock, GetResult()).WillByDefault(Return(m_behaviorParameter));
+        bool actualResult = m_testMethod->IsOutOfDate(VersionData{});
         EXPECT_FALSE(actualResult);
     }
 
@@ -136,11 +146,11 @@ namespace ScriptCanvasUnitTest
         m_testMethod->PopulateTestMethodNode(*m_behaviorMethodMock);
         m_testMethod->PopulateTestMethodSlot<int>(0, ConnectionType::Output, 1);
 
-        EXPECT_CALL(*m_behaviorMethodMock, HasResult()).Times(1).WillOnce(Return(true));
-        EXPECT_CALL(*m_behaviorMethodMock, GetNumArguments()).Times(1).WillOnce(Return(0));
+        ON_CALL(*m_behaviorMethodMock, HasResult()).WillByDefault(Return(true));
+        ON_CALL(*m_behaviorMethodMock, GetNumArguments()).WillByDefault(Return(0));
         m_behaviorParameter->m_typeId = azrtti_typeid<bool>();
-        EXPECT_CALL(*m_behaviorMethodMock, GetResult()).Times(1).WillOnce(Return(m_behaviorParameter));
-        bool actualResult = m_testMethod->IsOutOfDate();
+        ON_CALL(*m_behaviorMethodMock, GetResult()).WillByDefault(Return(m_behaviorParameter));
+        bool actualResult = m_testMethod->IsOutOfDate(VersionData{});
         EXPECT_TRUE(actualResult);
     }
 
@@ -150,9 +160,9 @@ namespace ScriptCanvasUnitTest
 
         m_testMethod->PopulateTestMethodNode(*m_behaviorMethodMock);
 
-        EXPECT_CALL(*m_behaviorMethodMock, HasResult()).Times(1).WillOnce(Return(false));
-        EXPECT_CALL(*m_behaviorMethodMock, GetNumArguments()).Times(1).WillOnce(Return(1));
-        bool actualResult = m_testMethod->IsOutOfDate();
+        ON_CALL(*m_behaviorMethodMock, HasResult()).WillByDefault(Return(false));
+        ON_CALL(*m_behaviorMethodMock, GetNumArguments()).WillByDefault(Return(1));
+        bool actualResult = m_testMethod->IsOutOfDate(VersionData{});
         EXPECT_TRUE(actualResult);
     }
 
@@ -163,9 +173,9 @@ namespace ScriptCanvasUnitTest
          m_testMethod->PopulateTestMethodNode(*m_behaviorMethodMock);
          m_testMethod->PopulateTestMethodSlot<int>(0, ConnectionType::Input, 1);
 
-        EXPECT_CALL(*m_behaviorMethodMock, HasResult()).Times(1).WillOnce(Return(false));
-        EXPECT_CALL(*m_behaviorMethodMock, GetNumArguments()).Times(1).WillOnce(Return(0));
-        bool actualResult =  m_testMethod->IsOutOfDate();
+        ON_CALL(*m_behaviorMethodMock, HasResult()).WillByDefault(Return(false));
+        ON_CALL(*m_behaviorMethodMock, GetNumArguments()).WillByDefault(Return(0));
+        bool actualResult =  m_testMethod->IsOutOfDate(VersionData{});
         EXPECT_TRUE(actualResult);
     }
 
@@ -177,11 +187,11 @@ namespace ScriptCanvasUnitTest
          m_testMethod->PopulateTestMethodNode(*m_behaviorMethodMock);
          m_testMethod->PopulateTestMethodSlot<bool>(true, ConnectionType::Input, 1);
 
-        EXPECT_CALL(*m_behaviorMethodMock, HasResult()).Times(1).WillOnce(Return(false));
-        EXPECT_CALL(*m_behaviorMethodMock, GetNumArguments()).Times(1).WillOnce(Return(1));
+        ON_CALL(*m_behaviorMethodMock, HasResult()).WillByDefault(Return(false));
+        ON_CALL(*m_behaviorMethodMock, GetNumArguments()).WillByDefault(Return(1));
         m_behaviorParameter->m_typeId = azrtti_typeid<bool>();
-        EXPECT_CALL(*m_behaviorMethodMock, GetArgument(_)).Times(1).WillOnce(Return(m_behaviorParameter));
-        bool actualResult =  m_testMethod->IsOutOfDate();
+        ON_CALL(*m_behaviorMethodMock, GetArgument(_)).WillByDefault(Return(m_behaviorParameter));
+        bool actualResult =  m_testMethod->IsOutOfDate(VersionData{});
         EXPECT_FALSE(actualResult);
     }
 
@@ -193,12 +203,28 @@ namespace ScriptCanvasUnitTest
          m_testMethod->PopulateTestMethodNode(*m_behaviorMethodMock);
          m_testMethod->PopulateTestMethodSlot<int>(0, ConnectionType::Input, 1);
 
-        EXPECT_CALL(*m_behaviorMethodMock, HasResult()).Times(1).WillOnce(Return(false));
-        EXPECT_CALL(*m_behaviorMethodMock, GetNumArguments()).Times(1).WillOnce(Return(1));
+        ON_CALL(*m_behaviorMethodMock, HasResult()).WillByDefault(Return(false));
+        ON_CALL(*m_behaviorMethodMock, GetNumArguments()).WillByDefault(Return(1));
         m_behaviorParameter->m_typeId = azrtti_typeid<bool>();
-        EXPECT_CALL(*m_behaviorMethodMock, GetArgument(_)).Times(1).WillOnce(Return(m_behaviorParameter));
-        bool actualResult =  m_testMethod->IsOutOfDate();
+        ON_CALL(*m_behaviorMethodMock, GetArgument(_)).WillByDefault(Return(m_behaviorParameter));
+        bool actualResult =  m_testMethod->IsOutOfDate(VersionData{});
         EXPECT_TRUE(actualResult);
+    }
+
+    // Graphs saved before a method took an ExecutionState have the graph owner's EntityId slot there, and they still run correctly.
+    TEST_F(ScriptCanvasMethodUnitTestFixture, IsOutOfDate_ExecutionStateArgumentWithEntityIdSlot_ReturnFalse)
+    {
+        using ::testing::Return;
+
+        m_testMethod->PopulateTestMethodNode(*m_behaviorMethodMock);
+        m_testMethod->PopulateTestMethodSlot<AZ::EntityId>(AZ::EntityId(), ConnectionType::Input, 1);
+
+        ON_CALL(*m_behaviorMethodMock, HasResult()).WillByDefault(Return(false));
+        ON_CALL(*m_behaviorMethodMock, GetNumArguments()).WillByDefault(Return(1));
+        m_behaviorParameter->m_typeId = azrtti_typeid<ExecutionState>();
+        ON_CALL(*m_behaviorMethodMock, GetArgument(::testing::_)).WillByDefault(Return(m_behaviorParameter));
+        bool actualResult = m_testMethod->IsOutOfDate(VersionData{});
+        EXPECT_FALSE(actualResult);
     }
 
     TEST_F(ScriptCanvasMethodUnitTestFixture, IsOutOfDate_NodeHasMoreInputThanMethod_ReturnTrue)
@@ -209,11 +235,11 @@ namespace ScriptCanvasUnitTest
          m_testMethod->PopulateTestMethodNode(*m_behaviorMethodMock);
          m_testMethod->PopulateTestMethodSlot<bool>(true, ConnectionType::Input, 2);
 
-        EXPECT_CALL(*m_behaviorMethodMock, HasResult()).Times(1).WillOnce(Return(false));
-        EXPECT_CALL(*m_behaviorMethodMock, GetNumArguments()).Times(1).WillOnce(Return(1));
+        ON_CALL(*m_behaviorMethodMock, HasResult()).WillByDefault(Return(false));
+        ON_CALL(*m_behaviorMethodMock, GetNumArguments()).WillByDefault(Return(1));
         m_behaviorParameter->m_typeId = azrtti_typeid<bool>();
-        EXPECT_CALL(*m_behaviorMethodMock, GetArgument(_)).Times(1).WillOnce(Return(m_behaviorParameter));
-        bool actualResult =  m_testMethod->IsOutOfDate();
+        ON_CALL(*m_behaviorMethodMock, GetArgument(_)).WillByDefault(Return(m_behaviorParameter));
+        bool actualResult =  m_testMethod->IsOutOfDate(VersionData{});
         EXPECT_TRUE(actualResult);
     }
 
@@ -225,11 +251,11 @@ namespace ScriptCanvasUnitTest
          m_testMethod->PopulateTestMethodNode(*m_behaviorMethodMock);
          m_testMethod->PopulateTestMethodSlot<bool>(true, ConnectionType::Input, 1);
 
-        EXPECT_CALL(*m_behaviorMethodMock, HasResult()).Times(1).WillOnce(Return(false));
-        EXPECT_CALL(*m_behaviorMethodMock, GetNumArguments()).Times(1).WillOnce(Return(2));
+        ON_CALL(*m_behaviorMethodMock, HasResult()).WillByDefault(Return(false));
+        ON_CALL(*m_behaviorMethodMock, GetNumArguments()).WillByDefault(Return(2));
         m_behaviorParameter->m_typeId = azrtti_typeid<bool>();
-        EXPECT_CALL(*m_behaviorMethodMock, GetArgument(_)).Times(1).WillOnce(Return(m_behaviorParameter));
-        bool actualResult =  m_testMethod->IsOutOfDate();
+        ON_CALL(*m_behaviorMethodMock, GetArgument(_)).WillByDefault(Return(m_behaviorParameter));
+        bool actualResult =  m_testMethod->IsOutOfDate(VersionData{});
         EXPECT_TRUE(actualResult);
     }
 }

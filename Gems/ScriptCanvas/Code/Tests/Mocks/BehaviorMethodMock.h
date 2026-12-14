@@ -20,7 +20,9 @@ namespace ScriptCanvasUnitTest
     public:
         BehaviorMethodMock() : AZ::BehaviorMethod(nullptr) {};
 
-        MOCK_CONST_METHOD3(Call, bool(AZ::BehaviorArgument*, unsigned int, AZ::BehaviorArgument*));
+        using AZ::BehaviorMethod::Call; // the (arguments, count, result) form forwards to the span form below
+        MOCK_CONST_METHOD2(Call, bool(AZStd::span<AZ::BehaviorArgument>, AZ::BehaviorArgument*));
+        MOCK_CONST_METHOD2(IsCallable, ResultOutcome(AZStd::span<AZ::BehaviorArgument>, AZ::BehaviorArgument*));
         MOCK_CONST_METHOD0(HasResult, bool());
         MOCK_CONST_METHOD0(IsMember, bool());
         MOCK_CONST_METHOD0(HasBusId, bool());
@@ -30,9 +32,9 @@ namespace ScriptCanvasUnitTest
         MOCK_CONST_METHOD0(GetMinNumberOfArguments, size_t());
         MOCK_CONST_METHOD1(GetArgument, const AZ::BehaviorParameter*(size_t));
         MOCK_CONST_METHOD1(GetArgumentName, const AZStd::string*(size_t));
-        MOCK_METHOD2(SetArgumentName, void(size_t, const AZStd::string&));
+        MOCK_METHOD2(SetArgumentName, void(size_t, AZStd::string));
         MOCK_CONST_METHOD1(GetArgumentToolTip, const AZStd::string*(size_t));
-        MOCK_METHOD2(SetArgumentToolTip, void(size_t, const AZStd::string&));
+        MOCK_METHOD2(SetArgumentToolTip, void(size_t, AZStd::string));
         MOCK_METHOD2(SetDefaultValue, void(size_t, AZ::BehaviorDefaultValuePtr));
         MOCK_CONST_METHOD1(GetDefaultValue, AZ::BehaviorDefaultValuePtr(size_t));
         MOCK_CONST_METHOD0(GetResult, const AZ::BehaviorParameter*());

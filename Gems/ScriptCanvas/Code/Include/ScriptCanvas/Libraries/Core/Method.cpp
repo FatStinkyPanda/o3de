@@ -12,6 +12,7 @@
 #include <AzCore/Serialization/Utils.h>
 #include <Core/SlotConfigurationDefaults.h>
 #include <Core/SlotExecutionMap.h>
+#include <ScriptCanvas/Execution/ExecutionState.h>
 #include <ScriptCanvas/Utils/BehaviorContextUtils.h>
 #include <ScriptCanvas/Core/Contracts/MethodOverloadContract.h>
 #include <AzCore/StringFunc/StringFunc.h>
@@ -908,15 +909,47 @@ namespace ScriptCanvas
                     return true;
                 }
 
-                auto nodeSignatureOutcome = GetSimpleSignature();
-                if (!nodeSignatureOutcome.IsSuccess())
+                // A graph keeps the slots its method nodes were saved with, while m_method is looked up again by name when the
+                // graph is loaded (OnDeserialize). The node is out of date when making it from the current method would give it
+                // other data slots. The slot types come from the same functions that make the slots (MethodHelper). A dynamic
+                // slot's type follows its connections (overloads), so only its presence is compared.
+                const AZStd::vector<const Slot*> inputSlots = GetSlotsByType(CombinedSlotType::DataIn);
+                const AZStd::vector<const Slot*> outputSlots = GetSlotsByType(CombinedSlotType::DataOut);
+                const AZStd::vector<Data::Type> outputTypes = MethodHelper::ToOutputSlotDataTypes(*m_method);
+                if (inputSlots.size() != m_method->GetNumArguments() || outputSlots.size() != outputTypes.size())
                 {
                     return true;
                 }
 
-                auto methodSignature = ToSignature(*m_method);
-                const auto& nodeSignature = nodeSignatureOutcome.GetValue();
-                return !(nodeSignature == methodSignature);
+                const auto slotHasType = [](const Slot* slot, const Data::Type& type)
+                {
+                    return slot && (slot->IsDynamicSlot() || slot->GetDataType() == type);
+                };
+
+                for (size_t argumentIndex = 0; argumentIndex < inputSlots.size(); ++argumentIndex)
+                {
+                    const AZ::BehaviorParameter* argument = m_method->GetArgument(argumentIndex);
+                    // An ExecutionState argument is not compared: graphs saved before a method took it have the graph owner's
+                    // EntityId slot in that place, and they run and report correctly (the ScriptCanvasTesting Unit Testing graphs).
+                    if (argument && argument->m_typeId == azrtti_typeid<ExecutionState>())
+                    {
+                        continue;
+                    }
+                    if (!argument || !slotHasType(inputSlots[argumentIndex], MethodHelper::ToInputSlotDataType(*argument)))
+                    {
+                        return true;
+                    }
+                }
+
+                for (size_t resultIndex = 0; resultIndex < outputSlots.size(); ++resultIndex)
+                {
+                    if (!slotHasType(outputSlots[resultIndex], outputTypes[resultIndex]))
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
             }
 
             void Method::Reflect(AZ::ReflectContext* reflectContext)

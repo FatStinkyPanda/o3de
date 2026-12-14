@@ -17,50 +17,6 @@ namespace ScriptCanvasUnitTest
 
     namespace BehaviorContextUtilsUnitTestStructures
     {
-        class TestHandler
-            : public AZ::ComponentApplicationBus::Handler
-        {
-        public:
-            AZ::BehaviorContext* m_behaviorContext;
-
-            // ComponentApplicationBus
-            AZ::ComponentApplication* GetApplication() override { return nullptr; }
-            void RegisterComponentDescriptor(const AZ::ComponentDescriptor*) override {}
-            void UnregisterComponentDescriptor(const AZ::ComponentDescriptor*) override {}
-            void RegisterEntityAddedEventHandler(AZ::EntityAddedEvent::Handler&) override {}
-            void RegisterEntityRemovedEventHandler(AZ::EntityRemovedEvent::Handler&) override {}
-            void RegisterEntityActivatedEventHandler(AZ::EntityActivatedEvent::Handler&) override {}
-            void RegisterEntityDeactivatedEventHandler(AZ::EntityDeactivatedEvent::Handler&) override {}
-            void SignalEntityActivated(AZ::Entity*) override {}
-            void SignalEntityDeactivated(AZ::Entity*) override {}
-            bool AddEntity(AZ::Entity*) override { return true; }
-            bool RemoveEntity(AZ::Entity*) override { return true; }
-            bool DeleteEntity(const AZ::EntityId&) override { return true; }
-            AZ::Entity* FindEntity(const AZ::EntityId&) override { return nullptr; }
-            AZ::SerializeContext* GetSerializeContext() override { return nullptr; }
-            AZ::BehaviorContext*  GetBehaviorContext() override { return m_behaviorContext; }
-            AZ::JsonRegistrationContext* GetJsonRegistrationContext() override { return nullptr; }
-            const char* GetEngineRoot() const override { return nullptr; }
-            const char* GetExecutableFolder() const override { return nullptr; }
-            void QueryApplicationType(AZ::ApplicationTypeQuery& /*appType*/) const override {}
-            void EnumerateEntities(const EntityCallback& /*callback*/) override {}
-
-            void Init(AZ::BehaviorContext* behaviorContext)
-            {
-                m_behaviorContext = behaviorContext;
-            }
-
-            void Activate()
-            {
-                AZ::ComponentApplicationBus::Handler::BusConnect();
-            }
-
-            void Deactivate()
-            {
-                AZ::ComponentApplicationBus::Handler::BusDisconnect();
-            }
-        };
-
         class TestClass
         {
         public:
@@ -88,14 +44,14 @@ namespace ScriptCanvasUnitTest
         }
 
         AZ::BehaviorContext* m_behaviorContext;
-        BehaviorContextUtilsUnitTestStructures::TestHandler* m_testHandler;
+        BehaviorContextApplicationHandler* m_testHandler;
 
         void SetUp() override
         {
             ScriptCanvasUnitTestFixture::SetUp();
 
             m_behaviorContext = aznew AZ::BehaviorContext();
-            m_testHandler = new BehaviorContextUtilsUnitTestStructures::TestHandler();
+            m_testHandler = new BehaviorContextApplicationHandler();
             m_testHandler->Init(m_behaviorContext);
             m_testHandler->Activate();
         };

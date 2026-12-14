@@ -75,6 +75,12 @@ namespace ScriptCanvas
         void SetSlotToDefaultValue(Node& node, const SlotId& slotId, const MethodConfiguration& config, size_t argumentIndex);
 
         DataSlotConfiguration ToInputSlotConfig(const MethodConfiguration& config, size_t argumentIndex);
+
+        //! The data type of the input slot a method node makes for a method argument.
+        Data::Type ToInputSlotDataType(const AZ::BehaviorParameter& argument);
+
+        //! The data types of the output slots a method node makes for a method's result, in slot order (none without a result).
+        AZStd::vector<Data::Type> ToOutputSlotDataTypes(const AZ::BehaviorMethod& method);
     }
 
 }
