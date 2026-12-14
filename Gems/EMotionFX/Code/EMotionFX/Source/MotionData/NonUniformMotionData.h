@@ -68,7 +68,7 @@ namespace EMotionFX
         EMFX_API void AllocateJointPositionSamples(size_t jointDataIndex, size_t numSamples);
         EMFX_API void AllocateJointRotationSamples(size_t jointDataIndex, size_t numSamples);
         EMFX_API void AllocateMorphSamples(size_t morphDataIndex, size_t numSamples);
-        void AllocateFloatSamples(size_t floatDataIndex, size_t numSamples);
+        EMFX_API void AllocateFloatSamples(size_t floatDataIndex, size_t numSamples);
 
         EMFX_API void ClearAllJointTransformSamples() override;
         EMFX_API void ClearAllMorphSamples() override;
@@ -92,9 +92,9 @@ namespace EMotionFX
         EMFX_API void UpdateDuration() override;
 
         EMFX_API Vector3Key GetJointPositionSample(size_t jointDataIndex, size_t sampleIndex) const;
-        QuaternionKey GetJointRotationSample(size_t jointDataIndex, size_t sampleIndex) const;
-        FloatKey GetMorphSample(size_t morphDataIndex, size_t sampleIndex) const;
-        FloatKey GetFloatSample(size_t floatDataIndex, size_t sampleIndex) const;
+        EMFX_API QuaternionKey GetJointRotationSample(size_t jointDataIndex, size_t sampleIndex) const;
+        EMFX_API FloatKey GetMorphSample(size_t morphDataIndex, size_t sampleIndex) const;
+        EMFX_API FloatKey GetFloatSample(size_t floatDataIndex, size_t sampleIndex) const;
 
         EMFX_API bool IsJointPositionAnimated(size_t jointDataIndex) const override;
         EMFX_API bool IsJointRotationAnimated(size_t jointDataIndex) const override;
@@ -103,9 +103,9 @@ namespace EMotionFX
         EMFX_API bool IsFloatAnimated(size_t floatDataIndex) const override;
 
         EMFX_API size_t GetNumJointPositionSamples(size_t jointDataIndex) const;
-        size_t GetNumJointRotationSamples(size_t jointDataIndex) const;
-        size_t GetNumMorphSamples(size_t morphDataIndex) const;
-        size_t GetNumFloatSamples(size_t floatDataIndex) const;
+        EMFX_API size_t GetNumJointRotationSamples(size_t jointDataIndex) const;
+        EMFX_API size_t GetNumMorphSamples(size_t morphDataIndex) const;
+        EMFX_API size_t GetNumFloatSamples(size_t floatDataIndex) const;
 
         const Vector3Track& GetJointPositionTrack(size_t jointDataIndex) const;
         const QuaternionTrack& GetJointRotationTrack(size_t jointDataIndex) const;
@@ -115,16 +115,16 @@ namespace EMotionFX
         EMFX_API void SetJointPositionSample(size_t jointDataIndex, size_t sampleIndex, const Vector3Key& key);
         EMFX_API void SetJointRotationSample(size_t jointDataIndex, size_t sampleIndex, const QuaternionKey& key);
         EMFX_API void SetMorphSample(size_t morphDataIndex, size_t sampleIndex, const FloatKey& key);
-        void SetFloatSample(size_t floatDataIndex, size_t sampleIndex, const FloatKey& key);
+        EMFX_API void SetFloatSample(size_t floatDataIndex, size_t sampleIndex, const FloatKey& key);
         void SetJointPositionSamples(size_t jointDataIndex, const Vector3Track& track);
         void SetJointRotationSamples(size_t jointDataIndex, const QuaternionTrack& track);
 
 #ifndef EMFX_SCALE_DISABLED
         EMFX_API void AllocateJointScaleSamples(size_t jointDataIndex, size_t numSamples);
         EMFX_API void ClearJointScaleSamples(size_t jointDataIndex) override;
-        Vector3Key GetJointScaleSample(size_t jointDataIndex, size_t sampleIndex) const;
+        EMFX_API Vector3Key GetJointScaleSample(size_t jointDataIndex, size_t sampleIndex) const;
         EMFX_API bool IsJointScaleAnimated(size_t jointDataIndex) const override;
-        size_t GetNumJointScaleSamples(size_t jointDataIndex) const;
+        EMFX_API size_t GetNumJointScaleSamples(size_t jointDataIndex) const;
         const Vector3Track& GetJointScaleTrack(size_t jointDataIndex) const;
         EMFX_API void SetJointScaleSample(size_t jointDataIndex, size_t sampleIndex, const Vector3Key& key);
         void SetJointScaleSamples(size_t jointDataIndex, const Vector3Track& track);

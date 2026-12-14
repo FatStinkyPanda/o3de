@@ -92,6 +92,7 @@ set(FILES
     Tests/MorphTargetRuntimeTests.cpp
     Tests/MorphSkinAttachmentTests.cpp
     Tests/MotionDataTests.cpp
+    Tests/NonUniformMotionDataTests.cpp
     Tests/UniformMotionDataTests.cpp
     Tests/MotionEventCommandTests.cpp
     Tests/MotionEventTrackTests.cpp

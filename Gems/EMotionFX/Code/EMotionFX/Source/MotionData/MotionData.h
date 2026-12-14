@@ -190,7 +190,7 @@ namespace EMotionFX
         virtual void UpdateDuration() {}
         virtual bool VerifyIntegrity() const { return true; }
 
-        void Resize(size_t numJoints, size_t numMorphs, size_t numFloats);
+        EMFX_API void Resize(size_t numJoints, size_t numMorphs, size_t numFloats);
         EMFX_API void Clear();
         EMFX_API size_t AddJoint(const AZStd::string& name, const Transform& poseTransform, const Transform& bindPoseTransform);
         EMFX_API size_t AddMorph(const AZStd::string& name, float poseValue);
@@ -245,7 +245,7 @@ namespace EMotionFX
         void SetJointNameId(size_t jointDataIndex, AZ::u32 id);
         void SetMorphNameId(size_t morphDataIndex, AZ::u32 id);
         void SetFloatNameId(size_t floatDataIndex, AZ::u32 id);
-        void SetJointStaticTransform(size_t jointDataIndex, const Transform& transform);
+        EMFX_API void SetJointStaticTransform(size_t jointDataIndex, const Transform& transform);
         EMFX_API void SetJointStaticPosition(size_t jointDataIndex, const AZ::Vector3& position);
         EMFX_API void SetJointStaticRotation(size_t jointDataIndex, const AZ::Quaternion& rotation);
         void SetJointBindPoseTransform(size_t jointDataIndex, const Transform& transform);

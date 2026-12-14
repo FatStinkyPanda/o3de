@@ -822,10 +822,11 @@ namespace EMotionFX
         NonUniformMotionData::KeyTrack<T> trackCopy;
         trackCopy = track;
 
-        // Try removing every keyframe and see the impact of that.
+        // Try removing every keyframe between the first and the last one and see the impact of that. A track of one or two
+        // keyframes has none in between.
         size_t i = 1;
         size_t numRemoved = 0;
-        do
+        while (i + 1 < track.m_times.size())
         {
             const float timeValue = track.m_times[i];
 
@@ -849,7 +850,7 @@ namespace EMotionFX
                 trackCopy = track;
                 i++;
             }
-        } while (i < track.m_times.size() - 1);
+        }
 
         // Remove the entire key track contents if it is just the same as the pose value.
         if (track.m_times.size() == 2)
@@ -898,10 +899,11 @@ namespace EMotionFX
         NonUniformMotionData::KeyTrack<MCore::Compressed16BitQuaternion> trackCopy;
         trackCopy = track;
 
-        // Try removing every keyframe and see the impact of that.
+        // Try removing every keyframe between the first and the last one and see the impact of that. A track of one or two
+        // keyframes has none in between.
         size_t i = 1;
         size_t numRemoved = 0;
-        do
+        while (i + 1 < track.m_times.size())
         {
             const float timeValue = track.m_times[i];
 
@@ -925,7 +927,7 @@ namespace EMotionFX
                 trackCopy = track;
                 i++;
             }
-        } while (i < track.m_times.size() - 1);
+        }
 
         // Remove the entire key track contents if it is just the same as the pose value.
         if (track.m_times.size() == 2)

@@ -23,23 +23,40 @@
 
 namespace EMotionFX
 {
-    class NonUniformMotionDataTests
-        : public ActorFixture
-        , public UnitTest::TraceBusRedirector
-    {
-    public:
-        void SetUp()
-        {
-            UnitTest::TraceBusRedirector::BusConnect();
-            ActorFixture::SetUp();
-        }
+    // The module's test environment fails a test on an unexpected error and counts expected ones.
+    using NonUniformMotionDataTests = ActorFixture;
 
-        void TearDown()
+    // All samples of all tracks.
+    size_t CountSamples(const NonUniformMotionData& motionData)
+    {
+        size_t count = 0;
+        for (size_t i = 0; i < motionData.GetNumJoints(); ++i)
         {
-            ActorFixture::TearDown();
-            UnitTest::TraceBusRedirector::BusDisconnect();
+            count += motionData.GetNumJointPositionSamples(i) + motionData.GetNumJointRotationSamples(i);
+#ifndef EMFX_SCALE_DISABLED
+            count += motionData.GetNumJointScaleSamples(i);
+#endif
         }
-    };
+        for (size_t i = 0; i < motionData.GetNumMorphs(); ++i)
+        {
+            count += motionData.GetNumMorphSamples(i);
+        }
+        for (size_t i = 0; i < motionData.GetNumFloats(); ++i)
+        {
+            count += motionData.GetNumFloatSamples(i);
+        }
+        return count;
+    }
+
+    // Optimize removes samples in place; returns how many it removed.
+    size_t OptimizeAndCountRemoved(NonUniformMotionData& motionData, const MotionData::OptimizeSettings& settings)
+    {
+        const size_t before = CountSamples(motionData);
+        motionData.Optimize(settings);
+        const size_t after = CountSamples(motionData);
+        EXPECT_LE(after, before);
+        return before - after;
+    }
 
     TEST_F(NonUniformMotionDataTests, ZeroInit)
     {
@@ -107,10 +124,10 @@ namespace EMotionFX
         EXPECT_FLOAT_EQ(motionData.GetDuration(), 0.0f);
         EXPECT_EQ(motionData.GetNumMotionLinkCacheEntries(), 0);
 
-        AZStd::unique_ptr<Actor> clonedActor(m_actor->Clone());
-        const MotionLinkData* linkDataA = motionData.FindMotionLinkData(m_actor.get());
+        AZStd::unique_ptr<Actor> clonedActor(GetActor()->Clone());
+        const MotionLinkData* linkDataA = motionData.FindMotionLinkData(GetActor());
         EXPECT_EQ(motionData.GetNumMotionLinkCacheEntries(), 1);
-        const MotionLinkData* linkDataB = motionData.FindMotionLinkData(m_actor.get());
+        const MotionLinkData* linkDataB = motionData.FindMotionLinkData(GetActor());
         EXPECT_EQ(motionData.GetNumMotionLinkCacheEntries(), 1);
         const MotionLinkData* linkDataC = motionData.FindMotionLinkData(const_cast<Actor*>(clonedActor.get()));
         EXPECT_EQ(motionData.GetNumMotionLinkCacheEntries(), 2);
@@ -239,7 +256,10 @@ namespace EMotionFX
             key.m_value = static_cast<float>(i);
             motionData.SetMorphSample(1, i, key);
         }
+        // Each problem found is reported.
+        AZ_TEST_START_TRACE_SUPPRESSION;
         EXPECT_FALSE(motionData.VerifyIntegrity());
+        AZ_TEST_STOP_TRACE_SUPPRESSION(1);
 
         // Fix the track again by adjusting the time values so the duration of the track is the same as the other joint's track duration.
         for (size_t i = 0; i < numSamples; ++i)
@@ -255,7 +275,9 @@ namespace EMotionFX
         // Make one of the samples time happen before the previous sample's time.
         // The key track time values are no sorted in ascending order anymore, which is not valid.
         motionData.SetMorphSample(1, 4, { 0.0f, 0.0f });
+        AZ_TEST_START_TRACE_SUPPRESSION;
         EXPECT_FALSE(motionData.VerifyIntegrity());
+        AZ_TEST_STOP_TRACE_SUPPRESSION(1);
     }
 
     TEST_F(NonUniformMotionDataTests, ReduceKeysFloats)
@@ -270,8 +292,8 @@ namespace EMotionFX
             const float iFloat = static_cast<float>(i);
             motionData.SetFloatSample(0, i, { iFloat, 0.0f });
         }
-        NonUniformMotionData::ReduceSettings reduceSettings;
-        size_t numRemoved = motionData.ReduceSamples(reduceSettings);
+        MotionData::OptimizeSettings reduceSettings;
+        size_t numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumFloatSamples(0), 0);
         EXPECT_EQ(numRemoved, 11);
 
@@ -282,7 +304,7 @@ namespace EMotionFX
             const float iFloat = static_cast<float>(i);
             motionData.SetFloatSample(0, i, { iFloat, 1.0f });
         }
-        numRemoved = motionData.ReduceSamples(reduceSettings);
+        numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumFloatSamples(0), 2);
         EXPECT_EQ(numRemoved, 9);
         
@@ -300,7 +322,7 @@ namespace EMotionFX
             motionData.SetFloatSample(0, i, { iFloat, 0.0f });
         }
         motionData.SetFloatSample(0, 5, { 5.0f, 1.0f });
-        numRemoved = motionData.ReduceSamples(reduceSettings);
+        numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumFloatSamples(0), 5);
         EXPECT_EQ(numRemoved, 6);
         
@@ -319,7 +341,7 @@ namespace EMotionFX
         }
         motionData.SetFloatSample(0, 5, { 5.0f, 1.0f });
         motionData.SetFloatSample(0, 6, { 6.0f, 1.0f });
-        numRemoved = motionData.ReduceSamples(reduceSettings);
+        numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumFloatSamples(0), 6);
         EXPECT_EQ(numRemoved, 5);
 
@@ -334,7 +356,7 @@ namespace EMotionFX
             const float iFloat = static_cast<float>(i);
             motionData.SetFloatSample(0, i, { iFloat, i <= 5 ? 0.0f : 1.0f });
         }
-        numRemoved = motionData.ReduceSamples(reduceSettings);
+        numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumFloatSamples(0), 4);
         EXPECT_EQ(numRemoved, 7);
 
@@ -346,7 +368,7 @@ namespace EMotionFX
             const float iFloat = static_cast<float>(i);
             motionData.SetFloatSample(0, i, { iFloat, 0.0f });
         }
-        numRemoved = motionData.ReduceSamples(reduceSettings);
+        numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumFloatSamples(0), 0);
         EXPECT_EQ(numRemoved, 2);
 
@@ -362,7 +384,7 @@ namespace EMotionFX
         }
         motionData.SetFloatSample(0, 5, { 5.0f, 0.001f });
         reduceSettings.m_maxFloatError = 0.01f;
-        numRemoved = motionData.ReduceSamples(reduceSettings);
+        numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumFloatSamples(0), 0);
         EXPECT_EQ(numRemoved, 11);
 
@@ -378,7 +400,7 @@ namespace EMotionFX
         }
         motionData.SetFloatSample(0, 5, { 5.0f, 0.001f });
         reduceSettings.m_maxFloatError = 0.0001f;
-        numRemoved = motionData.ReduceSamples(reduceSettings);
+        numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumFloatSamples(0), 5);
         EXPECT_EQ(numRemoved, 6);
     }
@@ -397,8 +419,8 @@ namespace EMotionFX
             const float iFloat = static_cast<float>(i);
             motionData.SetJointRotationSample(0, i, { iFloat, AZ::Quaternion::CreateIdentity() });
         }
-        NonUniformMotionData::ReduceSettings reduceSettings;
-        size_t numRemoved = motionData.ReduceSamples(reduceSettings);
+        MotionData::OptimizeSettings reduceSettings;
+        size_t numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumJointRotationSamples(0), 0);
         EXPECT_EQ(numRemoved, 11);
 
@@ -416,7 +438,7 @@ namespace EMotionFX
             motionData.SetJointRotationSample(0, i, { iFloat, AZ::Quaternion::CreateIdentity() });
         }
         motionData.SetJointRotationSample(0, 5, { 5.0f, rotatedQuat });
-        numRemoved = motionData.ReduceSamples(reduceSettings);
+        numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumJointRotationSamples(0), 5);
         EXPECT_EQ(numRemoved, 6);
         
@@ -435,7 +457,7 @@ namespace EMotionFX
         }
         motionData.SetJointRotationSample(0, 5, { 5.0f, rotatedQuat });
         motionData.SetJointRotationSample(0, 6, { 6.0f, rotatedQuat });
-        numRemoved = motionData.ReduceSamples(reduceSettings);
+        numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumJointRotationSamples(0), 6);
         EXPECT_EQ(numRemoved, 5);
 
@@ -451,7 +473,7 @@ namespace EMotionFX
             const AZ::Quaternion rot = (i <= 5) ? AZ::Quaternion::CreateIdentity() : rotatedQuat;
             motionData.SetJointRotationSample(0, i, { iFloat, rot });
         }
-        numRemoved = motionData.ReduceSamples(reduceSettings);
+        numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumJointRotationSamples(0), 4);
         EXPECT_EQ(numRemoved, 7);
 
@@ -463,11 +485,11 @@ namespace EMotionFX
             const float iFloat = static_cast<float>(i);
             motionData.SetJointRotationSample(0, i, { iFloat, AZ::Quaternion::CreateIdentity() });
         }
-        numRemoved = motionData.ReduceSamples(reduceSettings);
+        numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumJointRotationSamples(0), 0);
         EXPECT_EQ(numRemoved, 2);
 
-        // Set the sample in the middle to 0.001 and the rest to 0.
+        // Set the sample in the middle to a rotation of 0.005 degrees and the rest to 0.
         // Use a threshold that will force this to get removed.
         //
         // ---------------------/\-------------------------
@@ -477,13 +499,21 @@ namespace EMotionFX
             const float iFloat = static_cast<float>(i);
             motionData.SetJointRotationSample(0, i, { iFloat, AZ::Quaternion::CreateIdentity() });
         }
-        const AZ::Quaternion tinyQuat = AZ::Quaternion::CreateFromAxisAngle(AZ::Vector3(1.0f, 0.0f, 0.0f), AZ::DegToRad(0.001f));
+        const AZ::Quaternion tinyQuat = AZ::Quaternion::CreateFromAxisAngle(AZ::Vector3(1.0f, 0.0f, 0.0f), AZ::DegToRad(0.005f));
         motionData.SetJointRotationSample(0, 5, { 5.0f, tinyQuat });
-        numRemoved = motionData.ReduceSamples(reduceSettings);
+
+        // Rotations are stored as 16-bit quaternions (a component step of 1/32767, about 0.0035 degrees): the bump must
+        // survive the storage and lie between the two tolerances used here, the default and the strict one below.
+        const AZ::Quaternion storedBump = motionData.GetJointRotationSample(0, 5).m_value;
+        const float storedBumpDegrees = AZ::RadToDeg(2.0f * atan2f(storedBump.GetImaginary().GetLength(), storedBump.GetW()));
+        ASSERT_GT(storedBumpDegrees, 0.0001f);
+        ASSERT_LT(storedBumpDegrees, reduceSettings.m_maxRotError);
+
+        numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumJointRotationSamples(0), 0);
         EXPECT_EQ(numRemoved, 11);
 
-        // Set the sample in the middle to 0.001 and the rest to 0.
+        // Set the sample in the middle to a rotation of 0.005 degrees and the rest to 0.
         // Use a threshold that not remove this key.
         //
         // ---------------------/\-------------------------
@@ -495,7 +525,7 @@ namespace EMotionFX
         }
         motionData.SetJointRotationSample(0, 5, { 5.0f, tinyQuat });
         reduceSettings.m_maxRotError = 0.0001f;
-        numRemoved = motionData.ReduceSamples(reduceSettings);
+        numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumJointRotationSamples(0), 5);
         EXPECT_EQ(numRemoved, 6);
     }
@@ -512,8 +542,8 @@ namespace EMotionFX
             const float iFloat = static_cast<float>(i);
             motionData.SetJointPositionSample(0, i, { iFloat, AZ::Vector3::CreateZero() });
         }
-        NonUniformMotionData::ReduceSettings reduceSettings;
-        size_t numRemoved = motionData.ReduceSamples(reduceSettings);
+        MotionData::OptimizeSettings reduceSettings;
+        size_t numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumJointPositionSamples(0), 0);
         EXPECT_EQ(numRemoved, 11);
 
@@ -531,7 +561,7 @@ namespace EMotionFX
             motionData.SetJointPositionSample(0, i, { iFloat, AZ::Vector3::CreateZero() });
         }
         motionData.SetJointPositionSample(0, 5, { 5.0f, AZ::Vector3::CreateOne() });
-        numRemoved = motionData.ReduceSamples(reduceSettings);
+        numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumJointPositionSamples(0), 5);
         EXPECT_EQ(numRemoved, 6);
 
@@ -550,7 +580,7 @@ namespace EMotionFX
         }
         motionData.SetJointPositionSample(0, 5, { 5.0f, AZ::Vector3::CreateOne() });
         motionData.SetJointPositionSample(0, 6, { 6.0f, AZ::Vector3::CreateOne() });
-        numRemoved = motionData.ReduceSamples(reduceSettings);
+        numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumJointPositionSamples(0), 6);
         EXPECT_EQ(numRemoved, 5);
 
@@ -566,7 +596,7 @@ namespace EMotionFX
             const AZ::Vector3 pos((i <= 5) ? 0.0f : 1.0f, 0.0f, 0.0f);
             motionData.SetJointPositionSample(0, i, { iFloat, pos });
         }
-        numRemoved = motionData.ReduceSamples(reduceSettings);
+        numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumJointPositionSamples(0), 4);
         EXPECT_EQ(numRemoved, 7);
 
@@ -578,7 +608,7 @@ namespace EMotionFX
             const float iFloat = static_cast<float>(i);
             motionData.SetJointPositionSample(0, i, { iFloat, AZ::Vector3::CreateZero() });
         }
-        numRemoved = motionData.ReduceSamples(reduceSettings);
+        numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumJointPositionSamples(0), 0);
         EXPECT_EQ(numRemoved, 2);
 
@@ -594,7 +624,7 @@ namespace EMotionFX
         }
         motionData.SetJointPositionSample(0, 5, { 5.0f, AZ::Vector3(0.001f, 0.0f, 0.0f) });
         reduceSettings.m_maxPosError = 0.01f;
-        numRemoved = motionData.ReduceSamples(reduceSettings);
+        numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumJointPositionSamples(0), 0);
         EXPECT_EQ(numRemoved, 11);
 
@@ -610,9 +640,58 @@ namespace EMotionFX
         }
         motionData.SetJointPositionSample(0, 5, { 5.0f, AZ::Vector3::CreateOne() });
         reduceSettings.m_maxPosError = 0.0001f;
-        numRemoved = motionData.ReduceSamples(reduceSettings);
+        numRemoved = OptimizeAndCountRemoved(motionData, reduceSettings);
         EXPECT_EQ(motionData.GetNumJointPositionSamples(0), 5);
         EXPECT_EQ(numRemoved, 6);
+    }
+
+    // Tracks too short to have keys between their first and last one: nothing in between can be removed, and a track that
+    // differs from the static value keeps its keys, so it still covers the whole duration.
+    TEST_F(NonUniformMotionDataTests, ReduceKeysShortTracks)
+    {
+        NonUniformMotionData motionData;
+        motionData.Resize(1, 0, 2);
+        motionData.SetFloatStaticValue(0, 0.0f);
+        motionData.SetFloatStaticValue(1, 0.0f);
+
+        // One key, not the static value.
+        motionData.AllocateFloatSamples(0, 1);
+        motionData.SetFloatSample(0, 0, { 0.0f, 1.0f });
+        size_t numRemoved = OptimizeAndCountRemoved(motionData, MotionData::OptimizeSettings());
+        EXPECT_EQ(numRemoved, 0);
+        ASSERT_EQ(motionData.GetNumFloatSamples(0), 1);
+        EXPECT_FLOAT_EQ(motionData.GetFloatSample(0, 0).m_value, 1.0f);
+
+        // Two equal keys, not the static value: a flat signal keeps its start and end keys.
+        motionData.AllocateFloatSamples(1, 2);
+        motionData.SetFloatSample(1, 0, { 0.0f, 1.0f });
+        motionData.SetFloatSample(1, 1, { 1.0f, 1.0f });
+        motionData.ClearFloatSamples(0);
+        motionData.UpdateDuration();
+        ASSERT_FLOAT_EQ(motionData.GetDuration(), 1.0f);
+        numRemoved = OptimizeAndCountRemoved(motionData, MotionData::OptimizeSettings());
+        EXPECT_EQ(numRemoved, 0);
+        ASSERT_EQ(motionData.GetNumFloatSamples(1), 2);
+        EXPECT_FLOAT_EQ(motionData.GetFloatSample(1, 1).m_time, 1.0f);
+        EXPECT_TRUE(motionData.VerifyIntegrity());
+
+        // The same for rotations, which have their own reduction.
+        const AZ::Quaternion rotation = AZ::Quaternion::CreateRotationZ(AZ::DegToRad(10.0f));
+        motionData.SetJointStaticTransform(0, Transform::CreateIdentity());
+        motionData.AllocateJointRotationSamples(0, 1);
+        motionData.SetJointRotationSample(0, 0, { 0.0f, rotation });
+        motionData.ClearFloatSamples(1);
+        numRemoved = OptimizeAndCountRemoved(motionData, MotionData::OptimizeSettings());
+        EXPECT_EQ(numRemoved, 0);
+        EXPECT_EQ(motionData.GetNumJointRotationSamples(0), 1);
+
+        motionData.AllocateJointRotationSamples(0, 2);
+        motionData.SetJointRotationSample(0, 0, { 0.0f, rotation });
+        motionData.SetJointRotationSample(0, 1, { 1.0f, rotation });
+        numRemoved = OptimizeAndCountRemoved(motionData, MotionData::OptimizeSettings());
+        EXPECT_EQ(numRemoved, 0);
+        ASSERT_EQ(motionData.GetNumJointRotationSamples(0), 2);
+        EXPECT_FLOAT_EQ(motionData.GetJointRotationSample(0, 1).m_time, 1.0f);
     }
 
     TEST_F(NonUniformMotionDataTests, MainTest)
@@ -636,10 +715,11 @@ namespace EMotionFX
         for (size_t i = 0; i < 3; ++i)
         {
             const float iFloat = static_cast<float>(i);
-            motionData.SetMorphPoseValue(i, iFloat);
-            motionData.SetFloatPoseValue(i, iFloat);
-            EXPECT_FLOAT_EQ(motionData.GetMorphPoseValue(i), iFloat);
-            EXPECT_FLOAT_EQ(motionData.GetFloatPoseValue(i), iFloat);
+            // Floats get other static values than morphs, so a sampler that reads the wrong set is caught.
+            motionData.SetMorphStaticValue(i, iFloat);
+            motionData.SetFloatStaticValue(i, iFloat + 100.0f);
+            EXPECT_FLOAT_EQ(motionData.GetMorphStaticValue(i), iFloat);
+            EXPECT_FLOAT_EQ(motionData.GetFloatStaticValue(i), iFloat + 100.0f);
         }
 
         const size_t numSamples = 301;
@@ -694,10 +774,8 @@ namespace EMotionFX
 
             for (const ValuePair& valuePair : values)
             {
-                MotionData::SampleSettings sampleSettings;
-                sampleSettings.m_sampleTime = valuePair.first;
-                sampleSettings.m_actorInstance = m_actorInstance;
-                const bool success = motionData.SampleMorph(sampleSettings, id, result);
+                // By name id: MotionData's lookup, hidden in NonUniformMotionData by its own SampleMorph overload.
+                const bool success = static_cast<const MotionData&>(motionData).SampleMorph(valuePair.first, id, result);
                 EXPECT_TRUE(success);
                 EXPECT_FLOAT_EQ(result, valuePair.second);
             }
@@ -724,26 +802,22 @@ namespace EMotionFX
 
             for (const ValuePair& valuePair : values)
             {
-                MotionData::SampleSettings sampleSettings;
-                sampleSettings.m_sampleTime = valuePair.first;
-                sampleSettings.m_actorInstance = m_actorInstance;
-                const bool success = motionData.SampleFloat(sampleSettings, id, result);
+                // By name id: MotionData's lookup, hidden in NonUniformMotionData by its own SampleFloat overload.
+                const bool success = static_cast<const MotionData&>(motionData).SampleFloat(valuePair.first, id, result);
                 EXPECT_TRUE(success);
                 EXPECT_FLOAT_EQ(result, valuePair.second);
             }
         }
 
-        // Test sampling morphs and floats without any animation data.
-        MotionData::SampleSettings sampleSettings;
-        sampleSettings.m_actorInstance = m_actorInstance;
-        sampleSettings.m_sampleTime = motionData.GetDuration() / 2.0f;
-        float sampleResult = motionData.SampleFloat(sampleSettings, 1);
+        // Test sampling morphs and floats without any animation data: each gives its own static value.
+        const float sampleTime = motionData.GetDuration() / 2.0f;
+        float sampleResult = motionData.SampleFloat(sampleTime, 1);
+        EXPECT_FLOAT_EQ(sampleResult, 101.0f);
+        sampleResult = motionData.SampleFloat(sampleTime, 2);
+        EXPECT_FLOAT_EQ(sampleResult, 102.0f);
+        sampleResult = motionData.SampleMorph(sampleTime, 1);
         EXPECT_FLOAT_EQ(sampleResult, 1.0f);
-        sampleResult = motionData.SampleFloat(sampleSettings, 2);
-        EXPECT_FLOAT_EQ(sampleResult, 2.0f);
-        sampleResult = motionData.SampleMorph(sampleSettings, 1);
-        EXPECT_FLOAT_EQ(sampleResult, 1.0f);
-        sampleResult = motionData.SampleMorph(sampleSettings, 2);
+        sampleResult = motionData.SampleMorph(sampleTime, 2);
         EXPECT_FLOAT_EQ(sampleResult, 2.0f);
 
         // Test adding a joint.
@@ -757,10 +831,10 @@ namespace EMotionFX
         EXPECT_FALSE(motionData.IsJointAnimated(3));
         EXPECT_STREQ(motionData.GetJointName(3).c_str(), "Joint4");
 
-        EXPECT_THAT(motionData.GetJointPoseTransform(3).m_position, IsClose(poseTransform.m_position));
-        EXPECT_THAT(motionData.GetJointPoseTransform(3).m_rotation, IsClose(poseTransform.m_rotation));
+        EXPECT_THAT(motionData.GetJointStaticTransform(3).m_position, IsClose(poseTransform.m_position));
+        EXPECT_THAT(motionData.GetJointStaticTransform(3).m_rotation, IsClose(poseTransform.m_rotation));
 #ifndef EMFX_SCALE_DISABLED
-        EXPECT_THAT(motionData.GetJointPoseTransform(3).m_scale, IsClose(poseTransform.m_scale));
+        EXPECT_THAT(motionData.GetJointStaticTransform(3).m_scale, IsClose(poseTransform.m_scale));
 #endif
         EXPECT_THAT(motionData.GetJointBindPoseTransform(3).m_position, IsClose(bindTransform.m_position));
         EXPECT_THAT(motionData.GetJointBindPoseTransform(3).m_rotation, IsClose(bindTransform.m_rotation));
@@ -773,14 +847,14 @@ namespace EMotionFX
         EXPECT_EQ(morphIndex, 3);
         EXPECT_FALSE(motionData.IsMorphAnimated(3));
         EXPECT_STREQ(motionData.GetMorphName(3).c_str(), "Morph4");
-        EXPECT_FLOAT_EQ(motionData.GetMorphPoseValue(3), 1.0f);
+        EXPECT_FLOAT_EQ(motionData.GetMorphStaticValue(3), 1.0f);
 
         // Test adding a float.
         const size_t floatIndex = motionData.AddFloat("Float4", 1.0f);
         EXPECT_EQ(floatIndex, 3);
         EXPECT_FALSE(motionData.IsFloatAnimated(3));
         EXPECT_STREQ(motionData.GetFloatName(3).c_str(), "Float4");
-        EXPECT_FLOAT_EQ(motionData.GetFloatPoseValue(3), 1.0f);
+        EXPECT_FLOAT_EQ(motionData.GetFloatStaticValue(3), 1.0f);
 
         // Construct some transform tracks.
         EXPECT_FALSE(motionData.IsJointAnimated(0));
@@ -825,7 +899,7 @@ namespace EMotionFX
         EXPECT_TRUE(motionData.VerifyIntegrity());
 
         // Rename our sub motion data to match our actor.
-        const Skeleton* skeleton = m_actor->GetSkeleton();
+        const Skeleton* skeleton = GetActor()->GetSkeleton();
         for (size_t i = 0; i < 3; ++i)
         {
             motionData.SetJointName(i, skeleton->GetNode(static_cast<AZ::u32>(i))->GetNameString());
@@ -896,7 +970,7 @@ namespace EMotionFX
 
         for (const TransformPair& expectation : values)
         {
-            MotionData::SampleSettings sampleSettings;
+            MotionDataSampleSettings sampleSettings;
             sampleSettings.m_actorInstance = m_actorInstance;
             sampleSettings.m_sampleTime = expectation.first;
             const Transform sampledResult = motionData.SampleJointTransform(sampleSettings, 0);
@@ -922,7 +996,7 @@ namespace EMotionFX
             Pose pose;
             pose.LinkToActorInstance(m_actorInstance);
 
-            MotionData::SampleSettings sampleSettings;
+            MotionDataSampleSettings sampleSettings;
             sampleSettings.m_actorInstance = m_actorInstance;
             sampleSettings.m_sampleTime = expectation.first;
             motionData.SamplePose(sampleSettings, &pose);
