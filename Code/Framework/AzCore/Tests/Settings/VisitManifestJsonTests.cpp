@@ -182,7 +182,7 @@ namespace UnitTest
             { "text after the root object", R"({ "gem_name": "r" } trailing)", GemNameKey },
             { "invalid json", R"({ "gem_name": )", GemNameKey },
             { "root is an array", R"([ "gem_name" ])", GemNameKey },
-            { "escaped name", R"({ "gem_name": "a\"bé\\c" })", GemNameKey },
+            { "escaped name", R"({ "gem_name": "a\"b)" "\xC3\xA9" R"(\\c" })", GemNameKey },
             { "import directive", R"({ "$import": "../gems/imported.json", "external_subdirectories": [ "../gems/b" ] })", GemNameKey },
             { "import overrides an earlier name", R"({ "gem_name": "local", "$import": "../gems/imported.json" })", GemNameKey },
             { "name after an import", R"({ "$import": "../gems/imported.json", "gem_name": "local" })", GemNameKey },
