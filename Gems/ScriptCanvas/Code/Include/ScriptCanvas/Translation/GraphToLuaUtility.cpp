@@ -194,11 +194,8 @@ namespace ScriptCanvas
 
             case Data::eType::Color:
             {
-                if (datum.IsDefaultValue())
-                {
-                    return "Color()";
-                }
-                else
+                // the value itself, always: a bare Color() in Lua is the class's C++ default constructor, which does not set the
+                // value (it is not ScriptCanvas's default; for Color that differs or is only zero by chance)
                 {
                     auto value = datum.GetAs<Data::ColorType>();
                     return AZStd::string::format("Color(%f, %f, %f, %f)", static_cast<float>(value->GetR()), static_cast<float>(value->GetG()), static_cast<float>(value->GetB()), static_cast<float>(value->GetA()));
@@ -250,11 +247,8 @@ namespace ScriptCanvas
                 }
 
             case Data::eType::OBB:
-                if (datum.IsDefaultValue())
-                {
-                    return "Obb()";
-                }
-                else
+                // the value itself, always: a bare Obb() in Lua is the class's C++ default constructor, which does not set the
+                // value (it is not ScriptCanvas's default; for Obb that differs or is only zero by chance)
                 {
                     const Data::OBBType obb = *datum.GetAs<Data::OBBType>();
                     const AZ::Vector3 pos = obb.GetPosition();
@@ -273,11 +267,8 @@ namespace ScriptCanvas
                 }
 
             case Data::eType::Plane:
-                if (datum.IsDefaultValue())
-                {
-                    return "Plane()";
-                }
-                else
+                // the value itself, always: a bare Plane() in Lua is the class's C++ default constructor, which does not set the
+                // value (it is not ScriptCanvas's default; for Plane that differs or is only zero by chance)
                 {
                     const Data::PlaneType plane = *datum.GetAs<Data::PlaneType>();
                     const AZ::Vector4 coeffs = plane.GetPlaneEquationCoefficients();
@@ -325,11 +316,8 @@ namespace ScriptCanvas
 
             case Data::eType::Vector2:
             {
-                if (datum.IsDefaultValue())
-                {
-                    return "Vector2()";
-                }
-                else
+                // the value itself, always: a bare Vector2() in Lua is the class's C++ default constructor, which does not set the
+                // value (it is not ScriptCanvas's default; for Vector2 that differs or is only zero by chance)
                 {
                     auto value = datum.GetAs<Data::Vector2Type>();
                     return AZStd::string::format("Vector2(%f, %f)", static_cast<float>(value->GetX()), static_cast<float>(value->GetY()));
@@ -338,11 +326,8 @@ namespace ScriptCanvas
 
             case Data::eType::Vector3:
             {
-                if (datum.IsDefaultValue())
-                {
-                    return "Vector3()";
-                }
-                else
+                // the value itself, always: a bare Vector3() in Lua is the class's C++ default constructor, which does not set the
+                // value (it is not ScriptCanvas's default; for Vector3 that differs or is only zero by chance)
                 {
                     auto value = datum.GetAs<Data::Vector3Type>();
                     return AZStd::string::format("Vector3(%f, %f, %f)", static_cast<float>(value->GetX()), static_cast<float>(value->GetY()), static_cast<float>(value->GetZ()));
@@ -351,11 +336,8 @@ namespace ScriptCanvas
 
             case Data::eType::Vector4:
             {
-                if (datum.IsDefaultValue())
-                {
-                    return "Vector4()";
-                }
-                else
+                // the value itself, always: a bare Vector4() in Lua is the class's C++ default constructor, which does not set the
+                // value (it is not ScriptCanvas's default; for Vector4 that differs or is only zero by chance)
                 {
                     auto value = datum.GetAs<Data::Vector4Type>();
                     return AZStd::string::format("Vector4(%f, %f, %f, %f)", static_cast<float>(value->GetX()), static_cast<float>(value->GetY()), static_cast<float>(value->GetZ()), static_cast<float>(value->GetW()));

@@ -36,7 +36,7 @@ namespace ScriptCanvas
 
         bool IsReferenceInLuaAndValueInScriptCanvas(const Data::Type& type);
 
-        AZStd::string ToValueString(const Datum& datum, const Configuration& config);
+        SCRIPTCANVAS_API AZStd::string ToValueString(const Datum& datum, const Configuration& config);
 
         AZStd::string EqualSigns(size_t numEqualSignsRequired);
 
