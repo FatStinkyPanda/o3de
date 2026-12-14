@@ -13,58 +13,23 @@
 #include <AzCore/Component/ComponentApplication.h>
 #include <AzCore/Memory/PoolAllocator.h>
 #include <Builder/ScriptCanvasBuilderComponent.h>
+#include <ScriptCanvas/Utils/BehaviorContextUtils.h>
 
 namespace ScriptCanvasUnitTest
 {
     namespace ScriptCanvasBuilderComponentUnitTestStructures
     {
-        class TestHandler
+        //! Keeps the analysis fingerprint the builder registers.
+        class BuilderRegistrationHandler
             : public AssetBuilderSDK::AssetBuilderBus::Handler
-            , public AZ::ComponentApplicationBus::Handler
         {
         public:
-            AZ::BehaviorContext* m_behaviorContext;
-            AZ::SerializeContext* m_serializeContext;
             AZStd::string m_fingerprint;
-
-            // ComponentApplicationBus
-            AZ::ComponentApplication* GetApplication() override { return nullptr; }
-            void RegisterComponentDescriptor(const AZ::ComponentDescriptor*) override {}
-            void UnregisterComponentDescriptor(const AZ::ComponentDescriptor*) override {}
-            bool AddEntity(AZ::Entity*) override { return true; }
-            bool RemoveEntity(AZ::Entity*) override { return true; }
-            bool DeleteEntity(const AZ::EntityId&) override { return true; }
-            AZ::Entity* FindEntity(const AZ::EntityId&) override { return nullptr; }
-            AZ::SerializeContext* GetSerializeContext() override { return m_serializeContext; }
-            AZ::BehaviorContext*  GetBehaviorContext() override { return m_behaviorContext; }
-            AZ::JsonRegistrationContext* GetJsonRegistrationContext() override { return nullptr; }
-            const char* GetExecutableFolder() const override { return nullptr; }
-            const char* GetBinFolder() const { return nullptr; }
-            const char* GetAppRoot() override { return nullptr; }
-            void EnumerateEntities(const EntityCallback& /*callback*/) override {}
 
             // AssetBuilderBus
             void RegisterBuilderInformation(const AssetBuilderSDK::AssetBuilderDesc& desc) override
             {
                 m_fingerprint = desc.m_analysisFingerprint;
-            }
-
-            void Init(AZ::BehaviorContext* behaviorContext, AZ::SerializeContext* serializeContext)
-            {
-                m_behaviorContext = behaviorContext;
-                m_serializeContext = serializeContext;
-            }
-
-            void Activate()
-            {
-                AZ::ComponentApplicationBus::Handler::BusConnect();
-                AssetBuilderSDK::AssetBuilderBus::Handler::BusConnect();
-            }
-
-            void Deactivate()
-            {
-                AssetBuilderSDK::AssetBuilderBus::Handler::BusDisconnect();
-                AZ::ComponentApplicationBus::Handler::BusDisconnect();
             }
         };
     };
@@ -75,9 +40,8 @@ namespace ScriptCanvasUnitTest
     protected:
         AZ::BehaviorContext* m_behaviorContext;
         AZ::SerializeContext* m_serializeContext;
-        ScriptCanvasBuilderComponentUnitTestStructures::TestHandler* m_testHandler;
-        ScriptCanvasBuilder::PluginComponent* m_pluginComponent;
-
+        BehaviorContextApplicationHandler m_applicationHandler;
+        ScriptCanvasBuilderComponentUnitTestStructures::BuilderRegistrationHandler m_registrationHandler;
 
         void SetUp() override
         {
@@ -86,37 +50,52 @@ namespace ScriptCanvasUnitTest
             m_serializeContext = aznew AZ::SerializeContext();
             m_behaviorContext = aznew AZ::BehaviorContext();
 
-            m_testHandler = new ScriptCanvasBuilderComponentUnitTestStructures::TestHandler();
-            m_testHandler->Init(m_behaviorContext, m_serializeContext);
-            m_testHandler->Activate();
+            m_applicationHandler.Init(m_behaviorContext, m_serializeContext);
+            m_applicationHandler.Activate();
+            m_registrationHandler.BusConnect();
 
             AZ::Data::AssetManager::Descriptor desc;
             AZ::Data::AssetManager::Create(desc);
-            m_pluginComponent = aznew ScriptCanvasBuilder::PluginComponent();
         };
 
         void TearDown() override
         {
-            m_pluginComponent->Deactivate();
-            delete m_pluginComponent;
             AZ::Data::AssetManager::Destroy();
 
-            m_testHandler->Deactivate();
-            delete m_testHandler;
+            m_registrationHandler.BusDisconnect();
+            m_applicationHandler.Deactivate();
 
             delete m_behaviorContext;
             delete m_serializeContext;
 
             ScriptCanvasUnitTestFixture::TearDown();
         };
+
+        //! The analysis fingerprint the builder registers when it is activated with the current behavior context.
+        AZStd::string ActivateAndGetFingerprint()
+        {
+            ScriptCanvasBuilder::PluginComponent pluginComponent;
+            pluginComponent.Activate();
+            pluginComponent.Deactivate();
+            return m_registrationHandler.m_fingerprint;
+        }
     };
 
-    TEST_F(ScriptCanvasScriptCanvasBuilderComponentUnitTestFixture, Activate_FingerprintContainsZeroHashValue_BehaviorContextIsEmpty)
+    TEST_F(ScriptCanvasScriptCanvasBuilderComponentUnitTestFixture, Activate_FingerprintEndsWithTheBehaviorContextFingerprint)
     {
-        m_pluginComponent->Activate();
-        size_t splitterPos = m_testHandler->m_fingerprint.find_last_of('|');
-        EXPECT_TRUE(splitterPos != m_testHandler->m_fingerprint.npos);
-        uint64_t behaviorContextHash = AZStd::stoull(m_testHandler->m_fingerprint.substr(splitterPos + 1));
-        EXPECT_EQ(behaviorContextHash, 0);
+        const AZStd::string fingerprint = ActivateAndGetFingerprint();
+        const size_t splitterPos = fingerprint.find_last_of('|');
+        ASSERT_NE(fingerprint.npos, splitterPos);
+        const AZ::u64 behaviorContextFingerprint = AZStd::stoull(fingerprint.substr(splitterPos + 1));
+        EXPECT_EQ(static_cast<AZ::u64>(ScriptCanvas::BehaviorContextUtils::GenerateFingerprintForBehaviorContext()), behaviorContextFingerprint);
+    }
+
+    // The fingerprint is how script canvas assets are analyzed again when what the behavior context exposes changes.
+    TEST_F(ScriptCanvasScriptCanvasBuilderComponentUnitTestFixture, Activate_BehaviorContextGainsAMethod_FingerprintChanges)
+    {
+        const AZStd::string fingerprintBefore = ActivateAndGetFingerprint();
+        m_behaviorContext->Method("ScriptCanvasBuilderComponentTestMethod", []() {});
+        const AZStd::string fingerprintAfter = ActivateAndGetFingerprint();
+        EXPECT_NE(fingerprintBefore, fingerprintAfter);
     }
 }

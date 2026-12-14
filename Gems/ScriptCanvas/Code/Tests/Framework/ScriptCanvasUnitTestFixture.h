@@ -18,12 +18,14 @@ namespace ScriptCanvasUnitTest
     {
     };
 
-    //! Answers ComponentApplicationBus requests with the given behavior context, for code under test that looks it up there.
+    //! Answers ComponentApplicationBus requests with the given behavior context (and serialize context, if given), for code under
+    //! test that looks them up there.
     class BehaviorContextApplicationHandler
         : public AZ::ComponentApplicationBus::Handler
     {
     public:
         AZ::BehaviorContext* m_behaviorContext = nullptr;
+        AZ::SerializeContext* m_serializeContext = nullptr;
 
         // ComponentApplicationBus
         AZ::ComponentApplication* GetApplication() override { return nullptr; }
@@ -39,7 +41,7 @@ namespace ScriptCanvasUnitTest
         bool RemoveEntity(AZ::Entity*) override { return true; }
         bool DeleteEntity(const AZ::EntityId&) override { return true; }
         AZ::Entity* FindEntity(const AZ::EntityId&) override { return nullptr; }
-        AZ::SerializeContext* GetSerializeContext() override { return nullptr; }
+        AZ::SerializeContext* GetSerializeContext() override { return m_serializeContext; }
         AZ::BehaviorContext* GetBehaviorContext() override { return m_behaviorContext; }
         AZ::JsonRegistrationContext* GetJsonRegistrationContext() override { return nullptr; }
         const char* GetEngineRoot() const override { return nullptr; }
@@ -47,9 +49,10 @@ namespace ScriptCanvasUnitTest
         void QueryApplicationType(AZ::ApplicationTypeQuery& /*appType*/) const override {}
         void EnumerateEntities(const EntityCallback& /*callback*/) override {}
 
-        void Init(AZ::BehaviorContext* behaviorContext)
+        void Init(AZ::BehaviorContext* behaviorContext, AZ::SerializeContext* serializeContext = nullptr)
         {
             m_behaviorContext = behaviorContext;
+            m_serializeContext = serializeContext;
         }
 
         void Activate()

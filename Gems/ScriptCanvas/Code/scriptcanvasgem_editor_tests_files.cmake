@@ -12,4 +12,5 @@ set(FILES
     Tests/Framework/ScriptCanvasUnitTestFixture.h
     Tests/ScriptCanvasTest.cpp
     Tests/ScriptCanvasBuilderTests.cpp
+    Tests/ScriptCanvasUnitTest_ScriptCanvasBuilderComponent.cpp
 )

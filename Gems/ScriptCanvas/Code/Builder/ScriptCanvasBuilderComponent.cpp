@@ -90,11 +90,9 @@ namespace ScriptCanvasBuilder
             // source file has not changed, but won't actually do the jobs unless the source file has changed
             // or the fingerprint of the individual job is different.
             size_t fingerprint = ScriptCanvas::BehaviorContextUtils::GenerateFingerprintForBehaviorContext();
+            // (GenerateFingerprintForBehaviorContext includes the base node version, so when it changes, script canvas jobs are reprocessed)
             builderDescriptor.m_analysisFingerprint = AZStd::string(m_scriptCanvasBuilder.GetFingerprintString())
                 .append("|").append(AZStd::to_string(static_cast<AZ::u64>(fingerprint)));
-
-            // Include the base node version in the hash, so when it changes, script canvas jobs are reprocessed.
-            AZStd::hash_combine(fingerprint, ScriptCanvas::Node::GetNodeVersion());
 
             builderDescriptor.AddFlags(AssetBuilderSDK::AssetBuilderDesc::BF_DeleteLastKnownGoodProductOnFailure, s_scriptCanvasProcessJobKey);
             builderDescriptor.m_productsToKeepOnFailure[s_scriptCanvasProcessJobKey] = { AZ_CRC_CE("SubgraphInterface") };
