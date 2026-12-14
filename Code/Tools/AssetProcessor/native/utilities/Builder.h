@@ -79,7 +79,7 @@ namespace AssetProcessor
         //! Blocks waiting for the builder to establish a connection
         AZ::Outcome<void, AZStd::string> WaitForConnection();
 
-        AZ::u32 GetConnectionId() const;
+        ASSETPROCESSOR_API AZ::u32 GetConnectionId() const;
         ASSETPROCESSOR_API AZ::Uuid GetUuid() const;
         AZStd::string UuidString() const;
 
