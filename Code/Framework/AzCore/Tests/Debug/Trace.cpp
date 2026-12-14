@@ -139,6 +139,21 @@ namespace UnitTest
         ASSERT_TRUE(m_printf);
     }
 
+    using TraceBusRedirectorTests = LeakDetectionFixture;
+
+    // A death test's child process ends without the test environment's teardown, so the environment's TraceBusHook is
+    // destroyed while still connected: the redirector disconnects itself instead of tripping the handler's assert.
+    TEST_F(TraceBusRedirectorTests, DestroyedWhileConnected_DisconnectsWithoutAnAssert)
+    {
+        AZ_TEST_START_TRACE_SUPPRESSION;
+        {
+            TraceBusRedirector redirector;
+            redirector.BusConnect();
+            EXPECT_TRUE(redirector.BusIsConnected());
+        }
+        AZ_TEST_STOP_TRACE_SUPPRESSION(0);
+    }
+
     TEST_F(TraceTests, RedirectRawOutputToStderr_DoesNotOutputToStdout)
     {
         // Invoke the Trace::Init() function to create AZ environment variables
