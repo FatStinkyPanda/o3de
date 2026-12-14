@@ -28,6 +28,14 @@ namespace ExecutionStateInterpretedUtilityCpp
             if (debugDataSource.m_sourceType != DebugDataSourceType::Internal
                 || debugDataSource.m_slotDatumType.IsValid())
             {
+                if (debugDataSource.m_slotDatumType.GetAZType() == AZ::Uuid::CreateString(k_ExecutionStateAzTypeIdString))
+                {
+                    // the execution state argument: the translator passes the script's own state (ToValueString), which is
+                    // not in the behavior context and not a value the debugger shows. It keeps its place on the stack and
+                    // has no reader.
+                    continue;
+                }
+
                 AZ::BehaviorClass* behaviorClassUnused{};
                 AZ::BehaviorParameter param;
                 param.m_typeId = debugDataSource.m_slotDatumType.GetAZType();
