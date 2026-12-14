@@ -2022,6 +2022,54 @@ namespace UnitTest
         EXPECT_FALSE(ShaderOptionGroup(m_shaderOptionGroupLayoutForAsset, shaderVariantAsset->GetShaderVariantId()).IsFullySpecified());
     }
 
+    // The specialization data of a pipeline state lists the options that have a specialization id, in the layout's order, each
+    // with its name, id, value (unspecified options take their default) and type; options without an id are left out.
+    TEST_F(ShaderTests, ConfigurePipelineState_PartialSpecialization_ListsTheSpecializedOptions)
+    {
+        using namespace AZ;
+        RPI::ShaderAssetCreator creator;
+        BeginCreatingTestShaderAsset(creator, { RHI::ShaderStage::Vertex, RHI::ShaderStage::Fragment }, SpecializationType::Partial);
+        Data::Asset<RPI::ShaderAsset> shaderAsset = EndCreatingTestShaderAsset(creator);
+        ASSERT_TRUE(shaderAsset->UseSpecializationConstants());
+        Data::Instance<RPI::Shader> shader = RPI::Shader::FindOrCreate(shaderAsset);
+        ASSERT_TRUE(shader);
+
+        RPI::ShaderOptionGroup options = shader->CreateShaderOptionGroup();
+        const auto& layoutOptions = options.GetShaderOptionLayout()->GetShaderOptions();
+        ASSERT_GE(layoutOptions.size(), 4u);
+        // a few options set, the others unspecified
+        options.SetValue(RPI::ShaderOptionIndex{ 1 }, RPI::ShaderOptionValue{ 1 });
+        options.SetValue(RPI::ShaderOptionIndex{ 3 }, RPI::ShaderOptionValue{ 0 });
+
+        RHI::PipelineStateDescriptorForDraw descriptor;
+        // stale data in the descriptor must be replaced
+        descriptor.m_specializationData.emplace_back();
+        shader->GetVariant(RPI::ShaderVariantStableId{ 0 }).ConfigurePipelineState(descriptor, options);
+
+        RPI::ShaderOptionGroup expectedValues = options;
+        expectedValues.SetUnspecifiedToDefaultValues();
+        AZStd::vector<RHI::SpecializationConstant> expected;
+        for (const auto& option : layoutOptions)
+        {
+            if (option.GetSpecializationId() >= 0)
+            {
+                RHI::SpecializationConstant constant;
+                constant.m_name = option.GetName();
+                constant.m_id = option.GetSpecializationId();
+                constant.m_value = RHI::SpecializationValue(option.Get(expectedValues).GetIndex());
+                constant.m_type = RHI::SpecializationType::Bool; // the test layout's options are all boolean
+                expected.push_back(constant);
+            }
+        }
+        ASSERT_FALSE(expected.empty());
+        ASSERT_LT(expected.size(), layoutOptions.size()); // partial: some options have no id
+        ASSERT_EQ(expected.size(), descriptor.m_specializationData.size());
+        for (size_t i = 0; i < expected.size(); ++i)
+        {
+            EXPECT_TRUE(expected[i] == descriptor.m_specializationData[i]) << "constant " << i;
+        }
+    }
+
     TEST_F(ShaderTests, ShaderVariantAsset_IsFullySpecialized)
     {
         using namespace AZ;
