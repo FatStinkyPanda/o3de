@@ -182,7 +182,7 @@ namespace UnitTest
         // Values arriving through a JSON merge: escapes decoded by the parser, a null, and numbers of each kind.
         constexpr AZStd::string_view patch = R"([
             { "op": "add", "path": "/Merged", "value": {} },
-            { "op": "add", "path": "/Merged/s", "value": "esc \" \\ \u0000 \u001f é 😀" },
+            { "op": "add", "path": "/Merged/s", "value": "esc \" \\ \u0000 \u001f )" "\xC3\xA9 \xF0\x9F\x98\x80" R"(" },
             { "op": "add", "path": "/Merged/n", "value": null },
             { "op": "add", "path": "/Merged/i", "value": -9223372036854775808 },
             { "op": "add", "path": "/Merged/u", "value": 18446744073709551615 },
