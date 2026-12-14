@@ -26,10 +26,10 @@ namespace ScriptCanvas
             {
             public:
                 // EbusEvent handler
-                static ConstSlotsOutcome  GetSlotsInExecutionThreadByType(const EBusEventHandler& handler, const Slot& executionSlot, CombinedSlotType targetSlotType);
+                SCRIPTCANVAS_API static ConstSlotsOutcome  GetSlotsInExecutionThreadByType(const EBusEventHandler& handler, const Slot& executionSlot, CombinedSlotType targetSlotType);
 
                 // ScriptEvent handler
-                static ConstSlotsOutcome  GetSlotsInExecutionThreadByType(const ReceiveScriptEvent& handler, const Slot& executionSlot, CombinedSlotType targetSlotType);
+                SCRIPTCANVAS_API static ConstSlotsOutcome  GetSlotsInExecutionThreadByType(const ReceiveScriptEvent& handler, const Slot& executionSlot, CombinedSlotType targetSlotType);
 
             private:
                 static ConstSlotsOutcome  GetReturnValueSlotsByEventEntry(const EBusEventHandler& handler, const EBusEventEntry& eventEntry);

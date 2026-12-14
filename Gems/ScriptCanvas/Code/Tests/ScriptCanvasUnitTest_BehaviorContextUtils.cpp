@@ -27,6 +27,12 @@ namespace ScriptCanvasUnitTest
             AZ::ComponentApplication* GetApplication() override { return nullptr; }
             void RegisterComponentDescriptor(const AZ::ComponentDescriptor*) override {}
             void UnregisterComponentDescriptor(const AZ::ComponentDescriptor*) override {}
+            void RegisterEntityAddedEventHandler(AZ::EntityAddedEvent::Handler&) override {}
+            void RegisterEntityRemovedEventHandler(AZ::EntityRemovedEvent::Handler&) override {}
+            void RegisterEntityActivatedEventHandler(AZ::EntityActivatedEvent::Handler&) override {}
+            void RegisterEntityDeactivatedEventHandler(AZ::EntityDeactivatedEvent::Handler&) override {}
+            void SignalEntityActivated(AZ::Entity*) override {}
+            void SignalEntityDeactivated(AZ::Entity*) override {}
             bool AddEntity(AZ::Entity*) override { return true; }
             bool RemoveEntity(AZ::Entity*) override { return true; }
             bool DeleteEntity(const AZ::EntityId&) override { return true; }
@@ -34,9 +40,9 @@ namespace ScriptCanvasUnitTest
             AZ::SerializeContext* GetSerializeContext() override { return nullptr; }
             AZ::BehaviorContext*  GetBehaviorContext() override { return m_behaviorContext; }
             AZ::JsonRegistrationContext* GetJsonRegistrationContext() override { return nullptr; }
+            const char* GetEngineRoot() const override { return nullptr; }
             const char* GetExecutableFolder() const override { return nullptr; }
-            const char* GetBinFolder() const { return nullptr; }
-            const char* GetAppRoot() override { return nullptr; }
+            void QueryApplicationType(AZ::ApplicationTypeQuery& /*appType*/) const override {}
             void EnumerateEntities(const EntityCallback& /*callback*/) override {}
 
             void Init(AZ::BehaviorContext* behaviorContext)
@@ -74,6 +80,13 @@ namespace ScriptCanvasUnitTest
         : public ScriptCanvasUnitTestFixture
     {
     protected:
+        //! A class map holding only the named class, so that a hash of it depends on that class alone and not on the classes the
+        //! context reflected on demand.
+        static AZStd::unordered_map<AZStd::string, AZ::BehaviorClass*> OnlyClass(AZ::BehaviorContext& context, const char* name)
+        {
+            return { { name, context.m_classes[name] } };
+        }
+
         AZ::BehaviorContext* m_behaviorContext;
         BehaviorContextUtilsUnitTestStructures::TestHandler* m_testHandler;
 
@@ -191,6 +204,7 @@ namespace ScriptCanvasUnitTest
         const AZ::BehaviorMethod* methodPtr{};
         EventType eventType;
         auto actualResult = BehaviorContextUtils::FindEvent(methodPtr, "TestEBus", "TestMethod1", &eventType);
+        EXPECT_TRUE(actualResult);
         EXPECT_EQ(eventType, EventType::Broadcast);
     }
 
@@ -243,7 +257,8 @@ namespace ScriptCanvasUnitTest
         const AZ::BehaviorClass* classPtr{};
         const AZ::BehaviorMethod* methodPtr{};
         AZStd::string prettyClassName;
-        auto actualResult = BehaviorContextUtils::FindClass(methodPtr, classPtr, "TestClass", "TestClassMethod", &prettyClassName);
+        auto actualResult = BehaviorContextUtils::FindClass(methodPtr, classPtr, "TestClass", "TestClassMethod", PropertyStatus::None, &prettyClassName);
+        EXPECT_TRUE(actualResult);
         EXPECT_EQ(prettyClassName, "TestClass");
     }
 
@@ -569,16 +584,33 @@ namespace ScriptCanvasUnitTest
             ->Property("TestClassProperty", []() { return true; }, [](bool) {})
             ->Method("TestClassMethod", []() {});
         size_t actualHash1 = 0;
-        BehaviorContextUtils::HashCombineClasses(actualHash1, &(m_behaviorContext->m_classes));
-        delete m_behaviorContext->m_classes["TestClass1"];
-        m_behaviorContext->m_classes.clear();
-        m_behaviorContext->m_typeToClassMap.clear();
-        m_behaviorContext
-            ->Class<BehaviorContextUtilsUnitTestStructures::TestClass>("TestClass2")
+        const auto classes1 = OnlyClass(*m_behaviorContext, "TestClass1");
+        BehaviorContextUtils::HashCombineClasses(actualHash1, &classes1);
+        // The second definition goes into a context of its own: editing a context's class maps by hand would drop the classes
+        // it reflected on demand along with the test class, without freeing them. Each hash covers the test class alone.
+        AZ::BehaviorContext otherBehaviorContext;
+        otherBehaviorContext
+            .Class<BehaviorContextUtilsUnitTestStructures::TestClass>("TestClass2")
             ->Property("TestClassProperty", []() { return true; }, [](bool) {})
             ->Method("TestClassMethod", []() {});
         size_t actualHash2 = 0;
-        BehaviorContextUtils::HashCombineClasses(actualHash2, &(m_behaviorContext->m_classes));
+        const auto classes2 = OnlyClass(otherBehaviorContext, "TestClass2");
+        BehaviorContextUtils::HashCombineClasses(actualHash2, &classes2);
+        EXPECT_FALSE(actualHash1 == actualHash2);
+    }
+
+    TEST_F(ScriptCanvasBehaviorContextUtilsUnitTestFixture, HashCombineClasses_ReturnDifferentHash_ClassesDifferOnlyInName)
+    {
+        // no members: the names of a class's methods and property accessors carry the class name as well
+        m_behaviorContext->Class<BehaviorContextUtilsUnitTestStructures::TestClass>("TestClass1");
+        size_t actualHash1 = 0;
+        const auto classes1 = OnlyClass(*m_behaviorContext, "TestClass1");
+        BehaviorContextUtils::HashCombineClasses(actualHash1, &classes1);
+        AZ::BehaviorContext otherBehaviorContext;
+        otherBehaviorContext.Class<BehaviorContextUtilsUnitTestStructures::TestClass>("TestClass2");
+        size_t actualHash2 = 0;
+        const auto classes2 = OnlyClass(otherBehaviorContext, "TestClass2");
+        BehaviorContextUtils::HashCombineClasses(actualHash2, &classes2);
         EXPECT_FALSE(actualHash1 == actualHash2);
     }
 
@@ -589,15 +621,17 @@ namespace ScriptCanvasUnitTest
             ->Property("TestClassProperty", []() { return true; }, [](bool) {})
             ->Method("TestClassMethod", []() {});
         size_t actualHash1 = 0;
-        BehaviorContextUtils::HashCombineClasses(actualHash1, &(m_behaviorContext->m_classes));
-        delete m_behaviorContext->m_classes["TestClass"];
-        m_behaviorContext->m_classes.clear();
-        m_behaviorContext->m_typeToClassMap.clear();
-        m_behaviorContext
-            ->Class<BehaviorContextUtilsUnitTestStructures::TestClass>("TestClass")
+        const auto classes1 = OnlyClass(*m_behaviorContext, "TestClass");
+        BehaviorContextUtils::HashCombineClasses(actualHash1, &classes1);
+        // The second definition goes into a context of its own: editing a context's class maps by hand would drop the classes
+        // it reflected on demand along with the test class, without freeing them. Each hash covers the test class alone.
+        AZ::BehaviorContext otherBehaviorContext;
+        otherBehaviorContext
+            .Class<BehaviorContextUtilsUnitTestStructures::TestClass>("TestClass")
             ->Method("TestClassMethod", []() {});
         size_t actualHash2 = 0;
-        BehaviorContextUtils::HashCombineClasses(actualHash2, &(m_behaviorContext->m_classes));
+        const auto classes2 = OnlyClass(otherBehaviorContext, "TestClass");
+        BehaviorContextUtils::HashCombineClasses(actualHash2, &classes2);
         EXPECT_FALSE(actualHash1 == actualHash2);
     }
 

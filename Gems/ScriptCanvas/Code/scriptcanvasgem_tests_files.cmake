@@ -29,4 +29,6 @@ set(FILES
     Tests/Libraries/String/ScriptCanvasUnitTest_StringFunctions.cpp
     Tests/Libraries/ScriptCanvasNodeRegistryTest.cpp
     Tests/ScriptCanvasTest.cpp
+    Tests/ScriptCanvasUnitTest_BehaviorContextUtils.cpp
+    Tests/ScriptCanvasUnitTest_EventHandlerTranslationUtility.cpp
 )

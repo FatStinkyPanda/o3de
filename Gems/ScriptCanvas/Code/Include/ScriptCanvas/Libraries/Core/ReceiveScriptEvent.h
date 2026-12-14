@@ -41,7 +41,7 @@ namespace ScriptCanvas
 
                 ScriptCanvas::EBusBusId m_busId;
 
-                ReceiveScriptEvent();
+                SCRIPTCANVAS_API ReceiveScriptEvent();
                 ~ReceiveScriptEvent() override;
 
                 void OnActivate() override;
