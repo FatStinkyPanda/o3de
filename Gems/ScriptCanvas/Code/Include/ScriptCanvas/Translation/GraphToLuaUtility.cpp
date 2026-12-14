@@ -8,6 +8,7 @@
 
 
 #include <AzCore/Outcome/Outcome.h>
+#include <cstring>
 #include <AzCore/RTTI/BehaviorContextUtilities.h>
 #include <AzCore/Serialization/Locale.h>
 #include <ScriptCanvas/Core/Node.h>
@@ -155,6 +156,36 @@ namespace ScriptCanvas
             }
         }
 
+        namespace GraphToLuaUtilityCpp
+        {
+            // The Lua literal of a number, exact: 17 significant digits round-trip every double, and a float converted
+            // to double is exact. Lua has an integer subtype and reads a literal without '.' or an exponent as an
+            // integer (integer arithmetic wraps on overflow), so ".0" keeps every literal a float, as "%f" did.
+            // Infinity and NaN are not Lua literals. Called under the serialization locale ('.' as decimal point).
+            AZStd::string ToLuaNumberLiteral(double value)
+            {
+                // non-finite: read from the IEEE 754 bits (AZStd::isinf/isnan take only float under fast math, and
+                // std::isinf/isnan are undefined there)
+                AZ::u64 bits = 0;
+                memcpy(&bits, &value, sizeof(bits));
+                if ((bits & 0x7FF0000000000000ull) == 0x7FF0000000000000ull)
+                {
+                    if (bits & 0x000FFFFFFFFFFFFFull)
+                    {
+                        return "(0/0)";
+                    }
+                    return (bits >> 63) ? "(-math.huge)" : "math.huge";
+                }
+                AZStd::string literal = AZStd::string::format("%.17g", value);
+                if (literal.find_first_of(".eE") == AZStd::string::npos)
+                {
+                    literal += ".0";
+                }
+                return literal;
+            }
+        } // namespace GraphToLuaUtilityCpp
+        using GraphToLuaUtilityCpp::ToLuaNumberLiteral;
+
         AZStd::string ToValueString(const Datum& datum, const Configuration& config)
         {
             AZ::Locale::ScopedSerializationLocale scopedLocale;
@@ -166,13 +197,8 @@ namespace ScriptCanvas
                 const auto value = datum.GetAs<Data::AABBType>();
                 const auto valueMin = value->GetMin();
                 const auto valueMax = value->GetMax();
-                return AZStd::string::format("Aabb.CreateFromMinMaxValues(%f, %f, %f, %f, %f, %f)"
-                    , static_cast<float>(valueMin.GetX())
-                    , static_cast<float>(valueMin.GetY())
-                    , static_cast<float>(valueMin.GetZ())
-                    , static_cast<float>(valueMax.GetX())
-                    , static_cast<float>(valueMax.GetY())
-                    , static_cast<float>(valueMax.GetZ()));
+                return AZStd::string::format("Aabb.CreateFromMinMaxValues(%s, %s, %s, %s, %s, %s)"
+                    , ToLuaNumberLiteral(static_cast<double>(static_cast<float>(valueMin.GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(valueMin.GetY()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(valueMin.GetZ()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(valueMax.GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(valueMax.GetY()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(valueMax.GetZ()))).c_str());
             }
 
             case Data::eType::BehaviorContextObject:
@@ -198,7 +224,7 @@ namespace ScriptCanvas
                 // value (it is not ScriptCanvas's default; for Color that differs or is only zero by chance)
                 {
                     auto value = datum.GetAs<Data::ColorType>();
-                    return AZStd::string::format("Color(%f, %f, %f, %f)", static_cast<float>(value->GetR()), static_cast<float>(value->GetG()), static_cast<float>(value->GetB()), static_cast<float>(value->GetA()));
+                    return AZStd::string::format("Color(%s, %s, %s, %s)", ToLuaNumberLiteral(static_cast<double>(static_cast<float>(value->GetR()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(value->GetG()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(value->GetB()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(value->GetA()))).c_str());
                 }
             }
 
@@ -207,7 +233,7 @@ namespace ScriptCanvas
 
             case Data::eType::Number:
             {
-                return AZStd::to_string(*datum.GetAs<Data::NumberType>());
+                return ToLuaNumberLiteral(*datum.GetAs<Data::NumberType>());
             }
 
             case Data::eType::Matrix3x3:
@@ -221,10 +247,8 @@ namespace ScriptCanvas
                     const Data::Matrix3x3Type m3x3 = *datum.GetAs<Data::Matrix3x3Type>();
                     Data::Vector3Type r0, r1, r2;
                     m3x3.GetRows(&r0, &r1, &r2);
-                    return AZStd::string::format("Matrix3x3.ConstructFromValuesNumeric(%f, %f, %f, %f, %f, %f, %f, %f, %f)"
-                        , static_cast<float>(r0.GetX()), static_cast<float>(r0.GetY()), static_cast<float>(r0.GetZ())
-                        , static_cast<float>(r1.GetX()), static_cast<float>(r1.GetY()), static_cast<float>(r1.GetZ())
-                        , static_cast<float>(r2.GetX()), static_cast<float>(r2.GetY()), static_cast<float>(r2.GetZ()));
+                    return AZStd::string::format("Matrix3x3.ConstructFromValuesNumeric(%s, %s, %s, %s, %s, %s, %s, %s, %s)"
+                        , ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r0.GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r0.GetY()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r0.GetZ()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r1.GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r1.GetY()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r1.GetZ()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r2.GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r2.GetY()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r2.GetZ()))).c_str());
                 }
             }
 
@@ -238,12 +262,8 @@ namespace ScriptCanvas
                     const Data::Matrix4x4Type m = *datum.GetAs<Data::Matrix4x4Type>();
                     Data::Vector4Type r0, r1, r2, r3;
                     m.GetRows(&r0, &r1, &r2, &r3);
-                    return AZStd::string::format("Matrix4x4.ConstructFromValuesNumeric(%f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f)"
-                        , static_cast<float>(r0.GetX()), static_cast<float>(r0.GetY()), static_cast<float>(r0.GetZ()), static_cast<float>(r0.GetW())
-                        , static_cast<float>(r1.GetX()), static_cast<float>(r1.GetY()), static_cast<float>(r1.GetZ()), static_cast<float>(r1.GetW())
-                        , static_cast<float>(r2.GetX()), static_cast<float>(r2.GetY()), static_cast<float>(r2.GetZ()), static_cast<float>(r2.GetW())
-                        , static_cast<float>(r3.GetX()), static_cast<float>(r3.GetY()), static_cast<float>(r3.GetZ()), static_cast<float>(r3.GetW())
-                    );
+                    return AZStd::string::format("Matrix4x4.ConstructFromValuesNumeric(%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
+                        , ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r0.GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r0.GetY()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r0.GetZ()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r0.GetW()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r1.GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r1.GetY()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r1.GetZ()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r1.GetW()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r2.GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r2.GetY()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r2.GetZ()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r2.GetW()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r3.GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r3.GetY()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r3.GetZ()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r3.GetW()))).c_str());
                 }
 
             case Data::eType::OBB:
@@ -259,11 +279,8 @@ namespace ScriptCanvas
                     const AZ::Vector3 z = obb.GetAxisZ();
                     const float z2 = obb.GetHalfLengthZ();
 
-                    return AZStd::string::format("Obb.ConstructObbFromValues(%f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f)"
-                        , static_cast<float>(pos.GetX()), static_cast<float>(pos.GetY()), static_cast<float>(pos.GetZ())
-                        , static_cast<float>(x.GetX()), static_cast<float>(x.GetY()), static_cast<float>(x.GetZ()), x2
-                        , static_cast<float>(y.GetX()), static_cast<float>(y.GetY()), static_cast<float>(y.GetZ()), y2
-                        , static_cast<float>(z.GetX()), static_cast<float>(z.GetY()), static_cast<float>(z.GetZ()), z2);
+                    return AZStd::string::format("Obb.ConstructObbFromValues(%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
+                        , ToLuaNumberLiteral(static_cast<double>(static_cast<float>(pos.GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(pos.GetY()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(pos.GetZ()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(x.GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(x.GetY()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(x.GetZ()))).c_str(), ToLuaNumberLiteral(static_cast<double>(x2)).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(y.GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(y.GetY()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(y.GetZ()))).c_str(), ToLuaNumberLiteral(static_cast<double>(y2)).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(z.GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(z.GetY()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(z.GetZ()))).c_str(), ToLuaNumberLiteral(static_cast<double>(z2)).c_str());
                 }
 
             case Data::eType::Plane:
@@ -272,11 +289,8 @@ namespace ScriptCanvas
                 {
                     const Data::PlaneType plane = *datum.GetAs<Data::PlaneType>();
                     const AZ::Vector4 coeffs = plane.GetPlaneEquationCoefficients();
-                    return AZStd::string::format("Plane.CreateFromCoefficients(%f, %f, %f, %f)"
-                        , static_cast<float>(coeffs.GetX())
-                        , static_cast<float>(coeffs.GetY())
-                        , static_cast<float>(coeffs.GetZ())
-                        , static_cast<float>(coeffs.GetW()));
+                    return AZStd::string::format("Plane.CreateFromCoefficients(%s, %s, %s, %s)"
+                        , ToLuaNumberLiteral(static_cast<double>(static_cast<float>(coeffs.GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(coeffs.GetY()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(coeffs.GetZ()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(coeffs.GetW()))).c_str());
                 }
 
             case Data::eType::Quaternion:
@@ -287,11 +301,8 @@ namespace ScriptCanvas
                 else
                 {
                     const Data::QuaternionType quat = *datum.GetAs<Data::QuaternionType>();
-                    return AZStd::string::format("Quaternion(%f, %f, %f, %f)"
-                        , static_cast<float>(quat.GetX())
-                        , static_cast<float>(quat.GetY())
-                        , static_cast<float>(quat.GetZ())
-                        , static_cast<float>(quat.GetW()));
+                    return AZStd::string::format("Quaternion(%s, %s, %s, %s)"
+                        , ToLuaNumberLiteral(static_cast<double>(static_cast<float>(quat.GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(quat.GetY()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(quat.GetZ()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(quat.GetW()))).c_str());
                 }
 
             case Data::eType::Transform:
@@ -306,12 +317,8 @@ namespace ScriptCanvas
                     Data::Matrix4x4Type m = Data::Matrix4x4Type::CreateFromTransform(t);
                     m.GetRows(&r0, &r1, &r2, &r3);
                     
-                    return AZStd::string::format("Transform.ConstructFromValuesNumeric(%f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f)"
-                        , static_cast<float>(r0.GetX()), static_cast<float>(r0.GetY()), static_cast<float>(r0.GetZ()), static_cast<float>(r0.GetW())
-                        , static_cast<float>(r1.GetX()), static_cast<float>(r1.GetY()), static_cast<float>(r1.GetZ()), static_cast<float>(r1.GetW())
-                        , static_cast<float>(r2.GetX()), static_cast<float>(r2.GetY()), static_cast<float>(r2.GetZ()), static_cast<float>(r2.GetW())
-                        , static_cast<float>(r3.GetX()), static_cast<float>(r3.GetY()), static_cast<float>(r3.GetZ()), static_cast<float>(r3.GetW())
-                    );
+                    return AZStd::string::format("Transform.ConstructFromValuesNumeric(%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
+                        , ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r0.GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r0.GetY()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r0.GetZ()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r0.GetW()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r1.GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r1.GetY()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r1.GetZ()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r1.GetW()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r2.GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r2.GetY()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r2.GetZ()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r2.GetW()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r3.GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r3.GetY()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r3.GetZ()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(r3.GetW()))).c_str());
                 }
 
             case Data::eType::Vector2:
@@ -320,7 +327,7 @@ namespace ScriptCanvas
                 // value (it is not ScriptCanvas's default; for Vector2 that differs or is only zero by chance)
                 {
                     auto value = datum.GetAs<Data::Vector2Type>();
-                    return AZStd::string::format("Vector2(%f, %f)", static_cast<float>(value->GetX()), static_cast<float>(value->GetY()));
+                    return AZStd::string::format("Vector2(%s, %s)", ToLuaNumberLiteral(static_cast<double>(static_cast<float>(value->GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(value->GetY()))).c_str());
                 }
             }
 
@@ -330,7 +337,7 @@ namespace ScriptCanvas
                 // value (it is not ScriptCanvas's default; for Vector3 that differs or is only zero by chance)
                 {
                     auto value = datum.GetAs<Data::Vector3Type>();
-                    return AZStd::string::format("Vector3(%f, %f, %f)", static_cast<float>(value->GetX()), static_cast<float>(value->GetY()), static_cast<float>(value->GetZ()));
+                    return AZStd::string::format("Vector3(%s, %s, %s)", ToLuaNumberLiteral(static_cast<double>(static_cast<float>(value->GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(value->GetY()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(value->GetZ()))).c_str());
                 }
             }
 
@@ -340,7 +347,7 @@ namespace ScriptCanvas
                 // value (it is not ScriptCanvas's default; for Vector4 that differs or is only zero by chance)
                 {
                     auto value = datum.GetAs<Data::Vector4Type>();
-                    return AZStd::string::format("Vector4(%f, %f, %f, %f)", static_cast<float>(value->GetX()), static_cast<float>(value->GetY()), static_cast<float>(value->GetZ()), static_cast<float>(value->GetW()));
+                    return AZStd::string::format("Vector4(%s, %s, %s, %s)", ToLuaNumberLiteral(static_cast<double>(static_cast<float>(value->GetX()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(value->GetY()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(value->GetZ()))).c_str(), ToLuaNumberLiteral(static_cast<double>(static_cast<float>(value->GetW()))).c_str());
                 }
             }
 
