@@ -8,11 +8,12 @@
 o3de_fetch_content(openddl-parser
     VERSION "0.5.2"
     LICENSE "MIT"
-    URL "https://github.com/kimkulling/openddl-parser/archive/d1c739ab851b57af8237945fe4ffafc682c1dd2f.tar.gz"
-    URL_HASH "f293e507cff47ad006e68eadaca5fccc862b551762034b7c8f4a1d4eb2830d64"
-    GIT "https://github.com/kimkulling/openddl-parser.git"
-    GIT_HASH "d1c739ab851b57af8237945fe4ffafc682c1dd2f"
-    PATCH_FILES "${CMAKE_CURRENT_LIST_DIR}/openddl-parser.patch"
+    # A fork of kimkulling/openddl-parser with the fixes of kimkulling/openddl-parser#104 (reads past the end of the input,
+    # leaks) on its master, which O3DE's patch carried in part; go back to upstream once it has them.
+    URL "https://github.com/FatStinkyPanda/openddl-parser/archive/fef121e91f1bb967b73c8910c8e38d86da9084a9.tar.gz"
+    URL_HASH "30ec0fb313a4f8b9cc93c2b3ee0956d0cdd5da44eb21dc57e429e7a684f64e02"
+    GIT "https://github.com/FatStinkyPanda/openddl-parser.git"
+    GIT_HASH "fef121e91f1bb967b73c8910c8e38d86da9084a9"
     NO_ADD_SUBDIR
 )
 FetchContent_MakeAvailable(openddl-parser)
