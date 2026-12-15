@@ -400,6 +400,9 @@ namespace AZ
         AZCORE_API void azlua_pushstring(lua_State* lua, const char* string);
         AZCORE_API void azlua_pushvalue(lua_State* lua, int stackIndex);
         AZCORE_API const char* azlua_tostring(lua_State* lua, int stackIndex);
+        /// lua_tolstring: the string form of the value and its length (embedded zeros included); null when the value has
+        /// no string form (only strings and numbers have one; a number is converted in place, as lua_tostring does).
+        AZCORE_API const char* azlua_tolstring(lua_State* lua, int stackIndex, size_t* length);
         AZCORE_API void azlua_rawset(lua_State* lua, int stackIndex);
         AZCORE_API void LuaRegistrySet(lua_State* lua, int valueIndex);
         AZCORE_API void LuaRegistryGet(lua_State* lua, int valueIndex);
@@ -617,7 +620,12 @@ namespace AZ
         }
         static AZStd::basic_string< Element, Traits, Allocator> StackRead(lua_State* l, int stackIndex)
         {
-            return AZ::Internal::azlua_tostring(l, stackIndex);
+            // Lua's string conversion, as the number readers use Lua's number conversion: a string is read whole (a Lua
+            // string is counted and may hold zeros), a number converts, and a value with no string form (nil, boolean,
+            // table, function, userdata) reads as the empty string - never a string built from a null pointer.
+            size_t length = 0;
+            const char* value = AZ::Internal::azlua_tolstring(l, stackIndex, &length);
+            return value ? AZStd::basic_string< Element, Traits, Allocator>(value, length) : AZStd::basic_string< Element, Traits, Allocator>();
         }
     };
     template<class Element, class Traits, class Allocator>

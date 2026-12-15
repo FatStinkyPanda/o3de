@@ -497,6 +497,12 @@ namespace AZ
         }
 
         //////////////////////////////////////////////////////////////////////////
+        const char* azlua_tolstring(lua_State* lua, int stackIndex, size_t* length)
+        {
+            return lua_tolstring(lua, stackIndex, length);
+        }
+
+        //////////////////////////////////////////////////////////////////////////
         void azlua_rawset(lua_State* lua, int stackIndex)
         {
             lua_rawset(lua, stackIndex);

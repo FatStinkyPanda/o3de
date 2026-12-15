@@ -3131,6 +3131,47 @@ namespace UnitTest
         EXPECT_EQ(0, lua_gettop(lua));
     }
 
+    // Reading a Lua value into an AZStd::string uses Lua's string conversion: a string is read whole (embedded zeros
+    // included), a number converts, and a value with no string form reads as the empty string, never as a string built
+    // from a null pointer.
+    TEST_F(ScriptContextTest, ReadResult_IntoString_ConvertsAsLuaDoes)
+    {
+        ScriptContext script;
+        struct Case
+        {
+            const char* m_expression;
+            AZStd::string m_expected;
+        };
+        const Case cases[] = {
+            { "\"abc\"", "abc" },
+            { "\"a\\0b\"", AZStd::string("a\0b", 3) },
+            { "\"\"", "" },
+            { "5", "5" },
+            { "0.5", "0.5" },
+            { "nil", "" },
+            { "true", "" },
+            { "{}", "" },
+            { "print", "" },
+        };
+        for (const Case& testCase : cases)
+        {
+            const AZStd::string chunk =
+                AZStd::string::format("function ReadResultIntoStringForTest() return %s end", testCase.m_expression);
+            ASSERT_TRUE(script.Execute(chunk.c_str())) << testCase.m_expression;
+            ScriptDataContext global;
+            ASSERT_TRUE(script.FindGlobal("ReadResultIntoStringForTest", global));
+            ScriptDataContext call;
+            ASSERT_TRUE(global.Call(0, call));
+            ASSERT_TRUE(call.CallExecute()) << testCase.m_expression;
+            ASSERT_EQ(1, call.GetNumResults());
+            AZStd::string actual("not read");
+            ASSERT_TRUE(call.ReadResult(0, actual)) << testCase.m_expression;
+            EXPECT_EQ(testCase.m_expected.size(), actual.size()) << testCase.m_expression;
+            EXPECT_TRUE(testCase.m_expected == actual) << testCase.m_expression;
+        }
+        EXPECT_EQ(0, lua_gettop(script.NativeContext()));
+    }
+
     class ScriptDebugTest
         : public LeakDetectionFixture
     {
