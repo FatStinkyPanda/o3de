@@ -156,6 +156,39 @@ namespace ScriptEventsTests
 
     }
 
+    // A script event, method or parameter whose name argument is not a string (nil from an undefined variable, a
+    // boolean, a table) is created with an empty name; reading the argument must not crash the script context.
+    TEST_F(ScriptEventsTestFixture, ScriptEventRefactor_LuaNonStringNames_ReadAsEmpty)
+    {
+        const char luaCode[] =
+            R"(
+                local fromNil = ScriptEvent(undefinedVariableForTest)
+                ScriptExpectTrue(fromNil.Name:Get() == "", "A nil name must read as the empty string")
+                local fromBoolean = ScriptEvent(true)
+                ScriptExpectTrue(fromBoolean.Name:Get() == "", "A boolean name must read as the empty string")
+                local fromTable = ScriptEvent({})
+                ScriptExpectTrue(fromTable.Name:Get() == "", "A table name must read as the empty string")
+                local named = ScriptEvent("Script_Event_NonStringNames")
+                ScriptExpectTrue(named.Name:Get() == "Script_Event_NonStringNames", "A string name must be kept")
+                local method = named:AddMethod(undefinedVariableForTest)
+                method:AddParameter(undefinedVariableForTest, typeid(0))
+                ScriptTrace("LuaNonStringNames completed")
+                nonStringNamesCompleted = true
+            )";
+
+        AZ::ScriptContext script;
+        script.BindTo(m_behaviorContext);
+        EXPECT_TRUE(script.Execute(luaCode));
+        AZ::ScriptDataContext completed;
+        bool scriptCompleted = false;
+        if (script.FindGlobal("nonStringNamesCompleted", completed))
+        {
+            completed.ReadValue(0, scriptCompleted);
+        }
+        EXPECT_TRUE(scriptCompleted);
+        script.GarbageCollect();
+    }
+
     //////////////////////////////////////////////////////////////////////////]
     class ScriptEventHandlerHook
     {
